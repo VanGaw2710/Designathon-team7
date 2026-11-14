@@ -160,25 +160,7 @@ function Onboarding() {
                 </div>
               )}
 
-              <fieldset>
-                <legend className="label mb-3">Chứng chỉ · không bắt buộc</legend>
-                <div className="flex flex-wrap gap-2">
-                  {(Object.keys(CERTS) as CertId[]).map((c) => {
-                    const on = p.certs.includes(c);
-                    return (
-                      <button key={c} type="button" className="chip pressable" aria-pressed={on} onClick={() => set({ certs: on ? p.certs.filter((x) => x !== c) : [...p.certs, c] })}>
-                        {on ? <Icon name="check" size={16} /> : <Icon name="certificate" size={16} />}{CERTS[c].vi}
-                      </button>
-                    );
-                  })}
-                  <button type="button" className="chip pressable" aria-pressed={p.otherCerts !== undefined} onClick={() => set({ otherCerts: p.otherCerts === undefined ? "" : undefined })}>
-                    <Icon name={p.otherCerts !== undefined ? "check" : "plus"} size={16} />Chứng chỉ khác
-                  </button>
-                </div>
-                {p.otherCerts !== undefined && (
-                  <input autoFocus className="input mt-3" aria-label="Chứng chỉ khác" placeholder="Ví dụ: Chứng chỉ điện, an toàn hoá chất…" value={p.otherCerts} onChange={(e) => set({ otherCerts: e.target.value })} />
-                )}
-              </fieldset>
+              <CertField p={p} set={set} />
 
               <div>
                 <p className="label mb-3">Tiếng Nhật (JLPT / JFT)</p>
@@ -226,6 +208,106 @@ function Onboarding() {
         </div>
       </div>
     </div>
+  );
+}
+
+/**
+ * Chứng chỉ: chọn chip nào cũng mở hộp chọn file để tải bản scan (PDF, Word, ảnh).
+ * "Chứng chỉ khác" mở ô nhập tên → thêm thành chip mới (lưu vào otherCerts, ngăn bằng dấu phẩy).
+ */
+const CERT_ACCEPT = ".pdf,.doc,.docx,.jpg,.jpeg,.png,.heic,application/pdf,image/*";
+function CertField({ p, set }: { p: Profile; set: (patch: Partial<Profile>) => void }) {
+  const fileInput = useRef<HTMLInputElement>(null);
+  const target = useRef<string | null>(null);
+  const [files, setFiles] = useState<Record<string, string>>({});
+  const [adding, setAdding] = useState(false);
+  const [draft, setDraft] = useState("");
+  const custom = (p.otherCerts ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+  const setCustom = (list: string[]) => set({ otherCerts: list.length ? list.join(", ") : undefined });
+
+  const upload = (key: string) => { target.current = key; fileInput.current?.click(); };
+  const dropFile = (key: string) => setFiles(({ [key]: _, ...rest }) => rest);
+
+  const togglePreset = (c: CertId) => {
+    if (p.certs.includes(c)) { set({ certs: p.certs.filter((x) => x !== c) }); dropFile(c); return; }
+    set({ certs: [...p.certs, c] });
+    upload(c);
+  };
+  const removeCustom = (name: string) => { setCustom(custom.filter((x) => x !== name)); dropFile(`x:${name}`); };
+  const addCustom = () => {
+    const name = draft.trim();
+    if (!name) return;
+    if (!custom.includes(name)) setCustom([...custom, name]);
+    setDraft("");
+    setAdding(false);
+    upload(`x:${name}`);
+  };
+
+  const selected: { key: string; label: string; remove: () => void }[] = [
+    ...p.certs.map((c) => ({ key: c as string, label: CERTS[c].vi, remove: () => togglePreset(c) })),
+    ...custom.map((n) => ({ key: `x:${n}`, label: n, remove: () => removeCustom(n) })),
+  ];
+
+  return (
+    <fieldset>
+      <legend className="label mb-3">Chứng chỉ · không bắt buộc · kèm bản scan</legend>
+      <div className="flex flex-wrap gap-2">
+        {(Object.keys(CERTS) as CertId[]).map((c) => {
+          const on = p.certs.includes(c);
+          return (
+            <button key={c} type="button" className="chip pressable" aria-pressed={on} onClick={() => togglePreset(c)}>
+              {on ? <Icon name="check" size={16} /> : <Icon name="certificate" size={16} />}{CERTS[c].vi}
+            </button>
+          );
+        })}
+        {custom.map((n) => (
+          <button key={n} type="button" className="chip pressable animate-[zen-pop_var(--motion-slow)_var(--ease-bounce)]" aria-pressed onClick={() => removeCustom(n)} aria-label={`Bỏ chứng chỉ ${n}`}>
+            <Icon name="check" size={16} />{n}
+          </button>
+        ))}
+        <button type="button" className="chip pressable" aria-expanded={adding} onClick={() => setAdding((v) => !v)}>
+          <Icon name={adding ? "x-medium" : "plus"} size={16} />Chứng chỉ khác
+        </button>
+      </div>
+
+      {adding && (
+        <form className="mt-3 flex gap-2 animate-[zen-slide-up_var(--motion-slow)_var(--ease-spring)_both]" onSubmit={(e) => { e.preventDefault(); addCustom(); }}>
+          <input autoFocus className="input flex-1 min-w-0" aria-label="Tên chứng chỉ khác" placeholder="Ví dụ: Chứng chỉ điện, an toàn hoá chất…" value={draft} onChange={(e) => setDraft(e.target.value)} />
+          <Button type="submit" variant="secondary" size="lg" icon="plus" disabled={!draft.trim()}>Thêm</Button>
+        </form>
+      )}
+
+      {selected.length > 0 && (
+        <ul className="card p-2 mt-3" aria-label="Bản scan chứng chỉ">
+          {selected.map((s) => {
+            const f = files[s.key];
+            return (
+              <li key={s.key} className="flex items-center gap-3 px-3 py-2.5 hair-b last:border-0 animate-[zen-slide-up_var(--motion-slow)_var(--ease-spring)_both]">
+                <span className={`grid size-9 shrink-0 place-items-center rounded-xl ${f ? "bg-brand-soft text-brand" : "bg-subtle text-muted"}`}>
+                  <Icon name={f ? "file-check" : "certificate"} size={18} />
+                </span>
+                <span className="flex-1 min-w-0">
+                  <span className="block font-medium truncate">{s.label}</span>
+                  <span className={`block t-sm truncate ${f ? "text-muted" : "text-warn"}`}>{f ?? "Chưa có bản scan"}</span>
+                </span>
+                <Button type="button" variant={f ? "flat" : "secondary"} size="sm" icon={f ? "refresh-ccw-01" : "image-plus"} onClick={() => upload(s.key)}>{f ? "Đổi file" : "Tải lên"}</Button>
+                <button type="button" className="icon-btn sm pressable text-muted" aria-label={`Bỏ ${s.label}`} onClick={s.remove}><Icon name="x-medium" size={18} /></button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+
+      <input ref={fileInput} type="file" accept={CERT_ACCEPT} className="hidden" aria-hidden tabIndex={-1}
+        onChange={(e) => {
+          const f = e.target.files?.[0];
+          const key = target.current;
+          e.target.value = "";
+          if (!f || !key) return;
+          setFiles((x) => ({ ...x, [key]: f.name }));
+          toast("Đã tải lên bản scan chứng chỉ", "file-check");
+        }} />
+    </fieldset>
   );
 }
 

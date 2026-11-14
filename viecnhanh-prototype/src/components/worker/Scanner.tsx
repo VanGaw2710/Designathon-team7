@@ -62,7 +62,7 @@ export function Scanner({ onResult, done }: { onResult: (r: ScanResult) => void;
         </p>
       </div>
       <div className="grid grid-cols-2 gap-2 mt-3">
-        <Button variant="secondary" icon="scan" onClick={run} loading={phase === "scan"}>{phase === "done" ? "Quét lại" : "Quét thẻ mẫu"}</Button>
+        <Button variant="secondary" icon="scan" onClick={run} loading={phase === "scan"}>{phase === "done" ? "Quét lại" : "Quét thẻ VISA"}</Button>
         <Button variant="tertiary" icon="image-plus" onClick={() => file.current?.click()} disabled={phase === "scan"}>Chọn ảnh</Button>
         <input
           ref={file}
