@@ -166,6 +166,8 @@ export const DS_ASSET_HREF = '/design-system/asset';
 // Nhóm = 1 DS (plan-modules P7: chọn DS → ảnh của DS đó). ĐMX là DS mặc định → đứng đầu
 export const ASSET_GROUPS: Array<{ id: string; label: string; kinds: Array<{ id: AssetKind; label: string }> }> = [
   { id: 'ds-dmx', label: 'ĐMX', kinds: [{ id: 'anh', label: 'Ảnh' }] },
+  // Kho ảnh của repo tắt ds-dmx (package.json › workspace.modulesOff) — nhóm rỗng thì cây tự ẩn
+  { id: 'du-an', label: 'Dự án', kinds: [{ id: 'anh', label: 'Ảnh' }] },
   { id: 'zen-kaiz', label: 'ZEN Kaiz', kinds: [{ id: 'icon', label: 'Icon' }, { id: 'anh', label: 'Ảnh demo' }, { id: 'font', label: 'Font' }] },
 ];
 

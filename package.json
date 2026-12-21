@@ -4,6 +4,11 @@
   "workspace": {
     "modulesOff": [
       "ds-dmx"
+    ],
+    "imgExclude": [
+      "viecnhanh-prototype/",
+      "brand/",
+      "mockups/"
     ]
   },
   "type": "module",

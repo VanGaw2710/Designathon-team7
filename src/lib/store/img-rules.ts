@@ -7,6 +7,8 @@
  * Không có git (Vercel) → trả rỗng. Chỉ đọc, không ghi gì.
  */
 import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { DS_DIR, ROOT } from './root.ts';
 
 /** Raster đổi được sang webp (heic: sharp thường không đọc được → tool báo, không xoá) */
@@ -14,8 +16,19 @@ export const RASTER_EXT = ['png', 'jpg', 'jpeg', 'gif', 'bmp', 'tif', 'tiff', 'a
 const IMAGE_EXT = new Set([...RASTER_EXT, 'webp', 'svg', 'ico']);
 const VIDEO_EXT = new Set(['mp4', 'webm', 'mov']);
 
-/** Không soát: thư viện · bản build · worktree · bản gốc chỉ đọc kéo từ cloud */
-export const IMG_EXCLUDE = ['node_modules/', '.next/', '.git/', '.claude/worktrees/', 'context/source-of-truth/'];
+/** Vùng riêng của repo dự án không theo luật ảnh — `package.json` › `"workspace": { "imgExclude": ["thu-muc/"] }`
+ *  (port từ DMX-AI-UI P15 2026-12-14). Vd app riêng của team gọi ảnh theo `public/` của nó — dời đi là vỡ app.
+ *  Khai ở package.json vì nâng khung không đè file đó */
+function repoExclude(): string[] {
+  try {
+    const list = JSON.parse(readFileSync(path.join(ROOT, 'package.json'), 'utf8')).workspace?.imgExclude;
+    return Array.isArray(list) ? list.filter((p): p is string => typeof p === 'string' && p.length > 0).map((p) => `${p.replace(/\/+$/, '')}/`) : [];
+  } catch {
+    return [];
+  }
+}
+/** Không soát: thư viện · bản build · worktree · bản gốc chỉ đọc kéo từ cloud · vùng riêng repo */
+export const IMG_EXCLUDE = ['node_modules/', '.next/', '.git/', '.claude/worktrees/', 'context/source-of-truth/', ...repoExclude()];
 /** Icon / ảnh chia sẻ theo quy ước Next.js trong src/app/ */
 const NEXT_ICON = /^src\/app\/(?:.+\/)?(?:favicon\.ico|(?:icon|apple-icon|opengraph-image|twitter-image)\d*\.[a-z]+)$/i;
 const IN_DS = new RegExp(`^${DS_DIR}/([a-z0-9-]+)/assets/`);

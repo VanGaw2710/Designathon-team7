@@ -29,3 +29,6 @@ mockups/m4-layout/_qa/
 modules/design-system/ds-dmx/assets/store/inbox/
 .qc/
 .uxw-jobs/
+
+# Ảnh chụp riêng (không đưa vào git — cần ảnh nào thì assets-add ảnh đó)
+pic/

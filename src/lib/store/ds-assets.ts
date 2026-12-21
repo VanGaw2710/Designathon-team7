@@ -86,7 +86,8 @@ async function projectImages(): Promise<AssetItem[]> {
     .map(([hash, e]) => {
       // Xem trước = bản nhỏ nhất (webp nhiều cỡ), chép = link mặc định (bản lớn nhất)
       const small = e.widths?.length ? e.src.replace(/-\d+\.webp$/, `-${Math.min(...e.widths)}.webp`) : e.src;
-      return { id: `ds-dmx-${hash}`, group: 'ds-dmx', kind: 'anh' as const, name: e.from?.[0] ?? e.alt ?? path.basename(e.src), copy: e.src, src: small, hint: e.alt };
+      // Kho băm thuộc DS mặc định; repo tắt ds-dmx (kho chuyển sang zen-kaiz) → nhóm «Dự án», không ghi nhầm ĐMX
+      return { id: `ds-dmx-${hash}`, group: DS_DEFAULT_ID === 'ds-dmx' ? 'ds-dmx' : 'du-an', kind: 'anh' as const, name: e.from?.[0] ?? e.alt ?? path.basename(e.src), copy: e.src, src: small, hint: e.alt };
     })
     .sort((a, b) => byName(a.name, b.name));
 }

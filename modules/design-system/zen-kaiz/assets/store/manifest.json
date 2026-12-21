@@ -1,0 +1,780 @@
+{
+  "0717300903494692": {
+    "kind": "local",
+    "src": "/assets/0717300903494692-256.webp",
+    "widths": [
+      256
+    ],
+    "w": 256,
+    "h": 256,
+    "from": [
+      "brand/kintra/concepts/renders/a-symbol.png"
+    ],
+    "added": "2026-12-21"
+  },
+  "0b8c4048a98bdd26": {
+    "kind": "local",
+    "src": "/assets/0b8c4048a98bdd26.svg",
+    "from": [
+      "viecnhanh-prototype/src/app/icon.svg",
+      "brand/kintra/favicon.svg",
+      "brand/kintra/kintra-symbol-favicon.svg"
+    ],
+    "added": "2026-12-21"
+  },
+  "18948a7d26e092ed": {
+    "kind": "local",
+    "src": "/assets/18948a7d26e092ed.svg",
+    "from": [
+      "viecnhanh-prototype/public/showcase/avatars/pe2.svg"
+    ],
+    "added": "2026-12-21"
+  },
+  "1e35339f1307fdfa": {
+    "kind": "local",
+    "src": "/assets/1e35339f1307fdfa.svg",
+    "from": [
+      "viecnhanh-prototype/public/showcase/avatars/pe3.svg"
+    ],
+    "added": "2026-12-21"
+  },
+  "240dbfd9b3da1461": {
+    "kind": "local",
+    "src": "/assets/240dbfd9b3da1461.svg",
+    "from": [
+      "brand/kintra/kintra-symbol-app-icon.svg"
+    ],
+    "added": "2026-12-21"
+  },
+  "247ca1598e2a5e53": {
+    "kind": "local",
+    "src": "/assets/247ca1598e2a5e53-1600.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1600
+    ],
+    "w": 1600,
+    "h": 840,
+    "from": [
+      "brand/kintra/concepts/concepts.png"
+    ],
+    "added": "2026-12-21"
+  },
+  "270cef506a90ba11": {
+    "kind": "local",
+    "src": "/assets/270cef506a90ba11.svg",
+    "from": [
+      "brand/kintra/concepts/a-symbol.svg"
+    ],
+    "added": "2026-12-21"
+  },
+  "294f2f1727a87b0d": {
+    "kind": "local",
+    "src": "/assets/294f2f1727a87b0d-256.webp",
+    "widths": [
+      256
+    ],
+    "w": 256,
+    "h": 256,
+    "from": [
+      "brand/kintra/concepts/renders/c-symbol.png"
+    ],
+    "added": "2026-12-21"
+  },
+  "3bcb6b3204b0b0f6": {
+    "kind": "local",
+    "src": "/assets/3bcb6b3204b0b0f6.svg",
+    "from": [
+      "viecnhanh-prototype/public/showcase/gallery/mikawa-1.svg"
+    ],
+    "added": "2026-12-21"
+  },
+  "426a7d0da7f315e8": {
+    "kind": "local",
+    "src": "/assets/426a7d0da7f315e8-390.webp",
+    "widths": [
+      390
+    ],
+    "w": 390,
+    "h": 3155,
+    "from": [
+      "mockups/m4-layout/before/now-job.jpg"
+    ],
+    "added": "2026-12-21"
+  },
+  "46d67fb1397f91cc": {
+    "kind": "local",
+    "src": "/assets/46d67fb1397f91cc-1280.webp",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "w": 1280,
+    "h": 1612,
+    "from": [
+      "mockups/m4-layout/before/now-hr.jpg"
+    ],
+    "added": "2026-12-21"
+  },
+  "490055ebc41da04c": {
+    "kind": "local",
+    "src": "/assets/490055ebc41da04c.svg",
+    "from": [
+      "brand/kintra/concepts/c-symbol.svg"
+    ],
+    "added": "2026-12-21"
+  },
+  "4c19ab25d0869090": {
+    "kind": "local",
+    "src": "/assets/4c19ab25d0869090-390.webp",
+    "widths": [
+      390
+    ],
+    "w": 390,
+    "h": 844,
+    "from": [
+      "viecnhanh-prototype/.impeccable/verification/2026-11-14-fix/wallet-sample-confirmed.jpg"
+    ],
+    "added": "2026-12-21"
+  },
+  "4ce38eafd6aed3d5": {
+    "kind": "local",
+    "src": "/assets/4ce38eafd6aed3d5.svg",
+    "from": [
+      "viecnhanh-prototype/public/showcase/covers/kariya-mill.svg"
+    ],
+    "added": "2026-12-21"
+  },
+  "5228e05949e98744": {
+    "kind": "local",
+    "src": "/assets/5228e05949e98744-390.webp",
+    "widths": [
+      390
+    ],
+    "w": 390,
+    "h": 3671,
+    "from": [
+      "mockups/m4-layout/after/w01-home-mobile.jpg"
+    ],
+    "added": "2026-12-21"
+  },
+  "571db2ccd8994b37": {
+    "kind": "local",
+    "src": "/assets/571db2ccd8994b37-390.webp",
+    "widths": [
+      390
+    ],
+    "w": 390,
+    "h": 2177,
+    "from": [
+      "mockups/m4-layout/after/w03-applications-mobile.jpg"
+    ],
+    "added": "2026-12-21"
+  },
+  "591b11d17c93e61d": {
+    "kind": "local",
+    "src": "/assets/591b11d17c93e61d-32.webp",
+    "widths": [
+      32
+    ],
+    "w": 32,
+    "h": 32,
+    "from": [
+      "brand/kintra/favicon-32.png"
+    ],
+    "added": "2026-12-21"
+  },
+  "5caa8e44cf625f21": {
+    "kind": "local",
+    "src": "/assets/5caa8e44cf625f21.svg",
+    "from": [
+      "viecnhanh-prototype/public/showcase/logos/nagoya-food.svg"
+    ],
+    "added": "2026-12-21"
+  },
+  "5d599dbca024845b": {
+    "kind": "local",
+    "src": "/assets/5d599dbca024845b-1265.webp",
+    "widths": [
+      480,
+      960,
+      1265
+    ],
+    "w": 1265,
+    "h": 791,
+    "from": [
+      "viecnhanh-prototype/.impeccable/verification/2026-11-14-fix/home-dark-fixed.jpg"
+    ],
+    "added": "2026-12-21"
+  },
+  "5e976601c6bd8919": {
+    "kind": "local",
+    "src": "/assets/5e976601c6bd8919-305.webp",
+    "widths": [
+      305
+    ],
+    "w": 305,
+    "h": 705,
+    "from": [
+      "viecnhanh-prototype/.impeccable/verification/2026-11-14-fix/worker-320-light.jpg"
+    ],
+    "added": "2026-12-21"
+  },
+  "61491017122a5b89": {
+    "kind": "local",
+    "src": "/assets/61491017122a5b89.svg",
+    "from": [
+      "viecnhanh-prototype/public/showcase/logos/okazaki-weld.svg"
+    ],
+    "added": "2026-12-21"
+  },
+  "6428eb00c1a29740": {
+    "kind": "local",
+    "src": "/assets/6428eb00c1a29740-390.webp",
+    "widths": [
+      390
+    ],
+    "w": 390,
+    "h": 844,
+    "from": [
+      "viecnhanh-prototype/.impeccable/verification/2026-11-14-fix/jobs-empty-light-390.jpg"
+    ],
+    "added": "2026-12-21"
+  },
+  "6b8d5eda5ac5fa43": {
+    "kind": "local",
+    "src": "/assets/6b8d5eda5ac5fa43-1280.webp",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "w": 1280,
+    "h": 2760,
+    "from": [
+      "mockups/m4-layout/after/w01-home-desktop.jpg"
+    ],
+    "added": "2026-12-21"
+  },
+  "6baf98991f45c563": {
+    "kind": "local",
+    "src": "/assets/6baf98991f45c563.svg",
+    "from": [
+      "viecnhanh-prototype/public/showcase/avatars/c4.svg"
+    ],
+    "added": "2026-12-21"
+  },
+  "6feb4697ecc61dac": {
+    "kind": "local",
+    "src": "/assets/6feb4697ecc61dac.svg",
+    "from": [
+      "brand/kintra/kintra-symbol-white.svg"
+    ],
+    "added": "2026-12-21"
+  },
+  "706595357b122571": {
+    "kind": "local",
+    "src": "/assets/706595357b122571-390.webp",
+    "widths": [
+      390
+    ],
+    "w": 390,
+    "h": 1303,
+    "from": [
+      "mockups/m4-layout/before/now-home.jpg"
+    ],
+    "added": "2026-12-21"
+  },
+  "757b5a86223a4e5b": {
+    "kind": "local",
+    "src": "/assets/757b5a86223a4e5b.svg",
+    "from": [
+      "viecnhanh-prototype/public/showcase/avatars/c6.svg"
+    ],
+    "added": "2026-12-21"
+  },
+  "7658de0340e07598": {
+    "kind": "local",
+    "src": "/assets/7658de0340e07598-512.webp",
+    "widths": [
+      480,
+      512
+    ],
+    "w": 512,
+    "h": 512,
+    "from": [
+      "brand/kintra/maskable-512.png"
+    ],
+    "added": "2026-12-21"
+  },
+  "791b9089018bafef": {
+    "kind": "local",
+    "src": "/assets/791b9089018bafef-48.webp",
+    "widths": [
+      48
+    ],
+    "w": 48,
+    "h": 48,
+    "from": [
+      "brand/kintra/favicon-48.png"
+    ],
+    "added": "2026-12-21"
+  },
+  "7b91e028572a6d46": {
+    "kind": "local",
+    "src": "/assets/7b91e028572a6d46-192.webp",
+    "widths": [
+      192
+    ],
+    "w": 192,
+    "h": 192,
+    "from": [
+      "brand/kintra/icon-192.png"
+    ],
+    "added": "2026-12-21"
+  },
+  "7d1a02e9c8ab5c45": {
+    "kind": "local",
+    "src": "/assets/7d1a02e9c8ab5c45.svg",
+    "from": [
+      "brand/kintra/kintra-symbol-black.svg"
+    ],
+    "added": "2026-12-21"
+  },
+  "7d5b9cbb5b9721c5": {
+    "kind": "local",
+    "src": "/assets/7d5b9cbb5b9721c5-375.webp",
+    "widths": [
+      375
+    ],
+    "w": 375,
+    "h": 812,
+    "from": [
+      "viecnhanh-prototype/.impeccable/verification/2026-11-14-fix/hr-390-dark.jpg"
+    ],
+    "added": "2026-12-21"
+  },
+  "805e4bff2af0d36a": {
+    "kind": "local",
+    "src": "/assets/805e4bff2af0d36a.svg",
+    "from": [
+      "viecnhanh-prototype/public/showcase/avatars/c3.svg"
+    ],
+    "added": "2026-12-21"
+  },
+  "8807b7dd02b3a90d": {
+    "kind": "local",
+    "src": "/assets/8807b7dd02b3a90d.svg",
+    "from": [
+      "viecnhanh-prototype/public/showcase/logos/toyohashi-mold.svg"
+    ],
+    "added": "2026-12-21"
+  },
+  "8a5e6a774927f111": {
+    "kind": "local",
+    "src": "/assets/8a5e6a774927f111.svg",
+    "from": [
+      "viecnhanh-prototype/public/showcase/brand/app-icon.svg"
+    ],
+    "added": "2026-12-21"
+  },
+  "8aef0920e8dfa043": {
+    "kind": "local",
+    "src": "/assets/8aef0920e8dfa043.svg",
+    "from": [
+      "viecnhanh-prototype/public/showcase/avatars/x2.svg"
+    ],
+    "added": "2026-12-21"
+  },
+  "8b75073cd749ef87": {
+    "kind": "local",
+    "src": "/assets/8b75073cd749ef87.svg",
+    "from": [
+      "viecnhanh-prototype/public/showcase/covers/toyohashi-mold.svg"
+    ],
+    "added": "2026-12-21"
+  },
+  "8c0f4645002770ab": {
+    "kind": "local",
+    "src": "/assets/8c0f4645002770ab.svg",
+    "from": [
+      "viecnhanh-prototype/public/showcase/avatars/pe1.svg"
+    ],
+    "added": "2026-12-21"
+  },
+  "8d740dee16ce0d13": {
+    "kind": "local",
+    "src": "/assets/8d740dee16ce0d13-1265.webp",
+    "widths": [
+      480,
+      960,
+      1265
+    ],
+    "w": 1265,
+    "h": 791,
+    "from": [
+      "viecnhanh-prototype/.impeccable/verification/2026-11-14-fix/hr-1280-light.jpg"
+    ],
+    "added": "2026-12-21"
+  },
+  "8f7cb08444f33cf7": {
+    "kind": "local",
+    "src": "/assets/8f7cb08444f33cf7-180.webp",
+    "widths": [
+      180
+    ],
+    "w": 180,
+    "h": 180,
+    "from": [
+      "viecnhanh-prototype/src/app/apple-icon.png",
+      "brand/kintra/apple-touch-icon.png"
+    ],
+    "added": "2026-12-21"
+  },
+  "93de21cf27e82e86": {
+    "kind": "local",
+    "src": "/assets/93de21cf27e82e86.svg",
+    "from": [
+      "brand/kintra/kintra-symbol-square.svg"
+    ],
+    "added": "2026-12-21"
+  },
+  "978cd61b405b4631": {
+    "kind": "local",
+    "src": "/assets/978cd61b405b4631-512.webp",
+    "widths": [
+      480,
+      512
+    ],
+    "w": 512,
+    "h": 512,
+    "from": [
+      "brand/kintra/icon-512.png"
+    ],
+    "added": "2026-12-21"
+  },
+  "991b2bcbac274a21": {
+    "kind": "local",
+    "src": "/assets/991b2bcbac274a21.svg",
+    "from": [
+      "viecnhanh-prototype/public/showcase/avatars/x3.svg"
+    ],
+    "added": "2026-12-21"
+  },
+  "9b918245e93d4567": {
+    "kind": "local",
+    "src": "/assets/9b918245e93d4567-16.webp",
+    "widths": [
+      16
+    ],
+    "w": 16,
+    "h": 16,
+    "from": [
+      "brand/kintra/favicon-16.png"
+    ],
+    "added": "2026-12-21"
+  },
+  "9e60bf3c189cd04c": {
+    "kind": "local",
+    "src": "/assets/9e60bf3c189cd04c-128.webp",
+    "widths": [
+      128
+    ],
+    "w": 128,
+    "h": 128,
+    "from": [
+      "brand/kintra/renders/kintra-symbol-app-icon.png"
+    ],
+    "added": "2026-12-21"
+  },
+  "a29e16021e7be17f": {
+    "kind": "local",
+    "src": "/assets/a29e16021e7be17f-128.webp",
+    "widths": [
+      128
+    ],
+    "w": 128,
+    "h": 128,
+    "from": [
+      "brand/kintra/renders/kintra-symbol-white.png"
+    ],
+    "added": "2026-12-21"
+  },
+  "a5557fddb47d4266": {
+    "kind": "local",
+    "src": "/assets/a5557fddb47d4266-128.webp",
+    "widths": [
+      128
+    ],
+    "w": 128,
+    "h": 128,
+    "from": [
+      "brand/kintra/renders/kintra-symbol.png"
+    ],
+    "added": "2026-12-21"
+  },
+  "a5a82d096e98ddff": {
+    "kind": "local",
+    "src": "/assets/a5a82d096e98ddff-256.webp",
+    "widths": [
+      256
+    ],
+    "w": 256,
+    "h": 256,
+    "from": [
+      "brand/kintra/concepts/renders/b-symbol.png"
+    ],
+    "added": "2026-12-21"
+  },
+  "a6bf823be294f0a6": {
+    "kind": "local",
+    "src": "/assets/a6bf823be294f0a6.svg",
+    "from": [
+      "viecnhanh-prototype/public/showcase/logos/okazaki-nc.svg"
+    ],
+    "added": "2026-12-21"
+  },
+  "a9db68643d5c4359": {
+    "kind": "local",
+    "src": "/assets/a9db68643d5c4359.svg",
+    "from": [
+      "viecnhanh-prototype/public/showcase/logos/kariya-mill.svg"
+    ],
+    "added": "2026-12-21"
+  },
+  "aaaa5410de1d78b3": {
+    "kind": "local",
+    "src": "/assets/aaaa5410de1d78b3.svg",
+    "from": [
+      "viecnhanh-prototype/public/showcase/covers/nagoya-food.svg"
+    ],
+    "added": "2026-12-21"
+  },
+  "b68a362b442e8e52": {
+    "kind": "local",
+    "src": "/assets/b68a362b442e8e52.svg",
+    "from": [
+      "brand/kintra/concepts/concepts.svg"
+    ],
+    "added": "2026-12-21"
+  },
+  "bb6a31c10fc917c8": {
+    "kind": "local",
+    "src": "/assets/bb6a31c10fc917c8-1280.webp",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "w": 1280,
+    "h": 3331,
+    "from": [
+      "mockups/m4-layout/after/w02-job-desktop.jpg"
+    ],
+    "added": "2026-12-21"
+  },
+  "bc292d6231753684": {
+    "kind": "local",
+    "src": "/assets/bc292d6231753684.svg",
+    "from": [
+      "viecnhanh-prototype/public/showcase/covers/mikawa-cnc.svg"
+    ],
+    "added": "2026-12-21"
+  },
+  "bd029374623f8da2": {
+    "kind": "local",
+    "src": "/assets/bd029374623f8da2.svg",
+    "from": [
+      "brand/kintra/kintra-symbol-mono-1b22a7.svg"
+    ],
+    "added": "2026-12-21"
+  },
+  "be10f39ea8c4d242": {
+    "kind": "local",
+    "src": "/assets/be10f39ea8c4d242.svg",
+    "from": [
+      "viecnhanh-prototype/public/showcase/logos/anjo-forklift.svg"
+    ],
+    "added": "2026-12-21"
+  },
+  "c118c7a334042d9c": {
+    "kind": "local",
+    "src": "/assets/c118c7a334042d9c.svg",
+    "from": [
+      "viecnhanh-prototype/public/showcase/avatars/c2.svg"
+    ],
+    "added": "2026-12-21"
+  },
+  "c483599f52c78973": {
+    "kind": "local",
+    "src": "/assets/c483599f52c78973.svg",
+    "from": [
+      "viecnhanh-prototype/public/showcase/covers/okazaki-nc.svg"
+    ],
+    "added": "2026-12-21"
+  },
+  "ce15e5a11f650d80": {
+    "kind": "local",
+    "src": "/assets/ce15e5a11f650d80.svg",
+    "from": [
+      "viecnhanh-prototype/public/showcase/avatars/c8.svg"
+    ],
+    "added": "2026-12-21"
+  },
+  "ce65b7340176a205": {
+    "kind": "local",
+    "src": "/assets/ce65b7340176a205.svg",
+    "from": [
+      "viecnhanh-prototype/public/showcase/covers/okazaki-weld.svg"
+    ],
+    "added": "2026-12-21"
+  },
+  "d5a46b6560498b73": {
+    "kind": "local",
+    "src": "/assets/d5a46b6560498b73.svg",
+    "from": [
+      "viecnhanh-prototype/public/showcase/avatars/pe4.svg"
+    ],
+    "added": "2026-12-21"
+  },
+  "d661bbbf5f74cbfe": {
+    "kind": "local",
+    "src": "/assets/d661bbbf5f74cbfe.svg",
+    "from": [
+      "viecnhanh-prototype/public/showcase/avatars/c7.svg"
+    ],
+    "added": "2026-12-21"
+  },
+  "d6fb681179e87ca5": {
+    "kind": "local",
+    "src": "/assets/d6fb681179e87ca5-1280.webp",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "w": 1280,
+    "h": 908,
+    "from": [
+      "mockups/m4-layout/before/now-home-desk.jpg"
+    ],
+    "added": "2026-12-21"
+  },
+  "d7362e568ed3eabe": {
+    "kind": "local",
+    "src": "/assets/d7362e568ed3eabe.svg",
+    "from": [
+      "viecnhanh-prototype/public/showcase/avatars/x1.svg"
+    ],
+    "added": "2026-12-21"
+  },
+  "d79a970a3f1289ca": {
+    "kind": "local",
+    "src": "/assets/d79a970a3f1289ca.svg",
+    "from": [
+      "viecnhanh-prototype/public/kintra-symbol.svg",
+      "brand/kintra/kintra-symbol.svg"
+    ],
+    "added": "2026-12-21"
+  },
+  "dba6dfb3a77a1401": {
+    "kind": "local",
+    "src": "/assets/dba6dfb3a77a1401.svg",
+    "from": [
+      "viecnhanh-prototype/public/showcase/logos/mikawa-cnc.svg"
+    ],
+    "added": "2026-12-21"
+  },
+  "dd286ba91f322960": {
+    "kind": "local",
+    "src": "/assets/dd286ba91f322960.svg",
+    "from": [
+      "brand/kintra/concepts/b-symbol.svg"
+    ],
+    "added": "2026-12-21"
+  },
+  "dda9d9d75aa698ed": {
+    "kind": "local",
+    "src": "/assets/dda9d9d75aa698ed-390.webp",
+    "widths": [
+      390
+    ],
+    "w": 390,
+    "h": 3617,
+    "from": [
+      "mockups/m4-layout/after/w02-job-mobile.jpg"
+    ],
+    "added": "2026-12-21"
+  },
+  "de408326ac3965cd": {
+    "kind": "local",
+    "src": "/assets/de408326ac3965cd.svg",
+    "from": [
+      "viecnhanh-prototype/public/showcase/gallery/mikawa-2.svg"
+    ],
+    "added": "2026-12-21"
+  },
+  "e2f559166cf3df7e": {
+    "kind": "local",
+    "src": "/assets/e2f559166cf3df7e.svg",
+    "from": [
+      "viecnhanh-prototype/public/showcase/avatars/c1.svg"
+    ],
+    "added": "2026-12-21"
+  },
+  "f34d8c24dc6ba610": {
+    "kind": "local",
+    "src": "/assets/f34d8c24dc6ba610.svg",
+    "from": [
+      "viecnhanh-prototype/public/showcase/avatars/c5.svg"
+    ],
+    "added": "2026-12-21"
+  },
+  "f48a9fe70c0421cf": {
+    "kind": "local",
+    "src": "/assets/f48a9fe70c0421cf.svg",
+    "from": [
+      "viecnhanh-prototype/public/showcase/gallery/mikawa-3.svg"
+    ],
+    "added": "2026-12-21"
+  },
+  "f4c15e3cb5cc5924": {
+    "kind": "local",
+    "src": "/assets/f4c15e3cb5cc5924-390.webp",
+    "widths": [
+      390
+    ],
+    "w": 390,
+    "h": 844,
+    "from": [
+      "mockups/m4-layout/before/now-apps.jpg"
+    ],
+    "added": "2026-12-21"
+  },
+  "f87cbea2ee34b500": {
+    "kind": "local",
+    "src": "/assets/f87cbea2ee34b500.svg",
+    "from": [
+      "viecnhanh-prototype/public/showcase/covers/anjo-forklift.svg"
+    ],
+    "added": "2026-12-21"
+  },
+  "fcbeb4fb975c2647": {
+    "kind": "local",
+    "src": "/assets/fcbeb4fb975c2647-1280.webp",
+    "widths": [
+      480,
+      960,
+      1280
+    ],
+    "w": 1280,
+    "h": 1958,
+    "from": [
+      "mockups/m4-layout/after/h01-hr-desktop.jpg"
+    ],
+    "added": "2026-12-21"
+  }
+}
