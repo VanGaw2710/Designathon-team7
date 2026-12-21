@@ -1,0 +1,1798 @@
+/* ====================================================================
+   ZEN Kaiz Design System — tokens.css (T1 Token, alias @zen/tokens)
+   Gốc: ~/ZEN-KAIZ-DS sinh từ design-tokens/zen-kaiz.variables.json + zen-kaiz.styles.json (gen-tokens.mjs, sync 2026-12-04 f2eced4).
+   Từ 2026-12-14 sở hữu trong workspace (plan-zen D3'') — sửa thẳng ở đây. Utility + chart ở utility.css (sinh, Z3).
+   Sửa token ở đây → sửa cùng lúc khoá tương ứng trong docs/data/tokens.generated.ts (trang Foundation đọc; khoá utility/chart do gen-zen-tokens.mjs sinh)
+   Modes: [data-theme=dark] · [data-emphasis=brand] · [data-density=comfortable]
+          [data-radius=standard] · [data-type=base-16]
+   ==================================================================== */
+@theme static {
+  --color-*: initial;
+  --shadow-*: initial;
+  --radius-*: initial;
+  --text-*: initial;
+  --font-*: initial;
+  --blur-*: initial;
+  --animate-*: initial;
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-weight-zen-bold: 600; /* Emphasis/Font-Weight/Bold */
+  --font-weight-zen-medium: 500; /* Emphasis/Font-Weight/Medium */
+  --font-weight-zen-regular: 400; /* Emphasis/Font-Weight/Regular */
+  --font-weight-zen-semibold: 600; /* alias: ZEN "Bold" = 600 */
+
+  /* Semantic colors — Light (Mode Colors / Light) */
+  --zen-object-color-primary: #0d0d0d; /* Light/Neutral/12 */
+  --zen-object-color-secondary: #000000a3; /* Light/Neutral-Alpha/11 */
+  --zen-object-color-brand-primary_strong: #002b56; /* Zen-Light/Blue/12 */
+  --zen-object-color-disabled: #00000044; /* Light/Neutral-Alpha/8 */
+  --zen-object-color-onbrand: #ffffff; /* Light/On-Brand-Default */
+  --zen-object-color-inverse_strong: #f5f5f5; /* Dark/Neutral/12 */
+  --zen-object-color-onbright: #000000db;
+  --zen-object-color-oncolor: #ffffff; /* White */
+  --zen-object-color-success: #006425; /* Light/Positive/11 */
+  --zen-object-color-error_subtle: #d03e19; /* Light/Negative/10 */
+  --zen-object-color-error: #941b00; /* Light/Negative/11 */
+  --zen-object-color-warning_subtle: #e8a800; /* Light/Warning/10 */
+  --zen-object-color-warning: #946b00; /* Light/Warning/11 */
+  --zen-object-color-information_subtle: #0074e0; /* Light/Info/10 */
+  --zen-object-color-information: #004e98; /* Light/Info/11 */
+  --zen-object-color-brand-primary_subtle: #0074e0; /* Zen-Light/Blue/10 */
+  --zen-object-color-success_subtle: #259842; /* Light/Positive/10 */
+  --zen-bg-color-brand-primary: #0a85ff; /* Zen-Light/Blue/9 */
+  --zen-bg-color-brand-primary_hover: #0074e0; /* Zen-Light/Blue/10 */
+  --zen-bg-color-brand-primary_pressed: #004e98; /* Zen-Light/Blue/11 */
+  --zen-bg-color-disabled-neutral: #d0d0d0; /* Light/Neutral/7 */
+  --zen-bg-color-brand-primary_subtle: #0267ff19; /* Zen-Light/Blue-Alpha/3 */
+  --zen-bg-color-brand-primary_subtle_hover: #006eff38; /* Zen-Light/Blue-Alpha/4 */
+  --zen-bg-color-brand-primary_subtle_pressed: #006dff50; /* Zen-Light/Blue-Alpha/5 */
+  --zen-bg-color-layer-1_alt: #ffffff; /* White */
+  --zen-bg-color-layer-1: #f7f7f7; /* Light/Neutral/2 */
+  --zen-bg-color-board: #fefcf8; /* QC 2026-12-14 — nền canvas kiểu bảng (Flow viewer, CanvasViewport): White trộn 6% Zen-Light/Golden/5 */
+  --zen-bg-color-layer-2: #ffffff; /* White */
+  --zen-bg-color-layer-2_alt: #f7f7f7; /* Light/Neutral/2 */
+  --zen-bg-color-layer-3: #ffffff; /* White */
+  --zen-bg-color-layer-4: #ffffffe5; /* Light/Popover */
+  --zen-bg-color-neutral: #0d0d0d; /* Light/Neutral/12 */
+  --zen-bg-color-neutral_hover: #5c5c5c; /* Light/Neutral/11 */
+  --zen-bg-color-neutral_pressed: #7e7e7e; /* Light/Neutral/10 */
+  --zen-bg-color-neutral_subtle: #01010110; /* Light/Neutral-Alpha/3 */
+  --zen-bg-color-neutral_subtle_hover: #02020215; /* Light/Neutral-Alpha/4 */
+  --zen-bg-color-neutral_subtle_pressed: #0101011d; /* Light/Neutral-Alpha/5 */
+  --zen-bg-color-success: #3fab53; /* Light/Positive/9 */
+  --zen-bg-color-success_hover: #259842; /* Light/Positive/10 */
+  --zen-bg-color-success_pressed: #006425; /* Light/Positive/11 */
+  --zen-bg-color-success_subtle: #01b40922; /* Light/Positive-Alpha/3 */
+  --zen-bg-color-success_subtle_hover: #0197053d; /* Light/Positive-Alpha/4 */
+  --zen-bg-color-success_subtle_pressed: #01940956; /* Light/Positive-Alpha/5 */
+  --zen-bg-color-error: #e5532e; /* Light/Negative/9 */
+  --zen-bg-color-error_hover: #d03e19; /* Light/Negative/10 */
+  --zen-bg-color-error_pressed: #941b00; /* Light/Negative/11 */
+  --zen-bg-color-warning: #ffba1a; /* Light/Warning/9 */
+  --zen-bg-color-warning_hover: #e8a800; /* Light/Warning/10 */
+  --zen-bg-color-warning_pressed: #946b00; /* Light/Warning/11 */
+  --zen-bg-color-information: #0a85ff; /* Light/Info/9 */
+  --zen-bg-color-information_hover: #0074e0; /* Light/Info/10 */
+  --zen-bg-color-information_pressed: #004e98; /* Light/Info/11 */
+  --zen-bg-color-information_subtle: #0267ff19; /* Light/Info-Alpha/3 */
+  --zen-bg-color-information_subtle_hover: #006eff38; /* Light/Info-Alpha/4 */
+  --zen-bg-color-information_subtle_pressed: #006dff50; /* Light/Info-Alpha/5 */
+  --zen-bg-color-brand-primary_flat: #ffffff00;
+  --zen-bg-color-brand-primary_flat_hover: #056dff0c; /* Zen-Light/Blue-Alpha/2 */
+  --zen-bg-color-brand-primary_flat_pressed: #0267ff19; /* Zen-Light/Blue-Alpha/3 */
+  --zen-bg-color-neutral_flat: #ffffff00;
+  --zen-bg-color-neutral_flat_pressed: #01010110; /* Light/Neutral-Alpha/3 */
+  --zen-bg-color-success_flat_hover: #10c70112; /* Light/Positive-Alpha/2 */
+  --zen-bg-color-success_flat_pressed: #01b40922; /* Light/Positive-Alpha/3 */
+  --zen-bg-color-error_flat_hover: #ff3b000d; /* Light/Negative-Alpha/2 */
+  --zen-bg-color-error_flat_pressed: #ff350219; /* Light/Negative-Alpha/3 */
+  --zen-bg-color-warning_flat: #ffffff00;
+  --zen-bg-color-warning_flat_hover: #ff9c0217; /* Light/Warning-Alpha/2 */
+  --zen-bg-color-warning_flat_pressed: #ff9e012f; /* Light/Warning-Alpha/3 */
+  --zen-bg-color-information_flat: #ffffff00;
+  --zen-bg-color-information_flat_hover: #056dff0c; /* Light/Info-Alpha/2 */
+  --zen-bg-color-information_flat_pressed: #0267ff19; /* Light/Info-Alpha/3 */
+  --zen-object-color-link: #0074e0; /* Light/Info/10 */
+  --zen-border-color-disabled: #efefef; /* Light/Neutral/3 */
+  --zen-border-color-neutral: #0d0d0d; /* Light/Neutral/12 */
+  --zen-border-color-neutral_hover: #5c5c5c; /* Light/Neutral/11 */
+  --zen-border-color-neutral_pressed: #7e7e7e; /* Light/Neutral/10 */
+  --zen-border-color-success: #3fab53; /* Light/Positive/9 */
+  --zen-border-color-success_hover: #259842; /* Light/Positive/10 */
+  --zen-border-color-success_pressed: #006425; /* Light/Positive/11 */
+  --zen-border-color-success_subtle: #01940956; /* Light/Positive-Alpha/5 */
+  --zen-border-color-success_subtle_hover: #00980e6f; /* Light/Positive-Alpha/6 */
+  --zen-border-color-success_subtle_pressed: #009c1389; /* Light/Positive-Alpha/7 */
+  --zen-border-color-error: #e5532e; /* Light/Negative/9 */
+  --zen-border-color-error_hover: #d03e19; /* Light/Negative/10 */
+  --zen-border-color-error_pressed: #941b00; /* Light/Negative/11 */
+  --zen-border-color-error_subtle: #ff360050; /* Light/Negative-Alpha/5 */
+  --zen-border-color-error_subtle_hover: #ff350066; /* Light/Negative-Alpha/6 */
+  --zen-border-color-error_subtle_pressed: #ff330078; /* Light/Negative-Alpha/7 */
+  --zen-border-color-warning: #ffba1a; /* Light/Warning/9 */
+  --zen-border-color-warning_hover: #e8a800; /* Light/Warning/10 */
+  --zen-border-color-warning_pressed: #946b00; /* Light/Warning/11 */
+  --zen-border-color-warning_subtle: #f49b0091; /* Light/Warning-Alpha/5 */
+  --zen-border-color-warning_subtle_hover: #e39200a1; /* Light/Warning-Alpha/6 */
+  --zen-border-color-warning_subtle_pressed: #d48900ab; /* Light/Warning-Alpha/7 */
+  --zen-border-color-information: #0a85ff; /* Light/Info/9 */
+  --zen-border-color-information_hover: #0074e0; /* Light/Info/10 */
+  --zen-border-color-information_pressed: #004e98; /* Light/Info/11 */
+  --zen-border-color-information_subtle: #006dff50; /* Light/Info-Alpha/5 */
+  --zen-border-color-information_subtle_hover: #006fff67; /* Light/Info-Alpha/6 */
+  --zen-border-color-information_subtle_pressed: #0070ff79; /* Light/Info-Alpha/7 */
+  --zen-border-color-overlay: #f5f5f5; /* Dark/Neutral/12 */
+  --zen-border-color-overlay_hover: #cecece; /* Dark/Neutral/11 */
+  --zen-border-color-overlay_pressed: #959595; /* Dark/Neutral/10 */
+  --zen-border-color-overlay_subtle: #ffffff1a; /* Dark/Neutral-Alpha/4 */
+  --zen-border-color-overlay_subtle_hover: #fdfdfd20; /* Dark/Neutral-Alpha/5 */
+  --zen-border-color-overlay_subtle_pressed: #ffffff2a; /* Dark/Neutral-Alpha/6 */
+  --zen-border-color-brand-primary: #0a85ff; /* Zen-Light/Blue/9 */
+  --zen-border-color-brand-primary_hover: #0074e0; /* Zen-Light/Blue/10 */
+  --zen-border-color-brand-primary_pressed: #004e98; /* Zen-Light/Blue/11 */
+  --zen-border-color-brand-primary_subtle: #006dff50; /* Zen-Light/Blue-Alpha/5 */
+  --zen-border-color-brand-primary_subtle_hover: #006fff67; /* Zen-Light/Blue-Alpha/6 */
+  --zen-border-color-brand-primary_subtle_pressed: #0070ff79; /* Zen-Light/Blue-Alpha/7 */
+  --zen-object-color-placeholder: #00000044; /* Light/Neutral-Alpha/8 */
+  --zen-object-color-onoverlay-dark_strong: #fffffff4; /* Dark/Neutral-Alpha/12 */
+  --zen-object-color-onoverlay-dark: #ffffffcb; /* Dark/Neutral-Alpha/11 */
+  --zen-object-color-onoverlay-dark-placeholder: #ffffff55; /* Dark/Neutral-Alpha/8 */
+  --zen-object-color-onoverlay-dark-disabled: #ffffff39; /* Dark/Neutral-Alpha/7 */
+  --zen-shadow-color-neutral_strong: #0000001f;
+  --zen-shadow-color-neutral_base: #00000014;
+  --zen-shadow-color-neutral_light: #0000000a;
+  --zen-shadow-color-neutral_strongest: #00000029;
+  --zen-border-color-neutral_subtle: #0101011d; /* Light/Neutral-Alpha/5 */
+  --zen-border-color-neutral_subtle_hover: #01010124; /* Light/Neutral-Alpha/6 */
+  --zen-border-color-neutral_subtle_pressed: #0101012f; /* Light/Neutral-Alpha/7 */
+  --zen-border-color-layer-4: #01010110; /* Light/Neutral-Alpha/3 */
+  --zen-border-color-layer-3: #01010110; /* Light/Neutral-Alpha/3 */
+  --zen-bg-color-overlay: #00000040;
+  --zen-border-color-inverse: #ffffff; /* White */
+  --zen-bg-color-overlay_strong: #000000db;
+  --zen-object-color-brand-primary: #004e98; /* Zen-Light/Blue/11 */
+  --zen-object-color-success_strong: #003914; /* Light/Positive/12 */
+  --zen-object-color-error_strong: #580300; /* Light/Negative/12 */
+  --zen-object-color-warning_strong: #45371b; /* Light/Warning/12 */
+  --zen-object-color-information_strong: #002b56; /* Light/Info/12 */
+  --zen-bg-color-selected_strong: #0a85ff; /* Zen-Light/Blue/9 */
+  --zen-bg-color-selected: #0267ff19; /* Zen-Light/Blue-Alpha/3 */
+  --zen-bg-color-selected-neutral_strong: #0d0d0d; /* Light/Neutral/12 */
+  --zen-bg-color-selected-neutral: #01010110; /* Light/Neutral-Alpha/3 */
+  --zen-border-color-selected_subtle: #006fff67; /* Zen-Light/Blue-Alpha/6 */
+  --zen-border-color-selected: #0a85ff; /* Zen-Light/Blue/9 */
+  --zen-border-color-selected-neutral_subtle: #01010124; /* Light/Neutral-Alpha/6 */
+  --zen-border-color-selected-neutral: #0d0d0d; /* Light/Neutral/12 */
+  --zen-bg-color-neutral_flat_hover: #05050508; /* Light/Neutral-Alpha/2 */
+  --zen-bg-color-success_flat: #ffffff00;
+  --zen-bg-color-inverse: #ffffff; /* White */
+  --zen-bg-color-inverse_hover: #f7f7f7; /* Light/Neutral/2 */
+  --zen-bg-color-inverse_pressed: #efefef; /* Light/Neutral/3 */
+  --zen-bg-color-inverse_subtle: #fcfcfc11; /* Dark/Neutral-Alpha/3 */
+  --zen-bg-color-inverse_subtle_hover: #ffffff1a; /* Dark/Neutral-Alpha/4 */
+  --zen-bg-color-inverse_subtle_pressed: #fdfdfd20; /* Dark/Neutral-Alpha/5 */
+  --zen-bg-color-error_subtle: #ff350219; /* Light/Negative-Alpha/3 */
+  --zen-bg-color-error_subtle_hover: #ff370038; /* Light/Negative-Alpha/4 */
+  --zen-bg-color-error_subtle_pressed: #ff360050; /* Light/Negative-Alpha/5 */
+  --zen-bg-color-error_flat: #ffffff00;
+  --zen-bg-color-warning_subtle: #ff9e012f; /* Light/Warning-Alpha/3 */
+  --zen-bg-color-warning_subtle_hover: #ff9e0069; /* Light/Warning-Alpha/4 */
+  --zen-bg-color-warning_subtle_pressed: #f49b0091; /* Light/Warning-Alpha/5 */
+  --zen-border-color-focus: #0a85ff; /* Zen-Light/Blue/9 */
+  --zen-object-color-support-orange_subtle: #d47000; /* Zen-Light/Orange/10 */
+  --zen-object-color-support-red_subtle: #d03e19; /* Zen-Light/Tomato/10 */
+  --zen-object-color-support-red_strong: #580300; /* Zen-Light/Tomato/12 */
+  --zen-object-color-support-red: #941b00; /* Zen-Light/Tomato/11 */
+  --zen-object-color-support-orange_strong: #542a08; /* Zen-Light/Orange/12 */
+  --zen-object-color-support-orange: #a15200; /* Zen-Light/Orange/11 */
+  --zen-object-color-support-crimson_subtle: #d33965; /* Zen-Light/Crimson/10 */
+  --zen-object-color-support-crimson_strong: #590023; /* Zen-Light/Crimson/12 */
+  --zen-object-color-support-crimson: #941140; /* Zen-Light/Crimson/11 */
+  --zen-object-color-support-pink_subtle: #d23fa0; /* Zen-Light/Pink/10 */
+  --zen-object-color-support-pink_strong: #570041; /* Zen-Light/Pink/12 */
+  --zen-object-color-support-pink: #8f146b; /* Zen-Light/Pink/11 */
+  --zen-object-color-support-plum_subtle: #a736ac; /* Zen-Light/Plum/10 */
+  --zen-object-color-support-plum_strong: #46004e; /* Zen-Light/Plum/12 */
+  --zen-object-color-support-plum: #781a7f; /* Zen-Light/Plum/11 */
+  --zen-object-color-support-purple_subtle: #7e2db0; /* Zen-Light/Purple/10 */
+  --zen-object-color-support-purple_strong: #360057; /* Zen-Light/Purple/12 */
+  --zen-object-color-support-purple: #621e8d; /* Zen-Light/Purple/11 */
+  --zen-object-color-support-violet_subtle: #6641d3; /* Zen-Light/Violet/10 */
+  --zen-object-color-support-violet_strong: #27006e; /* Zen-Light/Violet/12 */
+  --zen-object-color-support-violet: #4a2ba4; /* Zen-Light/Violet/11 */
+  --zen-object-color-support-indigo_subtle: #383ddb; /* Zen-Light/Indigo/10 */
+  --zen-object-color-support-indigo_strong: #0f0075; /* Zen-Light/Indigo/12 */
+  --zen-object-color-support-indigo: #272db1; /* Zen-Light/Indigo/11 */
+  --zen-object-color-support-cyan_subtle: #009ac3; /* Zen-Light/Cyan/10 */
+  --zen-object-color-support-cyan_strong: #00374a; /* Zen-Light/Cyan/12 */
+  --zen-object-color-support-cyan: #005f7b; /* Zen-Light/Cyan/11 */
+  --zen-object-color-support-blue_subtle: #0074e0; /* Zen-Light/Blue/10 */
+  --zen-object-color-support-blue_strong: #002b56; /* Zen-Light/Blue/12 */
+  --zen-object-color-support-blue: #004e98; /* Zen-Light/Blue/11 */
+  --zen-object-color-support-teal_subtle: #009c8a; /* Zen-Light/Teal/10 */
+  --zen-object-color-support-teal_strong: #003932; /* Zen-Light/Teal/12 */
+  --zen-object-color-support-teal: #006358; /* Zen-Light/Teal/11 */
+  --zen-object-color-support-green_subtle: #259842; /* Zen-Light/Grass/10 */
+  --zen-object-color-support-green_strong: #003914; /* Zen-Light/Grass/12 */
+  --zen-object-color-support-green: #006425; /* Zen-Light/Grass/11 */
+  --zen-object-color-support-brown_subtle: #8c5725; /* Zen-Light/Brown/10 */
+  --zen-object-color-support-brown_strong: #422301; /* Zen-Light/Brown/12 */
+  --zen-object-color-support-brown: #754b24; /* Zen-Light/Brown/11 */
+  --zen-bg-color-support-orange: #ed8002; /* Zen-Light/Orange/9 */
+  --zen-bg-color-support-orange_subtle: #ff6d0121; /* Zen-Light/Orange-Alpha/3 */
+  --zen-bg-color-support-red: #e5532e; /* Zen-Light/Tomato/9 */
+  --zen-bg-color-support-red_subtle: #ff350219; /* Zen-Light/Tomato-Alpha/3 */
+  --zen-bg-color-support-crimson: #e94e75; /* Zen-Light/Crimson/9 */
+  --zen-bg-color-support-crimson_subtle: #ff021a15; /* Zen-Light/Crimson-Alpha/3 */
+  --zen-bg-color-support-pink: #e854b2; /* Zen-Light/Pink/9 */
+  --zen-bg-color-support-pink_subtle: #ff027a15; /* Zen-Light/Pink-Alpha/3 */
+  --zen-bg-color-support-plum: #bb4abf; /* Zen-Light/Plum/9 */
+  --zen-bg-color-support-plum_subtle: #ff02f416; /* Zen-Light/Plum-Alpha/3 */
+  --zen-bg-color-support-purple: #9141c3; /* Zen-Light/Purple/9 */
+  --zen-bg-color-support-purple_subtle: #9a02ff14; /* Zen-Light/Purple-Alpha/3 */
+  --zen-bg-color-support-violet: #7755e7; /* Zen-Light/Violet/9 */
+  --zen-bg-color-support-violet_subtle: #1e01ff12; /* Zen-Light/Violet-Alpha/3 */
+  --zen-bg-color-support-indigo: #4752f0; /* Zen-Light/Indigo/9 */
+  --zen-bg-color-support-indigo_subtle: #023eff15; /* Zen-Light/Indigo-Alpha/3 */
+  --zen-bg-color-support-cyan: #10aeda; /* Zen-Light/Cyan/9 */
+  --zen-bg-color-support-cyan_subtle: #00b7ff27; /* Zen-Light/Cyan-Alpha/3 */
+  --zen-bg-color-support-blue: #0a85ff; /* Zen-Light/Blue/9 */
+  --zen-bg-color-support-blue_subtle: #0267ff19; /* Zen-Light/Blue-Alpha/3 */
+  --zen-bg-color-support-teal: #02b19c; /* Zen-Light/Teal/9 */
+  --zen-bg-color-support-teal_subtle: #00be9027; /* Zen-Light/Teal-Alpha/3 */
+  --zen-bg-color-support-green: #3fab53; /* Zen-Light/Grass/9 */
+  --zen-bg-color-support-green_subtle: #01b40922; /* Zen-Light/Grass-Alpha/3 */
+  --zen-bg-color-support-brown: #9f6838; /* Zen-Light/Brown/9 */
+  --zen-bg-color-support-brown_subtle: #ff6d0121; /* Zen-Light/Brown-Alpha/3 */
+  --zen-border-color-support-orange: #ed8002; /* Zen-Light/Orange/9 */
+  --zen-border-color-support-orange_subtle: #ff6c006a; /* Zen-Light/Orange-Alpha/5 */
+  --zen-border-color-support-red: #e5532e; /* Zen-Light/Tomato/9 */
+  --zen-border-color-support-red_subtle: #ff360050; /* Zen-Light/Tomato-Alpha/5 */
+  --zen-border-color-support-crimson: #e94e75; /* Zen-Light/Crimson/9 */
+  --zen-border-color-support-crimson_subtle: #ff002342; /* Zen-Light/Crimson-Alpha/5 */
+  --zen-border-color-support-pink: #e854b2; /* Zen-Light/Pink/9 */
+  --zen-border-color-support-pink_subtle: #ff008945; /* Zen-Light/Pink-Alpha/5 */
+  --zen-border-color-support-plum: #bb4abf; /* Zen-Light/Plum/9 */
+  --zen-border-color-support-plum_subtle: #e100dd44; /* Zen-Light/Plum-Alpha/5 */
+  --zen-border-color-support-purple: #9141c3; /* Zen-Light/Purple/9 */
+  --zen-border-color-support-purple_subtle: #9001ff3e; /* Zen-Light/Purple-Alpha/5 */
+  --zen-border-color-support-violet: #7755e7; /* Zen-Light/Violet/9 */
+  --zen-border-color-support-violet_subtle: #1800ff36; /* Zen-Light/Violet-Alpha/5 */
+  --zen-border-color-support-indigo: #4752f0; /* Zen-Light/Indigo/9 */
+  --zen-border-color-support-indigo_subtle: #0135ff3f; /* Zen-Light/Indigo-Alpha/5 */
+  --zen-border-color-support-cyan: #10aeda; /* Zen-Light/Cyan/9 */
+  --zen-border-color-support-cyan_subtle: #0097d362; /* Zen-Light/Cyan-Alpha/5 */
+  --zen-border-color-support-blue: #0a85ff; /* Zen-Light/Blue/9 */
+  --zen-border-color-support-blue_subtle: #006dff50; /* Zen-Light/Blue-Alpha/5 */
+  --zen-border-color-support-teal: #02b19c; /* Zen-Light/Teal/9 */
+  --zen-border-color-support-teal_subtle: #009e7c61; /* Zen-Light/Teal-Alpha/5 */
+  --zen-border-color-support-green: #3fab53; /* Zen-Light/Grass/9 */
+  --zen-border-color-support-green_subtle: #01940956; /* Zen-Light/Grass-Alpha/5 */
+  --zen-border-color-support-brown: #9f6838; /* Zen-Light/Brown/9 */
+  --zen-border-color-support-brown_subtle: #c2560053; /* Zen-Light/Brown-Alpha/5 */
+  --zen-border-color-focus_subtle: #006fff67; /* Zen-Light/Blue-Alpha/6 */
+  --zen-bg-color-brand-primary_ghost: #ffffff;
+  --zen-bg-color-brand-primary_ghost_hover: #056dff0c; /* Zen-Light/Blue-Alpha/2 */
+  --zen-bg-color-brand-primary_ghost_pressed: #0267ff19; /* Zen-Light/Blue-Alpha/3 */
+  --zen-bg-color-neutral_ghost: #ffffff;
+  --zen-bg-color-neutral_ghost_hover: #05050508; /* Light/Neutral-Alpha/2 */
+  --zen-bg-color-neutral_ghost_pressed: #01010110; /* Light/Neutral-Alpha/3 */
+  --zen-object-color-support-yellow_subtle: #e8a800; /* Zen-Light/Yellow/10 */
+  --zen-object-color-support-yellow_strong: #45371b; /* Zen-Light/Yellow/12 */
+  --zen-object-color-support-yellow: #946b00; /* Zen-Light/Yellow/11 */
+  --zen-bg-color-support-yellow: #ffba1a; /* Zen-Light/Yellow/9 */
+  --zen-bg-color-support-yellow_subtle: #ff9e012f; /* Zen-Light/Yellow-Alpha/3 */
+  --zen-border-color-support-yellow: #ffba1a; /* Zen-Light/Yellow/9 */
+  --zen-border-color-support-yellow_subtle: #f49b0091; /* Zen-Light/Yellow-Alpha/5 */
+  --zen-object-color-tertiary: #00000081; /* Light/Neutral-Alpha/10 */
+  --zen-object-color-onoverlay-dark_subtle: #ffffff5c; /* Dark/Neutral-Alpha/9 */
+  --zen-border-color-neutral_pale: #01010110; /* Light/Neutral-Alpha/3 */
+  --zen-border-color-neutral_pale_hover: #02020215; /* Light/Neutral-Alpha/4 */
+  --zen-border-color-neutral_pale_pressed: #0101011d; /* Light/Neutral-Alpha/5 */
+  --zen-border-color-focus-neutral: #0d0d0d; /* Light/Neutral/12 */
+  --zen-border-color-focus-neutral_subtle: #0101012f; /* Light/Neutral-Alpha/7 */
+  --zen-border-color-overlay_pale: #fcfcfc11; /* Dark/Neutral-Alpha/3 */
+  --zen-border-color-overlay_pale_hover: #ffffff1a; /* Dark/Neutral-Alpha/4 */
+  --zen-border-color-overlay_pale_pressed: #fdfdfd20; /* Dark/Neutral-Alpha/5 */
+  --zen-border-color-focus-error: #e5532e; /* Light/Negative/9 */
+  --zen-border-color-focus-error_subtle: #ff330078; /* Light/Negative-Alpha/7 */
+  --zen-border-color-focus-success: #3fab53; /* Light/Positive/9 */
+  --zen-border-color-focus-success_subtle: #009c1389; /* Light/Positive-Alpha/7 */
+  --zen-white: #ffffff; /* White */
+  --zen-black: #000000;
+  --zen-bg-color-white: #ffffff;
+  --zen-bg-color-white_hover: #f7f7f7; /* Light/Neutral/2 */
+  --zen-bg-color-white_pressed: #efefef; /* Light/Neutral/3 */
+  --zen-bg-color-black: #0d0d0d; /* Light/Neutral/12 */
+  --zen-bg-color-black_hover: #5c5c5c; /* Light/Neutral/11 */
+  --zen-bg-color-black_pressed: #7e7e7e; /* Light/Neutral/10 */
+  --zen-bg-color-overlay-white: #ffffff4d;
+  --zen-bg-color-overlay-white_hover: #ffffff66;
+  --zen-bg-color-overlay-white_pressed: #ffffff80;
+  --zen-bg-color-overlay-black: #000000b2;
+  --zen-bg-color-overlay-black_hover: #000000cc;
+  --zen-bg-color-overlay-black_pressed: #000000e5;
+  --zen-bg-color-neutral_pale: #05050508; /* Light/Neutral-Alpha/2 */
+  --zen-shadow-color-inverse_strong: #0000001f;
+  --zen-bg-color-inverse_flat: #ffffff00;
+  --zen-bg-color-inverse_flat_hover: #fcfcfc09; /* Dark/Neutral-Alpha/2 */
+  --zen-bg-color-inverse_flat_pressed: #fcfcfc11; /* Dark/Neutral-Alpha/3 */
+  --zen-object-color-onoverlay-white_strong: #000000f2; /* Light/Neutral-Alpha/12 */
+  --zen-object-color-onoverlay-white: #000000a3; /* Light/Neutral-Alpha/11 */
+  --zen-object-color-onoverlay-white_subtle: #01010172; /* Light/Neutral-Alpha/9 */
+  --zen-object-color-onoverlay-white-placeholder: #00000044; /* Light/Neutral-Alpha/8 */
+  --zen-object-color-onoverlay-white-disabled: #0101012f; /* Light/Neutral-Alpha/7 */
+  --zen-shadow-color-inverse_base: #00000014;
+  --zen-shadow-color-inverse_light: #0000000a;
+  --zen-bg-color-disabled: #efefef; /* Light/Neutral/3 */
+  --zen-bg-color-disabled_subtle: #01010110; /* Light/Neutral-Alpha/3 */
+  --zen-bg-color-disabled_flat: #ffffff00;
+  --zen-bg-color-disabled_ghost: #ffffff00;
+  --zen-bg-color-disabled-overlay-white: #ffffff1a;
+  --zen-bg-color-support-brand: #0a85ff; /* Zen-Light/Blue/9 */
+  --zen-bg-color-support-brand_subtle: #0267ff19; /* Zen-Light/Blue-Alpha/3 */
+  --zen-bg-color-support-neutral: #8d8d8d; /* Light/Neutral/9 */
+  --zen-bg-color-support-neutral_subtle: #01010110; /* Light/Neutral-Alpha/3 */
+  --zen-bg-color-support-brand_soft: #afd1ff; /* Zen-Light/Blue/5 */
+  --zen-bg-color-support-neutral_soft: #e2e2e2; /* Light/Neutral/5 */
+  --zen-bg-color-support-orange_soft: #ffc295; /* Zen-Light/Orange/5 */
+  --zen-bg-color-support-red_soft: #ffc0af; /* Zen-Light/Tomato/5 */
+  --zen-bg-color-support-crimson_soft: #ffbdc6; /* Zen-Light/Crimson/5 */
+  --zen-bg-color-support-pink_soft: #ffbadf; /* Zen-Light/Pink/5 */
+  --zen-bg-color-support-plum_soft: #f7bbf6; /* Zen-Light/Plum/5 */
+  --zen-bg-color-support-purple_soft: #e4c1ff; /* Zen-Light/Purple/5 */
+  --zen-bg-color-support-violet_soft: #cec9ff; /* Zen-Light/Violet/5 */
+  --zen-bg-color-support-indigo_soft: #c0cdff; /* Zen-Light/Indigo/5 */
+  --zen-bg-color-support-blue_soft: #afd1ff; /* Zen-Light/Blue/5 */
+  --zen-bg-color-support-cyan_soft: #9dd7ee; /* Zen-Light/Cyan/5 */
+  --zen-bg-color-support-teal_soft: #9edacd; /* Zen-Light/Teal/5 */
+  --zen-bg-color-support-green_soft: #a9dbac; /* Zen-Light/Grass/5 */
+  --zen-bg-color-support-brown_soft: #ebc8ac; /* Zen-Light/Brown/5 */
+  --zen-bg-color-support-yellow_soft: #ffd796; /* Zen-Light/Yellow/4 */
+  --zen-bg-color-support-golden: #c99a2c; /* Zen-Light/Golden/9 */
+  --zen-bg-color-support-golden_soft: #edca85; /* Zen-Light/Golden/5 */
+  --zen-bg-color-support-golden_subtle: #ffa40132; /* Zen-Light/Golden-Alpha/3 */
+  --zen-bg-color-support-bronze: #dc754c; /* Zen-Light/Bronze/9 */
+  --zen-bg-color-support-bronze_soft: #fbc2ac; /* Zen-Light/Bronze/5 */
+  --zen-bg-color-support-bronze_subtle: #ff50011d; /* Zen-Light/Bronze-Alpha/3 */
+  --zen-object-color-support-golden_subtle: #b58808; /* Zen-Light/Golden/10 */
+  --zen-object-color-support-golden_strong: #423822; /* Zen-Light/Golden/12 */
+  --zen-object-color-support-golden: #8c6e28; /* Zen-Light/Golden/11 */
+  --zen-object-color-support-bronze_subtle: #c8623a; /* Zen-Light/Bronze/10 */
+  --zen-object-color-support-bronze_strong: #571400; /* Zen-Light/Bronze/12 */
+  --zen-object-color-support-bronze: #883717; /* Zen-Light/Bronze/11 */
+  --zen-border-color-support-golden: #c99a2c; /* Zen-Light/Golden/9 */
+  --zen-border-color-support-golden_subtle: #d990007a; /* Zen-Light/Golden-Alpha/5 */
+  --zen-border-color-support-bronze: #dc754c; /* Zen-Light/Bronze/9 */
+  --zen-border-color-support-bronze_subtle: #f3440053; /* Zen-Light/Bronze-Alpha/5 */
+  --zen-bg-color-disabled-white: #ffffff24;
+  --zen-bg-color-disabled-inverse: #ffffff24;
+  --zen-object-color-link_pressed: #004e98; /* Light/Info/11 */
+  --zen-object-color-link_visited: #002b56; /* Light/Info/12 */
+  --zen-bg-color-support-brand_strong: #002b56; /* Zen-Light/Blue/12 */
+  --zen-bg-color-support-neutral_strong: #0d0d0d; /* Light/Neutral/12 */
+  --zen-bg-color-support-orange_strong: #542a08; /* Zen-Light/Orange/12 */
+  --zen-bg-color-support-red_strong: #580300; /* Zen-Light/Tomato/12 */
+  --zen-bg-color-support-crimson_strong: #590023; /* Zen-Light/Crimson/12 */
+  --zen-bg-color-support-pink_strong: #570041; /* Zen-Light/Pink/12 */
+  --zen-bg-color-support-plum_strong: #46004e; /* Zen-Light/Plum/12 */
+  --zen-bg-color-support-purple_strong: #360057; /* Zen-Light/Purple/12 */
+  --zen-bg-color-support-violet_strong: #27006e; /* Zen-Light/Violet/12 */
+  --zen-bg-color-support-indigo_strong: #0f0075; /* Zen-Light/Indigo/12 */
+  --zen-bg-color-support-blue_strong: #002b56; /* Zen-Light/Blue/12 */
+  --zen-bg-color-support-cyan_strong: #00374a; /* Zen-Light/Cyan/12 */
+  --zen-bg-color-support-teal_strong: #003932; /* Zen-Light/Teal/12 */
+  --zen-bg-color-support-green_strong: #003914; /* Zen-Light/Grass/12 */
+  --zen-bg-color-support-brown_strong: #422301; /* Zen-Light/Brown/12 */
+  --zen-bg-color-support-yellow_strong: #45371b; /* Zen-Light/Yellow/12 */
+  --zen-bg-color-support-bronze_strong: #571400; /* Zen-Light/Bronze/12 */
+  --zen-bg-color-support-golden_strong: #423822; /* Zen-Light/Golden/12 */
+  --zen-border-color-support-brand: #0a85ff; /* Zen-Light/Blue/9 */
+  --zen-border-color-support-brand_subtle: #006dff50; /* Zen-Light/Blue-Alpha/5 */
+  --zen-border-color-support-neutral: #8d8d8d; /* Light/Neutral/9 */
+  --zen-border-color-support-neutral_subtle: #0101011d; /* Light/Neutral-Alpha/5 */
+  --zen-object-color-onbrand_hover: #ffffff; /* Light/On-Brand-Hover */
+  --zen-object-color-onbrand_pressed: #ffffff; /* Light/On-Brand-Pressed */
+  --zen-bg-color-support-brand_pale: #056dff0c; /* Zen-Light/Blue-Alpha/2 */
+  --zen-bg-color-support-neutral_pale: #05050508; /* Light/Neutral-Alpha/2 */
+  --zen-bg-color-support-orange_pale: #ff6a0111; /* Zen-Light/Orange-Alpha/2 */
+  --zen-bg-color-support-red_pale: #ff3b000d; /* Zen-Light/Tomato-Alpha/2 */
+  --zen-bg-color-support-crimson_pale: #ff051e0a; /* Zen-Light/Crimson-Alpha/2 */
+  --zen-bg-color-support-pink_pale: #ff05770b; /* Zen-Light/Pink-Alpha/2 */
+  --zen-bg-color-support-plum_pale: #ff05e80b; /* Zen-Light/Plum-Alpha/2 */
+  --zen-bg-color-support-purple_pale: #9b05ff0a; /* Zen-Light/Purple-Alpha/2 */
+  --zen-bg-color-support-violet_pale: #2105ff09; /* Zen-Light/Violet-Alpha/2 */
+  --zen-bg-color-support-indigo_pale: #0537ff0a; /* Zen-Light/Indigo-Alpha/2 */
+  --zen-bg-color-support-blue_pale: #056dff0c; /* Zen-Light/Blue-Alpha/2 */
+  --zen-bg-color-support-cyan_pale: #02c0ff14; /* Zen-Light/Cyan-Alpha/2 */
+  --zen-bg-color-support-teal_pale: #02cc9a14; /* Zen-Light/Teal-Alpha/2 */
+  --zen-bg-color-support-green_pale: #10c70112; /* Zen-Light/Grass-Alpha/2 */
+  --zen-bg-color-support-brown_pale: #ff6a0111; /* Zen-Light/Brown-Alpha/2 */
+  --zen-bg-color-support-yellow_pale: #ff9c0217; /* Zen-Light/Yellow-Alpha/2 */
+  --zen-bg-color-support-bronze_pale: #ff49000e; /* Zen-Light/Bronze-Alpha/2 */
+  --zen-bg-color-support-golden_pale: #ffa00218; /* Zen-Light/Golden-Alpha/2 */
+  --zen-bg-color-layer-1_brand: #f3f8ff; /* Zen-Light/Blue/2 */
+  --zen-bg-color-neutral_pale_hover: #01010110; /* Light/Neutral-Alpha/3 */
+  --zen-bg-color-neutral_pale_pressed: #02020215; /* Light/Neutral-Alpha/4 */
+  --zen-border-color-layer-3_strong: #0d0d0d; /* Light/Neutral/12 */
+  --zen-border-color-layer-4_strong: #0d0d0d; /* Light/Neutral/12 */
+  --zen-shadow-color-inverse_strongest: #0d0d0d; /* Light/Neutral/12 */
+  --zen-shadow-color-inverse_stronger: #00000073;
+  --zen-bg-color-disabled_strong: #eaeaea; /* Light/Neutral/4 */
+  --zen-object-color-inverse: #ffffffcb; /* Dark/Neutral-Alpha/11 */
+  --zen-object-color-inverse_subtle: #ffffff8e; /* Dark/Neutral-Alpha/10 */
+  --zen-bg-color-layer-2_glass: #ffffff8e; /* Dark/Neutral-Alpha/10 */
+  /* Naruto presentation palette — project extension, not Figma source */
+
+  /* Radius — Rounded (mặc định) */
+  --radius-zen-2xs: 2px; /* Corner-Radius/2XSmall */
+  --radius-zen-xs: 4px; /* Corner-Radius/XSmall */
+  --radius-zen-sm: 8px; /* Corner-Radius/Small */
+  --radius-zen-input_sm: 8px; /* Corner-Radius/Input/Small */
+  --radius-zen-md: 12px; /* Corner-Radius/Base */
+  --radius-zen-input_md: 12px; /* Corner-Radius/Input/Medium */
+  --radius-zen-lg: 16px; /* Corner-Radius/Large */
+  --radius-zen-input_xl: 16px; /* Corner-Radius/Input/XLarge */
+  --radius-zen-input_lg: 16px; /* Corner-Radius/Input/Large */
+  --radius-zen-xl: 20px; /* Corner-Radius/XLarge */
+  --radius-zen-2xl: 24px; /* Corner-Radius/2XLarge */
+  --radius-zen-3xl: 28px; /* Corner-Radius/3XLarge */
+  --radius-zen-giant: 32px; /* Corner-Radius/Giant */
+  --radius-zen-xgiant: 36px; /* Corner-Radius/XGiant */
+  --radius-zen-control_lg: 1000px; /* Corner-Radius/Action/Large */
+  --radius-zen-pill: 1000px; /* Corner-Radius/Rounded */
+  --radius-zen-control_md: 1000px; /* Corner-Radius/Action/Medium */
+  --radius-zen-control_sm: 1000px; /* Corner-Radius/Action/Small */
+  --radius-zen-control_xs: 1000px; /* Corner-Radius/Action/XSmall */
+  --radius-zen-control_xl: 1000px; /* Corner-Radius/Action/XLarge */
+  --radius-zen-control-focus_xl: 1000px; /* Corner-Radius/Action/Focus-XLarge */
+  --radius-zen-control-focus_lg: 1000px; /* Corner-Radius/Action/Focus-Large */
+  --radius-zen-control-focus_md: 1000px; /* Corner-Radius/Action/Focus-Medium */
+  --radius-zen-control-focus_sm: 1000px; /* Corner-Radius/Action/Focus-Small */
+  --radius-zen-control-focus_xs: 1000px; /* Corner-Radius/Action/Focus-XSmall */
+
+  /* Typography — Global Base 14 (mặc định) */
+  --text-zen-display-extra_1: 78px;
+  --text-zen-display-extra_1--line-height: 88px;
+  --text-zen-display-extra_1--letter-spacing: -4.4px;
+  --text-zen-display-extra_2: 68px;
+  --text-zen-display-extra_2--line-height: 72px;
+  --text-zen-display-extra_2--letter-spacing: -4px;
+  --text-zen-display-extra_3: 60px;
+  --text-zen-display-extra_3--line-height: 68px;
+  --text-zen-display-extra_3--letter-spacing: -3.4px;
+  --text-zen-display_1: 52px;
+  --text-zen-display_1--line-height: 60px;
+  --text-zen-display_1--letter-spacing: -3px;
+  --text-zen-display_2: 46px;
+  --text-zen-display_2--line-height: 52px;
+  --text-zen-display_2--letter-spacing: -2.08px;
+  --text-zen-display_3: 40px;
+  --text-zen-display_3--line-height: 48px;
+  --text-zen-display_3--letter-spacing: -1.84px;
+  --text-zen-display_4: 36px;
+  --text-zen-display_4--line-height: 44px;
+  --text-zen-display_4--letter-spacing: -1.6px;
+  --text-zen-heading_1: 32px;
+  --text-zen-heading_1--line-height: 40px;
+  --text-zen-heading_1--letter-spacing: -1.44px;
+  --text-zen-heading_2: 28px;
+  --text-zen-heading_2--line-height: 36px;
+  --text-zen-heading_2--letter-spacing: -0.96px;
+  --text-zen-heading_3: 24px;
+  --text-zen-heading_3--line-height: 32px;
+  --text-zen-heading_3--letter-spacing: -0.84px;
+  --text-zen-heading_4: 20px;
+  --text-zen-heading_4--line-height: 28px;
+  --text-zen-heading_4--letter-spacing: -0.72px;
+  --text-zen-subheading: 18px;
+  --text-zen-subheading--line-height: 26px;
+  --text-zen-subheading--letter-spacing: -0.6px;
+  --text-zen-body_lg: 16px;
+  --text-zen-body_lg--line-height: 24px;
+  --text-zen-body_lg--letter-spacing: -0.36px;
+  --text-zen-body_md: 14px;
+  --text-zen-body_md--line-height: 20px;
+  --text-zen-body_md--letter-spacing: -0.32px;
+  --text-zen-body_sm: 12px;
+  --text-zen-body_sm--line-height: 16px;
+  --text-zen-body_sm--letter-spacing: -0.28px;
+  --text-zen-caption: 10px;
+  --text-zen-caption--line-height: 16px;
+  --text-zen-caption--letter-spacing: -0.12px;
+  --text-zen-label_sm: 8px;
+  --text-zen-label_sm--line-height: 12px;
+  --text-zen-label_sm--letter-spacing: 0px;
+  --text-zen-button_xl: 16px;
+  --text-zen-button_xl--line-height: 24px;
+  --text-zen-button_xl--letter-spacing: -0.4px;
+  --text-zen-button_lg: 14px;
+  --text-zen-button_lg--line-height: 20px;
+  --text-zen-button_lg--letter-spacing: -0.32px;
+  --text-zen-button_md: 14px;
+  --text-zen-button_md--line-height: 20px;
+  --text-zen-button_md--letter-spacing: -0.32px;
+  --text-zen-button_sm: 14px;
+  --text-zen-button_sm--line-height: 20px;
+  --text-zen-button_sm--letter-spacing: -0.32px;
+  --text-zen-button_xs: 12px;
+  --text-zen-button_xs--line-height: 12px;
+  --text-zen-button_xs--letter-spacing: -0.28px;
+  --text-zen-badge_md: 14px;
+  --text-zen-badge_md--line-height: 12px;
+  --text-zen-badge_md--letter-spacing: -0.1px;
+  --text-zen-badge_sm: 12px;
+  --text-zen-badge_sm--line-height: 12px;
+  --text-zen-badge_sm--letter-spacing: -0.1px;
+  --text-zen-caps_md: 14px;
+  --text-zen-caps_md--line-height: 16px;
+  --text-zen-caps_md--letter-spacing: 0px;
+  --text-zen-caps_sm: 12px;
+  --text-zen-caps_sm--line-height: 16px;
+  --text-zen-caps_sm--letter-spacing: 0px;
+
+  /* Effects / Shadows (Effect styles) */
+  --shadow-zen-container: 0px 8px 24px -16px var(--zen-shadow-color-neutral_light), 0px 12px 32px -16px var(--zen-shadow-color-neutral_strong); /* Effect/Container */
+  --shadow-zen-popover: 0px 12px 32px -16px var(--zen-shadow-color-neutral_light), 0px 8px 24px -12px var(--zen-shadow-color-neutral_base); /* Effect/Popover */
+  --shadow-zen-action: 0px 1px 1px 0px var(--zen-shadow-color-neutral_light); /* Shadow/Action/Basic */
+  --shadow-zen-input: inset 0px 0px 3px 0px var(--zen-shadow-color-neutral_strong), inset 0px 0px 1px 0px var(--zen-shadow-color-neutral_base); /* Effect/Input */
+  --shadow-zen-action-tertiary: 0px 1px 1px 0px var(--zen-shadow-color-neutral_light); /* Shadow/Action/Tertiary */
+  --shadow-zen-card-overlay: 0px 6px 16px -4px var(--zen-shadow-color-neutral_light); /* Card/Overlay */
+  --shadow-zen-neo: 4px 4px 0px 0px #0d0d0d; /* Shadow/Neo-Brutalism */
+  --shadow-zen-bottom_01: 0px 4px 8px -4px var(--zen-shadow-color-neutral_base), 0px 1px 4px -2px var(--zen-shadow-color-neutral_strong), 0px 0px 2px 0px var(--zen-shadow-color-neutral_light); /* Shadow/Bottom/Level-1 */
+  --shadow-zen-bottom_02: 0px 12px 40px -16px var(--zen-shadow-color-neutral_strong), 0px 4px 16px -8px var(--zen-shadow-color-neutral_strongest), 0px 0px 2px 0px var(--zen-shadow-color-neutral_light); /* Shadow/Bottom/Level-2 */
+  --shadow-zen-bottom_03: 0px 16px 64px -20px var(--zen-shadow-color-neutral_strongest), 0px 12px 28px -12px var(--zen-shadow-color-neutral_strongest), 0px 4px 16px -8px var(--zen-shadow-color-neutral_base), 0px 0px 2px 0px var(--zen-shadow-color-neutral_light); /* Shadow/Bottom/Level-3 */
+  --shadow-zen-bottom_04: 0px 28px 80px -32px var(--zen-shadow-color-neutral_strongest), 0px 24px 44px -12px var(--zen-shadow-color-neutral_strongest), 0px 8px 28px -8px var(--zen-shadow-color-neutral_base), 0px 0px 2px 0px var(--zen-shadow-color-neutral_light); /* Shadow/Bottom/Level-4 */
+  --shadow-zen-top_01: 0px -4px 8px -4px var(--zen-shadow-color-neutral_base), 0px -1px 4px -2px var(--zen-shadow-color-neutral_strong), 0px 0px 2px 0px var(--zen-shadow-color-neutral_light); /* Shadow/Top/Level-1 */
+  --shadow-zen-top_02: 0px -12px 40px -16px var(--zen-shadow-color-neutral_strong), 0px -4px 16px -8px var(--zen-shadow-color-neutral_strongest), 0px 0px 2px 0px var(--zen-shadow-color-neutral_light); /* Shadow/Top/Level-2 */
+  --shadow-zen-top_03: 0px -16px 64px -20px var(--zen-shadow-color-neutral_strongest), 0px -12px 28px -12px var(--zen-shadow-color-neutral_strongest), 0px -4px 16px -8px var(--zen-shadow-color-neutral_base), 0px 0px 2px 0px var(--zen-shadow-color-neutral_light); /* Shadow/Top/Level-3 */
+  --shadow-zen-top_04: 0px -28px 80px -32px var(--zen-shadow-color-neutral_strongest), 0px -24px 44px -12px var(--zen-shadow-color-neutral_strongest), 0px -8px 28px -8px var(--zen-shadow-color-neutral_base), 0px 0px 2px 0px var(--zen-shadow-color-neutral_light); /* Shadow/Top/Level-4 */
+  --blur-zen-overlay: 50px; /* Effect/Overlay (Figma blur 100 ÷ 2) */
+  --blur-zen-popover: 20px; /* Effect/Popover (Figma blur 40 ÷ 2) */
+  --blur-zen-background: 40px; /* Background-Blur (Figma blur 80 ÷ 2) */
+  --blur-zen-thin: 24px; /* Blur/System Thin Material (Figma blur 48 ÷ 2) */
+  --blur-zen-bar: 8px; /* Blur Bar Top (Figma blur 16 ÷ 2) */
+  --blur-zen-input: 20px; /* Effect/Input (Figma blur 40 ÷ 2) */
+
+  /* Motion — DỰNG (Figma FREE không có motion token), chuẩn hoá cho toàn DS */
+  /* Spring thật bằng linear() — mẫu lò xo tắt dần (damping ζ), sinh bằng công thức 1 − e^(−ζωt)(cos ω_d t + ζω/ω_d sin ω_d t) */
+  --ease-zen-standard: cubic-bezier(0.2, 0, 0, 1); /* đổi màu, fade */
+  /* 2026-12-03: mặc định TRƯỢT MƯỢT, không nảy. emphasized / spring / bounce giữ lại CHỈ cho trường hợp cảnh báo (warning / negative) */
+  --ease-zen-smooth: cubic-bezier(0.22, 1, 0.36, 1); /* MẶC ĐỊNH cho transform: xuất hiện, trượt, hover, knob, indicator, sheet — giảm tốc mượt, không vượt */
+  --ease-zen-emphasized: linear(0, 0.009, 0.034, 0.071, 0.117, 0.171, 0.229, 0.29, 0.353, 0.415, 0.477, 0.536, 0.593, 0.646, 0.696, 0.742, 0.785, 0.823, 0.858, 0.889, 0.916, 0.939, 0.96, 0.977, 0.992, 1.004, 1.014, 1.022, 1.028, 1.032, 1.035, 1.037, 1.038, 1.038, 1.038, 1.037, 1.035, 1.033, 1.031, 1.029, 1.026, 1.024, 1.021, 1.019, 1.017, 1.015, 1.013, 1.011, 1); /* ζ 0.72 · vượt 4% — CHỈ cảnh báo */
+  --ease-zen-spring: linear(0, 0.019, 0.069, 0.145, 0.237, 0.34, 0.449, 0.557, 0.662, 0.76, 0.849, 0.928, 0.994, 1.049, 1.092, 1.124, 1.146, 1.158, 1.163, 1.161, 1.153, 1.141, 1.127, 1.11, 1.092, 1.075, 1.057, 1.041, 1.026, 1.013, 1.002, 0.993, 0.986, 0.98, 0.977, 0.974, 0.973, 0.974, 0.975, 0.977, 0.979, 0.982, 0.985, 0.987, 0.99, 0.993, 0.995, 0.998, 1); /* ζ 0.5 · vượt 16% — CHỈ cảnh báo */
+  --ease-zen-bounce: linear(0, 0.036, 0.132, 0.271, 0.436, 0.61, 0.78, 0.934, 1.064, 1.167, 1.239, 1.282, 1.297, 1.289, 1.262, 1.222, 1.174, 1.122, 1.072, 1.025, 0.985, 0.954, 0.931, 0.917, 0.912, 0.913, 0.921, 0.932, 0.946, 0.962, 0.977, 0.991, 1.003, 1.013, 1.02, 1.024, 1.026, 1.026, 1.024, 1.021, 1.016, 1.012, 1.007, 1.003, 0.999, 0.997, 0.994, 0.993, 1); /* ζ 0.36 · vượt 30% — CHỈ cảnh báo */
+  --ease-zen-exit: cubic-bezier(0.4, 0, 1, 1);
+  --default-transition-duration: var(--transition-duration-zen-base);
+  --default-transition-timing-function: var(--ease-zen-standard);
+  --animate-zen-fade-in: zen-fade-in var(--transition-duration-zen-base) var(--ease-zen-standard) both;
+  --animate-zen-fade-out: zen-fade-out var(--transition-duration-zen-fast) var(--ease-zen-exit) both;
+  --animate-zen-scale-in: zen-scale-in var(--transition-duration-zen-slow) var(--ease-zen-smooth) both;
+  --animate-zen-scale-out: zen-scale-out var(--transition-duration-zen-fast) var(--ease-zen-exit) both;
+  --animate-zen-slide-up: zen-slide-up var(--transition-duration-zen-slow) var(--ease-zen-smooth) both;
+  --animate-zen-slide-down: zen-slide-down var(--transition-duration-zen-slow) var(--ease-zen-smooth) both;
+  --animate-zen-slide-in-right: zen-slide-in-right var(--transition-duration-zen-slow) var(--ease-zen-smooth) both;
+  --animate-zen-sheet-up: zen-sheet-up var(--transition-duration-zen-slower) var(--ease-zen-smooth) both;
+  --animate-zen-pop: zen-pop var(--transition-duration-zen-base) var(--ease-zen-smooth) both; /* phóng ra mượt, không nảy */
+  /* pop-bounce + squash: nhịp nảy nằm trong keyframe (kèm biến dạng scaleX ≠ scaleY) — CHỈ cảnh báo */
+  --animate-zen-pop-bounce: zen-pop-bounce var(--transition-duration-zen-slow) var(--ease-zen-standard) both;
+  --animate-zen-squash-soft: zen-squash-soft var(--transition-duration-zen-slower) ease-in-out both;
+  --animate-zen-squash: zen-squash var(--transition-duration-zen-slower) ease-in-out both;
+  --animate-zen-squash-strong: zen-squash-strong var(--transition-duration-zen-slower) ease-in-out both;
+  --animate-zen-shake: zen-shake 480ms var(--ease-zen-standard) both;
+  --animate-zen-spin: zen-spin 800ms linear infinite;
+  --animate-zen-shimmer: zen-shimmer 1.4s linear infinite;
+  --animate-zen-float: zen-float 3.2s ease-in-out infinite;
+  --animate-zen-indeterminate: zen-indeterminate 1.4s var(--ease-zen-standard) infinite;
+  --animate-zen-ping: zen-ping 1.4s var(--ease-zen-standard) infinite;
+}
+
+/* ---------- Biến không sinh utility (dùng qua h-(--size-zen-button_md), p-(--zen-space-inset_md)…) ---------- */
+:root {
+  --transition-duration-zen-instant: 120ms;
+  --transition-duration-zen-fast: 200ms;
+  --transition-duration-zen-base: 300ms;
+  --transition-duration-zen-slow: 450ms;
+  --transition-duration-zen-slower: 600ms;
+  --zen-dm-2: 2px;
+  --zen-dm-4: 4px;
+  --zen-dm-8: 8px;
+  --zen-dm-12: 12px;
+  --zen-dm-16: 16px;
+  --zen-dm-20: 20px;
+  --zen-dm-24: 24px;
+  --zen-dm-28: 28px;
+  --zen-dm-32: 32px;
+  --zen-dm-36: 36px;
+  --zen-dm-40: 40px;
+  --zen-dm-44: 44px;
+  --zen-dm-48: 48px;
+  --zen-dm-52: 52px;
+  --zen-dm-56: 56px;
+  --zen-dm-60: 60px;
+  --zen-dm-64: 64px;
+  --zen-dm-68: 68px;
+  --zen-dm-72: 72px;
+  --zen-dm-76: 76px;
+  --zen-dm-80: 80px;
+  --zen-dm-84: 84px;
+  --zen-dm-88: 88px;
+  --zen-dm-92: 92px;
+  --zen-dm-96: 96px;
+  --zen-dm-100: 100px;
+  --zen-dm-112: 112px;
+  --zen-dm-128: 128px;
+  --zen-dm-144: 144px;
+  --zen-dm-160: 160px;
+  --zen-dm-184: 184px;
+  --zen-dm-200: 200px;
+  --zen-dm-240: 240px;
+  --zen-space-inset_3xs: 2px; /* Spacing/Padding/3XSmall */
+  --zen-space-gap_3xs: 2px; /* Spacing/Gap/3XSmall */
+  --zen-space-gap_2xs: 4px; /* Spacing/Gap/2XSmall */
+  --zen-space-inset_2xs: 4px; /* Spacing/Padding/2XSmall */
+  --zen-space-gap_xs: 8px; /* Spacing/Gap/XSmall */
+  --zen-space-inset_xs: 8px; /* Spacing/Padding/XSmall */
+  --zen-space-gap_sm: 12px; /* Spacing/Gap/Small */
+  --zen-space-inset_sm: 12px; /* Spacing/Padding/Small */
+  --zen-space-gap_md: 16px; /* Spacing/Gap/Medium */
+  --zen-space-inset_md: 16px; /* Spacing/Padding/Medium */
+  --zen-space-inset_lg: 20px; /* Spacing/Padding/Large */
+  --zen-space-gap_lg: 24px; /* Spacing/Gap/Large */
+  --zen-space-inset_xl: 24px; /* Spacing/Padding/XLarge */
+  --zen-space-gap_xl: 32px; /* Spacing/Gap/XLarge */
+  --zen-space-inset_2xl: 32px; /* Spacing/Padding/2XLarge */
+  --zen-space-gap_2xl: 40px; /* Spacing/Gap/2XLarge */
+  --zen-space-inset_3xl: 40px; /* Spacing/Padding/3XLarge */
+  --zen-space-gap_3xl: 48px; /* Spacing/Gap/3XLarge */
+  --zen-space-inset_4xl: 48px; /* Spacing/Padding/4XLarge */
+  --zen-space-gap_giant: 64px; /* Spacing/Gap/Giant */
+  --zen-space-gap_xgiant: 88px; /* Spacing/Gap/XGiant */
+  --zen-space-gap_2xgiant: 144px; /* Spacing/Gap/2XGiant */
+  --zen-size-border-active: 2px; /* Emphasis/Border-Weight/Active */
+  /* Component Size — Compact (mặc định, khớp frame component trong Figma) */
+  --zen-size-element_base: 20px; /* Element-Size/Popular/Base */
+  --zen-size-element_lg: 28px; /* Element-Size/Popular/Large */
+  --zen-size-element_3xl: 52px; /* Element-Size/Popular/3XLarge */
+  --zen-size-element_xl: 36px; /* Element-Size/Popular/XLarge */
+  --zen-size-element_xs: 12px; /* Element-Size/Popular/XSmall */
+  --spacing-zen-input-gap-inner_lg: 8px; /* Input/Spacing/Large/Inside-Field-Gap */
+  --size-zen-input_lg: 48px; /* Input/Size/Large */
+  --size-zen-input_md: 40px; /* Input/Size/Medium */
+  --size-zen-input_sm: 32px; /* Input/Size/Small */
+  --spacing-zen-chip-gap_md: 8px; /* Chip/Spacing/Medium/Gap */
+  --size-zen-chip_md: 40px; /* Chip/Size/Medium */
+  --size-zen-chip_sm: 32px; /* Chip/Size/Small */
+  --spacing-zen-input-gap-inner_md: 8px; /* Input/Spacing/Medium/Inside-Field-Gap */
+  --spacing-zen-input-gap-inner_sm: 8px; /* Input/Spacing/Small/Inside-Field-Gap */
+  --spacing-zen-chip-gap_sm: 4px; /* Chip/Spacing/Small/Gap */
+  --spacing-zen-badge-gap_md: 4px; /* Badge/Spacing/Medium/Gap */
+  --spacing-zen-badge-gap_sm: 0px; /* Badge/Spacing/Small/Gap */
+  --zen-size-image_sm: 32px; /* Image-Size/Small */
+  --zen-size-image_xs: 24px; /* Image-Size/XSmall */
+  --zen-size-image_xl: 56px; /* Image-Size/XLarge */
+  --zen-size-image_2xl: 80px; /* Image-Size/2XLarge */
+  --zen-size-image_3xl: 112px; /* Image-Size/3XLarge */
+  --zen-size-element-file-icon-width: 28px; /* Element-Size/File-Icon/Width */
+  --zen-size-element-file-icon-height: 35px; /* Element-Size/File-Icon/Height */
+  --zen-size-element_sm: 16px; /* Element-Size/Popular/Small */
+  --zen-size-element_2xl: 44px; /* Element-Size/Popular/2XLarge */
+  --zen-size-element_md: 24px; /* Element-Size/Popular/Medium */
+  --size-zen-input_xl: 56px; /* Input/Size/XLarge */
+  --spacing-zen-input-y_lg: 12px; /* Input/Spacing/Large/Vertical-Padding */
+  --spacing-zen-input-x_lg: 16px; /* Input/Spacing/Large/Horizontal-Padding */
+  --spacing-zen-input-y_md: 10px; /* Input/Spacing/Medium/Vertical-Padding */
+  --spacing-zen-input-x_md: 12px; /* Input/Spacing/Medium/Horizontal-Padding */
+  --spacing-zen-input-y_sm: 6px; /* Input/Spacing/Small/Vertical-Padding */
+  --spacing-zen-input-x_sm: 8px; /* Input/Spacing/Small/Horizontal-Padding */
+  --spacing-zen-chip-y_md: 12px; /* Chip/Spacing/Medium/Vertical-Padding */
+  --spacing-zen-chip-x_md: 16px; /* Chip/Spacing/Medium/Horizontal-Padding */
+  --spacing-zen-chip-y_sm: 4px; /* Chip/Spacing/Small/Vertical-Padding */
+  --spacing-zen-chip-x_sm: 12px; /* Chip/Spacing/Small/Horizontal-Padding */
+  --spacing-zen-badge-y_md: 4px; /* Badge/Spacing/Medium/Vertical-Padding */
+  --spacing-zen-badge-x_md: 8px; /* Badge/Spacing/Medium/Horizontal-Padding */
+  --spacing-zen-badge-y_sm: 2px; /* Badge/Spacing/Small/Vertical-Padding */
+  --spacing-zen-badge-x_sm: 6px; /* Badge/Spacing/Small/Horizontal-Padding */
+  --spacing-zen-chip-x-custom_md: 10px; /* Chip/Spacing/Medium/Customized-Padding */
+  --spacing-zen-chip-x-custom_sm: 8px; /* Chip/Spacing/Small/Customized-Padding */
+  --zen-size-element_2xs: 12px; /* Element-Size/Popular/2XSmall */
+  --zen-size-image_2xs: 20px; /* Image-Size/2XSmall */
+  --spacing-zen-tag-x_md: 6px; /* Tag/Spacing/Medium/Horizontal-Padding */
+  --spacing-zen-tag-y_md: 4px; /* Tag/Spacing/Medium/Vertical-Padding */
+  --spacing-zen-tag-gap_md: 2px; /* Tag/Spacing/Medium/Gap */
+  --size-zen-tag_md: 28px; /* Tag/Size/Medium */
+  --size-zen-tag_sm: 20px; /* Tag/Size/Small */
+  --size-zen-badge_md: 28px; /* Badge/Size/Medium */
+  --size-zen-badge_sm: 20px; /* Badge/Size/Small */
+  --size-zen-checkbox_md: 16px; /* Checkbox/Size/Medium */
+  --spacing-zen-checkbox-gap_md: 8px; /* Checkbox/Spacing/Medium/Gap */
+  --spacing-zen-chip-x-min_md: 4px; /* Chip/Spacing/Medium/Minimum-Padding */
+  --spacing-zen-chip-x-min_sm: 4px; /* Chip/Spacing/Small/Minimum-Padding */
+  --size-zen-radio-button_md: 16px; /* Radio-Button/Size/Medium */
+  --spacing-zen-radio-button-gap_md: 8px; /* Radio-Button/Spacing/Medium/Gap */
+  --spacing-zen-input-x_xl: 16px; /* Input/Spacing/XLarge/Horizontal-Padding */
+  --spacing-zen-input-y_xl: 16px; /* Input/Spacing/XLarge/Vertical-Padding */
+  --spacing-zen-input-gap-inner_xl: 8px; /* Input/Spacing/XLarge/Inside-Field-Gap */
+  --spacing-zen-text-area-x_lg: 16px; /* Text-Area/Spacing/Large/Horizontal-Padding */
+  --spacing-zen-text-area-y_lg: 12px; /* Text-Area/Spacing/Large/Vertical-Padding */
+  --spacing-zen-text-area-gap_lg: 8px; /* Text-Area/Spacing/Large/Gap */
+  --spacing-zen-text-area-x_md: 12px; /* Text-Area/Spacing/Medium/Horizontal-Padding */
+  --spacing-zen-text-area-y_md: 12px; /* Text-Area/Spacing/Medium/Vertical-Padding */
+  --spacing-zen-text-area-gap_md: 8px; /* Text-Area/Spacing/Medium/Gap */
+  --spacing-zen-text-area-x_sm: 8px; /* Text-Area/Spacing/Small/Horizontal-Padding */
+  --spacing-zen-text-area-y_sm: 6px; /* Text-Area/Spacing/Small/Vertical-Padding */
+  --spacing-zen-text-area-gap_sm: 8px; /* Text-Area/Spacing/Small/Gap */
+  --size-zen-text-area_lg: 144px; /* Text-Area/Size/Large */
+  --size-zen-text-area_md: 112px; /* Text-Area/Size/Medium */
+  --size-zen-text-area_sm: 96px; /* Text-Area/Size/Small */
+  --spacing-zen-input-gap-outer_lg: 8px; /* Input/Spacing/Large/Outside-Field-Gap */
+  --spacing-zen-input-gap-outer_xl: 8px; /* Input/Spacing/XLarge/Outside-Field-Gap */
+  --spacing-zen-input-gap-outer_md: 8px; /* Input/Spacing/Medium/Outside-Field-Gap */
+  --spacing-zen-input-gap-outer_sm: 4px; /* Input/Spacing/Small/Outside-Field-Gap */
+  --size-zen-select-item_sm: 24px; /* Select-Item/Size/Small */
+  --size-zen-select-item_md: 32px; /* Select-Item/Size/Medium */
+  --zen-size-metric-card-master-min-width: 188px; /* Metric-Card/Master/Min-Width */
+  --zen-size-metric-card-sub-min-width: 152px; /* Metric-Card/Sub/Min-Width */
+  --zen-size-input-size-heading-h1: 40px; /* Input/Size/Heading-H1 */
+  --zen-size-input-size-heading-h2: 36px; /* Input/Size/Heading-H2 */
+  --size-zen-button_xl: 56px; /* Button/Size/XLarge */
+  --spacing-zen-button-x_xl: 16px; /* Button/Spacing/XLarge/Horizontal-Padding */
+  --spacing-zen-button-y_xl: 16px; /* Button/Spacing/XLarge/Vertical-Padding */
+  --spacing-zen-button-gap_xl: 4px; /* Button/Spacing/XLarge/Gap */
+  --spacing-zen-button-text-x_xl: 4px; /* Button/Spacing/XLarge/Text-Wrapper-Padding */
+  --spacing-zen-button-x_lg: 16px; /* Button/Spacing/Large/Horizontal-Padding */
+  --spacing-zen-button-y_lg: 16px; /* Button/Spacing/Large/Vertical-Padding */
+  --spacing-zen-button-gap_lg: 2px; /* Button/Spacing/Large/Gap */
+  --spacing-zen-button-text-x_lg: 4px; /* Button/Spacing/Large/Text-Wrapper-Padding */
+  --spacing-zen-button-x_md: 12px; /* Button/Spacing/Medium/Horizontal-Padding */
+  --spacing-zen-button-y_md: 10px; /* Button/Spacing/Medium/Vertical-Padding */
+  --spacing-zen-button-gap_md: 2px; /* Button/Spacing/Medium/Gap */
+  --spacing-zen-button-text-x_md: 4px; /* Button/Spacing/Medium/Text-Wrapper-Padding */
+  --spacing-zen-button-x_sm: 8px; /* Button/Spacing/Small/Horizontal-Padding */
+  --spacing-zen-button-y_sm: 8px; /* Button/Spacing/Small/Vertical-Padding */
+  --spacing-zen-button-gap_sm: 2px; /* Button/Spacing/Small/Gap */
+  --spacing-zen-button-text-x_sm: 4px; /* Button/Spacing/Small/Text-Wrapper-Padding */
+  --spacing-zen-button-x_xs: 4px; /* Button/Spacing/XSmall/Horizontal-Padding */
+  --spacing-zen-button-y_xs: 4px; /* Button/Spacing/XSmall/Vertical-Padding */
+  --spacing-zen-button-gap_xs: 0px; /* Button/Spacing/XSmall/Gap */
+  --spacing-zen-button-text-x_xs: 4px; /* Button/Spacing/XSmall/Text-Wrapper-Padding */
+  --size-zen-button_lg: 48px; /* Button/Size/Large */
+  --size-zen-button_md: 40px; /* Button/Size/Medium */
+  --size-zen-button_sm: 32px; /* Button/Size/Small */
+  --size-zen-button_xs: 24px; /* Button/Size/XSmall */
+  --size-zen-button_2xs: 24px; /* Button/Size/2XSmall */
+  --spacing-zen-badge-text-x_sm: 4px; /* Badge/Spacing/Small/Text-Wrapper-Padding */
+  --spacing-zen-badge-text-x_md: 2px; /* Badge/Spacing/Medium/Text-Wrapper-Padding */
+  --spacing-zen-tag-text-x_md: 4px; /* Tag/Spacing/Medium/Text-Wrapper-Padding */
+  --zen-size-image_3xs: 16px; /* Image-Size/3XSmall */
+  --spacing-zen-tag-x_sm: 4px; /* Tag/Spacing/Small/Horizontal-Padding */
+  --spacing-zen-tag-y_sm: 4px; /* Tag/Spacing/Small/Vertical-Padding */
+  --spacing-zen-tag-gap_sm: 2px; /* Tag/Spacing/Small/Gap */
+  --spacing-zen-tag-text-x_sm: 4px; /* Tag/Spacing/Small/Text-Wrapper-Padding */
+  --spacing-zen-segmented-x_md: 6px; /* Segmented/Spacing/Medium/Horizontal-Padding */
+  --spacing-zen-segmented-y_md: 6px; /* Segmented/Spacing/Medium/Vertical-Padding */
+  --spacing-zen-segmented-gap_md: 4px; /* Segmented/Spacing/Medium/Gap */
+  --spacing-zen-segmented-text-x_md: 4px; /* Segmented/Spacing/Medium/Text-Wrapper-Padding */
+  --spacing-zen-segmented-x_sm: 4px; /* Segmented/Spacing/Small/Horizontal-Padding */
+  --spacing-zen-segmented-y_sm: 4px; /* Segmented/Spacing/Small/Vertical-Padding */
+  --spacing-zen-segmented-gap_sm: 2px; /* Segmented/Spacing/Small/Gap */
+  --size-zen-segmented_md: 32px; /* Segmented/Size/Medium */
+  --size-zen-segmented_sm: 24px; /* Segmented/Size/Small */
+  --spacing-zen-segmented-text-x_sm: 4px; /* Segmented/Spacing/Small/Text-Wrapper-Padding 2 */
+  --spacing-zen-segmented-x_xs: 4px; /* Segmented/Spacing/XSmall/Horizontal-Padding */
+  --spacing-zen-segmented-y_xs: 2px; /* Segmented/Spacing/XSmall/Vertical-Padding */
+  --spacing-zen-segmented-gap_xs: 0px; /* Segmented/Spacing/XSmall/Gap */
+  --spacing-zen-segmented-text-x_xs: 4px; /* Segmented/Spacing/XSmall/Text-Wrapper-Padding 2 */
+  --size-zen-segmented_xs: 16px; /* Segmented/Size/XSmall */
+  --zen-radius-segmented-item_md: 12px; /* Segmented/Item-Corner-Radius-Medium */
+  --zen-radius-segmented-item_sm: 1000px; /* Segmented/Item-Corner-Radius-Small */
+  --zen-radius-segmented-container_md: 16px; /* Segmented/Container-Corner-Radius-Medium */
+  --zen-radius-segmented-container_sm: 1000px; /* Segmented/Container-Corner-Radius-Small */
+  --zen-size-toggle-item_md: 16px; /* Toggle/Item/Size/Medium */
+  --zen-size-toggle-item_sm: 12px; /* Toggle/Item/Size/Small */
+  --zen-size-toggle-item_lg: 20px; /* Toggle/Item/Size/Large */
+  --zen-size-sidebar-default-width: 260px; /* Sidebar/Default-Width */
+  --zen-size-global-control-bar-size: 68px; /* Global-Control-Bar/Size */
+  --size-zen-tab-item-min-w_md: 40px; /* Tab-Item/Size/Medium/Min-Width */
+  --spacing-zen-tab-item-x_md: 0px; /* Tab-Item/Spacing/Medium/Horizontal-Padding */
+  --spacing-zen-tab-item-y_md: 8px; /* Tab-Item/Spacing/Medium/Vertical-Padding */
+  --spacing-zen-tab-item-gap_md: 8px; /* Tab-Item/Spacing/Medium/Gap */
+  --size-zen-tab-item-min-w_sm: 32px; /* Tab-Item/Size/Small/Min-Width */
+  --spacing-zen-tab-item-x_sm: 0px; /* Tab-Item/Spacing/Small/Horizontal-Padding */
+  --spacing-zen-tab-item-y_sm: 8px; /* Tab-Item/Spacing/Small/Vertical-Padding */
+  --spacing-zen-tab-item-gap_sm: 8px; /* Tab-Item/Spacing/Small/Gap */
+  --zen-size-table-cell-size: 52px; /* Table/Cell/Size */
+  --zen-size-table-header-size: 36px; /* Table/Header/Size */
+  --zen-size-image_md: 40px; /* Image-Size/Medium */
+  --zen-size-dashboard-header-size-desktop: 80px; /* Dashboard-Header/Size/Desktop */
+  --size-zen-badge_xs: 16px; /* Badge/Size/XSmall */
+  --zen-size-sidebar-small-width: 220px; /* Sidebar/Small-Width */
+  --zen-size-navigation-mobile-top-icon-size: 24px; /* Navigation-Mobile/Top/Icon-Size */
+  --zen-size-navigation-mobile-bottom-icon-size: 24px; /* Navigation-Mobile/Bottom/Icon-Size */
+  --zen-space-nav-action-icon-x: 8px; /* Navigation-Action/Icon/Spacing/Horizontal-Padding */
+  --zen-space-nav-action-icon-y: 8px; /* Navigation-Action/Icon/Spacing/Vertical-Padding */
+  --zen-space-nav-action-icon-gap: 20px; /* Navigation-Action/Icon/Spacing/Gap */
+  --zen-space-nav-action-icon-text-x: 4px; /* Navigation-Action/Icon/Spacing/Text-Wrapper-Padding */
+  --zen-size-navigation-action-size: 40px; /* Navigation-Action/Size */
+  --zen-size-image_lg: 48px; /* Image-Size/Large */
+  --spacing-zen-badge-x_xs: 2px; /* Badge/Spacing/XSmall/Horizontal-Padding */
+  --spacing-zen-badge-y_xs: 2px; /* Badge/Spacing/XSmall/Vertical-Padding */
+  --spacing-zen-badge-gap_xs: 2px; /* Badge/Spacing/XSmall/Gap */
+  --spacing-zen-badge-text-x_xs: 4px; /* Badge/Spacing/XSmall/Text-Wrapper-Padding */
+  --zen-space-nav-action-text-x: 8px; /* Navigation-Action/Text/Spacing/Horizontal-Padding */
+  --zen-space-nav-action-text-y: 8px; /* Navigation-Action/Text/Spacing/Vertical-Padding */
+  --zen-space-nav-action-text-gap: 4px; /* Navigation-Action/Text/Spacing/Gap */
+  --size-zen-tab-item_sm: 32px; /* Tab-Item/Size/Small/Height */
+  --size-zen-tab-item_md: 40px; /* Tab-Item/Size/Medium/Height */
+  --spacing-zen-tag-x-min_md: 4px; /* Tag/Spacing/Medium/Minimum-Padding */
+  --spacing-zen-tag-x-min_sm: 4px; /* Tag/Spacing/Small/Minimum-Padding */
+  --spacing-zen-badge-custom_md: 2px; /* Badge/Spacing/Medium/Customize */
+  --size-zen-chip_xs: 28px; /* Chip/Size/XSmall */
+  --spacing-zen-chip-x_xs: 8px; /* Chip/Spacing/XSmall/Horizontal-Padding */
+  --spacing-zen-chip-y_xs: 4px; /* Chip/Spacing/XSmall/Vertical-Padding */
+  --spacing-zen-chip-gap_xs: 4px; /* Chip/Spacing/XSmall/Gap */
+  --spacing-zen-chip-x-custom_xs: 6px; /* Chip/Spacing/XSmall/Customized-Padding */
+  --spacing-zen-chip-x-min_xs: 4px; /* Chip/Spacing/XSmall/Minimum-Padding */
+  /* Grid — Mobile */
+  --zen-space-grid-margin_comfortable: 20px;
+  --zen-space-grid-gutter: 12px;
+  --zen-space-grid-viewport-width: 390px;
+  --zen-space-grid-viewport-height: 844px;
+  --zen-space-grid-modal-padding: 20px;
+  --zen-space-grid-card-padding_md: 20px;
+  --zen-space-grid-margin_sm: 16px;
+  --zen-space-grid-card-padding_sm: 16px;
+  /* Component colors — Neutral Emphasis (mặc định, đúng mode trang component Figma) */
+  --zen-bg-color-button-primary: var(--zen-bg-color-neutral); /* Color/Background/Neutral/Solid/Default */
+  --zen-object-color-button-primary: var(--zen-object-color-inverse_strong); /* Color/Content/Inverse/Strongest */
+  --zen-bg-color-button-primary_hover: var(--zen-bg-color-neutral_hover); /* Color/Background/Neutral/Solid/Hover */
+  --zen-bg-color-button-primary_pressed: var(--zen-bg-color-neutral_pressed); /* Color/Background/Neutral/Solid/Pressed */
+  --zen-object-color-button-accent: var(--zen-object-color-onbrand); /* Color/Content/On-Accent/Default */
+  --zen-bg-color-button-accent: var(--zen-bg-color-brand-primary); /* Color/Background/Accent/Solid/Default */
+  --zen-bg-color-button-accent_hover: var(--zen-bg-color-brand-primary_hover); /* Color/Background/Accent/Solid/Hover */
+  --zen-bg-color-button-accent_pressed: var(--zen-bg-color-brand-primary_pressed); /* Color/Background/Accent/Solid/Pressed */
+  --zen-object-color-checkbox_check: var(--zen-object-color-inverse_strong); /* Color/Content/Inverse/Strongest */
+  --zen-bg-color-checkbox: var(--zen-bg-color-neutral_ghost); /* Color/Background/Neutral/Ghost/Default */
+  --zen-bg-color-checkbox_hover: var(--zen-bg-color-neutral_pale_hover); /* Color/Background/Neutral/Pale/Hover */
+  --zen-bg-color-checkbox_selected: var(--zen-bg-color-selected-neutral_strong); /* Color/Background/Active/Neutral/Solid */
+  --zen-bg-color-chip-primary: var(--zen-bg-color-neutral_ghost); /* Color/Background/Neutral/Ghost/Default */
+  --zen-bg-color-chip-primary_hover: var(--zen-bg-color-neutral_ghost_hover); /* Color/Background/Neutral/Ghost/Hover */
+  --zen-bg-color-chip-primary_selected: var(--zen-bg-color-selected-neutral_strong); /* Color/Background/Active/Neutral/Solid */
+  --zen-bg-color-chip-primary_selected_hover: var(--zen-bg-color-neutral_hover); /* Color/Background/Neutral/Solid/Hover */
+  --zen-border-color-chip-primary: var(--zen-border-color-neutral_subtle); /* Color/Border/Neutral/Subtle/Default */
+  --zen-border-color-chip-primary_hover: var(--zen-border-color-neutral_pale_hover); /* Color/Border/Neutral/Pale/Hover */
+  --zen-border-color-checkbox: var(--zen-border-color-neutral_subtle); /* Color/Border/Neutral/Subtle/Default */
+  --zen-border-color-checkbox_hover: var(--zen-border-color-neutral_subtle_hover); /* Color/Border/Neutral/Subtle/Hover */
+  --zen-object-color-radio-button_radio: var(--zen-object-color-inverse_strong); /* Color/Content/Inverse/Strongest */
+  --zen-bg-color-radio-button: var(--zen-bg-color-layer-2); /* Color/Background/Surface/Default */
+  --zen-border-color-radio-button: var(--zen-border-color-neutral_subtle); /* Color/Border/Neutral/Subtle/Default */
+  --zen-border-color-radio-button_hover: var(--zen-border-color-neutral_subtle_hover); /* Color/Border/Neutral/Subtle/Hover */
+  --zen-border-color-radio-button_pressed: var(--zen-border-color-neutral_subtle_pressed); /* Color/Border/Neutral/Subtle/Pressed */
+  --zen-bg-color-radio-button_hover: var(--zen-bg-color-neutral_pale); /* Color/Background/Neutral/Pale/Default */
+  --zen-bg-color-radio-button_selected: var(--zen-bg-color-selected-neutral_strong); /* Color/Background/Active/Neutral/Solid */
+  --zen-object-color-chip-primary_selected: var(--zen-object-color-inverse_strong); /* Color/Content/Inverse/Strongest */
+  --zen-bg-color-chip-secondary: var(--zen-bg-color-neutral_ghost); /* Color/Background/Neutral/Ghost/Default */
+  --zen-bg-color-chip-secondary_hover: var(--zen-bg-color-neutral_ghost_hover); /* Color/Background/Neutral/Ghost/Hover */
+  --zen-border-color-chip-secondary: var(--zen-border-color-neutral_subtle); /* Color/Border/Neutral/Subtle/Default */
+  --zen-border-color-chip-secondary_hover: var(--zen-border-color-neutral_pale_hover); /* Color/Border/Neutral/Pale/Hover */
+  --zen-object-color-chip-secondary_selected: var(--zen-object-color-primary); /* Color/Content/Neutral/Strongest */
+  --zen-bg-color-chip-secondary_selected: var(--zen-bg-color-layer-2); /* Color/Background/Surface/Default */
+  --zen-bg-color-chip-secondary_selected_hover: var(--zen-bg-color-neutral_ghost_hover); /* Color/Background/Neutral/Ghost/Hover */
+  --zen-border-color-chip-secondary_selected: var(--zen-border-color-selected-neutral); /* Color/Border/Active/Neutral/Solid */
+  --zen-bg-color-segmented-item-primary: var(--zen-bg-color-neutral_flat); /* Color/Background/Neutral/Flat/Default */
+  --zen-bg-color-segmented-item-primary_hover: var(--zen-bg-color-neutral_flat_hover); /* Color/Background/Neutral/Flat/Hover */
+  --zen-bg-color-segmented-item-primary_selected: var(--zen-bg-color-selected-neutral_strong); /* Color/Background/Active/Neutral/Solid */
+  --zen-bg-color-segmented-item-secondary: var(--zen-bg-color-neutral_flat); /* Color/Background/Neutral/Flat/Default */
+  --zen-bg-color-segmented-item-secondary_hover: var(--zen-bg-color-neutral_flat_hover); /* Color/Background/Neutral/Flat/Hover */
+  --zen-bg-color-segmented-item-secondary_selected: var(--zen-bg-color-inverse); /* Color/Background/Inverse/Solid/Default */
+  --zen-border-color-tab_selected: var(--zen-border-color-selected-neutral); /* Color/Border/Active/Neutral/Solid */
+  --zen-bg-color-date-picker-item: var(--zen-bg-color-neutral_flat); /* Color/Background/Neutral/Flat/Default */
+  --zen-bg-color-date-picker-item_hover: var(--zen-bg-color-neutral_flat_hover); /* Color/Background/Neutral/Flat/Hover */
+  --zen-bg-color-date-picker-item_selected: var(--zen-bg-color-selected-neutral_strong); /* Color/Background/Active/Neutral/Solid */
+  --zen-bg-color-date-picker-item_selected_hover: var(--zen-bg-color-neutral_hover); /* Color/Background/Neutral/Solid/Hover */
+  --zen-border-color-date-picker-item_today: var(--zen-border-color-selected-neutral_subtle); /* Color/Border/Active/Neutral/Subtle */
+  --zen-object-color-date-picker-item_selected: var(--zen-object-color-inverse_strong); /* Color/Content/Inverse/Strongest */
+  --zen-bg-color-radio-button_selected_hover: var(--zen-bg-color-neutral_hover); /* Color/Background/Neutral/Solid/Hover */
+  --zen-bg-color-checkbox_selected_hover: var(--zen-bg-color-neutral_hover); /* Color/Background/Neutral/Solid/Hover */
+  --zen-bg-color-tag: var(--zen-bg-color-neutral_ghost); /* Color/Background/Neutral/Ghost/Default */
+  --zen-bg-color-tag_hover: var(--zen-bg-color-neutral_ghost_hover); /* Color/Background/Neutral/Ghost/Hover */
+  --zen-border-color-tag: var(--zen-border-color-neutral_subtle); /* Color/Border/Neutral/Subtle/Default */
+  --zen-border-color-tag_hover: var(--zen-border-color-neutral_subtle_hover); /* Color/Border/Neutral/Subtle/Hover */
+  --zen-object-color-tag_selected: var(--zen-object-color-inverse_strong); /* Color/Content/Inverse/Strongest */
+  --zen-bg-color-date-picker-item_selected_in-range: var(--zen-bg-color-selected-neutral); /* Color/Background/Active/Neutral/Subtle */
+  --zen-bg-color-date-picker-item_selected_in-range_hover: var(--zen-bg-color-neutral_subtle_hover); /* Color/Background/Neutral/Subtle/Hover */
+  --zen-object-color-segmented-item-primary_selected: var(--zen-object-color-inverse_strong); /* Color/Content/Inverse/Strongest */
+  --zen-object-color-segmented-item-secondary_selected: var(--zen-object-color-primary); /* Color/Content/Neutral/Strongest */
+  --zen-border-color-segmented-item-secondary: var(--zen-border-color-neutral_subtle); /* Color/Border/Neutral/Subtle/Default */
+  --zen-border-color-segmented-item-secondary_hover: var(--zen-border-color-neutral_subtle_hover); /* Color/Border/Neutral/Subtle/Hover */
+  --zen-border-color-segmented-item-secondary_selected: var(--zen-border-color-selected-neutral); /* Color/Border/Active/Neutral/Solid */
+  --zen-bg-color-toggle-bar: var(--zen-bg-color-neutral_subtle); /* Color/Background/Neutral/Subtle/Default */
+  --zen-bg-color-toggle-bar_hover: var(--zen-bg-color-neutral_subtle_hover); /* Color/Background/Neutral/Subtle/Hover */
+  --zen-bg-color-toggle-bar_selected: var(--zen-bg-color-selected-neutral_strong); /* Color/Background/Active/Neutral/Solid */
+  --zen-bg-color-toggle-dot: var(--zen-bg-color-white); /* Color/Background/White-Solid/Default */
+  --zen-bg-color-toggle-dot_selected: var(--zen-bg-color-inverse); /* Color/Background/Inverse/Solid/Default */
+  --zen-bg-color-toggle-bar_disabled: var(--zen-bg-color-disabled_subtle); /* Color/Background/Subtle-Disabled */
+  --zen-bg-color-toggle-dot_selected_disabled: var(--zen-bg-color-layer-2); /* Color/Background/Surface/Default */
+  --zen-bg-color-toggle-bar_selected_disabled: var(--zen-bg-color-disabled); /* Color/Background/Solid-Disabled */
+  --zen-bg-color-toggle-dot_disabled: var(--zen-bg-color-disabled_subtle); /* Color/Background/Subtle-Disabled */
+  --zen-bg-color-tab: var(--zen-bg-color-neutral_flat); /* Color/Background/Neutral/Flat/Default */
+  --zen-bg-color-tab_hover: var(--zen-bg-color-neutral_flat_hover); /* Color/Background/Neutral/Flat/Hover */
+  --zen-bg-color-tab_selected: var(--zen-bg-color-selected-neutral); /* Color/Background/Active/Neutral/Subtle */
+  --zen-object-color-tab: var(--zen-object-color-tertiary); /* Color/Content/Neutral/Light */
+  --zen-object-color-tab_hover: var(--zen-object-color-secondary); /* Color/Content/Neutral/Base */
+  --zen-object-color-tab_selected: var(--zen-object-color-primary); /* Color/Content/Neutral/Strongest */
+  --zen-object-color-tab-indicator: var(--zen-object-color-tertiary); /* Color/Content/Neutral/Light */
+  --zen-object-color-tab-indicator_hover: var(--zen-object-color-secondary); /* Color/Content/Neutral/Base */
+  --zen-object-color-tab-indicator_selected: var(--zen-object-color-primary); /* Color/Content/Neutral/Strongest */
+  --zen-bg-color-table-cell: var(--zen-bg-color-neutral_flat); /* Color/Background/Neutral/Flat/Default */
+  --zen-bg-color-table-cell_hover: var(--zen-bg-color-support-neutral_pale); /* Color/Background/Support/Neutral/Pale */
+  --zen-bg-color-table-cell_selected: var(--zen-bg-color-support-neutral_pale); /* Color/Background/Support/Neutral/Pale */
+  --zen-object-color-button-tertiary: var(--zen-object-color-primary); /* Color/Content/Neutral/Strongest */
+  --zen-bg-color-button-tertiary: var(--zen-bg-color-neutral_ghost); /* Color/Background/Neutral/Ghost/Default */
+  --zen-bg-color-button-tertiary_hover: var(--zen-bg-color-neutral_ghost_hover); /* Color/Background/Neutral/Ghost/Hover */
+  --zen-bg-color-button-tertiary_pressed: var(--zen-bg-color-neutral_ghost_pressed); /* Color/Background/Neutral/Ghost/Pressed */
+  --zen-border-color-button-tertiary: var(--zen-border-color-neutral_subtle); /* Color/Border/Neutral/Subtle/Default */
+  --shadow-zen-button-tertiary: var(--zen-shadow-color-neutral_light); /* Color/Shadow/Neutral/Light */
+  --zen-bg-color-button-tertiary_disabled: var(--zen-bg-color-disabled_ghost); /* Color/Background/Ghost-Disabled */
+  --zen-border-color-button-tertiary_disabled: var(--zen-border-color-disabled); /* Color/Border/Disabled */
+  --zen-object-color-bubble-chat-you: var(--zen-object-color-inverse_strong); /* Color/Content/Inverse/Strongest */
+  --zen-bg-color-bubble-chat-you: var(--zen-bg-color-neutral); /* Color/Background/Neutral/Solid/Default */
+  --zen-bg-color-bubble-chat-others-business: var(--zen-bg-color-layer-4); /* Color/Background/Popover/Default */
+  --zen-object-color-button-accent_pressed: var(--zen-object-color-onbrand_pressed); /* Color/Content/On-Accent/Pressed */
+  --zen-object-color-button-primary_pressed: var(--zen-object-color-inverse_strong); /* Color/Content/Inverse/Strongest */
+  --zen-object-color-button-accent_hover: var(--zen-object-color-onbrand_hover); /* Color/Content/On-Accent/Hover */
+  --zen-object-color-button-primary_hover: var(--zen-object-color-inverse_strong); /* Color/Content/Inverse/Strongest */
+  --zen-border-color-card: var(--zen-border-color-neutral_pale); /* Color/Border/Neutral/Pale/Default */
+  --zen-bg-color-card: var(--zen-bg-color-layer-2); /* Color/Background/Surface/Default */
+  --zen-bg-color-input: var(--zen-bg-color-neutral_pale); /* Color/Background/Neutral/Pale/Default */
+  --zen-bg-color-input_hover: var(--zen-bg-color-neutral_pale_hover); /* Color/Background/Neutral/Pale/Hover */
+  --zen-border-color-input: #ffffff00;
+  --zen-border-color-input_hover: #ffffff00;
+  --shadow-zen-input_base: var(--zen-shadow-color-inverse_base); /* Color/Shadow/Inverse/Base */
+  --shadow-zen-input_strong: var(--zen-shadow-color-inverse_strong); /* Color/Shadow/Inverse/Strong */
+  --zen-border-color-container: var(--zen-border-color-layer-3); /* Color/Border/Container/Subtle */
+  --zen-border-color-popover: var(--zen-border-color-layer-4); /* Color/Border/Popover/Subtle */
+  --zen-bg-color-popover: var(--zen-bg-color-layer-4); /* Color/Background/Popover/Default */
+  --zen-bg-color-input_focused: var(--zen-bg-color-neutral_pale); /* Color/Background/Neutral/Pale/Default */
+  --zen-bg-color-table-cell_fill: #ffffff;
+  --zen-object-color-chart_primary: var(--zen-bg-color-support-neutral_strong); /* Color/Background/Support/Neutral/Deep */
+  --zen-object-color-chart_secondary: var(--zen-bg-color-support-brand); /* Color/Background/Support/Brand/Solid */
+  color-scheme: light;
+}
+@media (min-width: 744px) { :root {
+  --zen-space-grid-margin_comfortable: 24px;
+  --zen-space-grid-gutter: 16px;
+  --zen-space-grid-viewport-width: 744px;
+  --zen-space-grid-viewport-height: 1133px;
+  --zen-space-grid-modal-padding: 20px;
+  --zen-space-grid-card-padding_md: 20px;
+  --zen-space-grid-margin_sm: 20px;
+  --zen-space-grid-card-padding_sm: 16px;
+} }
+@media (min-width: 1280px) { :root {
+  --zen-space-grid-margin_comfortable: 24px;
+  --zen-space-grid-gutter: 16px;
+  --zen-space-grid-viewport-width: 1512px;
+  --zen-space-grid-viewport-height: 982px;
+  --zen-space-grid-modal-padding: 24px;
+  --zen-space-grid-card-padding_md: 24px;
+  --zen-space-grid-margin_sm: 20px;
+  --zen-space-grid-card-padding_sm: 16px;
+} }
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --zen-object-color-primary: #f5f5f5; /* Dark/Neutral/12 */
+  --zen-object-color-secondary: #ffffffcb; /* Dark/Neutral-Alpha/11 */
+  --zen-object-color-brand-primary_strong: #e5f1ff; /* Zen-Dark/Blue/12 */
+  --zen-object-color-disabled: #ffffff55; /* Dark/Neutral-Alpha/8 */
+  --zen-object-color-onbrand: #ffffff; /* Dark/On-Brand-Default */
+  --zen-object-color-inverse_strong: #0d0d0d; /* Light/Neutral/12 */
+  --zen-object-color-onbright: #000000db;
+  --zen-object-color-oncolor: #ffffff; /* White */
+  --zen-object-color-success: #a6f8b1; /* Dark/Positive/11 */
+  --zen-object-color-error_subtle: #fb6743; /* Dark/Negative/10 */
+  --zen-object-color-error: #ffd4ca; /* Dark/Negative/11 */
+  --zen-object-color-warning_subtle: #ffd488; /* Dark/Warning/10 */
+  --zen-object-color-warning: #ffc759; /* Dark/Warning/11 */
+  --zen-object-color-information_subtle: #499bff; /* Dark/Info/10 */
+  --zen-object-color-information: #cae2ff; /* Dark/Info/11 */
+  --zen-object-color-brand-primary_subtle: #499bff; /* Zen-Dark/Blue/10 */
+  --zen-object-color-success_subtle: #53be66; /* Dark/Positive/10 */
+  --zen-bg-color-brand-primary: #0a85ff; /* Zen-Dark/Blue/9 */
+  --zen-bg-color-brand-primary_hover: #499bff; /* Zen-Dark/Blue/10 */
+  --zen-bg-color-brand-primary_pressed: #cae2ff; /* Zen-Dark/Blue/11 */
+  --zen-bg-color-disabled-neutral: #464646; /* Dark/Neutral/7 */
+  --zen-bg-color-brand-primary_subtle: #2389fe24; /* Zen-Dark/Blue-Alpha/3 */
+  --zen-bg-color-brand-primary_subtle_hover: #2283fe41; /* Zen-Dark/Blue-Alpha/4 */
+  --zen-bg-color-brand-primary_subtle_pressed: #0b7dff5a; /* Zen-Dark/Blue-Alpha/5 */
+  --zen-bg-color-layer-1_alt: #191919; /* Dark/Neutral/2 */
+  --zen-bg-color-layer-1: #111111; /* Dark/Neutral/1 */
+  --zen-bg-color-board: #18150f; /* QC 2026-12-14 — nền canvas kiểu bảng (Flow viewer, CanvasViewport): Dark/Neutral/1 trộn 12% Zen-Dark/Golden/5 */
+  --zen-bg-color-layer-2: #191919; /* Dark/Neutral/2 */
+  --zen-bg-color-layer-2_alt: #111111; /* Dark/Neutral/1 */
+  --zen-bg-color-layer-3: #191919; /* Dark/Neutral/2 */
+  --zen-bg-color-layer-4: #242424e6; /* Dark/Popover */
+  --zen-bg-color-neutral: #f5f5f5; /* Dark/Neutral/12 */
+  --zen-bg-color-neutral_hover: #cecece; /* Dark/Neutral/11 */
+  --zen-bg-color-neutral_pressed: #959595; /* Dark/Neutral/10 */
+  --zen-bg-color-neutral_subtle: #fcfcfc11; /* Dark/Neutral-Alpha/3 */
+  --zen-bg-color-neutral_subtle_hover: #ffffff1a; /* Dark/Neutral-Alpha/4 */
+  --zen-bg-color-neutral_subtle_pressed: #fdfdfd20; /* Dark/Neutral-Alpha/5 */
+  --zen-bg-color-success: #3fab53; /* Dark/Positive/9 */
+  --zen-bg-color-success_hover: #53be66; /* Dark/Positive/10 */
+  --zen-bg-color-success_pressed: #a6f8b1; /* Dark/Positive/11 */
+  --zen-bg-color-success_subtle: #4dfd6515; /* Dark/Positive-Alpha/3 */
+  --zen-bg-color-success_subtle_hover: #4ffe6524; /* Dark/Positive-Alpha/4 */
+  --zen-bg-color-success_subtle_pressed: #2fff5330; /* Dark/Positive-Alpha/5 */
+  --zen-bg-color-error: #e5532e; /* Dark/Negative/9 */
+  --zen-bg-color-error_hover: #fb6743; /* Dark/Negative/10 */
+  --zen-bg-color-error_pressed: #ffd4ca; /* Dark/Negative/11 */
+  --zen-bg-color-warning: #ffba1a; /* Dark/Warning/9 */
+  --zen-bg-color-warning_hover: #ffd488; /* Dark/Warning/10 */
+  --zen-bg-color-warning_pressed: #ffc759; /* Dark/Warning/11 */
+  --zen-bg-color-information: #0a85ff; /* Dark/Info/9 */
+  --zen-bg-color-information_hover: #499bff; /* Dark/Info/10 */
+  --zen-bg-color-information_pressed: #cae2ff; /* Dark/Info/11 */
+  --zen-bg-color-information_subtle: #2389fe24; /* Dark/Info-Alpha/3 */
+  --zen-bg-color-information_subtle_hover: #2283fe41; /* Dark/Info-Alpha/4 */
+  --zen-bg-color-information_subtle_pressed: #0b7dff5a; /* Dark/Info-Alpha/5 */
+  --zen-bg-color-brand-primary_flat: #ffffff00;
+  --zen-bg-color-brand-primary_flat_hover: #2d8cfd11; /* Zen-Dark/Blue-Alpha/2 */
+  --zen-bg-color-brand-primary_flat_pressed: #2389fe24; /* Zen-Dark/Blue-Alpha/3 */
+  --zen-bg-color-neutral_flat: #ffffff00;
+  --zen-bg-color-neutral_flat_pressed: #fcfcfc11; /* Dark/Neutral-Alpha/3 */
+  --zen-bg-color-success_flat_hover: #5eff5e0a; /* Dark/Positive-Alpha/2 */
+  --zen-bg-color-success_flat_pressed: #4dfd6515; /* Dark/Positive-Alpha/3 */
+  --zen-bg-color-error_flat_hover: #fe69330e; /* Dark/Negative-Alpha/2 */
+  --zen-bg-color-error_flat_pressed: #ff5e2e21; /* Dark/Negative-Alpha/3 */
+  --zen-bg-color-warning_flat: #ffffff00;
+  --zen-bg-color-warning_flat_hover: #fb84000d; /* Dark/Warning-Alpha/2 */
+  --zen-bg-color-warning_flat_pressed: #ff82001d; /* Dark/Warning-Alpha/3 */
+  --zen-bg-color-information_flat: #ffffff00;
+  --zen-bg-color-information_flat_hover: #2d8cfd11; /* Dark/Info-Alpha/2 */
+  --zen-bg-color-information_flat_pressed: #2389fe24; /* Dark/Info-Alpha/3 */
+  --zen-object-color-link: #499bff; /* Dark/Info/10 */
+  --zen-border-color-disabled: #212121; /* Dark/Neutral/3 */
+  --zen-border-color-neutral: #f5f5f5; /* Dark/Neutral/12 */
+  --zen-border-color-neutral_hover: #cecece; /* Dark/Neutral/11 */
+  --zen-border-color-neutral_pressed: #959595; /* Dark/Neutral/10 */
+  --zen-border-color-success: #3fab53; /* Dark/Positive/9 */
+  --zen-border-color-success_hover: #53be66; /* Dark/Positive/10 */
+  --zen-border-color-success_pressed: #a6f8b1; /* Dark/Positive/11 */
+  --zen-border-color-success_subtle: #2fff5330; /* Dark/Positive-Alpha/5 */
+  --zen-border-color-success_subtle_hover: #00fe3e3b; /* Dark/Positive-Alpha/6 */
+  --zen-border-color-success_subtle_pressed: #00fe3045; /* Dark/Positive-Alpha/7 */
+  --zen-border-color-error: #e5532e; /* Dark/Negative/9 */
+  --zen-border-color-error_hover: #fb6743; /* Dark/Negative/10 */
+  --zen-border-color-error_pressed: #ffd4ca; /* Dark/Negative/11 */
+  --zen-border-color-error_subtle: #fe532550; /* Dark/Negative-Alpha/5 */
+  --zen-border-color-error_subtle_hover: #fe420f66; /* Dark/Negative-Alpha/6 */
+  --zen-border-color-error_subtle_pressed: #ff2d007c; /* Dark/Negative-Alpha/7 */
+  --zen-border-color-warning: #ffba1a; /* Dark/Warning/9 */
+  --zen-border-color-warning_hover: #ffd488; /* Dark/Warning/10 */
+  --zen-border-color-warning_pressed: #ffc759; /* Dark/Warning/11 */
+  --zen-border-color-warning_subtle: #fea2003c; /* Dark/Warning-Alpha/5 */
+  --zen-border-color-warning_subtle_hover: #ffa50047; /* Dark/Warning-Alpha/6 */
+  --zen-border-color-warning_subtle_pressed: #ffab004f; /* Dark/Warning-Alpha/7 */
+  --zen-border-color-information: #0a85ff; /* Dark/Info/9 */
+  --zen-border-color-information_hover: #499bff; /* Dark/Info/10 */
+  --zen-border-color-information_pressed: #cae2ff; /* Dark/Info/11 */
+  --zen-border-color-information_subtle: #0b7dff5a; /* Dark/Info-Alpha/5 */
+  --zen-border-color-information_subtle_hover: #0074ff74; /* Dark/Info-Alpha/6 */
+  --zen-border-color-information_subtle_pressed: #0076ff81; /* Dark/Info-Alpha/7 */
+  --zen-border-color-overlay: #f5f5f5; /* Dark/Neutral/12 */
+  --zen-border-color-overlay_hover: #cecece; /* Dark/Neutral/11 */
+  --zen-border-color-overlay_pressed: #959595; /* Dark/Neutral/10 */
+  --zen-border-color-overlay_subtle: #ffffff1a; /* Dark/Neutral-Alpha/4 */
+  --zen-border-color-overlay_subtle_hover: #fdfdfd20; /* Dark/Neutral-Alpha/5 */
+  --zen-border-color-overlay_subtle_pressed: #ffffff2a; /* Dark/Neutral-Alpha/6 */
+  --zen-border-color-brand-primary: #0a85ff; /* Zen-Dark/Blue/9 */
+  --zen-border-color-brand-primary_hover: #499bff; /* Zen-Dark/Blue/10 */
+  --zen-border-color-brand-primary_pressed: #cae2ff; /* Zen-Dark/Blue/11 */
+  --zen-border-color-brand-primary_subtle: #0b7dff5a; /* Zen-Dark/Blue-Alpha/5 */
+  --zen-border-color-brand-primary_subtle_hover: #0074ff74; /* Zen-Dark/Blue-Alpha/6 */
+  --zen-border-color-brand-primary_subtle_pressed: #0076ff81; /* Zen-Dark/Blue-Alpha/7 */
+  --zen-object-color-placeholder: #ffffff55; /* Dark/Neutral-Alpha/8 */
+  --zen-object-color-onoverlay-dark_strong: #fffffff4; /* Dark/Neutral-Alpha/12 */
+  --zen-object-color-onoverlay-dark: #ffffffcb; /* Dark/Neutral-Alpha/11 */
+  --zen-object-color-onoverlay-dark-placeholder: #ffffff55; /* Dark/Neutral-Alpha/8 */
+  --zen-object-color-onoverlay-dark-disabled: #ffffff39; /* Dark/Neutral-Alpha/7 */
+  --zen-shadow-color-neutral_strong: #0000005c;
+  --zen-shadow-color-neutral_base: #0000003d;
+  --zen-shadow-color-neutral_light: #00000029;
+  --zen-shadow-color-neutral_strongest: #00000070;
+  --zen-border-color-neutral_subtle: #fdfdfd20; /* Dark/Neutral-Alpha/5 */
+  --zen-border-color-neutral_subtle_hover: #ffffff2a; /* Dark/Neutral-Alpha/6 */
+  --zen-border-color-neutral_subtle_pressed: #ffffff39; /* Dark/Neutral-Alpha/7 */
+  --zen-border-color-layer-4: #fcfcfc11; /* Dark/Neutral-Alpha/3 */
+  --zen-border-color-layer-3: #fcfcfc11; /* Dark/Neutral-Alpha/3 */
+  --zen-bg-color-overlay: #00000073;
+  --zen-border-color-inverse: #191919; /* Dark/Neutral/2 */
+  --zen-bg-color-overlay_strong: #000000db;
+  --zen-object-color-brand-primary: #cae2ff; /* Zen-Dark/Blue/11 */
+  --zen-object-color-success_strong: #d1ffd8; /* Dark/Positive/12 */
+  --zen-object-color-error_strong: #ffebe6; /* Dark/Negative/12 */
+  --zen-object-color-warning_strong: #fce9c6; /* Dark/Warning/12 */
+  --zen-object-color-information_strong: #e5f1ff; /* Dark/Info/12 */
+  --zen-bg-color-selected_strong: #0a85ff; /* Zen-Dark/Blue/9 */
+  --zen-bg-color-selected: #2389fe24; /* Zen-Dark/Blue-Alpha/3 */
+  --zen-bg-color-selected-neutral_strong: #f5f5f5; /* Dark/Neutral/12 */
+  --zen-bg-color-selected-neutral: #fcfcfc11; /* Dark/Neutral-Alpha/3 */
+  --zen-border-color-selected_subtle: #006fff67; /* Zen-Light/Blue-Alpha/6 */
+  --zen-border-color-selected: #0a85ff; /* Zen-Dark/Blue/9 */
+  --zen-border-color-selected-neutral_subtle: #ffffff2a; /* Dark/Neutral-Alpha/6 */
+  --zen-border-color-selected-neutral: #f5f5f5; /* Dark/Neutral/12 */
+  --zen-bg-color-neutral_flat_hover: #fcfcfc09; /* Dark/Neutral-Alpha/2 */
+  --zen-bg-color-success_flat: #ffffff00;
+  --zen-bg-color-inverse: #111111; /* Dark/Neutral/1 */
+  --zen-bg-color-inverse_hover: #191919; /* Dark/Neutral/2 */
+  --zen-bg-color-inverse_pressed: #212121; /* Dark/Neutral/3 */
+  --zen-bg-color-inverse_subtle: #01010110; /* Light/Neutral-Alpha/3 */
+  --zen-bg-color-inverse_subtle_hover: #02020215; /* Light/Neutral-Alpha/4 */
+  --zen-bg-color-inverse_subtle_pressed: #0101011d; /* Light/Neutral-Alpha/5 */
+  --zen-bg-color-error_subtle: #ff5e2e21; /* Dark/Negative-Alpha/3 */
+  --zen-bg-color-error_subtle_hover: #fe5b323a; /* Dark/Negative-Alpha/4 */
+  --zen-bg-color-error_subtle_pressed: #fe532550; /* Dark/Negative-Alpha/5 */
+  --zen-bg-color-error_flat: #ffffff00;
+  --zen-bg-color-warning_subtle: #ff82001d; /* Dark/Warning-Alpha/3 */
+  --zen-bg-color-warning_subtle_hover: #ff94002f; /* Dark/Warning-Alpha/4 */
+  --zen-bg-color-warning_subtle_pressed: #fea2003c; /* Dark/Warning-Alpha/5 */
+  --zen-border-color-focus: #0a85ff; /* Zen-Dark/Blue/9 */
+  --zen-object-color-support-orange_subtle: #ff9539; /* Zen-Dark/Orange/10 */
+  --zen-object-color-support-red_subtle: #fb6743; /* Zen-Dark/Tomato/10 */
+  --zen-object-color-support-red_strong: #ffebe6; /* Zen-Dark/Tomato/12 */
+  --zen-object-color-support-red: #ffd4ca; /* Zen-Dark/Tomato/11 */
+  --zen-object-color-support-orange_strong: #ffe9da; /* Zen-Dark/Orange/12 */
+  --zen-object-color-support-orange: #ffcaa4; /* Zen-Dark/Orange/11 */
+  --zen-object-color-support-crimson_subtle: #ff6287; /* Zen-Dark/Crimson/10 */
+  --zen-object-color-support-crimson_strong: #ffebee; /* Zen-Dark/Crimson/12 */
+  --zen-object-color-support-crimson: #ffd3d9; /* Zen-Dark/Crimson/11 */
+  --zen-object-color-support-pink_subtle: #fd68c6; /* Zen-Dark/Pink/10 */
+  --zen-object-color-support-pink_strong: #ffebf6; /* Zen-Dark/Pink/12 */
+  --zen-object-color-support-pink: #ffd2eb; /* Zen-Dark/Pink/11 */
+  --zen-object-color-support-plum_subtle: #cf5ed3; /* Zen-Dark/Plum/10 */
+  --zen-object-color-support-plum_strong: #fee5ff; /* Zen-Dark/Plum/12 */
+  --zen-object-color-support-plum: #fecaff; /* Zen-Dark/Plum/11 */
+  --zen-object-color-support-purple_subtle: #a355d8; /* Zen-Dark/Purple/10 */
+  --zen-object-color-support-purple_strong: #f2e6ff; /* Zen-Dark/Purple/12 */
+  --zen-object-color-support-purple: #e8d0ff; /* Zen-Dark/Purple/11 */
+  --zen-object-color-support-violet_subtle: #8769fc; /* Zen-Dark/Violet/10 */
+  --zen-object-color-support-violet_strong: #ebebff; /* Zen-Dark/Violet/12 */
+  --zen-object-color-support-violet: #dad8ff; /* Zen-Dark/Violet/11 */
+  --zen-object-color-support-indigo_subtle: #5669ff; /* Zen-Dark/Indigo/10 */
+  --zen-object-color-support-indigo_strong: #e4ebff; /* Zen-Dark/Indigo/12 */
+  --zen-object-color-support-indigo: #cedaff; /* Zen-Dark/Indigo/11 */
+  --zen-object-color-support-cyan_subtle: #37c1ee; /* Zen-Dark/Cyan/10 */
+  --zen-object-color-support-cyan_strong: #e3f6ff; /* Zen-Dark/Cyan/12 */
+  --zen-object-color-support-cyan: #bbebff; /* Zen-Dark/Cyan/11 */
+  --zen-object-color-support-blue_subtle: #499bff; /* Zen-Dark/Blue/10 */
+  --zen-object-color-support-blue_strong: #e5f1ff; /* Zen-Dark/Blue/12 */
+  --zen-object-color-support-blue: #cae2ff; /* Zen-Dark/Blue/11 */
+  --zen-object-color-support-teal_subtle: #31c4af; /* Zen-Dark/Teal/10 */
+  --zen-object-color-support-teal_strong: #cafff5; /* Zen-Dark/Teal/12 */
+  --zen-object-color-support-teal: #95f7e5; /* Zen-Dark/Teal/11 */
+  --zen-object-color-support-green_subtle: #53be66; /* Zen-Dark/Grass/10 */
+  --zen-object-color-support-green_strong: #d1ffd8; /* Zen-Dark/Grass/12 */
+  --zen-object-color-support-green: #a6f8b1; /* Zen-Dark/Grass/11 */
+  --zen-object-color-support-brown_subtle: #b27a4a; /* Zen-Dark/Brown/10 */
+  --zen-object-color-support-brown_strong: #ffe8d4; /* Zen-Dark/Brown/12 */
+  --zen-object-color-support-brown: #ffcea6; /* Zen-Dark/Brown/11 */
+  --zen-bg-color-support-orange: #ed8002; /* Zen-Dark/Orange/9 */
+  --zen-bg-color-support-orange_subtle: #fe4f0025; /* Zen-Dark/Orange-Alpha/3 */
+  --zen-bg-color-support-red: #e5532e; /* Zen-Dark/Tomato/9 */
+  --zen-bg-color-support-red_subtle: #ff5e2e21; /* Zen-Dark/Tomato-Alpha/3 */
+  --zen-bg-color-support-crimson: #e94e75; /* Zen-Dark/Crimson/9 */
+  --zen-bg-color-support-crimson_subtle: #fd537222; /* Zen-Dark/Crimson-Alpha/3 */
+  --zen-bg-color-support-pink: #e854b2; /* Zen-Dark/Pink/9 */
+  --zen-bg-color-support-pink_subtle: #fe4eae21; /* Zen-Dark/Pink-Alpha/3 */
+  --zen-bg-color-support-plum: #bb4abf; /* Zen-Dark/Plum/9 */
+  --zen-bg-color-support-plum_subtle: #ff67f61d; /* Zen-Dark/Plum-Alpha/3 */
+  --zen-bg-color-support-purple: #9141c3; /* Zen-Dark/Purple/9 */
+  --zen-bg-color-support-purple_subtle: #be6dfe21; /* Zen-Dark/Purple-Alpha/3 */
+  --zen-bg-color-support-violet: #7755e7; /* Zen-Dark/Violet/9 */
+  --zen-bg-color-support-violet_subtle: #796aff25; /* Zen-Dark/Violet-Alpha/3 */
+  --zen-bg-color-support-indigo: #4752f0; /* Zen-Dark/Indigo/9 */
+  --zen-bg-color-support-indigo_subtle: #4a6bfe28; /* Zen-Dark/Indigo-Alpha/3 */
+  --zen-bg-color-support-cyan: #10aeda; /* Zen-Dark/Cyan/9 */
+  --zen-bg-color-support-cyan_subtle: #0fcaff19; /* Zen-Dark/Cyan-Alpha/3 */
+  --zen-bg-color-support-blue: #0a85ff; /* Zen-Dark/Blue/9 */
+  --zen-bg-color-support-blue_subtle: #2389fe24; /* Zen-Dark/Blue-Alpha/3 */
+  --zen-bg-color-support-teal: #02b19c; /* Zen-Dark/Teal/9 */
+  --zen-bg-color-support-teal_subtle: #1bfdd715; /* Zen-Dark/Teal-Alpha/3 */
+  --zen-bg-color-support-green: #3fab53; /* Zen-Dark/Grass/9 */
+  --zen-bg-color-support-green_subtle: #4dfd6515; /* Zen-Dark/Grass-Alpha/3 */
+  --zen-bg-color-support-brown: #9f6838; /* Zen-Dark/Brown/9 */
+  --zen-bg-color-support-brown_subtle: #fe9a411a; /* Zen-Dark/Brown-Alpha/3 */
+  --zen-border-color-support-orange: #ed8002; /* Zen-Dark/Orange/9 */
+  --zen-border-color-support-orange_subtle: #fe6b004a; /* Zen-Dark/Orange-Alpha/5 */
+  --zen-border-color-support-red: #e5532e; /* Zen-Dark/Tomato/9 */
+  --zen-border-color-support-red_subtle: #fe532550; /* Zen-Dark/Tomato-Alpha/5 */
+  --zen-border-color-support-crimson: #e94e75; /* Zen-Dark/Crimson/9 */
+  --zen-border-color-support-crimson_subtle: #ff456f51; /* Zen-Dark/Crimson-Alpha/5 */
+  --zen-border-color-support-pink: #e854b2; /* Zen-Dark/Pink/9 */
+  --zen-border-color-support-pink_subtle: #ff48b74e; /* Zen-Dark/Pink-Alpha/5 */
+  --zen-border-color-support-plum: #bb4abf; /* Zen-Dark/Plum/9 */
+  --zen-border-color-support-plum_subtle: #fb5dfe46; /* Zen-Dark/Plum-Alpha/5 */
+  --zen-border-color-support-purple: #9141c3; /* Zen-Dark/Purple/9 */
+  --zen-border-color-support-purple_subtle: #c060ff50; /* Zen-Dark/Purple-Alpha/5 */
+  --zen-border-color-support-violet: #7755e7; /* Zen-Dark/Violet/9 */
+  --zen-border-color-support-violet_subtle: #7f5ffe5b; /* Zen-Dark/Violet-Alpha/5 */
+  --zen-border-color-support-indigo: #4752f0; /* Zen-Dark/Indigo/9 */
+  --zen-border-color-support-indigo_subtle: #4b63ff63; /* Zen-Dark/Indigo-Alpha/5 */
+  --zen-border-color-support-cyan: #10aeda; /* Zen-Dark/Cyan/9 */
+  --zen-border-color-support-cyan_subtle: #00bcff3f; /* Zen-Dark/Cyan-Alpha/5 */
+  --zen-border-color-support-blue: #0a85ff; /* Zen-Dark/Blue/9 */
+  --zen-border-color-support-blue_subtle: #0b7dff5a; /* Zen-Dark/Blue-Alpha/5 */
+  --zen-border-color-support-teal: #02b19c; /* Zen-Dark/Teal/9 */
+  --zen-border-color-support-teal_subtle: #00ffd430; /* Zen-Dark/Teal-Alpha/5 */
+  --zen-border-color-support-green: #3fab53; /* Zen-Dark/Grass/9 */
+  --zen-border-color-support-green_subtle: #2fff5330; /* Zen-Dark/Grass-Alpha/5 */
+  --zen-border-color-support-brown: #9f6838; /* Zen-Dark/Brown/9 */
+  --zen-border-color-support-brown_subtle: #fe97423d; /* Zen-Dark/Brown-Alpha/5 */
+  --zen-border-color-focus_subtle: #0074ff74; /* Zen-Dark/Blue-Alpha/6 */
+  --zen-bg-color-brand-primary_ghost: #191919; /* Dark/Neutral/2 */
+  --zen-bg-color-brand-primary_ghost_hover: #2d8cfd11; /* Zen-Dark/Blue-Alpha/2 */
+  --zen-bg-color-brand-primary_ghost_pressed: #2389fe24; /* Zen-Dark/Blue-Alpha/3 */
+  --zen-bg-color-neutral_ghost: #191919; /* Dark/Neutral/2 */
+  --zen-bg-color-neutral_ghost_hover: #fcfcfc09; /* Dark/Neutral-Alpha/2 */
+  --zen-bg-color-neutral_ghost_pressed: #fcfcfc11; /* Dark/Neutral-Alpha/3 */
+  --zen-object-color-support-yellow_subtle: #ffd488; /* Zen-Dark/Yellow/10 */
+  --zen-object-color-support-yellow_strong: #fce9c6; /* Zen-Dark/Yellow/12 */
+  --zen-object-color-support-yellow: #ffc759; /* Zen-Dark/Yellow/11 */
+  --zen-bg-color-support-yellow: #ffba1a; /* Zen-Dark/Yellow/9 */
+  --zen-bg-color-support-yellow_subtle: #ff82001d; /* Zen-Dark/Yellow-Alpha/3 */
+  --zen-border-color-support-yellow: #ffba1a; /* Zen-Dark/Yellow/9 */
+  --zen-border-color-support-yellow_subtle: #fea2003c; /* Zen-Dark/Yellow-Alpha/5 */
+  --zen-object-color-tertiary: #ffffff8e; /* Dark/Neutral-Alpha/10 */
+  --zen-object-color-onoverlay-dark_subtle: #ffffff5c; /* Dark/Neutral-Alpha/9 */
+  --zen-border-color-neutral_pale: #fcfcfc11; /* Dark/Neutral-Alpha/3 */
+  --zen-border-color-neutral_pale_hover: #ffffff1a; /* Dark/Neutral-Alpha/4 */
+  --zen-border-color-neutral_pale_pressed: #fdfdfd20; /* Dark/Neutral-Alpha/5 */
+  --zen-border-color-focus-neutral: #f5f5f5; /* Dark/Neutral/12 */
+  --zen-border-color-focus-neutral_subtle: #ffffff39; /* Dark/Neutral-Alpha/7 */
+  --zen-border-color-overlay_pale: #fcfcfc11; /* Dark/Neutral-Alpha/3 */
+  --zen-border-color-overlay_pale_hover: #ffffff1a; /* Dark/Neutral-Alpha/4 */
+  --zen-border-color-overlay_pale_pressed: #fdfdfd20; /* Dark/Neutral-Alpha/5 */
+  --zen-border-color-focus-error: #e5532e; /* Dark/Negative/9 */
+  --zen-border-color-focus-error_subtle: #ff2d007c; /* Dark/Negative-Alpha/7 */
+  --zen-border-color-focus-success: #3fab53; /* Dark/Positive/9 */
+  --zen-border-color-focus-success_subtle: #00fe3045; /* Dark/Positive-Alpha/7 */
+  --zen-white: #ffffff; /* White */
+  --zen-black: #000000;
+  --zen-bg-color-white: #fcfcfc; /* Light/Neutral/1 */
+  --zen-bg-color-white_hover: #f7f7f7; /* Light/Neutral/2 */
+  --zen-bg-color-white_pressed: #efefef; /* Light/Neutral/3 */
+  --zen-bg-color-black: #0d0d0d; /* Light/Neutral/12 */
+  --zen-bg-color-black_hover: #5c5c5c; /* Light/Neutral/11 */
+  --zen-bg-color-black_pressed: #7e7e7e; /* Light/Neutral/10 */
+  --zen-bg-color-overlay-white: #ffffff4d;
+  --zen-bg-color-overlay-white_hover: #ffffff66;
+  --zen-bg-color-overlay-white_pressed: #ffffff80;
+  --zen-bg-color-overlay-black: #000000b2;
+  --zen-bg-color-overlay-black_hover: #000000cc;
+  --zen-bg-color-overlay-black_pressed: #000000e5;
+  --zen-bg-color-neutral_pale: #fcfcfc09; /* Dark/Neutral-Alpha/2 */
+  --zen-shadow-color-inverse_strong: #ffffff1f;
+  --zen-bg-color-inverse_flat: #00000000;
+  --zen-bg-color-inverse_flat_hover: #05050508; /* Light/Neutral-Alpha/2 */
+  --zen-bg-color-inverse_flat_pressed: #01010110; /* Light/Neutral-Alpha/3 */
+  --zen-object-color-onoverlay-white_strong: #000000f2; /* Light/Neutral-Alpha/12 */
+  --zen-object-color-onoverlay-white: #000000a3; /* Light/Neutral-Alpha/11 */
+  --zen-object-color-onoverlay-white_subtle: #00000081; /* Light/Neutral-Alpha/10 */
+  --zen-object-color-onoverlay-white-placeholder: #00000044; /* Light/Neutral-Alpha/8 */
+  --zen-object-color-onoverlay-white-disabled: #0101012f; /* Light/Neutral-Alpha/7 */
+  --zen-shadow-color-inverse_base: #ffffff14;
+  --zen-shadow-color-inverse_light: #ffffff0a;
+  --zen-bg-color-disabled: #212121; /* Dark/Neutral/3 */
+  --zen-bg-color-disabled_subtle: #fcfcfc11; /* Dark/Neutral-Alpha/3 */
+  --zen-bg-color-disabled_flat: #ffffff00;
+  --zen-bg-color-disabled_ghost: #ffffff00;
+  --zen-bg-color-disabled-overlay-white: #ffffff26;
+  --zen-bg-color-support-brand: #0a85ff; /* Zen-Dark/Blue/9 */
+  --zen-bg-color-support-brand_subtle: #2389fe24; /* Zen-Dark/Blue-Alpha/3 */
+  --zen-bg-color-support-neutral: #676767; /* Dark/Neutral/9 */
+  --zen-bg-color-support-neutral_subtle: #fcfcfc11; /* Dark/Neutral-Alpha/3 */
+  --zen-bg-color-support-brand_soft: #0d3768; /* Zen-Dark/Blue/5 */
+  --zen-bg-color-support-neutral_soft: #2f2f2f; /* Dark/Neutral/5 */
+  --zen-bg-color-support-orange_soft: #582b00; /* Zen-Dark/Orange/5 */
+  --zen-bg-color-support-red_soft: #5f2516; /* Zen-Dark/Tomato/5 */
+  --zen-bg-color-support-crimson_soft: #60212f; /* Zen-Dark/Crimson/5 */
+  --zen-bg-color-support-pink_soft: #5c2145; /* Zen-Dark/Pink/5 */
+  --zen-bg-color-support-plum_soft: #532554; /* Zen-Dark/Plum/5 */
+  --zen-bg-color-support-purple_soft: #49295e; /* Zen-Dark/Purple/5 */
+  --zen-bg-color-support-violet_soft: #392d69; /* Zen-Dark/Violet/5 */
+  --zen-bg-color-support-indigo_soft: #273171; /* Zen-Dark/Indigo/5 */
+  --zen-bg-color-support-blue_soft: #0d3768; /* Zen-Dark/Blue/5 */
+  --zen-bg-color-support-cyan_soft: #013c4e; /* Zen-Dark/Cyan/5 */
+  --zen-bg-color-support-teal_soft: #023f36; /* Zen-Dark/Teal/5 */
+  --zen-bg-color-support-green_soft: #153f1c; /* Zen-Dark/Grass/5 */
+  --zen-bg-color-support-brown_soft: #4b311c; /* Zen-Dark/Brown/5 */
+  --zen-bg-color-support-yellow_soft: #3f2900; /* Zen-Dark/Yellow/4 */
+  --zen-bg-color-support-golden: #c99a2c; /* Zen-Dark/Golden/9 */
+  --zen-bg-color-support-golden_soft: #493300; /* Zen-Dark/Golden/5 */
+  --zen-bg-color-support-golden_subtle: #fd8f001c; /* Zen-Dark/Golden-Alpha/3 */
+  --zen-bg-color-support-bronze: #dc754c; /* Zen-Dark/Bronze/9 */
+  --zen-bg-color-support-bronze_soft: #552c1b; /* Zen-Dark/Bronze/5 */
+  --zen-bg-color-support-bronze_subtle: #ff81431d; /* Zen-Dark/Bronze-Alpha/3 */
+  --zen-object-color-support-golden_subtle: #dcad44; /* Zen-Dark/Golden/10 */
+  --zen-object-color-support-golden_strong: #f7eace; /* Zen-Dark/Golden/12 */
+  --zen-object-color-support-golden: #f5cb71; /* Zen-Dark/Golden/11 */
+  --zen-object-color-support-bronze_subtle: #f1885f; /* Zen-Dark/Bronze/10 */
+  --zen-object-color-support-bronze_strong: #ffede7; /* Zen-Dark/Bronze/12 */
+  --zen-object-color-support-bronze: #ffd7c9; /* Zen-Dark/Bronze/11 */
+  --zen-border-color-support-golden: #c99a2c; /* Zen-Dark/Golden/9 */
+  --zen-border-color-support-golden_subtle: #ffa5003a; /* Zen-Dark/Golden-Alpha/5 */
+  --zen-border-color-support-bronze: #dc754c; /* Zen-Dark/Bronze/9 */
+  --zen-border-color-support-bronze_subtle: #ff753a47; /* Zen-Dark/Bronze-Alpha/5 */
+  --zen-bg-color-disabled-white: #ffffff24;
+  --zen-bg-color-disabled-inverse: #00000024;
+  --zen-object-color-link_pressed: #cae2ff; /* Dark/Info/11 */
+  --zen-object-color-link_visited: #e5f1ff; /* Dark/Info/12 */
+  --zen-bg-color-support-brand_strong: #e5f1ff; /* Zen-Dark/Blue/12 */
+  --zen-bg-color-support-neutral_strong: #f5f5f5; /* Dark/Neutral/12 */
+  --zen-bg-color-support-orange_strong: #ffe9da; /* Zen-Dark/Orange/12 */
+  --zen-bg-color-support-red_strong: #ffebe6; /* Zen-Dark/Tomato/12 */
+  --zen-bg-color-support-crimson_strong: #ffebee; /* Zen-Dark/Crimson/12 */
+  --zen-bg-color-support-pink_strong: #ffebf6; /* Zen-Dark/Pink/12 */
+  --zen-bg-color-support-plum_strong: #fee5ff; /* Zen-Dark/Plum/12 */
+  --zen-bg-color-support-purple_strong: #f2e6ff; /* Zen-Dark/Purple/12 */
+  --zen-bg-color-support-violet_strong: #ebebff; /* Zen-Dark/Violet/12 */
+  --zen-bg-color-support-indigo_strong: #e4ebff; /* Zen-Dark/Indigo/12 */
+  --zen-bg-color-support-blue_strong: #e5f1ff; /* Zen-Dark/Blue/12 */
+  --zen-bg-color-support-cyan_strong: #e3f6ff; /* Zen-Dark/Cyan/12 */
+  --zen-bg-color-support-teal_strong: #cafff5; /* Zen-Dark/Teal/12 */
+  --zen-bg-color-support-green_strong: #d1ffd8; /* Zen-Dark/Grass/12 */
+  --zen-bg-color-support-brown_strong: #ffe8d4; /* Zen-Dark/Brown/12 */
+  --zen-bg-color-support-yellow_strong: #fce9c6; /* Zen-Dark/Yellow/12 */
+  --zen-bg-color-support-bronze_strong: #ffede7; /* Zen-Dark/Bronze/12 */
+  --zen-bg-color-support-golden_strong: #f7eace; /* Zen-Dark/Golden/12 */
+  --zen-border-color-support-brand: #0a85ff; /* Zen-Dark/Blue/9 */
+  --zen-border-color-support-brand_subtle: #0b7dff5a; /* Zen-Dark/Blue-Alpha/5 */
+  --zen-border-color-support-neutral: #676767; /* Dark/Neutral/9 */
+  --zen-border-color-support-neutral_subtle: #fdfdfd20; /* Dark/Neutral-Alpha/5 */
+  --zen-object-color-onbrand_hover: #000000db; /* Dark/On-Brand-Hover */
+  --zen-object-color-onbrand_pressed: #000000db; /* Dark/On-Brand-Pressed */
+  --zen-bg-color-support-brand_pale: #2d8cfd11; /* Zen-Dark/Blue-Alpha/2 */
+  --zen-bg-color-support-neutral_pale: #fcfcfc09; /* Dark/Neutral-Alpha/2 */
+  --zen-bg-color-support-orange_pale: #fc590012; /* Zen-Dark/Orange-Alpha/2 */
+  --zen-bg-color-support-red_pale: #fe69330e; /* Zen-Dark/Tomato-Alpha/2 */
+  --zen-bg-color-support-crimson_pale: #fc627310; /* Zen-Dark/Crimson-Alpha/2 */
+  --zen-bg-color-support-pink_pale: #fe63a90f; /* Zen-Dark/Pink-Alpha/2 */
+  --zen-bg-color-support-plum_pale: #fb70fb0d; /* Zen-Dark/Plum-Alpha/2 */
+  --zen-bg-color-support-purple_pale: #ca74fe0f; /* Zen-Dark/Purple-Alpha/2 */
+  --zen-bg-color-support-violet_pale: #7e6dfd11; /* Zen-Dark/Violet-Alpha/2 */
+  --zen-bg-color-support-indigo_pale: #4a76ff12; /* Zen-Dark/Indigo-Alpha/2 */
+  --zen-bg-color-support-blue_pale: #2d8cfd11; /* Zen-Dark/Blue-Alpha/2 */
+  --zen-bg-color-support-cyan_pale: #26ccfd0b; /* Zen-Dark/Cyan-Alpha/2 */
+  --zen-bg-color-support-teal_pale: #29ffc90a; /* Zen-Dark/Teal-Alpha/2 */
+  --zen-bg-color-support-green_pale: #5eff5e0a; /* Zen-Dark/Grass-Alpha/2 */
+  --zen-bg-color-support-brown_pale: #fda6500c; /* Zen-Dark/Brown-Alpha/2 */
+  --zen-bg-color-support-yellow_pale: #fb84000d; /* Zen-Dark/Yellow-Alpha/2 */
+  --zen-bg-color-support-bronze_pale: #fb83490d; /* Zen-Dark/Bronze-Alpha/2 */
+  --zen-bg-color-support-golden_pale: #fda6000c; /* Zen-Dark/Golden-Alpha/2 */
+  --zen-bg-color-layer-1_brand: #13110e; /* Zen-Dark/Golden/1 */
+  --zen-bg-color-neutral_pale_hover: #fcfcfc11; /* Dark/Neutral-Alpha/3 */
+  --zen-bg-color-neutral_pale_pressed: #ffffff1a; /* Dark/Neutral-Alpha/4 */
+  --zen-border-color-layer-3_strong: #f5f5f5; /* Dark/Neutral/12 */
+  --zen-border-color-layer-4_strong: #f5f5f5; /* Dark/Neutral/12 */
+  --zen-shadow-color-inverse_strongest: #f5f5f5; /* Dark/Neutral/12 */
+  --zen-shadow-color-inverse_stronger: #ffffff73;
+  --zen-bg-color-disabled_strong: #292929; /* Dark/Neutral/4 */
+  --zen-object-color-inverse: #000000a3; /* Light/Neutral-Alpha/11 */
+  --zen-object-color-inverse_subtle: #00000081; /* Light/Neutral-Alpha/10 */
+  --zen-bg-color-layer-2_glass: #00000081; /* Light/Neutral-Alpha/10 */
+}
+
+/* Bộ brand Hồng gốc ZEN (Figma Brand/*) — gọi riêng bằng data-brand="pink" (trên <html> hoặc 1 khối).
+   Mặc định ZEN dùng bộ brand Xanh (dải Blue) — user chốt 2026-12-20 (QC #3 #15). */
+[data-brand="pink"] {
+  --zen-object-color-brand-primary_strong: #5a004c; /* Light/Brand/12 */
+  --zen-object-color-brand-primary_subtle: #dc4fb8; /* Light/Brand/10 */
+  --zen-bg-color-brand-primary: #f263ca; /* Light/Brand/9 */
+  --zen-bg-color-brand-primary_hover: #dc4fb8; /* Light/Brand/10 */
+  --zen-bg-color-brand-primary_pressed: #901d77; /* Light/Brand/11 */
+  --zen-bg-color-brand-primary_subtle: #ff029816; /* Light/Brand-Alpha/3 */
+  --zen-bg-color-brand-primary_subtle_hover: #ff019e2f; /* Light/Brand-Alpha/4 */
+  --zen-bg-color-brand-primary_subtle_pressed: #ff00a446; /* Light/Brand-Alpha/5 */
+  --zen-bg-color-brand-primary_flat_hover: #ff059b0a; /* Light/Brand-Alpha/2 */
+  --zen-bg-color-brand-primary_flat_pressed: #ff029816; /* Light/Brand-Alpha/3 */
+  --zen-border-color-brand-primary: #f263ca; /* Light/Brand/9 */
+  --zen-border-color-brand-primary_hover: #dc4fb8; /* Light/Brand/10 */
+  --zen-border-color-brand-primary_pressed: #901d77; /* Light/Brand/11 */
+  --zen-border-color-brand-primary_subtle: #ff00a446; /* Light/Brand-Alpha/5 */
+  --zen-border-color-brand-primary_subtle_hover: #ff01a959; /* Light/Brand-Alpha/6 */
+  --zen-border-color-brand-primary_subtle_pressed: #ff00ae6b; /* Light/Brand-Alpha/7 */
+  --zen-object-color-brand-primary: #901d77; /* Light/Brand/11 */
+  --zen-bg-color-selected_strong: #f263ca; /* Light/Brand/9 */
+  --zen-bg-color-selected: #ff029816; /* Light/Brand-Alpha/3 */
+  --zen-border-color-selected_subtle: #ff01a959; /* Light/Brand-Alpha/6 */
+  --zen-border-color-selected: #f263ca; /* Light/Brand/9 */
+  --zen-border-color-focus: #f263ca; /* Light/Brand/9 */
+  --zen-border-color-focus_subtle: #ff01a959; /* Light/Brand-Alpha/6 */
+  --zen-bg-color-brand-primary_ghost_hover: #ff059b0a; /* Light/Brand-Alpha/2 */
+  --zen-bg-color-brand-primary_ghost_pressed: #ff029816; /* Light/Brand-Alpha/3 */
+  --zen-bg-color-support-brand: #f263ca; /* Light/Brand/9 */
+  --zen-bg-color-support-brand_subtle: #ff029816; /* Light/Brand-Alpha/3 */
+  --zen-bg-color-support-brand_soft: #ffb9e6; /* Light/Brand/5 */
+  --zen-bg-color-support-brand_strong: #5a004c; /* Light/Brand/12 */
+  --zen-border-color-support-brand: #f263ca; /* Light/Brand/9 */
+  --zen-border-color-support-brand_subtle: #ff00a446; /* Light/Brand-Alpha/5 */
+  --zen-bg-color-support-brand_pale: #ff059b0a; /* Light/Brand-Alpha/2 */
+}
+[data-theme="dark"][data-brand="pink"],
+[data-theme="dark"] [data-brand="pink"],
+[data-brand="pink"] [data-theme="dark"] {
+  --zen-object-color-brand-primary_strong: #ffeef9; /* Dark/Brand/12 */
+  --zen-object-color-brand-primary_subtle: #ff80da; /* Dark/Brand/10 */
+  --zen-bg-color-brand-primary: #f263ca; /* Dark/Brand/9 */
+  --zen-bg-color-brand-primary_hover: #ff80da; /* Dark/Brand/10 */
+  --zen-bg-color-brand-primary_pressed: #ffd4f0; /* Dark/Brand/11 */
+  --zen-bg-color-brand-primary_subtle: #ff59cc20; /* Dark/Brand-Alpha/3 */
+  --zen-bg-color-brand-primary_subtle_hover: #ff5bce37; /* Dark/Brand-Alpha/4 */
+  --zen-bg-color-brand-primary_subtle_pressed: #fe49ca4d; /* Dark/Brand-Alpha/5 */
+  --zen-bg-color-brand-primary_flat_hover: #fd69c60e; /* Dark/Brand-Alpha/2 */
+  --zen-bg-color-brand-primary_flat_pressed: #ff59cc20; /* Dark/Brand-Alpha/3 */
+  --zen-border-color-brand-primary: #f263ca; /* Dark/Brand/9 */
+  --zen-border-color-brand-primary_hover: #ff80da; /* Dark/Brand/10 */
+  --zen-border-color-brand-primary_pressed: #ffd4f0; /* Dark/Brand/11 */
+  --zen-border-color-brand-primary_subtle: #fe49ca4d; /* Dark/Brand-Alpha/5 */
+  --zen-border-color-brand-primary_subtle_hover: #fe38ca60; /* Dark/Brand-Alpha/6 */
+  --zen-border-color-brand-primary_subtle_pressed: #ff22cc72; /* Dark/Brand-Alpha/7 */
+  --zen-object-color-brand-primary: #ffd4f0; /* Dark/Brand/11 */
+  --zen-bg-color-selected_strong: #f263ca; /* Dark/Brand/9 */
+  --zen-bg-color-selected: #ff59cc20; /* Dark/Brand-Alpha/3 */
+  --zen-border-color-selected_subtle: #ff01a959; /* Light/Brand-Alpha/6 */
+  --zen-border-color-selected: #f263ca; /* Dark/Brand/9 */
+  --zen-border-color-focus: #f263ca; /* Dark/Brand/9 */
+  --zen-border-color-focus_subtle: #fe38ca60; /* Dark/Brand-Alpha/6 */
+  --zen-bg-color-brand-primary_ghost_hover: #fd69c60e; /* Dark/Brand-Alpha/2 */
+  --zen-bg-color-brand-primary_ghost_pressed: #ff59cc20; /* Dark/Brand-Alpha/3 */
+  --zen-bg-color-support-brand: #f263ca; /* Dark/Brand/9 */
+  --zen-bg-color-support-brand_subtle: #ff59cc20; /* Dark/Brand-Alpha/3 */
+  --zen-bg-color-support-brand_soft: #5b214a; /* Dark/Brand/5 */
+  --zen-bg-color-support-brand_strong: #ffeef9; /* Dark/Brand/12 */
+  --zen-border-color-support-brand: #f263ca; /* Dark/Brand/9 */
+  --zen-border-color-support-brand_subtle: #fe49ca4d; /* Dark/Brand-Alpha/5 */
+  --zen-bg-color-support-brand_pale: #fd69c60e; /* Dark/Brand-Alpha/2 */
+}
+
+[data-emphasis="brand"] {
+  --zen-bg-color-button-primary: var(--zen-bg-color-brand-primary); /* Color/Background/Accent/Solid/Default */
+  --zen-object-color-button-primary: var(--zen-object-color-onbrand); /* Color/Content/On-Accent/Default */
+  --zen-bg-color-button-primary_hover: var(--zen-bg-color-brand-primary_hover); /* Color/Background/Accent/Solid/Hover */
+  --zen-bg-color-button-primary_pressed: var(--zen-bg-color-brand-primary_pressed); /* Color/Background/Accent/Solid/Pressed */
+  --zen-object-color-button-accent: var(--zen-object-color-inverse_strong); /* Color/Content/Inverse/Strongest */
+  --zen-bg-color-button-accent: var(--zen-bg-color-neutral); /* Color/Background/Neutral/Solid/Default */
+  --zen-bg-color-button-accent_hover: var(--zen-bg-color-neutral_hover); /* Color/Background/Neutral/Solid/Hover */
+  --zen-bg-color-button-accent_pressed: var(--zen-bg-color-neutral_pressed); /* Color/Background/Neutral/Solid/Pressed */
+  --zen-object-color-checkbox_check: var(--zen-object-color-onbrand); /* Color/Content/On-Accent/Default */
+  --zen-bg-color-checkbox: var(--zen-bg-color-neutral_ghost); /* Color/Background/Neutral/Ghost/Default */
+  --zen-bg-color-checkbox_hover: var(--zen-bg-color-neutral_pale_hover); /* Color/Background/Neutral/Pale/Hover */
+  --zen-bg-color-checkbox_selected: var(--zen-bg-color-selected_strong); /* Color/Background/Active/Accent/Solid */
+  --zen-bg-color-chip-primary: var(--zen-bg-color-neutral_ghost); /* Color/Background/Neutral/Ghost/Default */
+  --zen-bg-color-chip-primary_hover: var(--zen-bg-color-neutral_ghost_hover); /* Color/Background/Neutral/Ghost/Hover */
+  --zen-bg-color-chip-primary_selected: var(--zen-bg-color-selected_strong); /* Color/Background/Active/Accent/Solid */
+  --zen-bg-color-chip-primary_selected_hover: var(--zen-bg-color-brand-primary_hover); /* Color/Background/Accent/Solid/Hover */
+  --zen-border-color-chip-primary: var(--zen-border-color-neutral_subtle); /* Color/Border/Neutral/Subtle/Default */
+  --zen-border-color-chip-primary_hover: var(--zen-border-color-neutral_pale_hover); /* Color/Border/Neutral/Pale/Hover */
+  --zen-border-color-checkbox: var(--zen-border-color-neutral_subtle); /* Color/Border/Neutral/Subtle/Default */
+  --zen-border-color-checkbox_hover: var(--zen-border-color-neutral_subtle_hover); /* Color/Border/Neutral/Subtle/Hover */
+  --zen-object-color-radio-button_radio: var(--zen-object-color-onbrand); /* Color/Content/On-Accent/Default */
+  --zen-bg-color-radio-button: var(--zen-bg-color-layer-2); /* Color/Background/Surface/Default */
+  --zen-border-color-radio-button: var(--zen-border-color-neutral_subtle); /* Color/Border/Neutral/Subtle/Default */
+  --zen-border-color-radio-button_hover: var(--zen-border-color-neutral_subtle_hover); /* Color/Border/Neutral/Subtle/Hover */
+  --zen-border-color-radio-button_pressed: var(--zen-border-color-neutral_subtle_pressed); /* Color/Border/Neutral/Subtle/Pressed */
+  --zen-bg-color-radio-button_hover: var(--zen-bg-color-neutral_pale_hover); /* Color/Background/Neutral/Pale/Hover */
+  --zen-bg-color-radio-button_selected: var(--zen-bg-color-selected_strong); /* Color/Background/Active/Accent/Solid */
+  --zen-object-color-chip-primary_selected: var(--zen-object-color-onbrand); /* Color/Content/On-Accent/Default */
+  --zen-bg-color-chip-secondary: var(--zen-bg-color-neutral_ghost); /* Color/Background/Neutral/Ghost/Default */
+  --zen-bg-color-chip-secondary_hover: var(--zen-bg-color-neutral_ghost_hover); /* Color/Background/Neutral/Ghost/Hover */
+  --zen-border-color-chip-secondary: var(--zen-border-color-neutral_subtle); /* Color/Border/Neutral/Subtle/Default */
+  --zen-border-color-chip-secondary_hover: var(--zen-border-color-neutral_pale_hover); /* Color/Border/Neutral/Pale/Hover */
+  --zen-object-color-chip-secondary_selected: var(--zen-object-color-brand-primary_strong); /* Color/Content/Accent/Strongest */
+  --zen-bg-color-chip-secondary_selected: var(--zen-bg-color-layer-2); /* Color/Background/Surface/Default */
+  --zen-bg-color-chip-secondary_selected_hover: var(--zen-bg-color-brand-primary_ghost_hover); /* Color/Background/Accent/Ghost/Hover */
+  --zen-border-color-chip-secondary_selected: var(--zen-border-color-selected); /* Color/Border/Active/Accent/Solid */
+  --zen-bg-color-segmented-item-primary: var(--zen-bg-color-neutral_flat); /* Color/Background/Neutral/Flat/Default */
+  --zen-bg-color-segmented-item-primary_hover: var(--zen-bg-color-neutral_flat_hover); /* Color/Background/Neutral/Flat/Hover */
+  --zen-bg-color-segmented-item-primary_selected: var(--zen-bg-color-selected_strong); /* Color/Background/Active/Accent/Solid */
+  --zen-bg-color-segmented-item-secondary: var(--zen-bg-color-neutral_flat); /* Color/Background/Neutral/Flat/Default */
+  --zen-bg-color-segmented-item-secondary_hover: var(--zen-bg-color-neutral_flat_hover); /* Color/Background/Neutral/Flat/Hover */
+  --zen-bg-color-segmented-item-secondary_selected: var(--zen-bg-color-inverse); /* Color/Background/Inverse/Solid/Default */
+  --zen-border-color-tab_selected: var(--zen-border-color-selected); /* Color/Border/Active/Accent/Solid */
+  --zen-bg-color-date-picker-item: var(--zen-bg-color-neutral_flat); /* Color/Background/Neutral/Flat/Default */
+  --zen-bg-color-date-picker-item_hover: var(--zen-bg-color-neutral_flat_hover); /* Color/Background/Neutral/Flat/Hover */
+  --zen-bg-color-date-picker-item_selected: var(--zen-bg-color-selected_strong); /* Color/Background/Active/Accent/Solid */
+  --zen-bg-color-date-picker-item_selected_hover: var(--zen-bg-color-brand-primary_hover); /* Color/Background/Accent/Solid/Hover */
+  --zen-border-color-date-picker-item_today: var(--zen-border-color-selected_subtle); /* Color/Border/Active/Accent/Subtle */
+  --zen-object-color-date-picker-item_selected: var(--zen-object-color-onbrand); /* Color/Content/On-Accent/Default */
+  --zen-bg-color-radio-button_selected_hover: var(--zen-bg-color-brand-primary_hover); /* Color/Background/Accent/Solid/Hover */
+  --zen-bg-color-checkbox_selected_hover: var(--zen-bg-color-brand-primary_hover); /* Color/Background/Accent/Solid/Hover */
+  --zen-bg-color-tag: var(--zen-bg-color-neutral_ghost); /* Color/Background/Neutral/Ghost/Default */
+  --zen-bg-color-tag_hover: var(--zen-bg-color-neutral_ghost_hover); /* Color/Background/Neutral/Ghost/Hover */
+  --zen-border-color-tag: var(--zen-border-color-neutral_subtle); /* Color/Border/Neutral/Subtle/Default */
+  --zen-border-color-tag_hover: var(--zen-border-color-neutral_subtle_hover); /* Color/Border/Neutral/Subtle/Hover */
+  --zen-object-color-tag_selected: var(--zen-object-color-inverse_strong); /* Color/Content/Inverse/Strongest */
+  --zen-bg-color-date-picker-item_selected_in-range: var(--zen-bg-color-selected); /* Color/Background/Active/Accent/Subtle */
+  --zen-bg-color-date-picker-item_selected_in-range_hover: var(--zen-bg-color-brand-primary_subtle_hover); /* Color/Background/Accent/Subtle/Hover */
+  --zen-object-color-segmented-item-primary_selected: var(--zen-object-color-onbrand); /* Color/Content/On-Accent/Default */
+  --zen-object-color-segmented-item-secondary_selected: var(--zen-object-color-primary); /* Color/Content/Neutral/Strongest */
+  --zen-border-color-segmented-item-secondary: var(--zen-border-color-neutral_subtle); /* Color/Border/Neutral/Subtle/Default */
+  --zen-border-color-segmented-item-secondary_hover: var(--zen-border-color-neutral_subtle_hover); /* Color/Border/Neutral/Subtle/Hover */
+  --zen-border-color-segmented-item-secondary_selected: var(--zen-border-color-selected); /* Color/Border/Active/Accent/Solid */
+  --zen-bg-color-toggle-bar: var(--zen-bg-color-neutral_subtle); /* Color/Background/Neutral/Subtle/Default */
+  --zen-bg-color-toggle-bar_hover: var(--zen-bg-color-neutral_subtle_hover); /* Color/Background/Neutral/Subtle/Hover */
+  --zen-bg-color-toggle-bar_selected: var(--zen-bg-color-selected_strong); /* Color/Background/Active/Accent/Solid */
+  --zen-bg-color-toggle-dot: var(--zen-bg-color-white); /* Color/Background/White-Solid/Default */
+  --zen-bg-color-toggle-dot_selected: var(--zen-bg-color-white); /* Color/Background/White-Solid/Default */
+  --zen-bg-color-toggle-bar_disabled: var(--zen-bg-color-disabled_subtle); /* Color/Background/Subtle-Disabled */
+  --zen-bg-color-toggle-dot_selected_disabled: var(--zen-bg-color-layer-2); /* Color/Background/Surface/Default */
+  --zen-bg-color-toggle-bar_selected_disabled: var(--zen-bg-color-disabled); /* Color/Background/Solid-Disabled */
+  --zen-bg-color-toggle-dot_disabled: var(--zen-bg-color-disabled_subtle); /* Color/Background/Subtle-Disabled */
+  --zen-bg-color-tab: var(--zen-bg-color-neutral_flat); /* Color/Background/Neutral/Flat/Default */
+  --zen-bg-color-tab_hover: var(--zen-bg-color-neutral_flat_hover); /* Color/Background/Neutral/Flat/Hover */
+  --zen-bg-color-tab_selected: var(--zen-bg-color-selected); /* Color/Background/Active/Accent/Subtle */
+  --zen-object-color-tab: var(--zen-object-color-tertiary); /* Color/Content/Neutral/Light */
+  --zen-object-color-tab_hover: var(--zen-object-color-secondary); /* Color/Content/Neutral/Base */
+  --zen-object-color-tab_selected: var(--zen-object-color-primary); /* Color/Content/Neutral/Strongest */
+  --zen-object-color-tab-indicator: var(--zen-object-color-tertiary); /* Color/Content/Neutral/Light */
+  --zen-object-color-tab-indicator_hover: var(--zen-object-color-secondary); /* Color/Content/Neutral/Base */
+  --zen-object-color-tab-indicator_selected: var(--zen-object-color-primary); /* Color/Content/Neutral/Strongest */
+  --zen-bg-color-table-cell: var(--zen-bg-color-neutral_flat); /* Color/Background/Neutral/Flat/Default */
+  --zen-bg-color-table-cell_hover: var(--zen-bg-color-support-neutral_pale); /* Color/Background/Support/Neutral/Pale */
+  --zen-bg-color-table-cell_selected: var(--zen-bg-color-support-brand_pale); /* Color/Background/Support/Brand/Pale */
+  --zen-object-color-button-tertiary: var(--zen-object-color-primary); /* Color/Content/Neutral/Strongest */
+  --zen-bg-color-button-tertiary: var(--zen-bg-color-neutral_ghost); /* Color/Background/Neutral/Ghost/Default */
+  --zen-bg-color-button-tertiary_hover: var(--zen-bg-color-neutral_ghost_hover); /* Color/Background/Neutral/Ghost/Hover */
+  --zen-bg-color-button-tertiary_pressed: var(--zen-bg-color-neutral_ghost_pressed); /* Color/Background/Neutral/Ghost/Pressed */
+  --zen-border-color-button-tertiary: var(--zen-border-color-neutral_subtle); /* Color/Border/Neutral/Subtle/Default */
+  --shadow-zen-button-tertiary: var(--zen-shadow-color-neutral_light); /* Color/Shadow/Neutral/Light */
+  --zen-bg-color-button-tertiary_disabled: var(--zen-bg-color-disabled_ghost); /* Color/Background/Ghost-Disabled */
+  --zen-border-color-button-tertiary_disabled: var(--zen-border-color-disabled); /* Color/Border/Disabled */
+  --zen-object-color-bubble-chat-you: var(--zen-object-color-onbrand); /* Color/Content/On-Accent/Default */
+  --zen-bg-color-bubble-chat-you: var(--zen-bg-color-brand-primary); /* Color/Background/Accent/Solid/Default */
+  --zen-bg-color-bubble-chat-others-business: var(--zen-bg-color-layer-4); /* Color/Background/Popover/Default */
+  --zen-object-color-button-accent_pressed: var(--zen-object-color-inverse_strong); /* Color/Content/Inverse/Strongest */
+  --zen-object-color-button-primary_pressed: var(--zen-object-color-inverse_strong); /* Color/Content/Inverse/Strongest */
+  --zen-object-color-button-accent_hover: var(--zen-object-color-inverse_strong); /* Color/Content/Inverse/Strongest */
+  --zen-object-color-button-primary_hover: var(--zen-object-color-onbrand); /* Color/Content/On-Accent/Default */
+  --zen-border-color-card: var(--zen-border-color-neutral_pale); /* Color/Border/Neutral/Pale/Default */
+  --zen-bg-color-card: var(--zen-bg-color-layer-2); /* Color/Background/Surface/Default */
+  --zen-bg-color-input: var(--zen-bg-color-neutral_pale); /* Color/Background/Neutral/Pale/Default */
+  --zen-bg-color-input_hover: var(--zen-bg-color-neutral_pale_hover); /* Color/Background/Neutral/Pale/Hover */
+  --zen-border-color-input: #ffffff00;
+  --zen-border-color-input_hover: #ffffff00;
+  --shadow-zen-input_base: var(--zen-shadow-color-inverse_base); /* Color/Shadow/Inverse/Base */
+  --shadow-zen-input_strong: var(--zen-shadow-color-inverse_strong); /* Color/Shadow/Inverse/Strong */
+  --zen-border-color-container: var(--zen-border-color-layer-3); /* Color/Border/Container/Subtle */
+  --zen-border-color-popover: var(--zen-border-color-layer-4); /* Color/Border/Popover/Subtle */
+  --zen-bg-color-popover: var(--zen-bg-color-layer-4); /* Color/Background/Popover/Default */
+  --zen-bg-color-input_focused: var(--zen-bg-color-neutral_pale); /* Color/Background/Neutral/Pale/Default */
+  --zen-bg-color-table-cell_fill: #ffffff;
+  --zen-object-color-chart_primary: var(--zen-bg-color-support-brand); /* Color/Background/Support/Brand/Solid */
+  --zen-object-color-chart_secondary: var(--zen-bg-color-support-neutral_strong); /* Color/Background/Support/Neutral/Deep */
+}
+
+[data-density="comfortable"] {
+  --zen-size-element_base: 24px;
+  --zen-size-element_lg: 32px;
+  --zen-size-element_3xl: 56px;
+  --zen-size-element_xl: 40px;
+  --zen-size-element_xs: 16px;
+  --size-zen-input_lg: 56px;
+  --size-zen-input_md: 48px;
+  --size-zen-input_sm: 40px;
+  --size-zen-chip_md: 48px;
+  --size-zen-chip_sm: 40px;
+  --spacing-zen-chip-gap_sm: 8px;
+  --zen-size-image_sm: 40px;
+  --zen-size-image_xs: 32px;
+  --zen-size-image_xl: 64px;
+  --zen-size-image_2xl: 88px;
+  --zen-size-image_3xl: 128px;
+  --zen-size-element-file-icon-width: 32px;
+  --zen-size-element-file-icon-height: 40px;
+  --zen-size-element_sm: 20px;
+  --zen-size-element_2xl: 48px;
+  --zen-size-element_md: 28px;
+  --size-zen-input_xl: 64px;
+  --spacing-zen-input-y_lg: 16px;
+  --spacing-zen-input-y_md: 12px;
+  --spacing-zen-input-x_md: 16px;
+  --spacing-zen-input-y_sm: 8px;
+  --spacing-zen-input-x_sm: 12px;
+  --spacing-zen-chip-x_md: 20px;
+  --spacing-zen-chip-y_sm: 8px;
+  --spacing-zen-chip-x_sm: 16px;
+  --spacing-zen-chip-x-custom_md: 12px;
+  --spacing-zen-chip-x-custom_sm: 10px;
+  --zen-size-image_2xs: 24px;
+  --size-zen-tag_md: 32px;
+  --size-zen-tag_sm: 24px;
+  --size-zen-badge_md: 32px;
+  --size-zen-badge_sm: 24px;
+  --size-zen-checkbox_md: 20px;
+  --size-zen-radio-button_md: 20px;
+  --spacing-zen-text-area-y_lg: 16px;
+  --spacing-zen-text-area-x_md: 16px;
+  --spacing-zen-text-area-x_sm: 12px;
+  --spacing-zen-text-area-y_sm: 8px;
+  --size-zen-text-area_lg: 160px;
+  --size-zen-text-area_md: 128px;
+  --size-zen-text-area_sm: 112px;
+  --spacing-zen-input-gap-outer_sm: 8px;
+  --size-zen-select-item_sm: 32px;
+  --size-zen-select-item_md: 40px;
+  --zen-size-metric-card-master-min-width: 214px;
+  --zen-size-metric-card-sub-min-width: 164px;
+  --zen-size-input-size-heading-h1: 44px;
+  --zen-size-input-size-heading-h2: 40px;
+  --size-zen-button_xl: 64px;
+  --spacing-zen-button-text-x_xl: 8px;
+  --spacing-zen-button-gap_lg: 0px;
+  --spacing-zen-button-text-x_lg: 8px;
+  --spacing-zen-button-y_md: 12px;
+  --spacing-zen-button-gap_md: 0px;
+  --spacing-zen-button-text-x_md: 8px;
+  --spacing-zen-button-x_sm: 10px;
+  --spacing-zen-button-x_xs: 6px;
+  --spacing-zen-button-y_xs: 8px;
+  --spacing-zen-button-gap_xs: 2px;
+  --size-zen-button_lg: 56px;
+  --size-zen-button_md: 48px;
+  --size-zen-button_sm: 40px;
+  --size-zen-button_xs: 32px;
+  --zen-size-image_3xs: 20px;
+  --spacing-zen-segmented-x_md: 8px;
+  --spacing-zen-segmented-y_md: 8px;
+  --spacing-zen-segmented-x_sm: 6px;
+  --size-zen-segmented_md: 40px;
+  --size-zen-segmented_sm: 32px;
+  --spacing-zen-segmented-y_xs: 4px;
+  --size-zen-segmented_xs: 24px;
+  --zen-size-toggle-item_md: 20px;
+  --zen-size-toggle-item_sm: 16px;
+  --zen-size-toggle-item_lg: 24px;
+  --zen-size-sidebar-default-width: 280px;
+  --zen-size-global-control-bar-size: 80px;
+  --size-zen-tab-item-min-w_md: 48px;
+  --size-zen-tab-item-min-w_sm: 40px;
+  --zen-size-table-cell-size: 56px;
+  --zen-size-table-header-size: 40px;
+  --zen-size-image_md: 48px;
+  --zen-size-dashboard-header-size-desktop: 88px;
+  --size-zen-badge_xs: 20px;
+  --zen-size-sidebar-small-width: 240px;
+  --zen-size-navigation-mobile-top-icon-size: 28px;
+  --zen-size-navigation-mobile-bottom-icon-size: 28px;
+  --zen-space-nav-action-icon-x: 10px;
+  --zen-space-nav-action-icon-y: 10px;
+  --zen-space-nav-action-icon-gap: 24px;
+  --zen-space-nav-action-icon-text-x: 8px;
+  --zen-size-navigation-action-size: 48px;
+  --zen-size-image_lg: 56px;
+  --zen-space-nav-action-text-x: 10px;
+  --zen-space-nav-action-text-y: 10px;
+  --zen-space-nav-action-text-gap: 8px;
+  --size-zen-tab-item_sm: 40px;
+  --size-zen-tab-item_md: 48px;
+  --size-zen-chip_xs: 32px;
+  --spacing-zen-chip-x_xs: 12px;
+  --spacing-zen-chip-y_xs: 8px;
+}
+
+[data-radius="standard"] {
+  --radius-zen-2xs: 1px;
+  --radius-zen-xs: 2px;
+  --radius-zen-sm: 4px;
+  --radius-zen-input_sm: 4px;
+  --radius-zen-md: 8px;
+  --radius-zen-input_md: 8px;
+  --radius-zen-lg: 12px;
+  --radius-zen-input_xl: 12px;
+  --radius-zen-input_lg: 12px;
+  --radius-zen-xl: 16px;
+  --radius-zen-2xl: 20px;
+  --radius-zen-3xl: 24px;
+  --radius-zen-giant: 28px;
+  --radius-zen-xgiant: 32px;
+  --radius-zen-control_lg: 12px;
+  --radius-zen-control_md: 8px;
+  --radius-zen-control_sm: 8px;
+  --radius-zen-control_xl: 12px;
+  --radius-zen-control-focus_xl: 18px;
+  --radius-zen-control-focus_lg: 18px;
+  --radius-zen-control-focus_md: 14px;
+  --radius-zen-control-focus_sm: 14px;
+}
+
+[data-type="base-16"] {
+  --text-zen-display-extra_1: 88px;
+  --text-zen-display-extra_1--line-height: 100px;
+  --text-zen-display-extra_1--letter-spacing: -4.96px;
+  --text-zen-display-extra_2: 78px;
+  --text-zen-display-extra_2--line-height: 88px;
+  --text-zen-display-extra_2--letter-spacing: -4.59px;
+  --text-zen-display-extra_3: 68px;
+  --text-zen-display-extra_3--line-height: 72px;
+  --text-zen-display-extra_3--letter-spacing: -3.85px;
+  --text-zen-display_1: 60px;
+  --text-zen-display_1--line-height: 68px;
+  --text-zen-display_1--letter-spacing: -3.46px;
+  --text-zen-display_2: 52px;
+  --text-zen-display_2--line-height: 60px;
+  --text-zen-display_2--letter-spacing: -2.35px;
+  --text-zen-display_3: 46px;
+  --text-zen-display_3--line-height: 52px;
+  --text-zen-display_3--letter-spacing: -2.12px;
+  --text-zen-display_4: 40px;
+  --text-zen-display_4--line-height: 48px;
+  --text-zen-display_4--letter-spacing: -1.78px;
+  --text-zen-heading_1: 36px;
+  --text-zen-heading_1--line-height: 44px;
+  --text-zen-heading_1--letter-spacing: -1.62px;
+  --text-zen-heading_2: 32px;
+  --text-zen-heading_2--line-height: 40px;
+  --text-zen-heading_2--letter-spacing: -1.1px;
+  --text-zen-heading_3: 28px;
+  --text-zen-heading_3--line-height: 36px;
+  --text-zen-heading_3--letter-spacing: -0.98px;
+  --text-zen-heading_4: 24px;
+  --text-zen-heading_4--line-height: 32px;
+  --text-zen-heading_4--letter-spacing: -0.86px;
+  --text-zen-subheading: 20px;
+  --text-zen-subheading--line-height: 28px;
+  --text-zen-subheading--letter-spacing: -0.67px;
+  --text-zen-body_lg: 18px;
+  --text-zen-body_lg--line-height: 26px;
+  --text-zen-body_lg--letter-spacing: -0.41px;
+  --text-zen-body_md: 16px;
+  --text-zen-body_md--line-height: 24px;
+  --text-zen-body_md--letter-spacing: -0.37px;
+  --text-zen-body_sm: 14px;
+  --text-zen-body_sm--line-height: 20px;
+  --text-zen-body_sm--letter-spacing: -0.33px;
+  --text-zen-caption: 12px;
+  --text-zen-caption--letter-spacing: -0.14px;
+  --text-zen-label_sm: 10px;
+  --text-zen-label_sm--line-height: 16px;
+  --text-zen-button_xl: 20px;
+  --text-zen-button_xl--line-height: 32px;
+  --text-zen-button_xl--letter-spacing: -0.5px;
+  --text-zen-button_lg: 16px;
+  --text-zen-button_lg--line-height: 24px;
+  --text-zen-button_lg--letter-spacing: -0.37px;
+  --text-zen-button_md: 16px;
+  --text-zen-button_md--line-height: 24px;
+  --text-zen-button_md--letter-spacing: -0.37px;
+  --text-zen-button_sm: 16px;
+  --text-zen-button_sm--line-height: 24px;
+  --text-zen-button_sm--letter-spacing: -0.37px;
+  --text-zen-button_xs: 14px;
+  --text-zen-button_xs--line-height: 16px;
+  --text-zen-button_xs--letter-spacing: -0.33px;
+  --text-zen-badge_md: 16px;
+  --text-zen-badge_md--line-height: 16px;
+  --text-zen-badge_md--letter-spacing: -0.2px;
+  --text-zen-badge_sm: 14px;
+  --text-zen-badge_sm--line-height: 16px;
+  --text-zen-caps_md: 16px;
+  --text-zen-caps_md--line-height: 20px;
+  --text-zen-caps_sm: 14px;
+}
+
+/* Màu ZEN theo luật tên token (plan-token-naming N3): class = đúng tên token — zen-bg-layer-2 · zen-object-primary · zen-border-neutral_subtle.
+   Biến: --zen-bg-color-* · --zen-object-color-* · --zen-border-color-*. Tiện ích khác (ring, fill, from…) → ring-(color:--zen-border-color-focus) */
+@utility zen-bg-* {
+  background-color: --value(--zen-bg-color-*);
+  background-color: color-mix(in oklab, --value(--zen-bg-color-*) calc(--modifier(integer) * 1%), transparent);
+}
+@utility zen-object-* {
+  color: --value(--zen-object-color-*);
+  color: color-mix(in oklab, --value(--zen-object-color-*) calc(--modifier(integer) * 1%), transparent);
+}
+@utility zen-border-* {
+  border-color: --value(--zen-border-color-*);
+  border-color: color-mix(in oklab, --value(--zen-border-color-*) calc(--modifier(integer) * 1%), transparent);
+}

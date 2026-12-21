@@ -1,0 +1,5 @@
+[
+  { "id": "ds-dmx", "label": "ĐMX", "route": true, "default": true },
+  { "id": "zen-kaiz", "label": "ZEN Kaiz" },
+  { "id": "ios", "label": "iOS", "route": true }
+]

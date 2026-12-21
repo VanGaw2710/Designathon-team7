@@ -1,0 +1,101 @@
+@import 'tailwindcss';
+/* ZEN Kaiz (sở hữu trong workspace, plan-zen Z2): token T1 + CSS nền ở zen-kaiz/tokens/ */
+@import '../../modules/design-system/zen-kaiz/tokens/tokens.css';
+@import '../../modules/design-system/zen-kaiz/tokens/utility.css'; /* Z3: 242 util + chart — sinh bởi gen-zen-tokens.mjs */
+@import '../../modules/design-system/zen-kaiz/tokens/zen-base.css';
+
+/* Nội dung md/json không chứa class UI — không cho Tailwind quét (ui.md › Bẫy Tailwind v4) */
+@source not "../../context";
+@source not "../../modules/design-system/ds-dmx";
+@source not "../../modules/design-system/zen-kaiz/**/*.md";
+@source not "../../modules/design-system/zen-kaiz/assets";
+@source not "../../modules/handoff"; /* [BTCK] replay/ ~3MB chữ — không quét */
+@source not "../../modules/measurement";
+@source not "../../modules/product";
+@source not "../../modules/prototype";
+@source not "../../modules/research";
+@source not "../../modules/ux-writing";
+@source not "../../plan";
+@source not "../../knowledge"; /* repo dự án cũ còn thư mục riêng knowledge/ */
+@source not "../../viecnhanh-prototype"; /* [Team7] app prototype riêng — có Tailwind riêng */
+@source not "../../mockups";
+@source not "../../vote";
+@source not "../../docs";
+/* Code ZEN 7 tầng (foundation · recipes · docs/examples …) — app import qua alias @zen/… (plan-zen Z2) */
+@source "../../modules/design-system/zen-kaiz";
+
+/* Dark theo attribute trên <html> (không theo media) — giống ZEN */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* Workspace (2026-11-22) — nền canvas be nhạt (6% vàng — nhạt hơn bản đầu 14%) + khối nổi bo góc (Floating UI) cho mọi tab.
+   Trước: không có token be trong ZEN → trộn từ token có sẵn (canvas-alt + golden-soft).
+   QC 2026-12-14: màu trộn đã thành token ZEN `--zen-bg-color-board` (tokens.css, tự đổi Light/Dark) — --ws-canvas chỉ còn là tên cũ trỏ vào token */
+:root {
+  --ws-canvas: var(--zen-bg-color-board);
+  --ws-canvas-dot: var(--zen-border-color-neutral_subtle);
+}
+@theme inline {
+  --color-ws-canvas: var(--ws-canvas);
+}
+
+/* Cmd/Ctrl + \ — ẩn chrome workspace (src/lib/chrome.ts). Ngoài @layer để thắng utility display (flex…) */
+html[data-chrome-hidden] [data-chrome] {
+  display: none !important;
+}
+
+/* Side panel trái thu bằng nút ở đầu panel (QC 2026-11-29 — trước ở đáy rail; prefs panelCollapsed, script trước hydrate đặt cờ → không nháy).
+   `panel-collapsed:` = panel đang thu → hiện nút mở lại. Rail tách khỏi canvas (QC 2026-11-29) → bỏ biến thể `docked:` ghép rail + panel */
+html[data-panel-collapsed] [data-dock] {
+  display: none !important;
+}
+@custom-variant panel-collapsed (&:where(html[data-panel-collapsed] *));
+/* Rail mở rộng hiện nhãn tab (QC 2026-11-29 — nút đáy rail, prefs railExpanded) */
+@custom-variant rail-open (&:where(html[data-rail-expanded] *));
+
+/* Preview component nhúng iframe (/ds-preview): nền trong suốt để thấy DotGrid của khung cha (plan-dmx-docs Q7).
+   Mở preview ở tab riêng (không có cờ) vẫn giữ nền đặc. Ngoài @layer để thắng nền body + utility */
+html[data-ds-embedded] :is(body, [data-id='ds-preview']) {
+  background: transparent;
+}
+
+/* Khối nổi: rail, side panel, panel phải, nội dung tab */
+@utility ws-float {
+  border-radius: var(--radius-zen-lg);
+  border: 1px solid var(--zen-border-color-neutral_subtle);
+  background-color: var(--zen-bg-color-layer-3);
+  /* QC 2026-12-20 đợt 5 #6: thêm 1 lớp bóng đổ nhẹ bên dưới (bottom_01) cho mọi khối nổi */
+  box-shadow: var(--shadow-zen-bottom_01), var(--shadow-zen-container);
+}
+
+/* Scrollbar overlay (2026-11-22) — scrollbar gốc bỏ hẳn (không chiếm chỗ → nội dung lấp đủ bề rộng).
+   ScrollbarReveal vẽ thanh nổi .ws-scroll-thumb đè lên mép phần tử đang cuộn, ẩn sau ~800ms đứng yên */
+@layer base {
+  * {
+    scrollbar-width: none;
+  }
+  *::-webkit-scrollbar {
+    display: none;
+  }
+}
+.ws-scroll-thumb {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+  border-radius: var(--radius-zen-pill, 999px);
+  background-color: var(--zen-border-color-neutral_subtle_pressed);
+  transition: opacity var(--transition-duration-zen-fast) var(--ease-zen-standard);
+}
+.ws-scroll-thumb[data-axis='y'] {
+  width: 6px;
+  translate: calc(-100% - 2px) 0;
+}
+.ws-scroll-thumb[data-axis='x'] {
+  height: 6px;
+  translate: 0 calc(-100% - 2px);
+}
+.ws-scroll-thumb[data-hidden] {
+  opacity: 0;
+}
+

@@ -21,3 +21,11 @@ next-env.d.ts
 .superpowers/sdd/
 mockups/m4-layout/codex-run.log
 mockups/m4-layout/_qa/
+# workspace (workspace@0.13)
+.cache/
+.DS_Store
+.env*.local
+.vercel
+modules/design-system/ds-dmx/assets/store/inbox/
+.qc/
+.uxw-jobs/

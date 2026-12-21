@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thanh toán thất bại</title>
+<!-- DỰNG (2026-11-21) — prototype mẫu của template workspace · v3 (2026-11-29): data-ds = component DS (ZEN Kaiz), data-id không data-ds = ngoài DS (content.md › Prototype rule) -->
+<link rel="stylesheet" href="../_shared/proto.css">
+</head>
+<body>
+<div class="app">
+  <main class="main">
+    <section class="card result" data-ds="Card" data-id="fail-result">
+      <div class="badge fail" data-id="fail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></div>
+      <div class="big">Thanh toán chưa thành công</div>
+      <div class="muted">Ngân hàng từ chối giao dịch. Đơn hàng vẫn được giữ trong 30 phút.</div>
+    </section>
+    <section class="card" data-ds="Card" data-id="fail-detail">
+      <div class="title">Bạn có thể</div>
+      <div class="muted">Kiểm tra số dư hoặc hạn mức thẻ, rồi thử lại</div>
+      <div class="muted">Đổi sang thanh toán khi nhận hàng</div>
+    </section>
+  </main>
+  <footer class="foot" data-id="fail-footer">
+    <a class="btn" data-ds="Button" data-id="fail-primary-btn" href="xac-nhan.html">Thử lại</a>
+    <a class="btn ghost" data-ds="Button" data-id="fail-secondary-btn" href="chon-phuong-thuc.html">Đổi phương thức</a>
+  </footer>
+</div>
+</body>
+</html>

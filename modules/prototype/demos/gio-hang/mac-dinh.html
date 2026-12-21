@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giỏ hàng</title>
+<!-- DỰNG (2026-11-21) — prototype mẫu của template workspace · v3 (2026-11-29): data-ds = component DS (ZEN Kaiz), data-id không data-ds = ngoài DS (content.md › Prototype rule) -->
+<link rel="stylesheet" href="../_shared/proto.css">
+</head>
+<body>
+<div class="app">
+  <header class="bar" data-ds="TopAppBar" data-id="cart-header">Giỏ hàng (2)</header>
+  <main class="main">
+    <section class="card" data-ds="Card" data-id="cart-item-1">
+      <div class="row"><div class="thumb"></div><div style="flex:1"><div>Tủ lạnh Inverter 236 lít</div><div class="muted">Màu bạc</div></div><div>7.490.000đ</div></div>
+    </section>
+    <section class="card" data-ds="Card" data-id="cart-item-2">
+      <div class="row"><div class="thumb"></div><div style="flex:1"><div>Máy lọc nước RO 9 lõi</div><div class="muted">Kèm lắp đặt</div></div><div>2.600.000đ</div></div>
+    </section>
+    <div class="promo" data-id="cart-promo">Mua thêm 1 sản phẩm để được giảm 200.000đ</div>
+  </main>
+  <footer class="foot" data-id="cart-footer">
+    <div class="row title" data-id="cart-subtotal"><span>Tạm tính</span><span>10.090.000đ</span></div>
+    <a class="btn" data-ds="Button" data-id="cart-order-btn" href="../thanh-toan/xac-nhan.html">Đặt hàng</a>
+  </footer>
+</div>
+</body>
+</html>
