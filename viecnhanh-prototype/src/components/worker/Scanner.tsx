@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
-import { useT } from "@/lib/i18n";
-import { gsap, useGSAP } from "@/lib/motion";
+import { useT } from "@vn/lib/i18n";
+import { gsap, useGSAP } from "@vn/lib/motion";
 import { Button, Icon } from "../ui";
 
 export type ScanResult = { name: string; visa: "ssw1_mfg"; cardExpiry: string };

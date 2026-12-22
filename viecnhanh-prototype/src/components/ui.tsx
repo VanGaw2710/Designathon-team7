@@ -3,8 +3,8 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, type ButtonHTMLAtt
 import { createPortal } from "react-dom";
 import { create } from "zustand";
 import { ICONS, type IconName } from "./icons.data";
-import { gsap, useGSAP } from "@/lib/motion";
-import { useLang, useT } from "@/lib/i18n";
+import { gsap, useGSAP } from "@vn/lib/motion";
+import { useLang, useT } from "@vn/lib/i18n";
 
 type IconBase = IconName extends `${infer B}-${"line" | "solid"}` ? B : never;
 
@@ -183,7 +183,7 @@ export function Sheet({ open, onClose, title, children, footer }: { open: boolea
   const t = useT();
   if (!mounted) return null;
   return createPortal(
-    <dialog ref={dialog} className="modal-shell open:flex items-end md:items-center justify-center" aria-modal="true" aria-labelledby={title ? titleId : undefined} aria-label={title ? undefined : t("Thông báo", "お知らせ", "Dialog")} onKeyDown={containDialogFocus} onCancel={(e) => { e.preventDefault(); onClose(); }}>
+    <dialog ref={dialog} data-id={open ? "sheet" : undefined} className="modal-shell open:flex items-end md:items-center justify-center" aria-modal="true" aria-labelledby={title ? titleId : undefined} aria-label={title ? undefined : t("Thông báo", "お知らせ", "Dialog")} onKeyDown={containDialogFocus} onCancel={(e) => { e.preventDefault(); onClose(); }}>
       <div ref={scrim} className="absolute inset-0 scrim backdrop-blur-[2px]" onClick={onClose} />
       <div ref={panel} className="relative w-full md:max-w-[480px] max-h-[92dvh] overflow-auto bg-surface rounded-t-[28px] md:rounded-[28px] shadow-[var(--shadow-bottom-4)]">
         <div className="md:hidden mx-auto mt-2 h-1 w-10 rounded-full bg-subtle" aria-hidden />

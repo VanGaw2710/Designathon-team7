@@ -2,14 +2,15 @@
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { CITIES, jobById } from "@/lib/data";
-import { displayStatus, useApp, useNow } from "@/lib/store";
-import { useReveal } from "@/lib/motion";
-import { cityName, tNow, useLang, useT } from "@/lib/i18n";
+import { CITIES, jobById } from "@vn/lib/data";
+import { displayStatus, useApp, useNow } from "@vn/lib/store";
+import { useReveal } from "@vn/lib/motion";
+import { cityName, tNow, useLang, useT } from "@vn/lib/i18n";
 import { Avatar, Icon, Logo, Segmented, toast } from "../ui";
 
 const NAV = [
   { href: "/worker/jobs", vi: "Việc làm", en: "Jobs", ja: "求人", icon: "briefcase" },
+  { href: "/worker/ask", vi: "Chatbot", en: "Chatbot", ja: "チャットボット", icon: "message-chat-circle" }, // QC 2026-12-22: tab thứ 4
   { href: "/worker/applications", vi: "Hồ sơ đã gửi", en: "Applied", ja: "応募履歴", icon: "file-check" },
   // Ví lương (EWA) tạm ẩn khỏi điều hướng; route /worker/wallet vẫn còn để demo trực tiếp.
   { href: "/worker/profile", vi: "Tôi", en: "Me", ja: "マイページ", icon: "user-circle" },
@@ -119,21 +120,21 @@ const ITEM = "pressable flex w-full items-center gap-3 rounded-xl px-3 h-11 text
 
 const LANGS = [
   { id: "vi", label: "Tiếng Việt" },
-  { id: "en", label: "English" },
   { id: "ja", label: "日本語" },
 ] as const;
 
-/** Language dropdown: Tiếng Việt (default), English, and 日本語 switch the worker app. */
-function LangMenu() {
+/** Language dropdown: Tiếng Việt (default) and 日本語 — QC 2026-12-22 bỏ English. `compact` = nút icon trên TopBar mobile (desktop đã có ở TopNav). */
+export function LangMenu({ compact }: { compact?: boolean }) {
   const t = useT();
   const lang = useLang();
   const setConfig = useApp((s) => s.setConfig);
   const current = LANGS.find((l) => l.id === lang)?.label ?? "Tiếng Việt";
   const { open, setOpen, ref, hover } = usePopover();
   return (
-    <div ref={ref} className="relative shrink-0" {...hover}>
-      <button type="button" className="pressable flex h-10 items-center gap-2 rounded-full px-3 t-sm hover:bg-pale" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
-        <Icon name="globe-02" size={18} />{current}<Icon name="chevron-down" size={16} className={`transition-transform duration-[var(--motion-base)] ${open ? "rotate-180" : ""}`} />
+    // compact không mở theo hover: màn cảm ứng bắn mouseenter rồi click → vừa mở đã đóng
+    <div ref={ref} data-id={compact ? "lang-menu-mobile" : "lang-menu"} className={`relative shrink-0 ${compact ? "lg:hidden" : ""}`} {...(compact ? {} : hover)}>
+      <button type="button" className={`pressable flex items-center rounded-full t-sm hover:bg-pale ${compact ? "size-11 justify-center" : "h-10 gap-2 px-3"}`} aria-haspopup="menu" aria-expanded={open} aria-label={compact ? `${t("Ngôn ngữ", "言語")}: ${current}` : undefined} onClick={() => setOpen((v) => !v)}>
+        <Icon name="globe-02" size={compact ? 24 : 18} />{!compact && <>{current}<Icon name="chevron-down" size={16} className={`transition-transform duration-[var(--motion-base)] ${open ? "rotate-180" : ""}`} /></>}
       </button>
       {open && (
         <div role="menu" aria-label={t("Ngôn ngữ", "言語")} className={`${POP} w-52`}>
@@ -161,8 +162,6 @@ function AccountMenu() {
   const router = useRouter();
   const p = useApp((s) => s.profile);
   const pending = usePending();
-  const theme = useApp((s) => s.config.theme);
-  const setConfig = useApp((s) => s.setConfig);
   const logout = useApp((s) => s.logout);
   if (!p) return null;
   const city = p.city && CITIES[p.city] ? cityName(p.city, lang) : "";
@@ -188,11 +187,6 @@ function AccountMenu() {
           <Link role="menuitem" href="/worker/profile" className={ITEM} onClick={() => setOpen(false)}><Icon name="user-circle" size={18} /><span className="flex-1">{t("Hồ sơ của tôi", "マイページ")}</span></Link>
           <Link role="menuitem" href="/worker/profile#ung-tuyen" className={ITEM} onClick={() => setOpen(false)}><Icon name="bell-01" size={18} /><span className="flex-1">{t("Thông báo", "お知らせ")}</span>{pending > 0 && <span className="badge badge-solid tnum" aria-label={t(`${pending} hồ sơ đang chờ`, `${pending}件が返信待ち`)}>{pending}</span>}</Link>
           <Link role="menuitem" href="/worker/onboarding?edit=1" className={ITEM} onClick={() => setOpen(false)}><Icon name="file-check" size={18} />{t("Quản lý hồ sơ", "プロフィール管理")}</Link>
-          <div className="px-3 py-2">
-            <p className="t-sm text-muted mb-2">{t("Giao diện", "表示モード")}</p>
-            <Segmented label={t("Giao diện", "表示モード")} size="sm" value={theme} onChange={(v) => setConfig({ theme: v })}
-              options={[{ value: "light", label: t("Sáng", "ライト") }, { value: "dark", label: t("Tối", "ダーク") }, { value: "system", label: t("Tự động", "自動") }]} />
-          </div>
           <div className="border-t border-hair mt-1 pt-1">
             <button role="menuitem" type="button" className={`${ITEM} text-[var(--color-content-negative-base)]`}
               onClick={() => { setOpen(false); logout(); router.replace("/worker"); toast(t("Đã đăng xuất", "ログアウトしました"), "log-out-01"); }}>
@@ -219,7 +213,7 @@ export function TopBar({ title, back, right, sub }: { title?: ReactNode; back?: 
           <Link href="/worker/jobs" className="pr-1 lg:hidden" aria-label={t("Việc làm", "求人")}><Logo compact /></Link>
         )}
         <div className="flex-1 min-w-0 px-1">
-          {title && <h1 className="t-sub truncate text-[var(--color-content-accent-base)]">{title}</h1>}
+          {title && <h1 className="t-sub max-lg:text-[18px] truncate !text-nowrap text-[var(--color-content-accent-base)]">{title}</h1>}
           {sub && <p className="t-sm text-muted truncate">{sub}</p>}
         </div>
         {right}

@@ -1,17 +1,17 @@
 "use client";
 import { flushSync } from "react-dom";
 import Link from "next/link";
-import { Button, FitBadge, Icon, toast } from "@/components/ui";
-import { StatusSteps } from "@/components/worker/Blocks";
-import { JOBS, jobById } from "@/lib/data";
-import { REJECT_REASONS, statusLabel } from "@/lib/labels";
-import { cityName, jobTitle, useLang, useT } from "@/lib/i18n";
-import { withViewTransition } from "@/lib/motion";
-import { takeHome, yen } from "@/lib/pay";
-import { fitOf, scoreMatch, suggestImprovements } from "@/lib/scoring";
-import { deadlineOf, displayStatus, fmtLeft, fmtSlot, useApp, useNow, type Application } from "@/lib/store";
-import { senpaiFor } from "@/lib/senpai";
-import { earliestStart, fmtDate } from "@/lib/start";
+import { Button, FitBadge, Icon, toast } from "@vn/components/ui";
+import { StatusSteps } from "@vn/components/worker/Blocks";
+import { JOBS, jobById } from "@vn/lib/data";
+import { REJECT_REASONS, statusLabel } from "@vn/lib/labels";
+import { cityName, jobTitle, useLang, useT } from "@vn/lib/i18n";
+import { withViewTransition } from "@vn/lib/motion";
+import { takeHome, yen } from "@vn/lib/pay";
+import { fitOf, scoreMatch, suggestImprovements } from "@vn/lib/scoring";
+import { deadlineOf, displayStatus, fmtLeft, fmtSlot, useApp, useNow, type Application } from "@vn/lib/store";
+import { senpaiFor } from "@vn/lib/senpai";
+import { earliestStart, fmtDate } from "@vn/lib/start";
 
 /** The worker's own applications, split by what needs action first: interview → waiting → closed. */
 export function useMyApps() {
@@ -45,7 +45,10 @@ export function AppCard({ a, now }: { a: Application; now: number }) {
           <p className={`t-sm ${st === "approved" ? "muted-ink" : "text-muted"}`}>{job.company} · {cityName(job.city, lang)}</p>
           <h2 className="t-sub">{jobTitle(job, lang)}</h2>
         </div>
-        <span className={`badge badge-md shrink-0 ${st === "approved" ? "bg-[var(--color-bg-inverse-solid)] text-[var(--color-content-neutral-strongest)]" : st === "expired" || st === "rejected" ? "badge-dash" : "badge-solid"}`}>{statusLabel(st, lang)}</span>
+        <div className="flex shrink-0 flex-col items-end gap-1">
+          <span className={`badge badge-md shrink-0 ${st === "approved" ? "bg-[var(--color-bg-inverse-solid)] text-[var(--color-content-neutral-strongest)]" : st === "expired" || st === "rejected" ? "badge-dash" : "badge-solid"}`}>{statusLabel(st, lang)}</span>
+          <Link href={`/worker/jobs/${job.id}`} data-id="app-detail" className="pressable t-sm font-semibold underline underline-offset-2 py-1">{t("Xem chi tiết", "詳細を見る", "View details")}</Link>
+        </div>
       </div>
 
       {(st === "sent" || st === "viewed") && (
@@ -155,7 +158,12 @@ function Approved({ a }: { a: Application }) {
           <Icon name="users-check" />
           <span><b className="block">{t("Đã nhận việc", "内定を承諾しました", "Offer accepted")}</b><span className="t-sm text-muted">{senpai ? t(`Zalo OA đã mở hồ sơ hai bên. Senpai ${senpai.name} sẽ đón bạn ngày đầu.`, `Zalo OAで双方のプロフィールが公開されました。初日は先輩の${senpai.name}さんが迎えます。`, `Profiles unlocked on Zalo OA. Senpai ${senpai.name} will welcome you on day one.`) : t("Zalo OA sẽ gửi hướng dẫn ngày đầu đi làm.", "初出勤の案内はZalo OAでお送りします。", "Day-one instructions will arrive on Zalo OA.")}</span></span>
         </div>
-      ) : (
+      ) : null}
+      {/* W2 · Chuẩn bị ngày 1 — lối vào từ hồ sơ được duyệt / đã nhận việc */}
+      <Link href={`/worker/start?app=${a.id}`} className="btn btn-lg btn-secondary pressable w-full mt-2" data-id="btn-day1">
+        <Icon name="rocket" />{t("Chuẩn bị ngày 1", "初日の準備", "Prepare for day 1")}
+      </Link>
+      {a.accepted ? null : (
         <div className="mt-4 grid gap-2">
           <Button
             size="lg"

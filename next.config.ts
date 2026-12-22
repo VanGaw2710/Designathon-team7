@@ -59,6 +59,8 @@ const nextConfig: NextConfig = {
     ],
     // Ảnh DS (plan-modules P4): route /ds-assets/<ds>/… đọc modules/design-system/<ds>/assets/ — /zen/… rewrite vào đây
     '/ds-assets/**': ['./modules/design-system/*/assets/**/*'],
+    // App Việc Nhanh (route group (viecnhanh)): ảnh /showcase/… đọc viecnhanh-prototype/public lúc chạy
+    '/showcase/**': ['./viecnhanh-prototype/public/showcase/**/*'],
   },
   // Ảnh demo docs ZEN: URL /zen/… giữ nguyên, file ở modules/design-system/zen-kaiz/assets/ (plan-modules P4)
   async rewrites() {

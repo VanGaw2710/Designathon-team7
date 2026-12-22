@@ -1,13 +1,13 @@
 "use client";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useRef, useState } from "react";
-import { Button, Icon, InlineNote, Picker, Toggle, toast } from "@/components/ui";
-import { Scanner } from "@/components/worker/Scanner";
-import { CERTS, CITIES, JLPT, JOBS, PREFECTURES, SKILLS, START_OPTIONS, VISAS, type CertId, type CityId, type Profile, type SkillId, type VisaId } from "@/lib/data";
-import { cityName, useLang, useT } from "@/lib/i18n";
-import { suggestImprovements, visaGate } from "@/lib/scoring";
-import { useApp } from "@/lib/store";
-import { enter, gsap, useGSAP } from "@/lib/motion";
+import { Button, Icon, InlineNote, Picker, Toggle, toast } from "@vn/components/ui";
+import { Scanner } from "@vn/components/worker/Scanner";
+import { CERTS, CITIES, JLPT, JOBS, PREFECTURES, SKILLS, START_OPTIONS, VISAS, type CertId, type CityId, type Profile, type SkillId, type VisaId } from "@vn/lib/data";
+import { cityName, useLang, useT } from "@vn/lib/i18n";
+import { suggestImprovements, visaGate } from "@vn/lib/scoring";
+import { useApp } from "@vn/lib/store";
+import { enter, gsap, useGSAP } from "@vn/lib/motion";
 
 // Draft lets JLPT and city start unanswered (mentor M3: no silent defaults).
 type Draft = Omit<Profile, "jlpt" | "city"> & { jlpt: number | null; city: CityId | "" };
@@ -30,7 +30,7 @@ function Onboarding() {
   const t = useT();
   // A scan survives reloads (persisted flag), so re-seed what it read.
   const [p, setP] = useState<Draft>(() => (profile ? { ...profile, province: profile.province ?? "" } : null) ?? { ...EMPTY, name: auth?.name || (scanned ? "Nguyễn Tuấn Anh" : ""), ...(scanned ? { visa: "ssw1_mfg", cardExpiry: "2028-03-31" } : {}) });
-  const [step, setStep] = useState(edit ? startStep : 0);
+  const [step, setStep] = useState(startStep);
   const [manual, setManual] = useState(edit || scanned);
   const stage = useRef<HTMLDivElement>(null);
   const dir = useRef(1);

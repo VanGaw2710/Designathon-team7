@@ -7,7 +7,7 @@ export type Lang = "en" | "ja";
 const T = {
   en: {
     brand: "for Business",
-    nav: { candidates: "Candidates", jobs: "Job posts", reports: "Reports", settings: "Settings" },
+    nav: { candidates: "Overview", jobs: "Job posts", attendance: "Confirm shifts", plan: "Plan & billing", company: "Company", reports: "Reports", settings: "Settings" },
     hiringFor: "Hiring for",
     headcount: (n: number) => `${n} openings`,
     kpi: { fresh: "New in 24h", pending: "Awaiting decision", due: (h: number) => `Due within ${h}h`, approved: "Interviews set" },
@@ -56,7 +56,7 @@ const T = {
   },
   ja: {
     brand: "for Business",
-    nav: { candidates: "候補者", jobs: "求人", reports: "レポート", settings: "設定" },
+    nav: { candidates: "ダッシュボード", jobs: "求人管理", attendance: "シフト確認", plan: "プラン・請求", company: "会社情報", reports: "レポート", settings: "設定" },
     hiringFor: "募集中",
     headcount: (n: number) => `募集 ${n}名`,
     kpi: { fresh: "24時間以内の新着", pending: "判定待ち", due: (h: number) => `${h}時間以内に期限`, approved: "面接設定済み" },

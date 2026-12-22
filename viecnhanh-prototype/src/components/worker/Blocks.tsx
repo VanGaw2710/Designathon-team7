@@ -1,12 +1,12 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { type Job } from "@/lib/data";
-import { criteriaLabel, shiftLabel } from "@/lib/labels";
-import { cityName, jobTitle, useLang, useT } from "@/lib/i18n";
-import { takeHome, vnd, yen } from "@/lib/pay";
-import { type Chip, type Fit, type Match } from "@/lib/scoring";
-import { gsap, useGSAP } from "@/lib/motion";
+import { type Job } from "@vn/lib/data";
+import { criteriaLabel, shiftLabel } from "@vn/lib/labels";
+import { cityName, jobTitle, useLang, useT } from "@vn/lib/i18n";
+import { takeHome, vnd, yen } from "@vn/lib/pay";
+import { type Chip, type Fit, type Match } from "@vn/lib/scoring";
+import { gsap, useGSAP } from "@vn/lib/motion";
 import { FitBadge, Icon, MatchChips, Meter, Num, Toggle } from "../ui";
 
 /** ZEN AI Kit · AIThinkingSteps — what the AI is doing, step by step. */

@@ -2,12 +2,12 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useMemo, useState } from "react";
-import { Button, FitBadge, Icon, InlineNote, toast } from "@/components/ui";
-import { Screen, TopBar } from "@/components/worker/Shell";
-import { jobById } from "@/lib/data";
-import { jobTitle, useLang, useT } from "@/lib/i18n";
-import { fitLabel, fitOf, scoreMatch, suggestImprovements } from "@/lib/scoring";
-import { useApp } from "@/lib/store";
+import { Button, FitBadge, Icon, InlineNote, toast } from "@vn/components/ui";
+import { Screen, TopBar } from "@vn/components/worker/Shell";
+import { jobById } from "@vn/lib/data";
+import { jobTitle, useLang, useT } from "@vn/lib/i18n";
+import { fitLabel, fitOf, scoreMatch, suggestImprovements } from "@vn/lib/scoring";
+import { useApp } from "@vn/lib/store";
 
 export default function Page() {
   return <Suspense><Improve /></Suspense>;
@@ -85,6 +85,12 @@ function Improve() {
                           : t("Tăng mức", "マッチ度UP", "Higher fit")}
                       </span>
                     </button>
+                    {/* N15.9 · lối sang Học & ôn thi (không mời Plus ở đây, N15.10) */}
+                    {(x.id.startsWith("cert-") || x.id === "jlpt") && (
+                      <Link href={`/worker/learn?cert=${x.id === "jlpt" ? "jlpt" : x.id.slice(5)}&job=${job.id}`} className="t-sm underline underline-offset-4 inline-flex items-center gap-1 mt-1 ml-4">
+                        <Icon name="graduation-hat" size={14} />{t("Chưa có? Xem cách học & ôn thi", "まだ？学習・試験対策を見る", "Don't have it? See how to learn")}
+                      </Link>
+                    )}
                   </li>
                 );
               })}

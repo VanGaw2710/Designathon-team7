@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import "tailwindcss" source("..");
 @import "../styles/zen-tokens.css";
 /* Chat Kit phong cách Zalo — chép nguyên từ ZEN-KAIZ-DS (nhánh claude/zalo-ui-template), sinh từ design-tokens/palette-zalo.json */
 @import "../styles/palette-zalo.css";

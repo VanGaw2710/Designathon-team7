@@ -2,22 +2,21 @@
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, type CSSProperties, useEffect, useRef, useState } from "react";
-import { Button, FitBadge, Icon, InlineNote, MatchChips, Sheet, Segmented } from "@/components/ui";
-import { Screen, TopBar } from "@/components/worker/Shell";
-import { PayCard, ScoreBreakdown } from "@/components/worker/Blocks";
-import { PeersTile } from "@/components/worker/Bento";
-import { Scanner } from "@/components/worker/Scanner";
-import { earliestStart, fmtDate } from "@/lib/start";
-import { FlightPath } from "@/components/worker/FlightPath";
-import { CITIES, JLPT_SHORT, JOBS, SKILLS, VISAS, distanceKm, jobById } from "@/lib/data";
-import { CompanyLogo, JobRow } from "@/components/worker/JobRow";
-import { SHOWCASE } from "@/lib/showcase";
-import { shiftLabel } from "@/lib/labels";
-import { cityName, jobTitle, perkLabel, useLang, useT } from "@/lib/i18n";
-import { fitLabel, fitOf, matchChips, matchGuidance, scoreMatch, suggestImprovements } from "@/lib/scoring";
-import { takeHome, yen } from "@/lib/pay";
-import { deadlineOf, fmtLeft, isClosed, loginThenReturn, simNow, useApp, useNow, useViewer } from "@/lib/store";
-import { gsap, resolveViewTransition, useGSAP } from "@/lib/motion";
+import { Button, FitBadge, Icon, InlineNote, MatchChips, Sheet, Segmented } from "@vn/components/ui";
+import { Screen, TopBar } from "@vn/components/worker/Shell";
+import { PayCard, ScoreBreakdown } from "@vn/components/worker/Blocks";
+import { Scanner } from "@vn/components/worker/Scanner";
+import { earliestStart, fmtDate } from "@vn/lib/start";
+import { FlightPath } from "@vn/components/worker/FlightPath";
+import { CITIES, JLPT_SHORT, JOBS, SKILLS, VISAS, distanceKm, jobById } from "@vn/lib/data";
+import { CompanyLogo, JobRow } from "@vn/components/worker/JobRow";
+import { SHOWCASE } from "@vn/lib/showcase";
+import { shiftLabel } from "@vn/lib/labels";
+import { cityName, jobTitle, perkLabel, useLang, useT } from "@vn/lib/i18n";
+import { fitLabel, fitOf, matchChips, matchGuidance, scoreMatch, suggestImprovements } from "@vn/lib/scoring";
+import { takeHome, yen } from "@vn/lib/pay";
+import { deadlineOf, fmtLeft, isClosed, loginThenReturn, simNow, urlParam, useApp, useNow, useViewer } from "@vn/lib/store";
+import { gsap, resolveViewTransition, useGSAP } from "@vn/lib/motion";
 
 export default function Page() {
   return <Suspense><JobDetail /></Suspense>;
@@ -33,6 +32,7 @@ function JobDetail() {
   const s = useApp();
   const job = jobById(id);
   const [sheet, setSheet] = useState<null | "apply" | "anyway" | "path">(null);
+  useEffect(() => { const v = urlParam("sheet"); if (v === "sent") setSheet("apply"); else if (v === "apply" || v === "anyway" || v === "path") setSheet(v); }, []);
   const [dorm, setDorm] = useState(() => (job ? job.dorm !== null && (s.profile?.relocate ?? true) : false));
   useEffect(() => {
     setDorm(job ? job.dorm !== null && (s.profile?.relocate ?? true) : false);
@@ -58,10 +58,10 @@ function JobDetail() {
   return (
     <Screen deps={[id]} className="pb-6 lg:pt-6 lg:pb-0">
       <div className="lg:hidden"><TopBar back="/worker/jobs" title={job.company} sub={cityName(job.city, lang)} /></div>
-      {/* Màn rộng: khung theo header (1440), cột chính chia 2 cột từ 1280px; ảnh + tóm tắt, ghi chú cuối trải hết bề ngang. */}
+      {/* Màn rộng: khung theo header (1440), cột chính luôn 1 cột, mỗi mục 1 hàng (QC 2026-12-22, trước chia 2 cột từ 1280px). */}
       <div className="px-5 lg:px-0 pb-28 lg:pb-6 lg:grid lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_380px] lg:gap-6">
-      <div className="grid grid-cols-1 xl:grid-cols-2 xl:items-start gap-4 min-w-0 content-start">
-        <section className="card p-6 md:p-8 xl:col-span-2" style={{ viewTransitionName: `pass-card-${job.id}` } as CSSProperties} data-reveal>
+      <div className="grid grid-cols-1 gap-4 min-w-0 content-start">
+        <section className="card p-6 md:p-8" style={{ viewTransitionName: `pass-card-${job.id}` } as CSSProperties} data-reveal>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {SHOWCASE.covers[job.id] && <img src={SHOWCASE.covers[job.id]} alt={t(`Nhà xưởng ${job.company} (minh hoạ)`, `${job.company}の工場（イメージ）`)} className="-mx-6 md:-mx-8 -mt-6 md:-mt-8 mb-5 w-[calc(100%+3rem)] md:w-[calc(100%+4rem)] max-w-none aspect-[16/7] object-cover rounded-t-[24px]" />}
           <div className="flex flex-col-reverse md:flex-row md:items-start gap-6 justify-between">
@@ -69,6 +69,8 @@ function JobDetail() {
               <div className="flex items-center gap-3 mb-2"><CompanyLogo job={job} size={52} /><p className="t-sm text-muted">{job.company} · {job.companyJa}<br />{ja ? `愛知県${CITIES[job.city].ja}` : `${CITIES[job.city].vi}, Aichi`}</p></div>
               <h1 className="t-h2 mt-1" style={{ viewTransitionName: `pass-title-${job.id}` } as CSSProperties}>{title}</h1>
               <div className="mt-3 flex flex-wrap gap-1.5">
+                {s.posts[job.id]?.status === "open" && s.posts[job.id]?.boost?.sponsored && <span data-id="badge-sponsored" className="badge badge-md badge-outline">{t("Tài trợ", "スポンサー", "Sponsored")}</span>}
+                {s.posts[job.id]?.status === "open" && s.posts[job.id]?.boost?.urgent && <span data-id="badge-urgent" className="badge badge-md bg-brand-soft text-brand">{t("Tuyển gấp", "急募", "Urgent")}</span>}
                 {job.isNewPlant && <span className="badge badge-solid badge-md">{t("Nhà máy mới", "新工場")}</span>}
                 <span className="badge badge-md"><Icon name={job.verified ? "check-verified" : "hourglass"} size={14} />{job.verified ? t("KINTRA đã xác minh", "KINTRA確認済み") : t("Đang xác minh", "確認中")}</span>
                 <span className="badge badge-md">{t(`Cần ${job.headcount} người`, `募集${job.headcount}名`)}</span>
@@ -86,10 +88,10 @@ function JobDetail() {
             </div>
           </div>
           <div className="mt-5 grid grid-cols-2 md:grid-cols-3 gap-2" role="list" aria-label={t("Thông tin chính", "主な情報")}>
-            <div role="listitem" className="col-span-2 md:col-span-1 rounded-2xl bg-brand-soft p-3 min-w-0">
-              <p className="t-sm text-muted">{t("Thực nhận/tháng", "月の手取り")}</p>
-              <p className="led text-[32px] leading-none text-brand mt-1.5" style={{ viewTransitionName: `pass-net-${job.id}` } as CSSProperties}>{yen(pay.net)}</p>
-              <p className="t-sm text-muted">{t("ước tính", "目安")}</p>
+            <div role="listitem" className="col-span-2 md:col-span-1 rounded-2xl ink p-3 min-w-0">
+              <p className="t-sm muted-ink">{t("Thực nhận/tháng", "月の手取り")}</p>
+              <p className="led text-[32px] leading-none mt-1.5" style={{ viewTransitionName: `pass-net-${job.id}` } as CSSProperties}>{yen(pay.net)}</p>
+              <p className="t-sm muted-ink">{t("ước tính", "目安")}</p>
             </div>
             <div role="listitem" className="rounded-2xl bg-subtle p-3 min-w-0">
               <p className="t-sm text-muted">{t("Địa điểm", "勤務地")}</p>
@@ -106,8 +108,8 @@ function JobDetail() {
           <div className="mt-5 pt-5 hair-t"><MatchChips chips={matchChips(p, job, m)} lang={lang} /></div>
         </section>
 
-        <nav className="sticky top-0 lg:top-16 z-10 -mx-5 lg:mx-0 px-5 lg:px-0 py-2 xl:col-span-2 bg-[color-mix(in_oklab,var(--color-bg-canvas)_92%,transparent)] backdrop-blur-xl flex gap-2 overflow-x-auto no-scrollbar" aria-label={t("Mục trong tin tuyển dụng", "求人内の項目")}>
-          {[["#ly-do", t("Vì sao hợp", "合う理由")], ["#luong", t("Lương & khấu trừ", "給与と控除")], ["#cong-viec", t("Công việc", "仕事内容")], ["#nguoi-viet", t("Người Việt ở đây", "この職場のベトナム人")]].map(([h, l]) => <a key={h} href={h} className="chip pressable !h-10 t-sm shrink-0">{l}</a>)}
+        <nav className="sticky top-0 lg:top-16 z-10 -mx-5 lg:mx-0 px-5 lg:px-0 py-2 bg-[color-mix(in_oklab,var(--color-bg-canvas)_92%,transparent)] backdrop-blur-xl flex gap-2 overflow-x-auto no-scrollbar" aria-label={t("Mục trong tin tuyển dụng", "求人内の項目")}>
+          {[["#ly-do", t("Vì sao hợp", "合う理由")], ["#luong", t("Lương & khấu trừ", "給与と控除")], ["#cong-viec", t("Công việc", "仕事内容")]].map(([h, l]) => <a key={h} href={h} className="chip pressable !h-10 t-sm shrink-0">{l}</a>)}
         </nav>
 
         {/* ZEN AI Kit · AIInsightCard */}
@@ -116,7 +118,8 @@ function JobDetail() {
             <span className="badge badge-solid"><Icon name="stars-01" size={14} solid />{t("AI gợi ý", "AIの提案")}</span>
             <h2 id="why-h" className="t-h4 mt-3">{t("Việc này có hợp với bạn không?", "この仕事はあなたに合っていますか？")}</h2>
             <p className="text-muted mt-1">{t("Đăng nhập bằng Zalo, trả lời 3 câu. AI kiểm visa, chấm mức phù hợp và cho biết bạn còn thiếu gì.", "Zaloでログインし3つの質問に答えると、AIが在留資格と適合度を確認します。")}</p>
-            <Button className="mt-4" icon="stars-01" onClick={() => router.push(loginThenReturn(`/worker/jobs/${job.id}`))}>{t("Đăng nhập để xem mức phù hợp", "ログインして適合度を見る")}</Button>
+            {/* QC 2026-12-22: nút dài hơn thẻ → full bề ngang, cho xuống dòng */}
+            <Button block className="mt-4 !h-auto min-h-12 !px-4 py-2 !whitespace-normal" onClick={() => router.push(loginThenReturn(`/worker/jobs/${job.id}`))}>{t("Đăng nhập để xem mức phù hợp", "ログインして適合度を見る")}</Button>
           </section>
         ) : (
         <section id="ly-do" className="card p-6 scroll-mt-16" data-reveal aria-labelledby="why-h">
@@ -167,7 +170,7 @@ function JobDetail() {
           {(SHOWCASE.gallery[job.id]?.length ?? 0) > 0 && (
             <div className="mt-5">
               <p className="t-sm font-semibold mb-2">{t("Ký túc xá & tiện ích · ảnh minh hoạ", "寮と設備 · イメージ写真")}</p>
-              <ul className="-mx-6 px-6 flex gap-2 overflow-x-auto no-scrollbar snap-x">
+              <ul className="-mx-6 px-2 scroll-px-2 flex gap-2 overflow-x-auto no-scrollbar snap-x">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 {SHOWCASE.gallery[job.id].map((src, i) => <li key={src} className="snap-start shrink-0 w-[70%] md:w-[48%]"><img src={src} alt={t(`Tiện ích ${job.company} ${i + 1} (minh hoạ)`, `${job.company}の設備 ${i + 1}（イメージ）`)} className="w-full aspect-[4/3] object-cover rounded-2xl border border-hair" /></li>)}
               </ul>
@@ -175,9 +178,7 @@ function JobDetail() {
           )}
         </section>
 
-        <div id="nguoi-viet" className="scroll-mt-16" data-reveal><PeersTile jobId={job.id} /></div>
-
-        <div data-reveal className="xl:col-span-2">
+        <div data-reveal>
           <InlineNote icon="shield-tick">
             {ja ? (
               <><b>初出勤前にベトナム語で8分の安全教育。</b>漢字の標識、機械のルール、5Sを学びます。工場に入る前に修了が必要です。</>
@@ -188,10 +189,11 @@ function JobDetail() {
             )}
           </InlineNote>
         </div>
-        <p className="t-sm text-muted pb-4 xl:col-span-2" data-reveal>{t("Tư cách lưu trú yêu cầu:", "必要な在留資格：")} {VISAS.ssw1_mfg.short}, {VISAS.ssw2_mfg.short} {t("hoặc", "または")} {VISAS.resident.short}.</p>
+        <p className="t-sm text-muted pb-4" data-reveal>{t("Tư cách lưu trú yêu cầu:", "必要な在留資格：")} {VISAS.ssw1_mfg.short}, {VISAS.ssw2_mfg.short} {t("hoặc", "または")} {VISAS.resident.short}.</p>
       </div>
       <aside className="grid gap-4 content-start mt-4 lg:mt-0" aria-label={t("Công ty và việc tương tự", "会社と類似の求人")}>
-        <section className="card p-5">
+        <section className="card p-5" aria-labelledby="company-h">
+          <h2 id="company-h" className="t-sub mb-3">{t("Thông tin công ty", "会社情報", "Company information")}</h2>
           <div className="flex items-center gap-3"><CompanyLogo job={job} size={56} /><div className="min-w-0"><p className="font-semibold">{job.company}</p><p className="t-sm text-muted">{job.companyJa}</p></div></div>
           <dl className="mt-4 grid gap-2 t-sm">
             <div className="flex justify-between gap-3"><dt className="text-muted">{t("Địa điểm", "所在地")}</dt><dd className="font-medium">{ja ? `愛知県${CITIES[job.city].ja}` : `${CITIES[job.city].vi}, Aichi`}</dd></div>
@@ -223,8 +225,9 @@ function JobDetail() {
             <Button size="lg" block onClick={() => setSheet("apply")} iconRight="arrow-right">{t(`Ứng tuyển · HR trả lời trong ${s.config.deadlineH}h`, `応募する · HRは${s.config.deadlineH}時間以内に返信`)}</Button>
           ) : m.gate.pass ? (
             <div className="flex flex-wrap gap-2">
-              {ups.length > 0 && <Button size="lg" className="flex-1" icon="trend-up-01" onClick={() => router.push(`/worker/improve?job=${job.id}`)}>{t("Cập nhật kinh nghiệm", "経験を更新")}</Button>}
-              <Button size="lg" className="flex-1" variant="tertiary" onClick={() => setSheet("anyway")}>{t("Vẫn ứng tuyển ngay", "このまま応募する")}</Button>
+              {/* QC 2026-12-22: ứng tuyển là nút chính, cập nhật kinh nghiệm là nút phụ */}
+              <Button size="lg" className="flex-1" onClick={() => setSheet("anyway")}>{t("Vẫn ứng tuyển ngay", "このまま応募する")}</Button>
+              {ups.length > 0 && <Button size="lg" className="flex-1" variant="tertiary" icon="trend-up-01" onClick={() => router.push(`/worker/improve?job=${job.id}`)}>{t("Cập nhật kinh nghiệm", "経験を更新")}</Button>}
             </div>
           ) : (
             <Button size="lg" block variant="secondary" disabled>{t("Không ứng tuyển được với visa hiện tại", "現在の在留資格では応募できません")}</Button>
@@ -262,6 +265,8 @@ function ApplySheet({ open, onClose, jobId, flagged }: { open: boolean; onClose:
   const now = useNow(1000);
   const app = s.apps.find((a) => a.id === appId);
   const check = useRef<SVGPathElement>(null);
+  // ?sheet=sent → mở thẳng bước "Đã gửi hồ sơ" (cần hồ sơ đã gửi, vd ?demo=sent)
+  useEffect(() => { if (urlParam("sheet") === "sent") { const a = s.apps.find((x) => x.candidateId === "me" && x.jobId === jobId); if (a) setAppId(a.id); } }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   useGSAP(() => {
     if (!appId || !check.current) return;
@@ -287,7 +292,7 @@ function ApplySheet({ open, onClose, jobId, flagged }: { open: boolean; onClose:
           </span>
           <h2 className="t-h3 mt-5">{t(`Đã gửi cho ${job.company}`, `${job.company}に応募しました`)}</h2>
           <p className="badge badge-md bg-brand-soft text-brand mt-3">{t("Đang chờ · cam kết 24h", "返信待ち · 24時間以内")}</p>
-          <p className="text-muted mt-3">{t("HR phải trả lời trước", "HRの返信期限まで")}</p>
+          <p className="text-muted mt-3">{t(`${job.company} sẽ phản hồi trong vòng ${s.config.deadlineH} giờ`, `${job.company}が${s.config.deadlineH}時間以内に返信します`, `${job.company} will reply within ${s.config.deadlineH} hours`)}</p>
           <p className="mono t-h2 tnum mt-1">{fmtLeft(deadlineOf(app, s) - now)}</p>
           <p className="t-sm text-muted mt-3 max-w-[340px] mx-auto">{t(`Nếu HR chưa trả lời trong ${s.config.deadlineH} giờ, bạn được gợi ý ngay 3 việc khác. Kết quả báo trong app và qua Zalo OA.`, `${s.config.deadlineH}時間以内にHRから返信がない場合、すぐに他の求人を3件ご紹介します。結果はアプリとZalo OAでお知らせします。`)}</p>
         </div>

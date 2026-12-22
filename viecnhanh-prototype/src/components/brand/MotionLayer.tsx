@@ -1,7 +1,7 @@
 "use client";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef } from "react";
-import { gsap, resolveViewTransition, withViewTransition } from "@/lib/motion";
+import { gsap, resolveViewTransition, withViewTransition } from "@vn/lib/motion";
 
 /**
  * KINTRA motion layer. One component, wired by event delegation and observers, so no screen layout has to change:

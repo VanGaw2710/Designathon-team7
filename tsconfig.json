@@ -34,6 +34,7 @@
       "@dmx/data/*": ["./modules/design-system/ds-dmx/data/*"],
       "@dmx/docs/*": ["./modules/design-system/ds-dmx/docs/*"],
       "@screens/*": ["./modules/prototype/screens/*"],
+      "@vn/*": ["./viecnhanh-prototype/src/*"],
       "@/*": ["./src/*"]
     }
   },

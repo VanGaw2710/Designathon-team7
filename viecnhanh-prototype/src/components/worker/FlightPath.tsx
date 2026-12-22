@@ -1,10 +1,10 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { gsap } from "@/lib/motion";
-import type { Job, Profile } from "@/lib/data";
-import { jobTitle, useLang, useT } from "@/lib/i18n";
-import { takeHome, yen } from "@/lib/pay";
-import { fmtDate, legalPath } from "@/lib/start";
+import { gsap } from "@vn/lib/motion";
+import type { Job, Profile } from "@vn/lib/data";
+import { jobTitle, useLang, useT } from "@vn/lib/i18n";
+import { takeHome, yen } from "@vn/lib/pay";
+import { fmtDate, legalPath } from "@vn/lib/start";
 import { Icon, Sheet } from "../ui";
 
 /** Legal flight-path: the immigration steps between "HR approves" and day one, locked to the worker's visa. */

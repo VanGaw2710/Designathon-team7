@@ -1,16 +1,19 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Avatar, Button, Icon, Segmented, toast } from "@/components/ui";
-import { Screen, TopBar } from "@/components/worker/Shell";
-import { AppCard, useMyApps } from "@/components/worker/Applications";
-import { CERTS, JLPT, SKILLS, VISAS, type SkillId } from "@/lib/data";
-import { cityName, useLang, useT, type WLang } from "@/lib/i18n";
-import { useApp } from "@/lib/store";
+import { useState } from "react";
+import { Avatar, Button, Icon, InlineNote, Segmented, toast } from "@vn/components/ui";
+import { Screen, TopBar } from "@vn/components/worker/Shell";
+import { AppCard, useMyApps } from "@vn/components/worker/Applications";
+import { PlusSheet, type PlusReason } from "@vn/components/worker/PlusSheet";
+import { CERTS, JLPT, SKILLS, VISAS, type SkillId } from "@vn/lib/data";
+import { cityName, useLang, useT, type WLang } from "@vn/lib/i18n";
+import { simNow, useApp } from "@vn/lib/store";
 
 export default function Profile() {
   const router = useRouter();
-  const { profile: p, auth, safetyDone, config, setConfig, logout, scanned } = useApp();
+  const { profile: p, auth, safetyDone, config, setConfig, logout, scanned, plus, clock } = useApp();
+  const [sheet, setSheet] = useState<PlusReason | null>(null);
   const lang = useLang();
   const t = useT();
   if (!p) return null;
@@ -27,6 +30,18 @@ export default function Profile() {
 
   const authLabel = auth?.method === "line" ? "LINE" : auth?.method === "phone" ? t("số điện thoại", "電話番号", "phone") : "Zalo";
   const expiry = p.cardExpiry ? p.cardExpiry.split("-").reverse().join("/") : "—";
+  const now = simNow(clock, config.speed);
+  const cardDays = p.cardExpiry ? Math.ceil((new Date(p.cardExpiry).getTime() - now) / 864e5) : null;
+  // N05.9: trạng thái gói Plus — trial / gifted quá hạn thì coi là hết hạn
+  const plusSt = (plus.status === "trial" || plus.status === "gifted") && plus.until && plus.until < now ? "expired" : plus.status;
+  const hasPlus = plusSt === "trial" || plusSt === "gifted";
+  const until = plus.until ? new Date(plus.until).toLocaleDateString(lang === "vi" ? "vi-VN" : lang === "ja" ? "ja-JP" : "en-GB") : "";
+  const plusText = {
+    none: t("Chưa dùng · ôn thi, CV tiếng Nhật, giấy tờ", "未利用 · 資格対策・履歴書・書類", "Not active · exam prep, Japanese CV, paperwork"),
+    trial: t(`Đang dùng thử · tới ${until}`, `無料体験中 · ${until}まで`, `On trial · until ${until}`),
+    gifted: t(`Được ${plus.by} tặng · tới ${until}`, `${plus.by}から贈呈 · ${until}まで`, `Gifted by ${plus.by} · until ${until}`),
+    expired: t("Đã hết hạn · gia hạn để học tiếp", "期限切れ · 更新して続ける", "Expired · renew to continue"),
+  }[plusSt];
 
   return (
     <Screen>
@@ -76,6 +91,28 @@ export default function Profile() {
           </dl>
         </section>
 
+        {/* N05.8 · N05.9 · lối vào Ví và Plus; nhắc hạn thẻ cư trú; CV tiếng Nhật thuộc Plus */}
+        <section className="card p-6 grid gap-1" data-reveal data-id="profile-extras">
+          {cardDays !== null && cardDays <= 120 && (
+            <div className="mb-2"><InlineNote icon="calendar" tone="warn">{t(`Thẻ cư trú hết hạn ngày ${expiry} (còn ${Math.max(0, cardDays)} ngày). Nộp gia hạn sớm ở cục xuất nhập cảnh.`, `在留カードの期限は${expiry}（残り${Math.max(0, cardDays)}日）。早めに更新申請を。`, `Residence card expires ${expiry} (${Math.max(0, cardDays)} days left). Apply to renew early.`)}</InlineNote></div>
+          )}
+          <Link href="/worker/plus" className="flex items-center gap-3 py-2">
+            <span className={`badge ${hasPlus ? "badge-solid" : "badge-dash"}`}>Plus</span>
+            <span className="flex-1 min-w-0"><b className="block">{t("Gói Plus", "Plusプラン", "Plus plan")}</b><span className="t-sm text-muted">{plusText}</span></span>
+            <Icon name="chevron-right-01" className="text-faint" />
+          </Link>
+          <button onClick={() => (hasPlus ? toast(t("Mở trình tạo CV tiếng Nhật (mô phỏng)", "履歴書作成を開く（シミュレーション）", "Opening Japanese CV builder (simulated)"), "file-check") : setSheet("cv"))} className="flex items-center gap-3 py-2 text-left">
+            <Icon name="file-check" />
+            <span className="flex-1"><b className="block">{t("Tạo CV tiếng Nhật (履歴書)", "履歴書を作成", "Create Japanese CV (履歴書)")}</b><span className="t-sm text-muted">{hasPlus ? t("Có trong gói của bạn", "プランに含まれています", "Included in your plan") : t("Có trong Plus", "Plusで利用可", "In Plus")}</span></span>
+            <Icon name="chevron-right-01" className="text-faint" />
+          </button>
+          <Link href="/worker/wallet" className="flex items-center gap-3 py-2">
+            <Icon name="wallet-02" />
+            <span className="flex-1"><b className="block">{t("Ví ứng lương", "給与前払い", "Earned-wage wallet")}</b><span className="t-sm text-muted">{t("Rút phần lương đã làm", "勤務済み分を前払い", "Withdraw pay you've already earned")}</span></span>
+            <Icon name="chevron-right-01" className="text-faint" />
+          </Link>
+        </section>
+
         <section className="card p-6 grid gap-4" data-reveal>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="font-medium">{t("Ngôn ngữ", "言語", "Language")}</span>
@@ -86,18 +123,6 @@ export default function Profile() {
                 value={config.workerLang}
                 onChange={(v) => setConfig({ workerLang: v as WLang })}
                 options={[{ value: "vi", label: "VI" }, { value: "en", label: "EN" }, { value: "ja", label: "日本語" }]}
-              />
-            </div>
-          </div>
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="font-medium">{t("Giao diện", "表示", "Appearance")}</span>
-            <div className="w-full sm:w-[240px]">
-              <Segmented
-                size="sm"
-                label={t("Giao diện", "表示", "Appearance")}
-                value={config.theme}
-                onChange={(v) => setConfig({ theme: v })}
-                options={[{ value: "system", label: t("Tự động", "自動", "Auto") }, { value: "light", label: t("Sáng", "ライト", "Light") }, { value: "dark", label: t("Tối", "ダーク", "Dark") }]}
               />
             </div>
           </div>
@@ -117,6 +142,7 @@ export default function Profile() {
       </div>
       <ApplicationsDashboard />
       </div>
+      <PlusSheet open={!!sheet} onClose={() => setSheet(null)} reason={sheet ?? "cv"} />
     </Screen>
   );
 }

@@ -1,14 +1,13 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { type Job, type Profile } from "@/lib/data";
-import { shiftLabel } from "@/lib/labels";
-import { cityName, jobTitle, useLang, useT } from "@/lib/i18n";
-import { takeHome, yen } from "@/lib/pay";
-import { fitLabel, type Fit } from "@/lib/scoring";
-import { SHOWCASE } from "@/lib/showcase";
-import { earliestStart, fmtDate } from "@/lib/start";
-import { useApp } from "@/lib/store";
+import { JLPT_SHORT, SKILLS, type Job, type Profile } from "@vn/lib/data";
+import { jobTitle, useLang, useT } from "@vn/lib/i18n";
+import { takeHome, yen } from "@vn/lib/pay";
+import { fitLabel, type Fit } from "@vn/lib/scoring";
+import { SHOWCASE } from "@vn/lib/showcase";
+import { useApp } from "@vn/lib/store";
+import { Icon } from "../ui";
 
 /** Company mark: showcase logo when available, otherwise initials on brand tint. */
 export function CompanyLogo({ job, size = 48 }: { job: Job; size?: number }) {
@@ -23,7 +22,7 @@ export function CompanyLogo({ job, size = 48 }: { job: Job; size?: number }) {
 }
 
 /** Compact TopCV-style job row: scan 4–5 per phone screen. Take-home stays the biggest number on the card. */
-export function JobRow({ job, p, fit, now, applied, guest }: { job: Job; p: Profile; fit: Fit; now: number; applied?: boolean; guest?: boolean }) {
+export function JobRow({ job, p, fit, applied, guest, sponsored, urgent }: { job: Job; p: Profile; fit: Fit; now?: number; applied?: boolean; guest?: boolean; sponsored?: boolean; urgent?: boolean }) {
   const t = useT();
   const lang = useLang();
   const title = jobTitle(job, lang);
@@ -31,31 +30,36 @@ export function JobRow({ job, p, fit, now, applied, guest }: { job: Job; p: Prof
   const toggleSave = useApp((s) => s.toggleSave);
   const [pop, setPop] = useState(0);
   const pay = takeHome(job, p.relocate);
-  const start = fmtDate(earliestStart(p, now + 864e5).date);
   return (
-    <article className="relative card p-5 flex gap-4 pressable">
-      <CompanyLogo job={job} />
-      <div className="min-w-0 flex-1 py-0.5 pr-12">
-        <h3 className="font-semibold leading-snug">
-          <Link href={`/worker/jobs/${job.id}`} className="after:absolute after:inset-0 after:rounded-[24px]">{title}</Link>
-        </h3>
-        <p className="t-sm text-muted truncate">
-          {job.company}
-          {!guest && fit === "great" && <span className="text-brand font-semibold"> · {fitLabel("great", lang)}</span>}
-          {applied && <span className="font-semibold text-fg"> · {t("Đã ứng tuyển", "応募済み")}</span>}
-        </p>
-        <p className="mt-1.5 flex items-baseline gap-1 whitespace-nowrap">
-          <span className="mono text-[20px] font-bold text-brand tnum">{yen(pay.net)}</span>
-          <span className="t-sm text-muted">{t("/tháng", "/月")}</span>
-        </p>
-        <ul className="mt-1.5 flex flex-wrap gap-1.5 t-sm [&>li]:whitespace-nowrap">
-          <li className="rounded-full bg-subtle px-2 py-0.5">{cityName(job.city, lang)}</li>
-          <li className="rounded-full bg-subtle px-2 py-0.5">{shiftLabel(job.shift, lang)}</li>
-          {job.dorm !== null && <li className="rounded-full bg-brand-soft text-brand px-2 py-0.5">{t("Có ký túc xá", "寮あり")}</li>}
-          {job.contractMonths && <li className="rounded-full bg-subtle px-2 py-0.5">{t(`Thử việc ${job.contractMonths} tháng`, `試用${job.contractMonths}か月`)}</li>}
-        </ul>
-        <p className="t-sm text-muted mt-1.5">{t(`Bắt đầu ${start} · dự kiến`, `開始 ${start}（予定）`)} · {job.verified ? t("Đã xác minh", "確認済み") : t("Đang xác minh", "確認中")}</p>
+    // QC 2026-12-22: [logo] tên việc / công ty + xác minh → tiếng Nhật · tăng ca / ký túc xá · kỹ năng → lương thực nhận
+    <article className="relative card p-4 grid gap-3 content-start pressable">
+      <div className="flex items-start gap-3 pr-10">
+        <CompanyLogo job={job} />
+        <div className="min-w-0 flex-1">
+          <h3 className="font-semibold leading-snug">
+            <Link href={`/worker/jobs/${job.id}`} className="after:absolute after:inset-0 after:rounded-[24px]">{title}</Link>
+          </h3>
+          <p className="t-sm text-muted flex items-center gap-1">
+            <span className="truncate">{job.company}</span>
+            {job.verified && <span role="img" className="shrink-0 text-brand" aria-label={t("KINTRA đã xác minh", "KINTRA確認済み")}><Icon name="check-verified" solid size={16} /></span>}
+          </p>
+        </div>
       </div>
+      <ul className="flex flex-wrap gap-1.5 t-sm [&>li]:whitespace-nowrap">
+        {/* L2-R13 / R14: nhãn đẩy tin luôn hiện rõ; Tặng Plus không bao giờ hiện ở đây (LC-09) */}
+        {sponsored && <li data-id="badge-sponsored" className="rounded-full border border-hair px-2 py-0.5 font-medium">{t("Tài trợ", "スポンサー", "Sponsored")}</li>}
+        {urgent && <li data-id="badge-urgent" className="rounded-full bg-brand-soft text-brand px-2 py-0.5 font-semibold">{t("Tuyển gấp", "急募", "Urgent")}</li>}
+        {applied && <li className="rounded-full bg-brand-soft text-brand px-2 py-0.5 font-semibold">{t("Đã ứng tuyển", "応募済み")}</li>}
+        {!guest && fit === "great" && <li className="rounded-full bg-brand-soft text-brand px-2 py-0.5 font-semibold">{fitLabel("great", lang)}</li>}
+        <li className="rounded-full bg-subtle px-2 py-0.5">{job.jlptMin === 0 ? t("Không cần tiếng Nhật", "日本語不問", "No Japanese needed") : t(`Tiếng Nhật ${JLPT_SHORT[job.jlptMin]}`, `日本語${JLPT_SHORT[job.jlptMin]}`, `Japanese ${JLPT_SHORT[job.jlptMin]}`)}</li>
+        <li className="rounded-full bg-subtle px-2 py-0.5">{job.otHours > 0 ? t(`Tăng ca ~${job.otHours} giờ/tháng`, `残業 月約${job.otHours}時間`, `Overtime ~${job.otHours} hrs/mo`) : t("Không tăng ca", "残業なし", "No overtime")}</li>
+        {job.dorm !== null && <li className="rounded-full bg-subtle px-2 py-0.5">{t("Có ký túc xá", "寮あり")}</li>}
+        {job.required.map((k) => <li key={k} className="rounded-full bg-subtle px-2 py-0.5">{SKILLS[k][lang]}</li>)}
+      </ul>
+      <p className="flex items-baseline gap-1 whitespace-nowrap">
+        <span className="mono text-[20px] font-bold text-brand tnum">{yen(pay.net)}</span>
+        <span className="t-sm text-muted">{t("/tháng", "/月")}</span>
+      </p>
       <button
         className="absolute right-2 top-2 z-10 grid size-11 place-items-center rounded-full hover:bg-subtle pressable"
         aria-pressed={saved}
@@ -71,7 +75,7 @@ export function JobRow({ job, p, fit, now, applied, guest }: { job: Job; p: Prof
   );
 }
 
-/** Nhóm việc. Từ 1280px các thẻ việc xếp 2 cột; thẻ nổi bật (JobPass, PeersTile) bọc trong `.col-span-full` để trải hết bề ngang. */
+/** Nhóm việc. Từ 1280px các thẻ việc xếp 2 cột; thẻ nổi bật (JobPass) bọc trong `.col-span-full` để trải hết bề ngang. */
 export function Section({ title, count, children }: { title: string; count?: number; children: React.ReactNode }) {
   const t = useT();
   return (

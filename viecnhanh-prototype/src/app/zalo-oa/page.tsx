@@ -1,12 +1,12 @@
 "use client";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { useApp } from "@/lib/store";
-import { Avatar, Button, Icon, InlineNote, Logo, MatchChips, Segmented, Sheet, Toggle, toast } from "@/components/ui";
+import { useApp } from "@vn/lib/store";
+import { Avatar, Button, Icon, InlineNote, Logo, MatchChips, Segmented, Sheet, Toggle, toast } from "@vn/components/ui";
 import {
   D, OA_WEB_URL, RECOMMEND_MIN, RECOMMEND_WEEKLY_CAP, STATUS_TONE, eventIcs, getOaLang, setOaLang, t,
   type GroupMember, type Lang, type OaEvent, type OaJob, type QuestionId, type Recommend, type StatusId, type StatusUpdate,
-} from "@/lib/zalo-oa";
+} from "@vn/lib/zalo-oa";
 
 // Màn mô phỏng Zalo OA — BRD "KINTRA · Cửa vào Zalo OA" v1.0. Không dùng logo Zalo (BR8).
 
@@ -22,27 +22,6 @@ const scenarios = (): { value: Scenario; label: string }[] => [
 ];
 
 const SLIDE = "animate-[zen-slide-up_var(--motion-slow)_var(--ease-spring)_both]";
-
-/** Đổi Sáng/Tối ngay trên màn (lưu chung cấu hình Demo). */
-function ThemeToggle({ withLabel }: { withLabel?: boolean }) {
-  const setConfig = useApp((s) => s.setConfig);
-  useApp((s) => s.config.theme); // re-render khi theme đổi
-  const [dark, setDark] = useState(false);
-  useEffect(() => {
-    const read = () => setDark(document.documentElement.dataset.theme === "dark");
-    read();
-    const mo = new MutationObserver(read);
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-    return () => mo.disconnect();
-  }, []);
-  const label = dark ? t("Chuyển sang giao diện sáng", "Switch to light mode") : t("Chuyển sang giao diện tối", "Switch to dark mode");
-  const flip = () => setConfig({ theme: dark ? "light" : "dark" });
-  return withLabel ? (
-    <Button variant="tertiary" size="sm" icon={dark ? "sun" : "moon-01"} onClick={flip} aria-label={label}>{dark ? t("Sáng", "Light") : t("Tối", "Dark")}</Button>
-  ) : (
-    <button type="button" className="icon-btn sm pressable" aria-label={label} onClick={flip}><Icon name={dark ? "sun" : "moon-01"} /></button>
-  );
-}
 
 /** Hành động từ tin nhắn lên kịch bản chat: mở nhóm tuyển dụng, phản hồi widget sự kiện. */
 type WidgetActions = {
@@ -73,6 +52,16 @@ export default function ZaloOaPage() {
   const [sheet, setSheet] = useState(false);
 
   const pick = (s: Scenario) => { setScenario(s); setRun((n) => n + 1); };
+  // Flow viewer mở thẳng 1 kịch bản chat: ?scenario=first|status|recommend|event · &to=<trạng thái> · &rec=pass|below
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const sc = q.get("scenario");
+    if (sc === "first" || sc === "status" || sc === "recommend" || sc === "event") setScenario(sc);
+    const to = q.get("to");
+    if (to) setStatusTo(to as StatusTo);
+    const rec = q.get("rec");
+    if (rec === "pass" || rec === "below") setRecMode(rec);
+  }, []);
   const controls = (
     <Controls
       scenario={scenario}
@@ -94,7 +83,6 @@ export default function ZaloOaPage() {
           <Link href="/hub" className="pressable rounded-xl px-1" aria-label={t("Trang giới thiệu", "Home")}><Logo compact /></Link>
           <p className="flex-1 min-w-0 truncate t-sm text-muted"><span className="font-semibold text-fg">Zalo OA</span> {t("(mô phỏng)", "(simulated)")}</p>
           <span className="w-[92px]"><LangToggle lang={lang} onChange={setLang} size="sm" /></span>
-          <ThemeToggle />
           <button type="button" className="icon-btn sm pressable" aria-label={t("Tuỳ chọn kịch bản", "Scenario options")} onClick={() => setSheet(true)}>
             <Icon name="sliders-02" />
           </button>
@@ -106,7 +94,7 @@ export default function ZaloOaPage() {
       <section data-id="zalo-oa-panel" className="hidden lg:flex flex-col gap-8 flex-1 max-w-[560px] max-h-dvh overflow-y-auto no-scrollbar py-10">
         <div className="flex items-center justify-between gap-4">
           <Link href="/hub" className="pressable rounded-xl"><Logo /></Link>
-          <span className="flex items-center gap-2"><span className="w-[104px]"><LangToggle lang={lang} onChange={setLang} size="sm" /></span><ThemeToggle withLabel /></span>
+          <span className="w-[104px]"><LangToggle lang={lang} onChange={setLang} size="sm" /></span>
         </div>
         <div>
           <p className="t-eyebrow mb-4">{t("Cửa vào thứ 2 · Zalo OA (mô phỏng)", "Second entry point · Zalo OA (simulated)")}</p>

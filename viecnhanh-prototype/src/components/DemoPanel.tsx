@@ -2,11 +2,11 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { DEMO_PROFILE, jobById } from "@/lib/data";
-import { DEFAULT_WEIGHTS, type Weights } from "@/lib/scoring";
-import { DEFAULT_CONFIG, displayStatus, useApp, useNow } from "@/lib/store";
-import { gsap, useGSAP } from "@/lib/motion";
-import { STATUS_VI } from "@/lib/labels";
+import { DEMO_PROFILE, jobById } from "@vn/lib/data";
+import { DEFAULT_WEIGHTS, type Weights } from "@vn/lib/scoring";
+import { DEFAULT_CONFIG, displayStatus, useApp, useNow } from "@vn/lib/store";
+import { gsap, useGSAP } from "@vn/lib/motion";
+import { STATUS_VI } from "@vn/lib/labels";
 import { Button, containDialogFocus, Icon, Segmented, toast } from "./ui";
 
 const SCREENS: { group: string; items: { href: string; label: string; needsProfile?: boolean }[] }[] = [
@@ -22,6 +22,10 @@ const SCREENS: { group: string; items: { href: string; label: string; needsProfi
       { href: "/worker/improve?job=kariya-mill", label: "6 · Bổ sung thông tin · AI chấm lại", needsProfile: true },
       { href: "/worker/applications", label: "7 · Dashboard trạng thái", needsProfile: true },
       { href: "/worker/safety", label: "8 · Học an toàn trước ngày 1", needsProfile: true },
+      { href: "/worker/start", label: "9 · Chuẩn bị ngày 1", needsProfile: true },
+      { href: "/worker/wallet", label: "10 · Ví ứng lương", needsProfile: true },
+      { href: "/worker/learn?cert=forklift", label: "11 · Học & ôn thi (Plus)", needsProfile: true },
+      { href: "/worker/plus", label: "12 · Gói KINTRA Plus", needsProfile: true },
     ],
   },
   {
@@ -33,6 +37,12 @@ const SCREENS: { group: string; items: { href: string; label: string; needsProfi
     items: [
       { href: "/hr", label: "Danh sách ứng viên xếp theo %" },
       { href: "/hr/candidates/a-c3", label: "Breakdown điểm · sắp hết hạn" },
+      { href: "/hr/signup", label: "Đăng ký công ty" },
+      { href: "/hr/jobs", label: "Tin tuyển dụng" },
+      { href: "/hr/jobs/new", label: "Đăng tin bằng AI" },
+      { href: "/hr/jobs/mikawa-cnc", label: "Hồ sơ theo tin" },
+      { href: "/hr/plan", label: "Gói & thanh toán · Đẩy tin" },
+      { href: "/hr/attendance", label: "Xác nhận ca" },
     ],
   },
 ];
@@ -41,6 +51,9 @@ export function DemoPanel() {
   const [open, setOpen] = useState(false);
   const show = useApp((s) => s.config.showDemo);
   const setConfig = useApp((s) => s.setConfig);
+  // Trong khung Flow viewer (iframe) ẩn nút nổi cho ảnh chụp gọn — Shift + D vẫn mở được
+  const [framed, setFramed] = useState(false);
+  useEffect(() => { setFramed(window.self !== window.top); }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -54,7 +67,7 @@ export function DemoPanel() {
 
   return (
     <>
-      {show && !open && (
+      {show && !open && !framed && (
         // Icon-only, translucent until hovered, so it does not cover card text during a pitch. Shift + D still toggles it.
         <button
           onClick={() => setOpen(true)}
@@ -207,7 +220,6 @@ function Drawer({ onClose }: { onClose: () => void }) {
           <section data-d className="space-y-3">
             <h3 className="t-eyebrow">Hiển thị</h3>
             <Row label="Animation"><Segmented size="sm" label="Animation" value={s.config.motion} onChange={(v) => s.setConfig({ motion: v })} options={[{ value: "normal", label: "Chuẩn" }, { value: "slow", label: "Chậm ×3" }, { value: "off", label: "Tắt" }]} /></Row>
-            <Row label="Giao diện"><Segmented size="sm" label="Giao diện" value={s.config.theme} onChange={(v) => s.setConfig({ theme: v })} options={[{ value: "system", label: "Tự động" }, { value: "light", label: "Sáng" }, { value: "dark", label: "Tối" }]} /></Row>
             <Row label="Đối tác ứng lương"><Segmented size="sm" label="Đối tác ứng lương" value={s.config.ewaDown ? "down" : "ok"} onChange={(v) => s.setConfig({ ewaDown: v === "down" })} options={[{ value: "ok", label: "Bình thường" }, { value: "down", label: "Tạm lỗi" }]} /></Row>
             <Row label="Ngôn ngữ Worker"><Segmented size="sm" label="Ngôn ngữ Worker" value={s.config.workerLang} onChange={(v) => s.setConfig({ workerLang: v })} options={[{ value: "vi", label: "VI" }, { value: "en", label: "EN" }, { value: "ja", label: "日本語" }]} /></Row>
             <Row label="Ngôn ngữ HR"><Segmented size="sm" label="Ngôn ngữ HR" value={s.config.hrLang} onChange={(v) => s.setConfig({ hrLang: v })} options={[{ value: "en", label: "EN" }, { value: "ja", label: "日本語" }]} /></Row>

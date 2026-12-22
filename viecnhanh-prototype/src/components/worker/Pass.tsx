@@ -2,13 +2,13 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type CSSProperties } from "react";
-import { PEERS, distanceKm, type Job, type Profile } from "@/lib/data";
-import { shiftLabel } from "@/lib/labels";
-import { cityName, jobTitle, useLang, useT } from "@/lib/i18n";
-import { withViewTransition } from "@/lib/motion";
-import { takeHome, yen } from "@/lib/pay";
-import { fitLabel, type Fit, type Match } from "@/lib/scoring";
-import { earliestStart, fmtDate } from "@/lib/start";
+import { PEERS, distanceKm, type Job, type Profile } from "@vn/lib/data";
+import { shiftLabel } from "@vn/lib/labels";
+import { cityName, jobTitle, useLang, useT } from "@vn/lib/i18n";
+import { withViewTransition } from "@vn/lib/motion";
+import { takeHome, yen } from "@vn/lib/pay";
+import { fitLabel, type Fit, type Match } from "@vn/lib/scoring";
+import { earliestStart, fmtDate } from "@vn/lib/start";
 import { Icon } from "../ui";
 import { FlightPath } from "./FlightPath";
 

@@ -1,10 +1,10 @@
 "use client";
 import Link from "next/link";
-import { Icon } from "@/components/ui";
-import { BellLink, Screen, TopBar } from "@/components/worker/Shell";
-import { AppCard, useMyApps } from "@/components/worker/Applications";
-import { useLang, useT } from "@/lib/i18n";
-import { useApp } from "@/lib/store";
+import { Icon } from "@vn/components/ui";
+import { BellLink, Screen, TopBar } from "@vn/components/worker/Shell";
+import { AppCard, useMyApps } from "@vn/components/worker/Applications";
+import { useLang, useT } from "@vn/lib/i18n";
+import { useApp } from "@vn/lib/store";
 
 export default function Applications() {
   const s = useApp();

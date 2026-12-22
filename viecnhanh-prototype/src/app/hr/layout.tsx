@@ -2,10 +2,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
-import { Avatar, Icon, Logo, Segmented } from "@/components/ui";
-import { hrT } from "@/lib/hr-i18n";
-import { displayStatus, useApp, useHydrated, useNow, deadlineOf } from "@/lib/store";
-import { KEY_JOB_ID, jobById } from "@/lib/data";
+import { Avatar, Icon, Logo, Segmented } from "@vn/components/ui";
+import { hrT } from "@vn/lib/hr-i18n";
+import { displayStatus, useApp, useHydrated, useNow, deadlineOf } from "@vn/lib/store";
+import { KEY_JOB_ID, jobById } from "@vn/lib/data";
 
 export default function HRLayout({ children }: { children: ReactNode }) {
   const ready = useHydrated();
@@ -14,15 +14,20 @@ export default function HRLayout({ children }: { children: ReactNode }) {
   const now = useNow(1000);
   const t = hrT(s.config.hrLang);
   if (!ready) return <div className="min-h-dvh bg-canvas" />;
+  // Đăng ký HR (H01) chạy toàn màn, chưa có menu
+  if (path.startsWith("/hr/signup")) return <div className="min-h-dvh bg-canvas" lang={s.config.hrLang}>{children}</div>;
   const due = s.apps.filter((a) => a.jobId === KEY_JOB_ID && ["sent", "viewed"].includes(displayStatus(a, s, now)) && deadlineOf(a, s) - now < s.config.reminderH * 36e5).length;
   const key = jobById(KEY_JOB_ID)!;
 
+  const on = (p: string) => (p === "/hr" ? path === "/hr" || path.startsWith("/hr/candidates") : path.startsWith(p));
   const nav = [
-    { href: "/hr", label: t.nav.candidates, icon: "users", on: path.startsWith("/hr"), badge: due },
-    { href: "#", label: t.nav.jobs, icon: "briefcase" },
-    { href: "#", label: t.nav.reports, icon: "layout-grid-01" },
-    { href: "#", label: t.nav.settings, icon: "settings-02" },
+    { href: "/hr", label: t.nav.candidates, icon: "users", on: on("/hr"), badge: due },
+    { href: "/hr/jobs", label: t.nav.jobs, icon: "briefcase", on: on("/hr/jobs") },
+    { href: "/hr/attendance", label: t.nav.attendance, icon: "calendar", on: on("/hr/attendance") },
+    { href: "/hr/plan", label: t.nav.plan, icon: "wallet-02", on: on("/hr/plan") },
+    { href: "/hr/signup?view=status", label: t.nav.company, icon: "building-02", on: false },
   ] as const;
+  const co = s.company;
 
   return (
     <div className="min-h-dvh bg-canvas lg:flex" lang={s.config.hrLang}>
@@ -30,16 +35,17 @@ export default function HRLayout({ children }: { children: ReactNode }) {
         <Link href="/hub" className="px-2 mb-1"><Logo /></Link>
         <p className="px-2 t-sm text-muted mb-8 ml-9 -mt-1">{t.brand}</p>
         <div className="px-3 py-3 rounded-2xl well mb-6">
-          <p className="t-sm text-muted">{key.companyJa}</p>
-          <p className="font-semibold">{key.company}</p>
+          <p className="t-sm text-muted">{co?.nameJa ?? key.companyJa}</p>
+          <p className="font-semibold">{co?.name ?? key.company}</p>
+          {co && co.status !== "verified" && <p className="t-sm mt-1 font-medium">{s.config.hrLang === "ja" ? (co.status === "pending" ? "確認中" : "要追加情報") : co.status === "pending" ? "Verification pending" : "More info needed"}</p>}
         </div>
         <nav aria-label="HR">
           <ul className="space-y-1">
             {nav.map((n) => (
               <li key={n.label}>
-                <Link href={n.href} aria-current={"on" in n && n.on ? "page" : undefined} aria-disabled={n.href === "#" || undefined} onClick={(e) => n.href === "#" && e.preventDefault()}
-                  className={`flex items-center gap-3 h-10 px-3 rounded-xl ${"on" in n && n.on ? "bg-subtle font-semibold" : n.href === "#" ? "text-faint cursor-default" : "text-muted hover:bg-pale"}`}>
-                  <Icon name={n.icon} size={18} solid={"on" in n && n.on} />
+                <Link href={n.href} aria-current={n.on ? "page" : undefined}
+                  className={`flex items-center gap-3 h-10 px-3 rounded-xl ${n.on ? "bg-subtle font-semibold" : "text-muted hover:bg-pale"}`}>
+                  <Icon name={n.icon} size={18} solid={n.on} />
                   <span className="flex-1">{n.label}</span>
                   {"badge" in n && n.badge > 0 && <span className="badge badge-solid tnum">{n.badge}</span>}
                 </Link>

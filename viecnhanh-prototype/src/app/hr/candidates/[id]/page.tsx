@@ -2,13 +2,14 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Avatar, Button, Icon, MatchChips, Meter, ScoreRing, Segmented, toast } from "@/components/ui";
-import { FIT_EN, FIT_JA, fitOf, matchChips } from "@/lib/scoring";
-import { CERTS, JLPT_SHORT, SKILLS, VISAS, jobById, type SkillId } from "@/lib/data";
-import { critLabel, critNote, fmtLeftShort, hrT } from "@/lib/hr-i18n";
-import { REJECT_REASONS } from "@/lib/labels";
-import { INTERVIEW_SLOTS, deadlineOf, displayStatus, fmtSlot, matchOf, profileOf, useApp, useNow } from "@/lib/store";
-import { useReveal } from "@/lib/motion";
+import { Avatar, Button, Icon, MatchChips, Meter, ScoreRing, Segmented, toast } from "@vn/components/ui";
+import { FIT_EN, FIT_JA, fitOf, matchChips } from "@vn/lib/scoring";
+import { CERTS, JLPT_SHORT, SKILLS, VISAS, type SkillId } from "@vn/lib/data";
+import { findJob } from "@vn/lib/hr-state";
+import { critLabel, critNote, fmtLeftShort, hrT } from "@vn/lib/hr-i18n";
+import { REJECT_REASONS } from "@vn/lib/labels";
+import { INTERVIEW_SLOTS, deadlineOf, displayStatus, fmtSlot, matchOf, profileOf, urlParam, useApp, useNow } from "@vn/lib/store";
+import { useReveal } from "@vn/lib/motion";
 
 export default function Candidate() {
   const { id } = useParams<{ id: string }>();
@@ -18,6 +19,7 @@ export default function Candidate() {
   const t = hrT(lang);
   const a = s.apps.find((x) => x.id === id);
   const [mode, setMode] = useState<"idle" | "approve" | "decline">("idle");
+  useEffect(() => { const v = urlParam("mode"); if (v === "approve" || v === "decline") setMode(v); }, []);
   const [slot, setSlot] = useState(INTERVIEW_SLOTS[0]);
   const [ivMode, setIvMode] = useState<"onsite" | "online">("onsite");
   const [reason, setReason] = useState(REJECT_REASONS[0].id);
@@ -28,7 +30,7 @@ export default function Candidate() {
 
   if (!a) return <p>Not found. <Link className="underline" href="/hr">{t.back}</Link></p>;
   const p = profileOf(a.candidateId, s.profile)!;
-  const job = jobById(a.jobId)!;
+  const job = findJob(a.jobId, s.customJobs)!;
   const m = matchOf(a, s.profile, s.config.weights, now)!;
   const st = displayStatus(a, s, now);
   const left = deadlineOf(a, s) - now;
@@ -43,7 +45,7 @@ export default function Candidate() {
 
   return (
     <div ref={root}>
-      <Link href="/hr" className="inline-flex items-center gap-2 t-sm text-muted hover:text-fg mb-5" data-reveal><Icon name="arrow-left" size={16} />{t.back}</Link>
+      <Link href={`/hr/jobs/${job.id}`} className="inline-flex items-center gap-2 t-sm text-muted hover:text-fg mb-5" data-reveal><Icon name="arrow-left" size={16} />{lang === "ja" ? "この求人の応募者" : "Applicants for this post"}</Link>
       <div className="grid xl:grid-cols-[minmax(0,1fr)_360px] gap-5 items-start">
         <div className="grid gap-5 min-w-0">
           <section className="card p-6 flex flex-wrap items-center gap-5" data-reveal>
@@ -51,6 +53,7 @@ export default function Candidate() {
             <div className="flex-1 min-w-0 basis-[200px]">
               <h1 className="t-h3">{p.name}</h1>
               <p className="text-muted">{t.nationality[p.nationality]} · <span lang="ja">{VISAS[p.visa][lang]}</span> · {JLPT_SHORT[p.jlpt]}</p>
+              <p className="t-sm mt-1"><span className="text-muted">{lang === "ja" ? "応募求人" : "Applied to"}: </span><Link href={`/hr/jobs/${job.id}`} className="font-medium underline underline-offset-2" lang="ja">{job.titleJa}</Link></p>
               <p className="t-sm text-muted mt-1">{t.applied} {new Date(a.appliedAt).toLocaleString(lang === "ja" ? "ja-JP" : "en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</p>
             </div>
             <div className="text-center"><ScoreRing value={m.total} size={84} stroke={7} label={lang === "ja" ? `適合度 ${m.total}%` : `${m.total}% fit`} /><p className="t-sm font-semibold mt-1">{(lang === "ja" ? FIT_JA : FIT_EN)[fitOf(m, s.config.threshold)]}</p></div>

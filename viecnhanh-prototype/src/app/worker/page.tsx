@@ -2,10 +2,10 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Button, Icon, Logo, Segmented, Sheet, KintraMark } from "@/components/ui";
-import { useLang, useT, type WLang } from "@/lib/i18n";
-import { useApp, takeNext } from "@/lib/store";
-import { gsap, useGSAP, useReveal } from "@/lib/motion";
+import { Button, Icon, Logo, Segmented, Sheet, KintraMark } from "@vn/components/ui";
+import { useLang, useT, type WLang } from "@vn/lib/i18n";
+import { useApp, takeNext, urlParam } from "@vn/lib/store";
+import { gsap, useGSAP, useReveal } from "@vn/lib/motion";
 
 type Method = "zalo" | "line" | "phone";
 
@@ -15,6 +15,7 @@ export default function Login() {
   const lang = useLang();
   const t = useT();
   const [sheet, setSheet] = useState<Method | null>(null);
+  useEffect(() => { const v = urlParam("sheet"); if (v === "zalo" || v === "line" || v === "phone") setSheet(v); }, []);
   const root = useRef<HTMLDivElement>(null);
   useReveal(root);
 
@@ -25,13 +26,13 @@ export default function Login() {
   };
 
   const langSwitch = (
-    <div className="w-[172px]">
+    <div className="w-[136px]">
       <Segmented
         size="sm"
         label={t("Ngôn ngữ", "言語", "Language")}
         value={lang}
         onChange={(v) => setConfig({ workerLang: v as WLang })}
-        options={[{ value: "vi", label: "VI" }, { value: "en", label: "EN" }, { value: "ja", label: "日本語" }]}
+        options={[{ value: "vi", label: "VI" }, { value: "ja", label: "日本語" }]}
       />
     </div>
   );

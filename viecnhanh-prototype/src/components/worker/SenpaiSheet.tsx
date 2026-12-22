@@ -1,10 +1,10 @@
 "use client";
 import { useEffect, useState } from "react";
-import { jobById } from "@/lib/data";
-import { useLang, useT } from "@/lib/i18n";
-import { askerLabel, isRevealed, senpaiFor, senpaiQuestions } from "@/lib/senpai";
-import { useApp } from "@/lib/store";
-import { SHOWCASE } from "@/lib/showcase";
+import { jobById } from "@vn/lib/data";
+import { useLang, useT } from "@vn/lib/i18n";
+import { askerLabel, isRevealed, senpaiFor, senpaiQuestions } from "@vn/lib/senpai";
+import { useApp } from "@vn/lib/store";
+import { SHOWCASE } from "@vn/lib/showcase";
 import { Avatar, Button, Icon, Sheet } from "../ui";
 
 /** Blind 3-question Q&A with an attendance-verified Vietnamese worker at that plant. */

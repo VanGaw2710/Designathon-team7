@@ -1,11 +1,11 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { Button, Icon } from "@/components/ui";
-import { Screen, TopBar } from "@/components/worker/Shell";
-import { useLang, useT } from "@/lib/i18n";
-import { useApp } from "@/lib/store";
-import { gsap, useGSAP } from "@/lib/motion";
+import { Button, Icon } from "@vn/components/ui";
+import { Screen, TopBar } from "@vn/components/worker/Shell";
+import { useLang, useT } from "@vn/lib/i18n";
+import { urlParam, useApp } from "@vn/lib/store";
+import { gsap, useGSAP } from "@vn/lib/motion";
 
 const SIGNS = [
   { kanji: "危険", kana: "きけん · kiken", vi: "Nguy hiểm", en: "Danger", ja: "危険", note: "Khu vực hoặc máy có thể gây thương tích.", noteEn: "Area or machine that can cause injury.", noteJa: "けがの恐れがある場所や機械。" },
@@ -66,10 +66,13 @@ export default function Safety() {
   useEffect(() => {
     if (allRight && !safetyDone) completeSafety();
   }, [allRight, safetyDone, completeSafety]);
+  // Mở từ Chuẩn bị ngày 1 (/worker/start) → quay về đó
+  const [fromStart, setFromStart] = useState(false);
+  useEffect(() => { setFromStart(urlParam("from") === "start"); }, []);
 
   return (
     <Screen className="max-w-[760px]">
-      <TopBar back="/worker/applications" title={t("An toàn trước ngày 1", "入社前 安全教育", "Day-1 safety training")} sub={t("8 phút · tiếng Việt · bắt buộc", "8分 · 多言語 · 必須", "8 min · English · required")} />
+      <TopBar back={fromStart ? "/worker/start" : "/worker/applications"} title={t("An toàn trước ngày 1", "入社前 安全教育", "Day-1 safety training")} sub={t("8 phút · tiếng Việt · bắt buộc", "8分 · 多言語 · 必須", "8 min · English · required")} />
       <div className="px-5 lg:px-4 grid gap-6 pb-6">
         <section className="card p-5" data-reveal>
           <div className="flex items-center justify-between mb-2"><span className="font-semibold">{t("Tiến độ", "進捗", "Progress")}</span><span className="tnum font-semibold">{done ? 100 : progress}%</span></div>
@@ -93,7 +96,10 @@ export default function Safety() {
         </section>
 
         {done ? (
-          <Certificate onSave={() => completeSafety()} saved={safetyDone} />
+          <>
+            <Certificate onSave={() => completeSafety()} saved={safetyDone} />
+            {fromStart && <Link href="/worker/start" className="btn btn-lg btn-primary pressable" data-id="btn-back-day1">{t("Về Chuẩn bị ngày 1", "初日の準備に戻る", "Back to Day-1 prep")}</Link>}
+          </>
         ) : (
           <p className="t-sm text-muted text-center">{t("Trả lời đúng cả 3 câu để hoàn thành.", "全3問に正解すると完了します。", "Answer all 3 questions correctly to complete.")}</p>
         )}

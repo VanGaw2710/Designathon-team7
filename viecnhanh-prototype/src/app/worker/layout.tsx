@@ -1,12 +1,12 @@
 "use client";
 import { usePathname, useRouter } from "next/navigation";
 import { Suspense, useEffect, type ReactNode } from "react";
-import { loginThenReturn, useApp, useHydrated } from "@/lib/store";
-import { BottomNav, StatusNotifier, TopNav } from "@/components/worker/Shell";
+import { loginThenReturn, useApp, useHydrated } from "@vn/lib/store";
+import { BottomNav, StatusNotifier, TopNav } from "@vn/components/worker/Shell";
 
 // Routes that run full-screen (no nav): auth, onboarding, AI analysis, focused task flows.
 const BARE = ["/worker/onboarding", "/worker/analyzing"];
-const NO_BOTTOM_NAV = ["/worker/jobs/", "/worker/improve", "/worker/safety", "/worker/ask"];
+const NO_BOTTOM_NAV = ["/worker/jobs/", "/worker/improve", "/worker/safety"];
 // Guests can browse these; everything else asks to log in first and returns here afterwards.
 const PUBLIC = ["/worker/jobs", "/worker/ask"];
 const isPublic = (p: string) => PUBLIC.some((x) => p === x || p.startsWith(x + "/"));

@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
-import { gsap, useGSAP } from "@/lib/motion";
+import { gsap, useGSAP } from "@vn/lib/motion";
 import { KintraMark } from "../ui";
 
 const KEY = "kintra-intro";

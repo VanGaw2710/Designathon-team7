@@ -3,13 +3,13 @@ import Link from "next/link";
 import { useState } from "react";
 import { SenpaiSheet } from "./SenpaiSheet";
 import { useRouter } from "next/navigation";
-import { loginThenReturn } from "@/lib/store";
-import { PEERS, type Job, type Profile } from "@/lib/data";
-import { SHOWCASE } from "@/lib/showcase";
-import { suggestImprovements, type Chip, type Fit } from "@/lib/scoring";
-import { deadlineOf, fmtLeft, isClosed, useApp, useNow, type Application } from "@/lib/store";
+import { loginThenReturn } from "@vn/lib/store";
+import { PEERS, type Job, type Profile } from "@vn/lib/data";
+import { SHOWCASE } from "@vn/lib/showcase";
+import { suggestImprovements, type Chip, type Fit } from "@vn/lib/scoring";
+import { deadlineOf, fmtLeft, isClosed, useApp, useNow, type Application } from "@vn/lib/store";
 import { Avatar, Icon, MatchChips, ScoreRing } from "../ui";
-import { useLang, useT, type WLang } from "@/lib/i18n";
+import { useLang, useT, type WLang } from "@vn/lib/i18n";
 
 const PEER_QUOTES: Record<string, { en: string; ja: string }> = {
   pe1: { en: "Overtime matches the post, and the dorm is clean.", ja: "残業は募集通りで、寮もきれいです。" },

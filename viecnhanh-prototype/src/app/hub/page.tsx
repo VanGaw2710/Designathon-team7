@@ -1,10 +1,10 @@
 "use client";
 import Link from "next/link";
 import { useRef } from "react";
-import { Icon, Logo, Segmented } from "@/components/ui";
-import { useLang, type WLang } from "@/lib/i18n";
-import { enter, gsap, SplitText, useGSAP } from "@/lib/motion";
-import { useApp, useHydrated } from "@/lib/store";
+import { Icon, Logo, Segmented } from "@vn/components/ui";
+import { useLang, type WLang } from "@vn/lib/i18n";
+import { enter, gsap, SplitText, useGSAP } from "@vn/lib/motion";
+import { useApp, useHydrated } from "@vn/lib/store";
 
 const HUB_COPY = {
   vi: {

@@ -2,9 +2,11 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { useEffect, useState } from "react";
-import { GUEST_PROFILE, SEED_CANDIDATES, jobById, type Profile } from "./data";
+import { DEMO_PROFILE, GUEST_PROFILE, KEY_JOB_ID, SEED_CANDIDATES, jobById, type Profile } from "./data";
 import { DEFAULT_WEIGHTS, scoreMatch, type Weights } from "./scoring";
 import { answerFor, type Thread } from "./senpai";
+import { DEMO_COMPANY, SEED_COMPANY_JOBS, findJob, seedPosts, seedShifts, type Boost, type Company, type HrPlan, type PlusState, type Post, type PostStatus, type Shift } from "./hr-state";
+import type { Job } from "./data";
 
 export const INTERVIEW_SLOTS = ["2026-11-18T10:00", "2026-11-18T14:00", "2026-11-19T10:00"];
 export const fmtSlot = (iso: string, lang: "vi" | "en" | "ja" = "vi") =>
@@ -36,7 +38,6 @@ export type Config = {
   motion: "normal" | "slow" | "off";
   hrLang: "en" | "ja";
   workerLang: "vi" | "ja" | "en"; // worker app: Vietnamese (default), English, or Japanese for demos
-  theme: "system" | "light" | "dark";
   showDemo: boolean;
   ewaDown: boolean; // demo: wage-advance partner outage (M4 "when one party fails")
 };
@@ -50,7 +51,6 @@ export const DEFAULT_CONFIG: Config = {
   motion: "normal",
   hrLang: "en",
   workerLang: "vi",
-  theme: "system",
   showDemo: true,
   ewaDown: false,
 };
@@ -71,6 +71,15 @@ type State = {
   withdrawals: Withdrawal[];
   threads: Thread[];
   saved: string[]; // saved job ids
+  // --- màn mới sau brainstorm 2026-12-20 (lib/hr-state.ts) ---
+  company: Company | null; // null = HR chưa đăng ký (H01)
+  customJobs: Job[]; // tin HR tạo / nhân bản (H03)
+  posts: Record<string, Post>; // trạng thái tin của công ty demo (H02)
+  hrPlan: HrPlan; // H07
+  zaloUsed: number; // lượt mời Zalo đã dùng trong tháng (H08)
+  plus: PlusState; // gói Plus của người lao động (N17)
+  shifts: Record<string, Shift[]>; // ca qua KINTRA, key = candidateId (H09 → N14)
+  day1: Record<string, boolean>; // checklist Chuẩn bị ngày 1 (W2), key = bước
 };
 
 type Actions = {
@@ -91,6 +100,15 @@ type Actions = {
   acceptOffer: (appId: string) => void;
   toggleSave: (jobId: string) => void;
   reset: () => void;
+  setCompany: (c: Company | null) => void;
+  saveJob: (job: Job, status: PostStatus) => void;
+  setPostStatus: (jobId: string, status: PostStatus) => void;
+  setBoost: (jobId: string, b: Boost) => void;
+  setHrPlan: (p: HrPlan) => void;
+  useZalo: (n: number) => void;
+  setPlus: (p: PlusState) => void;
+  confirmShift: (candidateId: string, date: string, v?: boolean) => void;
+  setDay1: (step: string, v: boolean) => void;
 };
 
 const initial = (): State => {
@@ -119,6 +137,14 @@ const initial = (): State => {
     withdrawals: [],
     threads: [],
     saved: [],
+    company: DEMO_COMPANY,
+    customJobs: SEED_COMPANY_JOBS,
+    posts: seedPosts(now),
+    hrPlan: "basic",
+    zaloUsed: 0,
+    plus: { status: "none" },
+    shifts: seedShifts(),
+    day1: {},
   };
 };
 
@@ -173,17 +199,118 @@ export const useApp = create<State & Actions>()(
       acceptOffer: (appId) =>
         set((s) => ({ apps: s.apps.map((a) => (a.id === appId && a.status === "approved" ? { ...a, accepted: true } : a)) })),
       reset: () => set({ ...initial(), config: get().config }),
+      setCompany: (company) => set({ company }),
+      saveJob: (job, status) =>
+        set((s) => {
+          const now = simNow(s.clock, s.config.speed);
+          const exists = s.customJobs.some((j) => j.id === job.id);
+          const prev = s.posts[job.id];
+          return {
+            customJobs: exists ? s.customJobs.map((j) => (j.id === job.id ? job : j)) : [...s.customJobs, job],
+            posts: { ...s.posts, [job.id]: { jobId: job.id, createdAt: prev?.createdAt ?? now, boost: prev?.boost, status, submittedAt: status === "review" ? now : prev?.submittedAt } },
+          };
+        }),
+      setPostStatus: (jobId, status) =>
+        set((s) => ({ posts: { ...s.posts, [jobId]: { ...(s.posts[jobId] ?? { jobId, createdAt: simNow(s.clock, s.config.speed) }), status } } })),
+      setBoost: (jobId, b) =>
+        set((s) => {
+          const p = s.posts[jobId];
+          return p ? { posts: { ...s.posts, [jobId]: { ...p, boost: { ...p.boost, ...b } } } } : {};
+        }),
+      setHrPlan: (hrPlan) => set({ hrPlan }),
+      useZalo: (n) => set((s) => ({ zaloUsed: s.zaloUsed + n })),
+      setPlus: (plus) => set({ plus }),
+      confirmShift: (candidateId, date, v = true) =>
+        set((s) => ({ shifts: { ...s.shifts, [candidateId]: (s.shifts[candidateId] ?? []).map((x) => (x.date === date ? { ...x, confirmed: v } : x)) } })),
+      setDay1: (step, v) => set((s) => ({ day1: { ...s.day1, [step]: v } })),
     }),
     {
       name: "viecnhanh-demo-v2",
       skipHydration: true,
       merge: (persisted, current) => {
         const p = (persisted ?? {}) as Partial<State>;
-        return { ...current, ...p, config: { ...DEFAULT_CONFIG, ...p.config } };
+        const merged = { ...current, ...p, config: { ...DEFAULT_CONFIG, ...p.config } };
+        // Bản lưu cũ (trước 2026-12-21) chưa có các trường màn mới → lấy mặc định
+        for (const k of ["company", "customJobs", "posts", "hrPlan", "zaloUsed", "plus", "shifts", "day1"] as const) if (!(k in p)) (merged as Record<string, unknown>)[k] = current[k];
+        // ?demo=<kịch bản> trên URL (Flow viewer mở từng trạng thái) → dựng lại dữ liệu đúng kịch bản, giữ ngôn ngữ / giao diện đã chọn.
+        const demo = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("demo") : null;
+        return demo && demo in SCENARIOS ? { ...merged, ...scenario(demo as ScenarioId, merged.config) } : merged;
       },
     },
   ),
 );
+
+/** Đọc 1 tham số trên URL sau khi mount (Flow viewer mở thẳng 1 sheet / bước: ?sheet= · ?mode=). Không dùng lúc render để tránh lệch SSR. */
+export const urlParam = (k: string) => (typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get(k));
+
+// --- kịch bản demo (?demo=…) -------------------------------------------------
+
+/** Mỗi kịch bản = 1 trạng thái dữ liệu cố định để Flow viewer / người review mở thẳng bằng URL, không phải bấm lại cả luồng. */
+export const SCENARIOS = {
+  guest: "Khách chưa đăng nhập",
+  new: "Vừa đăng nhập, chưa có hồ sơ",
+  scanned: "Đã quét thẻ cư trú, đang trả lời 3 câu",
+  profile: "Có hồ sơ, chưa ứng tuyển",
+  sent: "Đã gửi hồ sơ · chờ HR (còn ~23h)",
+  viewed: "HR đang xem hồ sơ",
+  due: "Sắp hết hạn 24h (còn < 4h)",
+  approved: "HR duyệt · mời phỏng vấn",
+  accepted: "Đã nhận việc",
+  rejected: "HR từ chối",
+  expired: "Quá 24h HR chưa trả lời",
+  // Màn mới sau brainstorm 2026-12-20
+  "hr-new": "HR chưa đăng ký công ty",
+  "hr-pending": "Công ty đang xác minh",
+  "hr-needs-info": "Công ty cần bổ sung",
+  "hr-fast": "HR dùng gói Tuyển nhanh, đã đẩy tin",
+  "hr-empty": "Công ty chưa có tin nào",
+  "shift-ok": "Đã nhận việc, ca đầu đã được xác nhận",
+  "plus-gifted": "Đã nhận việc, được nhà máy tặng Plus",
+  "plus-trial": "Đang dùng thử Plus",
+} as const;
+export type ScenarioId = keyof typeof SCENARIOS;
+
+function scenario(id: ScenarioId, config: Config): State {
+  const base = { ...initial(), config };
+  const now = base.clock.sim;
+  if (id === "guest") return base;
+  if (id === "hr-new") return { ...base, company: null, posts: {}, customJobs: [] };
+  if (id === "hr-pending") return { ...base, company: { ...base.company!, status: "pending", submittedAt: now - 60e3 } };
+  if (id === "hr-needs-info") return { ...base, company: { ...base.company!, status: "needs_info", needsInfo: "address" } };
+  if (id === "hr-empty") return { ...base, posts: {}, customJobs: [] };
+  if (id === "hr-fast") {
+    const p = base.posts[KEY_JOB_ID];
+    return { ...base, hrPlan: "fast", zaloUsed: 120, posts: { ...base.posts, [KEY_JOB_ID]: { ...p, boost: { sponsored: true, urgent: true, giftPlus: true, zaloSent: 120, until: now + 7 * 864e5 } } } };
+  }
+  const auth: Auth = { method: "zalo", name: DEMO_PROFILE.name };
+  if (id === "new") return { ...base, auth, logins: 1 };
+  if (id === "scanned") return { ...base, auth, logins: 1, scanned: true };
+  const withProfile: State = { ...base, auth, logins: 2, profile: DEMO_PROFILE, scanned: true };
+  if (id === "profile") return withProfile;
+  const h = (n: number) => now - n * 36e5;
+  const mine = (patch: Partial<Application>): Application => ({
+    id: `a-me-${patch.jobId ?? KEY_JOB_ID}-demo`, jobId: KEY_JOB_ID, candidateId: "me", appliedAt: h(1), status: "sent", ...patch,
+  });
+  if (id === "shift-ok" || id === "plus-gifted") {
+    const app = mine({ appliedAt: h(30), status: "approved", viewedAt: h(29), decidedAt: h(28), interview: { slot: INTERVIEW_SLOTS[0], mode: "onsite" }, startDate: "2026-12-01", accepted: true });
+    return {
+      ...withProfile, apps: [app, ...base.apps], safetyDone: true,
+      shifts: { ...base.shifts, me: base.shifts.me.map((x, i) => ({ ...x, confirmed: i < 2 })) },
+      plus: id === "plus-gifted" ? { status: "gifted", by: "Mikawa Precision", until: now + 90 * 864e5 } : base.plus,
+    };
+  }
+  if (id === "plus-trial") return { ...withProfile, plus: { status: "trial", until: now + 30 * 864e5 } };
+  const one: Record<Exclude<ScenarioId, "guest" | "new" | "scanned" | "profile" | "hr-new" | "hr-pending" | "hr-needs-info" | "hr-fast" | "hr-empty" | "shift-ok" | "plus-gifted" | "plus-trial">, Application[]> = {
+    sent: [mine({})],
+    viewed: [mine({ appliedAt: h(3), status: "viewed", viewedAt: h(2) })],
+    due: [mine({ appliedAt: h(config.deadlineH - 2), status: "viewed", viewedAt: h(config.deadlineH - 4) })],
+    approved: [mine({ appliedAt: h(6), status: "approved", viewedAt: h(5), decidedAt: h(4), interview: { slot: INTERVIEW_SLOTS[0], mode: "onsite" } })],
+    accepted: [mine({ appliedAt: h(30), status: "approved", viewedAt: h(29), decidedAt: h(28), interview: { slot: INTERVIEW_SLOTS[0], mode: "onsite" }, startDate: "2026-12-01", accepted: true })],
+    rejected: [mine({ jobId: "kariya-mill", appliedAt: h(8), status: "rejected", flagged: true, viewedAt: h(7), decidedAt: h(6), rejectReason: "skills" })],
+    expired: [mine({ appliedAt: h(config.deadlineH + 1), status: "sent" })],
+  };
+  return { ...withProfile, apps: [...one[id], ...base.apps], safetyDone: false };
+}
 
 // --- derived helpers -------------------------------------------------------
 
@@ -205,7 +332,7 @@ export function profileOf(candidateId: string, me: Profile | null): Profile | nu
 
 export function matchOf(a: Application, me: Profile | null, w: Weights, now?: number) {
   const p = profileOf(a.candidateId, me);
-  const job = jobById(a.jobId);
+  const job = findJob(a.jobId, useApp.getState().customJobs); // cả tin HR tự tạo (H03)
   if (!p || !job) return null;
   return scoreMatch(p, job, w, now);
 }

@@ -1,13 +1,13 @@
 "use client";
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { Button, Icon, InlineNote, Num, Sheet, toast } from "@/components/ui";
-import { Screen, TopBar } from "@/components/worker/Shell";
-import { JOBS } from "@/lib/data";
-import { useLang, useT } from "@/lib/i18n";
-import { yen } from "@/lib/pay";
-import { useApp } from "@/lib/store";
-import { gsap, useGSAP } from "@/lib/motion";
+import { Button, Icon, InlineNote, Num, Sheet, toast } from "@vn/components/ui";
+import { Screen, TopBar } from "@vn/components/worker/Shell";
+import { JOBS, jobById } from "@vn/lib/data";
+import { useLang, useT } from "@vn/lib/i18n";
+import { yen } from "@vn/lib/pay";
+import { useApp } from "@vn/lib/store";
+import { gsap, useGSAP } from "@vn/lib/motion";
 
 const FEE = 330; // flat transfer fee, not interest
 const SHARE = 0.5; // max share of verified earned wages
@@ -21,8 +21,11 @@ export default function Wallet() {
   const [preview, setPreview] = useState(false);
   const t = useT();
   const hasAccepted = useApp((s) => s.apps.some((a) => a.candidateId === "me" && a.accepted));
+  // Ví chỉ mở khi đã nhận việc VÀ có ít nhất 1 ca được nhà máy xác nhận ở /hr/attendance (LC-06, L3-R11)
+  const confirmed = useApp((s) => (s.shifts.me ?? []).filter((x) => x.confirmed).length);
+  const open = hasAccepted && confirmed > 0;
 
-  if (!hasAccepted && !preview) return (
+  if (!open && !preview) return (
     <Screen>
       <TopBar title={t("Ví lương", "給与ウォレット", "Pay wallet")} />
       <div className="px-5 lg:px-0 pb-24 lg:pb-10 max-w-[640px] grid gap-4">
@@ -36,15 +39,19 @@ export default function Wallet() {
             <li className="flex gap-3"><Icon name="check" /><span>{t(`Phí cố định ${yen(FEE)}/lần. Không lãi, không phải khoản vay`, `定額手数料 ${yen(FEE)}/回・利息なし・ローンではありません`, `Flat ${yen(FEE)} transfer fee. Zero interest, not a loan`)}</span></li>
           </ul>
         </section>
-        <div data-reveal><InlineNote icon="lock-01">{t("Ví mở sau khi bạn được nhận và có ca làm được nhà máy xác nhận. Lời mời phỏng vấn chưa mở ví.", "採用決定後に工場がシフトを承認すると利用できます（面接招待の段階では未開放）。", "Unlocks after hire when the factory confirms worked shifts. Interview invitations do not unlock it.")}</InlineNote></div>
+        <div data-reveal><InlineNote icon="lock-01">{hasAccepted
+          ? t("Bạn đã nhận việc. Ví mở ngay khi nhà máy xác nhận ca làm đầu tiên của bạn.", "採用済みです。工場が最初のシフトを確認するとウォレットが開きます。", "You're hired. The wallet opens as soon as the factory confirms your first shift.")
+          : t("Ví mở sau khi bạn được nhận và có ca làm được nhà máy xác nhận. Lời mời phỏng vấn chưa mở ví.", "採用決定後に工場がシフトを承認すると利用できます（面接招待の段階では未開放）。", "Unlocks after hire when the factory confirms worked shifts. Interview invitations do not unlock it.")}</InlineNote></div>
         <div className="grid gap-2" data-reveal>
-          <Link href="/worker/applications" className="btn btn-lg btn-primary pressable">{t("Xem hồ sơ đã gửi", "応募履歴を見る", "View applications")}</Link>
+          {hasAccepted
+            ? <Link href="/worker/start" className="btn btn-lg btn-primary pressable">{t("Về Chuẩn bị ngày 1", "初日の準備へ", "Back to Day-1 prep")}</Link>
+            : <Link href="/worker/applications" className="btn btn-lg btn-primary pressable">{t("Xem hồ sơ đã gửi", "応募履歴を見る", "View applications")}</Link>}
           <Button size="lg" variant="flat" onClick={() => setPreview(true)}>{t("Xem thử với dữ liệu mẫu", "サンプルデータで試す", "Preview with sample data")}</Button>
         </div>
       </div>
     </Screen>
   );
-  return <ActiveWallet isPreview={!hasAccepted} onExit={() => setPreview(false)} />;
+  return <ActiveWallet isPreview={!open} onExit={() => setPreview(false)} />;
 }
 
 function ActiveWallet({ isPreview, onExit }: { isPreview: boolean; onExit: () => void }) {
@@ -52,8 +59,14 @@ function ActiveWallet({ isPreview, onExit }: { isPreview: boolean; onExit: () =>
   const ewaDown = useApp((s) => s.config.ewaDown);
   const lang = useLang();
   const t = useT();
-  const shifts = SHIFTS_BY_LANG[lang];
-  const job = JOBS[0];
+  const locale0 = lang === "ja" ? "ja-JP" : lang === "en" ? "en-GB" : "vi-VN";
+  const mine = useApp((s) => s.shifts.me ?? []);
+  const acceptedJob = useApp((s) => s.apps.find((a) => a.candidateId === "me" && a.accepted)?.jobId);
+  // Ví thật: ca "me" đã được HR xác nhận ở /hr/attendance · ví mẫu: dãy ca cố định
+  const shifts: readonly string[] = isPreview
+    ? SHIFTS_BY_LANG[lang]
+    : mine.filter((x) => x.confirmed).map((x) => new Date(`${x.date}T00:00:00`).toLocaleDateString(locale0, { weekday: "short", day: "2-digit", month: "2-digit" }));
+  const job = (!isPreview && acceptedJob && jobById(acceptedJob)) || JOBS[0];
   const earned = shifts.length * 8 * job.hourly;
   const taken = withdrawals.reduce((tot, w) => tot + w.amount, 0);
   const available = Math.max(0, Math.floor((earned * SHARE - taken) / 1000) * 1000);

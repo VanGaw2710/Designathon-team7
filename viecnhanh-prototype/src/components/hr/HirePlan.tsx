@@ -1,6 +1,6 @@
 "use client";
-import { HIRE_PLAN } from "@/lib/data";
-import { hireProgress } from "@/lib/hire";
+import { HIRE_PLAN } from "@vn/lib/data";
+import { hireProgress } from "@vn/lib/hire";
 
 const L = {
   en: { week: "Week 1", trial: "3-month trial contract", day: (n: number) => `Day ${n}`, today: "today", filled: "placed", target: "target" },

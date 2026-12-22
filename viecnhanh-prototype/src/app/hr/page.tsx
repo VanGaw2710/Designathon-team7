@@ -2,15 +2,15 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
-import { Avatar, Icon, Meter, Num, toast } from "@/components/ui";
-import { HirePlan } from "@/components/hr/HirePlan";
-import { SHOWCASE } from "@/lib/showcase";
-import { HIRE_PLAN, JLPT_SHORT, KEY_JOB_ID, SKILLS, VISAS, jobById, type SkillId } from "@/lib/data";
-import { batchEligible, hireProgress, needsBatch } from "@/lib/hire";
-import { fmtLeftShort, hrT } from "@/lib/hr-i18n";
-import { FIT_EN, FIT_JA, fitOf } from "@/lib/scoring";
-import { INTERVIEW_SLOTS, deadlineOf, displayStatus, fmtSlot, matchOf, profileOf, useApp, useNow, type DisplayStatus } from "@/lib/store";
-import { useReveal } from "@/lib/motion";
+import { Avatar, Icon, Meter, Num, toast } from "@vn/components/ui";
+import { HirePlan } from "@vn/components/hr/HirePlan";
+import { SHOWCASE } from "@vn/lib/showcase";
+import { HIRE_PLAN, JLPT_SHORT, KEY_JOB_ID, SKILLS, VISAS, jobById, type SkillId } from "@vn/lib/data";
+import { batchEligible, hireProgress, needsBatch } from "@vn/lib/hire";
+import { fmtLeftShort, hrT } from "@vn/lib/hr-i18n";
+import { FIT_EN, FIT_JA, fitOf } from "@vn/lib/scoring";
+import { INTERVIEW_SLOTS, deadlineOf, displayStatus, fmtSlot, matchOf, profileOf, useApp, useNow, type DisplayStatus } from "@vn/lib/store";
+import { useReveal } from "@vn/lib/motion";
 
 export default function HRCandidates() {
   const s = useApp();
@@ -67,7 +67,13 @@ export default function HRCandidates() {
           <p className="t-eyebrow mb-2">{job.companyJa} · {lang === "ja" ? "豊田市" : "Toyota-shi"} · {t.headcount(job.headcount)}</p>
           <h1 className="t-h2">{lang === "ja" ? job.titleJa : job.titleEn}</h1>
         </div>
-        <p className="t-sm text-muted flex items-center gap-2"><Icon name="shield-tick" size={16} />{t.sortedBy}</p>
+        <div className="flex flex-col items-end gap-2">
+          <div className="flex flex-wrap gap-2">
+            <Link href={`/hr/jobs/${KEY_JOB_ID}`} className="btn btn-sm btn-secondary pressable"><Icon name="users" size={16} />{lang === "ja" ? "この求人の応募者" : "Applicants for this post"}</Link>
+            <Link href="/hr/jobs" className="btn btn-sm btn-tertiary pressable"><Icon name="briefcase" size={16} />{lang === "ja" ? "すべての求人" : "All job posts"}</Link>
+          </div>
+          <p className="t-sm text-muted flex items-center gap-2"><Icon name="shield-tick" size={16} />{t.sortedBy}</p>
+        </div>
       </div>
 
       <HirePlan approvedNow={approved} lang={lang} />

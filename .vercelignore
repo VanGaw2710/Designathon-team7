@@ -1,0 +1,18 @@
+# Không đẩy lên Vercel khi deploy bằng CLI (2026-12-21)
+node_modules
+.next
+.git
+.env*
+.vercel
+.claude
+.mcp.json
+.superpowers
+.impeccable
+.qc
+.cache
+.uxw-jobs
+pic
+viecnhanh-prototype/node_modules
+viecnhanh-prototype/.next
+**/*.log
+**/*.pid

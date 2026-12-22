@@ -42,6 +42,36 @@ items:
     href: modules/ux-writing/bundles/logistic.md
     type: Note
     date: 2026-12-16
+  - id: user-flow
+    title: User flow — Việc Nhanh theo tính năng
+    href: context/other/user-flow.md
+    type: Note
+    date: 2026-12-21
+  - id: sitemap
+    title: Sitemap — Việc Nhanh
+    href: context/other/sitemap.md
+    type: Note
+    date: 2026-12-21
+  - id: ui-components
+    title: Danh mục UI component — KINTRA
+    href: context/other/ui-components.md
+    type: Note
+    date: 2026-12-21
+  - id: ds-kintra-tong-hop
+    title: Tổng hợp audit — nền build Design System KINTRA
+    href: context/other/ds-kintra-tong-hop.md
+    type: Research
+    date: 2026-12-21
+  - id: audit-ux-codex
+    title: Audit UX — tính năng, màn, component, trạng thái, màu nhấn
+    href: context/other/audit-ux-codex.md
+    type: Research
+    date: 2026-12-21
+  - id: audit-component-codex
+    title: Audit UI component — element, cấu trúc, lean, biến thể
+    href: context/other/audit-component-codex.md
+    type: Research
+    date: 2026-12-21
 ---
 
 Danh sách tài liệu nằm ở frontmatter `items` — phần thân file này không hiển thị trên UI.

@@ -1,0 +1,284 @@
+{
+  "rev": 1,
+  "shots": {
+    "ai-cham-diem@1440": {
+      "input": "c5c53a3b5828c9e0",
+      "v": "031888f00e",
+      "w": 1440,
+      "h": 2992,
+      "focus": [],
+      "at": "2026-12-21T13:02:24.520Z",
+      "bytes": {
+        "full": 280576,
+        "thumb": 39212
+      }
+    },
+    "ai-cham-diem@375": {
+      "input": "6bed6b13aea157a5",
+      "v": "2c18ca26e1",
+      "w": 375,
+      "h": 3512,
+      "focus": [],
+      "at": "2026-12-21T13:02:23.054Z",
+      "bytes": {
+        "full": 259074,
+        "thumb": 39744
+      }
+    },
+    "dang-nhap-line@1440": {
+      "input": "b33305bb99d60e0a",
+      "v": "e41e6a8e93",
+      "w": 1440,
+      "h": 900,
+      "focus": [
+        "sheet"
+      ],
+      "at": "2026-12-21T13:02:18.123Z",
+      "bytes": {
+        "full": 72042,
+        "thumb": 12968
+      }
+    },
+    "dang-nhap-line@375": {
+      "input": "d83d98b3dee0fbb1",
+      "v": "5d5dc998c1",
+      "w": 375,
+      "h": 828,
+      "focus": [
+        "sheet"
+      ],
+      "at": "2026-12-21T13:02:17.564Z",
+      "bytes": {
+        "full": 43068,
+        "thumb": 7570
+      }
+    },
+    "dang-nhap-sdt@1440": {
+      "input": "20970d8d211f700d",
+      "v": "5e86e41d3a",
+      "w": 1440,
+      "h": 900,
+      "focus": [
+        "sheet"
+      ],
+      "at": "2026-12-21T13:02:19.398Z",
+      "bytes": {
+        "full": 56904,
+        "thumb": 10378
+      }
+    },
+    "dang-nhap-sdt@375": {
+      "input": "17b6f584aa1c247f",
+      "v": "a75e8e8c48",
+      "w": 375,
+      "h": 828,
+      "focus": [
+        "sheet"
+      ],
+      "at": "2026-12-21T13:02:18.973Z",
+      "bytes": {
+        "full": 28796,
+        "thumb": 5606
+      }
+    },
+    "dang-nhap-zalo@1440": {
+      "input": "061ca6ef2a63858a",
+      "v": "82cae9ea89",
+      "w": 1440,
+      "h": 900,
+      "focus": [
+        "sheet"
+      ],
+      "at": "2026-12-21T13:02:17.353Z",
+      "bytes": {
+        "full": 96426,
+        "thumb": 17250
+      }
+    },
+    "dang-nhap-zalo@375": {
+      "input": "ab05c3b29bcc11fe",
+      "v": "fe7f488c37",
+      "w": 375,
+      "h": 828,
+      "focus": [
+        "sheet"
+      ],
+      "at": "2026-12-21T13:02:16.317Z",
+      "bytes": {
+        "full": 61792,
+        "thumb": 10152
+      }
+    },
+    "dang-nhap@1440": {
+      "input": "a2e26ef64b534f0c",
+      "v": "e98e0899fa",
+      "w": 1440,
+      "h": 900,
+      "focus": [],
+      "at": "2026-12-21T13:02:15.530Z",
+      "bytes": {
+        "full": 98396,
+        "thumb": 17660
+      }
+    },
+    "dang-nhap@375": {
+      "input": "1d5e7e98d503c7fc",
+      "v": "c7197a6feb",
+      "w": 375,
+      "h": 938,
+      "focus": [],
+      "at": "2026-12-21T13:02:14.756Z",
+      "bytes": {
+        "full": 62776,
+        "thumb": 10314
+      }
+    },
+    "gioi-thieu@1440": {
+      "input": "7b3e3d60e55281d4",
+      "v": "adb23ef0a9",
+      "w": 1440,
+      "h": 2044,
+      "focus": [],
+      "at": "2026-12-21T13:02:09.081Z",
+      "bytes": {
+        "full": 247188,
+        "thumb": 38366
+      }
+    },
+    "gioi-thieu@375": {
+      "input": "80a8c494d992d28d",
+      "v": "a3f5d00134",
+      "w": 375,
+      "h": 3308,
+      "focus": [],
+      "at": "2026-12-21T13:02:09.121Z",
+      "bytes": {
+        "full": 217536,
+        "thumb": 34826
+      }
+    },
+    "khach-xem-jd@1440": {
+      "input": "beef5ee0af7e36f9",
+      "v": "ea25fdb075",
+      "w": 1440,
+      "h": 2837,
+      "focus": [],
+      "at": "2026-12-21T13:02:15.976Z",
+      "bytes": {
+        "full": 355806,
+        "thumb": 50928
+      }
+    },
+    "khach-xem-jd@375": {
+      "input": "56cf8ae255dfcdc9",
+      "v": "0e42770c01",
+      "w": 375,
+      "h": 4000,
+      "focus": [],
+      "cut": true,
+      "at": "2026-12-21T13:02:13.205Z",
+      "bytes": {
+        "full": 289342,
+        "thumb": 43210
+      }
+    },
+    "khach-xem-viec@1440": {
+      "input": "a1037baa07b862b7",
+      "v": "67478b6f75",
+      "w": 1440,
+      "h": 4000,
+      "focus": [],
+      "cut": true,
+      "at": "2026-12-21T13:02:13.661Z",
+      "bytes": {
+        "full": 683564,
+        "thumb": 91674
+      }
+    },
+    "khach-xem-viec@375": {
+      "input": "0afcb44f8df7256d",
+      "v": "9667dab72d",
+      "w": 375,
+      "h": 4000,
+      "focus": [],
+      "cut": true,
+      "at": "2026-12-21T13:02:12.162Z",
+      "bytes": {
+        "full": 270088,
+        "thumb": 38402
+      }
+    },
+    "onboarding-ky-nang@1440": {
+      "input": "958db891dce43614",
+      "v": "f843902c71",
+      "w": 1440,
+      "h": 900,
+      "focus": [],
+      "at": "2026-12-21T13:02:21.319Z",
+      "bytes": {
+        "full": 66518,
+        "thumb": 9548
+      }
+    },
+    "onboarding-ky-nang@375": {
+      "input": "2c1c66884034e206",
+      "v": "51d5471223",
+      "w": 375,
+      "h": 1098,
+      "focus": [],
+      "at": "2026-12-21T13:02:20.911Z",
+      "bytes": {
+        "full": 60120,
+        "thumb": 9272
+      }
+    },
+    "onboarding-ngay-noi@1440": {
+      "input": "48dbb34f2106498b",
+      "v": "163a604b40",
+      "w": 1440,
+      "h": 900,
+      "focus": [],
+      "at": "2026-12-21T13:02:22.583Z",
+      "bytes": {
+        "full": 53088,
+        "thumb": 8144
+      }
+    },
+    "onboarding-ngay-noi@375": {
+      "input": "7b8d0c30b4f094d2",
+      "v": "152dc5a1cd",
+      "w": 375,
+      "h": 864,
+      "focus": [],
+      "at": "2026-12-21T13:02:22.277Z",
+      "bytes": {
+        "full": 45812,
+        "thumb": 7840
+      }
+    },
+    "onboarding-visa@1440": {
+      "input": "7b87634a26a6b65d",
+      "v": "ded1f308da",
+      "w": 1440,
+      "h": 900,
+      "focus": [],
+      "at": "2026-12-21T13:02:20.711Z",
+      "bytes": {
+        "full": 62246,
+        "thumb": 8636
+      }
+    },
+    "onboarding-visa@375": {
+      "input": "2b7db6fed8b07ad4",
+      "v": "46d7318dbd",
+      "w": 375,
+      "h": 873,
+      "focus": [],
+      "at": "2026-12-21T13:02:19.680Z",
+      "bytes": {
+        "full": 52450,
+        "thumb": 8554
+      }
+    }
+  }
+}

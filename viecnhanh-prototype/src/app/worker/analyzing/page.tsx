@@ -2,14 +2,15 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useRef, useState } from "react";
-import { Button, FitBadge, Icon } from "@/components/ui";
-import { AIThinking } from "@/components/worker/Blocks";
-import { CERTS, JLPT, JOBS, SKILLS, VISAS, type SkillId } from "@/lib/data";
-import { cityName, jobTitle, useLang, useT } from "@/lib/i18n";
-import { takeHome, yen } from "@/lib/pay";
-import { fitOf, scoreMatch } from "@/lib/scoring";
-import { useApp, takeNext } from "@/lib/store";
-import { enter, useGSAP } from "@/lib/motion";
+import { Button, FitBadge, Icon } from "@vn/components/ui";
+import { AIThinking } from "@vn/components/worker/Blocks";
+import { OpportunityMap } from "@vn/components/worker/OpportunityMap";
+import { CERTS, JLPT, JOBS, SKILLS, VISAS, type SkillId } from "@vn/lib/data";
+import { cityName, jobTitle, useLang, useT } from "@vn/lib/i18n";
+import { takeHome, yen } from "@vn/lib/pay";
+import { fitOf, scoreMatch } from "@vn/lib/scoring";
+import { useApp, takeNext } from "@vn/lib/store";
+import { enter, useGSAP } from "@vn/lib/motion";
 
 export default function Analyzing() {
   const router = useRouter();
@@ -120,6 +121,9 @@ export default function Analyzing() {
             {t(`${hidden.length} việc đã ẩn vì visa của bạn không cho phép làm ngành đó.`, `現在の在留資格で就労できない${hidden.length}件を非表示にしました。`, `${hidden.length} ${hidden.length === 1 ? "job" : "jobs"} hidden because your visa does not cover that industry.`)}
           </p>
         )}
+
+        {/* N04 · Bản đồ cơ hội ở cuối màn, trước khi sang danh sách việc */}
+        {done && <div data-res><OpportunityMap /></div>}
       </div>
 
       <div className="fixed bottom-0 inset-x-0 z-20 bg-[color-mix(in_oklab,var(--color-bg-canvas)_90%,transparent)] backdrop-blur-xl border-t border-hair">
