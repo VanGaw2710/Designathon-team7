@@ -1,6 +1,5 @@
 import { CERTS, CITIES, JLPT_SHORT, SKILLS, type Job, type Profile } from "./data";
 import type { Criterion } from "./scoring";
-import type { DisplayStatus } from "./store";
 
 export type Lang = "en" | "ja";
 
@@ -14,7 +13,6 @@ const T = {
     remind: (n: number, h: number) => `${n} candidate${n > 1 ? "s" : ""} will auto-close within ${h}h. Decide now so good people aren't lost.`,
     reviewNow: "Review now",
     th: { cand: "Candidate", match: "Fit level", visa: "Residence status", skills: "Skills", jlpt: "JLPT", start: "Can start", left: "Time left", status: "Status" },
-    status: { sent: "New", viewed: "Viewed", approved: "Interview invited", rejected: "Declined", expired: "Expired · auto-declined" } as Record<DisplayStatus, string>,
     excluded: (n: number) => `${n} auto-excluded — residence status doesn't permit this work`,
     excludedHint: "Checked against the residence card before you see them. No manual Zairyu check needed.",
     sortedBy: "Ranked by fit level · visa already verified",
@@ -63,7 +61,6 @@ const T = {
     remind: (n: number, h: number) => `${n}名の応募が${h}時間以内に自動終了します。良い人材を逃さないよう、今すぐ判定してください。`,
     reviewNow: "今すぐ確認",
     th: { cand: "候補者", match: "適合レベル", visa: "在留資格", skills: "スキル", jlpt: "日本語", start: "開始可能日", left: "残り時間", status: "状態" },
-    status: { sent: "新着", viewed: "確認中", approved: "面接案内済み", rejected: "見送り", expired: "期限切れ・自動見送り" } as Record<DisplayStatus, string>,
     excluded: (n: number) => `${n}名を自動除外 — 在留資格がこの業務に該当しません`,
     excludedHint: "在留カードで事前に確認済み。手作業での確認は不要です。",
     sortedBy: "適合レベル順・在留資格確認済み",

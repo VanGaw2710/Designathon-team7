@@ -45,12 +45,12 @@ export function Preloader() {
 
   if (gone) return null;
   return (
-    <div ref={root} className="kintra-intro fixed inset-0 z-[100]" role="status" aria-label="Đang mở KINTRA">
-      <div data-half="top" className="absolute inset-x-0 top-0 h-1/2 bg-[#1B22A7]" />
-      <div data-half="bottom" className="absolute inset-x-0 bottom-0 h-1/2 bg-[#1B22A7]" />
+    <div ref={root} className="kintra-intro fixed inset-0 z-(--z-intro)" role="status" aria-label="Đang mở KINTRA">
+      <div data-half="top" className="absolute inset-x-0 top-0 h-1/2 bg-[var(--color-bg-brand-curtain)]" />
+      <div data-half="bottom" className="absolute inset-x-0 bottom-0 h-1/2 bg-[var(--color-bg-brand-curtain)]" />
       <div data-inner className="absolute inset-0 grid place-items-center text-white">
         <div className="grid justify-items-center gap-5">
-          <KintraMark size={112} mono="#fff" />
+          <KintraMark size={112} mono="var(--color-content-on-accent)" />
           <p data-word className="overflow-hidden text-[34px] font-extrabold tracking-[0.22em] leading-none flex" aria-hidden>
             {"KINTRA".split("").map((c, i) => <span key={i} className="inline-block">{c}</span>)}
           </p>

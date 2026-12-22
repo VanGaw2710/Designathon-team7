@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useRef } from "react";
-import { Icon, Logo, Segmented } from "@vn/components/ui";
+import { Icon, Logo, Segmented, Badge } from "@vn/components/ui";
 import { useLang, type WLang } from "@vn/lib/i18n";
 import { enter, gsap, SplitText, useGSAP } from "@vn/lib/motion";
 import { useApp, useHydrated } from "@vn/lib/store";
@@ -66,7 +66,7 @@ const HUB_COPY = {
     pillars: [
       { n: "01", t: "Chat login, structured intake", d: "Zalo, LINE, or phone sign-in. Three focused steps instead of long forms, capturing everything Japanese HR needs.", f: "Finding 3" },
       { n: "02", t: "Visa gated up front, no manual filtering", d: "Scan your residence card and ineligible industries stay hidden. Workers only see jobs they can legally take.", f: "Finding 2" },
-      { n: "03", t: "Explainable AI match labels", d: "Clear words (Great match · Possible match · Not a match) with ✓ ✗ chips, plus specific steps to raise fit for that job.", f: "Finding 1" },
+      { n: "03", t: "Explainable AI match labels", d: "Clear words (Great fit · Possible fit · Not a fit yet) with ✓ ✗ chips, plus specific steps to raise fit for that job.", f: "Finding 1" },
       { n: "04", t: "One clear take-home pay number", d: "Estimated net pay after taxes, social insurance, and dorm rent—plus VND conversion for fair comparison.", f: "Interview" },
       { n: "05", t: "Safety training before Day 1", d: "Kanji signs, lathe rules, and 5S in your language—meeting Article 59 of Japan's Industrial Safety Act.", f: "Finding 4" },
       { n: "06", t: "Earned wage access, never a loan", d: "Draw up to 50% of factory-confirmed shifts for a flat fee—bridging the ~2-month job-switch gap.", f: "Finding 5" },
@@ -100,7 +100,7 @@ const HUB_COPY = {
     pillars: [
       { n: "01", t: "チャット連携と構造化された3ステップ", d: "Zalo・LINE・SMSで簡単ログイン。長い履歴書フォームをなくし、日本のHRが必要な項目を漏れなく取得。", f: "Finding 3" },
       { n: "02", t: "在留資格を事前判定し手作業フィルタを削減", d: "在留カードを読み取り、就労不可の業種を自動で非表示。法律上働ける求人のみを表示します。", f: "Finding 2" },
-      { n: "03", t: "根拠付きのAIマッチング", d: "「とても合う・合いそう・不適合」のラベルと ✓ ✗ チップで理由を明示し、不足スキルの補完も提案。", f: "Finding 1" },
+      { n: "03", t: "根拠付きのAIマッチング", d: "「高い適合・適合の可能性・不適合」のラベルと ✓ ✗ チップで理由を明示し、不足スキルの補完も提案。", f: "Finding 1" },
       { n: "04", t: "税・保険・寮費控除後の手取り額を一目で", d: "額面ではなく実際の手取り見込み額とベトナムドン換算を表示し、納得できる求人比較を実現。", f: "Interview" },
       { n: "05", t: "入社初日前の安全教育", d: "安全標識・旋盤ルール・5Sを母国語で事前に学習でき、労働安全衛生法第59条の要件に対応。", f: "Finding 4" },
       { n: "06", t: "借入ではない給与即時受取（EWA）", d: "工場承認済みシフトの最大50%を定額手数料で先受けし、転職後約2ヶ月の収入空白を埋めます。", f: "Finding 5" },
@@ -189,7 +189,7 @@ export default function Home() {
           <ol className="flex flex-wrap gap-2">
             {c.flow.map((s, i) => (
               <li key={s} className="flow-step flex items-center gap-2">
-                <span className="badge badge-md badge-outline"><span className="mono text-faint">{String(i + 1).padStart(2, "0")}</span>{s}</span>
+                <Badge tone="outline" size="md"><span className="mono text-faint">{String(i + 1).padStart(2, "0")}</span>{s}</Badge>
                 {i < c.flow.length - 1 && <Icon name="arrow-narrow-right" size={16} className="text-faint" />}
               </li>
             ))}
@@ -203,7 +203,7 @@ export default function Home() {
               <article key={p.n} className="pillar border-r border-b border-hair p-6 md:p-8 bg-surface/40">
                 <div className="flex items-center justify-between mb-10">
                   <span className="mono text-faint">{p.n}</span>
-                  <span className="badge badge-outline">{p.f}</span>
+                  <Badge tone="outline">{p.f}</Badge>
                 </div>
                 <h3 className="t-sub mb-2">{p.t}</h3>
                 <p className="text-muted">{p.d}</p>

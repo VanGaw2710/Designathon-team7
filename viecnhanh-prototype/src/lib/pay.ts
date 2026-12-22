@@ -62,13 +62,13 @@ export function takeHome(job: Job, usesDorm: boolean) {
   return { earnings, deductions, gross, net, bonus: job.attendanceBonus, housingNote };
 }
 
-export const fmt = (n: number) => Math.round(n).toLocaleString(getLang() === "en" ? "en-US" : "vi-VN");
-export const yen = (n: number) => `¥${fmt(n)}`;
-export const yenK = (n: number) => `¥${Math.round(n / 1000)}k`;
+/** Tiếng Việt ngăn hàng nghìn bằng dấu chấm; tiếng Nhật, tiếng Anh bằng dấu phẩy. */
+export const fmt = (n: number, lang = getLang()) => Math.round(n).toLocaleString(lang === "vi" ? "vi-VN" : "en-US");
+export const yen = (n: number, lang = getLang()) => `¥${fmt(n, lang)}`;
 export const vnd = (n: number) => {
   const v = (n * JPY_TO_VND) / 1e6;
   const lang = getLang();
   if (lang === "en") return `≈ ${v.toLocaleString("en-US", { maximumFractionDigits: 1 })}M VND`;
   if (lang === "ja") return `約${v.toLocaleString("ja-JP", { maximumFractionDigits: 1 })}百万VND`;
-  return `≈ ${v.toLocaleString("vi-VN", { maximumFractionDigits: 1 })} triệu ₫`;
+  return `≈ ${v.toLocaleString("vi-VN", { maximumFractionDigits: 1 })} triệu đ`;
 };

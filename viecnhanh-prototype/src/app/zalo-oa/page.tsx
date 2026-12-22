@@ -1,8 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { useApp } from "@vn/lib/store";
-import { Avatar, Button, Icon, InlineNote, Logo, MatchChips, Segmented, Sheet, Toggle, toast } from "@vn/components/ui";
+import { IconButton, Avatar, Button, Icon, InlineNote, Logo, MatchChips, Segmented, Dialog, Toggle, toast, FilterGroup, Surface, Badge } from "@vn/components/ui";
 import {
   D, OA_WEB_URL, RECOMMEND_MIN, RECOMMEND_WEEKLY_CAP, STATUS_TONE, eventIcs, getOaLang, setOaLang, t,
   type GroupMember, type Lang, type OaEvent, type OaJob, type QuestionId, type Recommend, type StatusId, type StatusUpdate,
@@ -83,9 +82,7 @@ export default function ZaloOaPage() {
           <Link href="/hub" className="pressable rounded-xl px-1" aria-label={t("Trang giới thiệu", "Home")}><Logo compact /></Link>
           <p className="flex-1 min-w-0 truncate t-sm text-muted"><span className="font-semibold text-fg">Zalo OA</span> {t("(mô phỏng)", "(simulated)")}</p>
           <span className="w-[92px]"><LangToggle lang={lang} onChange={setLang} size="sm" /></span>
-          <button type="button" className="icon-btn sm pressable" aria-label={t("Tuỳ chọn kịch bản", "Scenario options")} onClick={() => setSheet(true)}>
-            <Icon name="sliders-02" />
-          </button>
+          <IconButton size="sm" icon="sliders-02" label={t("Tuỳ chọn kịch bản", "Scenario options")} onClick={() => setSheet(true)} />
         </div>
         <Segmented label={t("Kịch bản demo", "Demo scenario")} size="sm" options={SCENARIOS} value={scenario} onChange={pick} />
       </header>
@@ -120,9 +117,9 @@ export default function ZaloOaPage() {
         {scenario === "event" && <EventChat />}
       </Phone>
 
-      <Sheet open={sheet} onClose={() => setSheet(false)} title={t("Tuỳ chọn kịch bản", "Scenario options")}>
+      <Dialog open={sheet} onClose={() => setSheet(false)} title={t("Tuỳ chọn kịch bản", "Scenario options")}>
         {controls}
-      </Sheet>
+      </Dialog>
     </main>
   );
 }
@@ -138,57 +135,51 @@ function Controls(props: {
   return (
     <div data-id="zalo-oa-controls" className="grid gap-6">
       {scenario === "first" && (
-        <div className="card p-5 grid gap-4">
+        <Surface pad="md" className="grid gap-4">
           <p className="t-sub">{t("B1 · Lần đầu vào OA", "B1 · First visit to the OA")}</p>
           <ol className="grid gap-2 t-base text-muted list-decimal pl-5">
             <li>{t("Bấm “Bắt đầu tìm việc”.", "Tap “Start job search”.")}</li>
             <li>{t("Trả lời 3 câu bằng tin nhắn (bấm gợi ý hoặc tự gõ), không cần gửi ảnh. Câu nào thiếu, bot hỏi lại đúng câu đó.", "Answer 3 questions by message (tap a suggestion or type), no photo needed. If an answer is missing, the bot re-asks only that question.")}</li>
             <li>{t("Nhận thẻ gồm 3 tiêu chí và 3 công ty phù hợp. Bấm “Xem chi tiết” để mở website.", "Get a card with your 3 criteria and 3 matching companies. Tap “View details” to open the website.")}</li>
           </ol>
-          <Button variant="tertiary" size="sm" icon="refresh-ccw-01" className="justify-self-start" onClick={props.onRestart}>{t("Chạy lại từ đầu", "Restart")}</Button>
-        </div>
+          <Button variant="outline" size="sm" icon="refresh-ccw-01" className="justify-self-start" onClick={props.onRestart}>{t("Chạy lại từ đầu", "Restart")}</Button>
+        </Surface>
       )}
 
       {scenario === "status" && (
-        <div className="card p-5 grid gap-4">
+        <Surface pad="md" className="grid gap-4">
           <p className="t-sub">{t("B2 · Đơn đổi trạng thái", "B2 · Application status changes")}</p>
-          <div className="flex flex-wrap gap-2" role="group" aria-label={t("Trạng thái mới", "New status")}>
-            {(Object.keys(D().STATUS_UPDATES) as StatusTo[]).map((s) => (
-              <button key={s} type="button" className="chip pressable" aria-pressed={props.statusTo === s} onClick={() => props.onStatus(s)}>
-                {D().STATUS_LABEL[s]}
-              </button>
-            ))}
-          </div>
+          <FilterGroup label={t("Trạng thái mới", "New status")} value={props.statusTo} onChange={props.onStatus} options={(Object.keys(D().STATUS_UPDATES) as StatusTo[]).map((x) => ({ value: x, label: D().STATUS_LABEL[x] }))} />
           <p className="t-sm text-muted">{t("Thông báo trạng thái đơn không bị giới hạn số lần gửi.", "Status updates are not limited in number.")}</p>
-        </div>
+        </Surface>
       )}
 
       {scenario === "recommend" && (
-        <div className="card p-5 grid gap-4">
+        <Surface pad="md" className="grid gap-4">
           <p className="t-sub">{t("B2 · Việc mới hợp với bạn", "B2 · New jobs that fit you")}</p>
-          <div className="flex flex-wrap gap-2" role="group" aria-label={t("Mức phù hợp của việc mới", "Fit of the new job")}>
-            <button type="button" className="chip pressable" aria-pressed={props.recMode === "pass"} onClick={() => props.onRecMode("pass")}>{t("Từ 85% · gửi qua Zalo", "85% or more · sent via Zalo")}</button>
-            <button type="button" className="chip pressable" aria-pressed={props.recMode === "below"} onClick={() => props.onRecMode("below")}>{t("84% · chỉ hiện trong app", "84% · in-app only")}</button>
-          </div>
+          <FilterGroup label={t("Mức phù hợp của việc mới", "Fit of the new job")} value={props.recMode} onChange={props.onRecMode} options={[
+            { value: "pass", label: t("Từ 85% · gửi qua Zalo", "85% or more · sent via Zalo") },
+            { value: "below", label: t("84% · chỉ hiện trong app", "84% · in-app only") },
+          ]} />
           {props.recMode === "pass" && (
             <div className="flex flex-wrap items-center gap-3">
-              <Button variant="tertiary" size="sm" icon="plus" onClick={props.onRecPush}>{t("Có thêm việc mới", "Add a new job")}</Button>
+              <Button variant="outline" size="sm" icon="plus" onClick={props.onRecPush}>{t("Có thêm việc mới", "Add a new job")}</Button>
               <span className="t-sm text-muted tnum">{t(`Đã gửi ${sent}/${RECOMMEND_WEEKLY_CAP} tuần này`, `${sent}/${RECOMMEND_WEEKLY_CAP} sent this week`)}</span>
             </div>
           )}
-        </div>
+        </Surface>
       )}
 
       {scenario === "event" && (
-        <div className="card p-5 grid gap-4">
+        <Surface pad="md" className="grid gap-4">
           <p className="t-sub">{t("Sự kiện · tham quan nhà máy, hội chợ việc làm", "Events · factory visits, job fairs")}</p>
           <ol className="grid gap-2 t-base text-muted list-decimal pl-5">
             <li>{t("OA gợi ý hoạt động gần bạn (職場見学, hội chợ) kèm địa điểm, nội dung, độ tuổi.", "The OA suggests nearby activities (職場見学, job fairs) with location, content and age range.")}</li>
             <li>{t("“Quan tâm” thêm vào lịch (tải file .ics, nhắc trước 1 ngày).", "“Interested” adds it to the calendar (.ics file, reminder 1 day before).")}</li>
             <li>{t("“Không quan tâm” ẩn thẻ thành một dòng nhỏ để tin cập nhật đơn không bị trôi.", "“Not interested” collapses the card into one line so application updates don’t get buried.")}</li>
           </ol>
-          <Button variant="tertiary" size="sm" icon="refresh-ccw-01" className="justify-self-start" onClick={props.onRestart}>{t("Chạy lại", "Restart")}</Button>
-        </div>
+          <Button variant="outline" size="sm" icon="refresh-ccw-01" className="justify-self-start" onClick={props.onRestart}>{t("Chạy lại", "Restart")}</Button>
+        </Surface>
       )}
 
       <ul className="grid gap-3 t-sm text-muted">
@@ -223,7 +214,7 @@ function StatusBar() {
   return (
     <div className="hidden md:grid grid-cols-[1fr_auto_1fr] items-center h-[54px] shrink-0 px-7 pt-2 bg-(--chat-header-bg) bg-(image:--chat-header-gradient) text-(--chat-header-fg) transition-colors duration-[var(--motion-base)]" aria-hidden>
       <span className="justify-self-start pl-3 text-[16px] leading-none font-semibold tnum tracking-[-0.02em]">9:41</span>
-      <span className="block h-[34px] w-[122px] rounded-full bg-[#000]" />
+      <span className="block h-[34px] w-[122px] rounded-full bg-black" />
       <span className="justify-self-end flex items-center gap-[6px] pr-1">
         <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor">
           <rect x="0" y="8" width="3" height="4" rx="1" /><rect x="5" y="5.5" width="3" height="6.5" rx="1" /><rect x="10" y="3" width="3" height="9" rx="1" /><rect x="15" y="0" width="3" height="12" rx="1" />
@@ -536,7 +527,7 @@ function OaIntro() {
             { icon: "clock-fast-forward", t: t("Nhà máy trả lời trong 24h", "Factories reply within 24h") },
             { icon: "translate", t: t("Tiếng Việt 7h–22h", "Vietnamese support 7:00–22:00") },
           ].map((x) => (
-            <li key={x.t} className="badge badge-md bg-(--chat-canvas) text-fg"><Icon name={x.icon as "shield-tick"} size={14} />{x.t}</li>
+            <Badge as="li" key={x.t} size="md" icon={x.icon as "shield-tick"} className="bg-(--chat-canvas) text-fg">{x.t}</Badge>
           ))}
         </ul>
         <Button size="sm" variant={follow ? "secondary" : "primary"} icon={follow ? "check" : "plus"} className="mt-1 min-w-[140px]" aria-pressed={follow}
@@ -644,12 +635,7 @@ function AssessWidget({ answers, radius = "" }: { answers: Answers; radius?: str
 // ---- Widget: Cập nhật ứng tuyển (BR7) -------------------------------------------
 function StatusBadge({ s }: { s: StatusId }) {
   const tone = STATUS_TONE[s];
-  const cls = tone === "positive"
-    ? "bg-[var(--color-bg-positive-subtle)] text-[var(--color-content-positive-strongest)]"
-    : tone === "negative"
-      ? "bg-[var(--color-bg-negative-subtle)] text-[var(--color-content-negative-strongest)]"
-      : "bg-brand-soft text-brand";
-  return <span className={`badge badge-md ${cls}`}>{D().STATUS_LABEL[s]}</span>;
+  return <Badge size="md" tone={tone === "neutral" ? "brand" : tone}>{D().STATUS_LABEL[s]}</Badge>;
 }
 
 /** Khối tên việc: logo nhà máy · tên việc · nhà máy (+ dòng phụ) · lương tháng và lương giờ. */
@@ -682,7 +668,7 @@ function StatusWidget({ data, radius = "" }: { data: StatusUpdate; radius?: stri
         <span className="animate-[zen-pop_var(--motion-slower)_var(--ease-bounce)_both] [animation-delay:200ms]"><StatusBadge s={data.to} /></span>
       </div>
       <InlineNote icon={data.to === "interview" ? "calendar-check" : data.to === "viewed" ? "eye" : data.to === "pending" ? "hourglass" : "info-circle"}>{data.note}</InlineNote>
-      {data.upskill && <InlineNote icon="lightbulb" tone="warn">{data.upskill}</InlineNote>}
+      {data.upskill && <InlineNote icon="lightbulb">{data.upskill}</InlineNote>}
       {data.alternatives && <ul className="grid grid-cols-[minmax(0,1fr)] -mx-3">{data.alternatives.map((j) => <JobRow key={j.id} j={j} />)}</ul>}
       <Button block iconRight="arrow-up-right" onClick={() => openWeb()}>{t("Xem chi tiết", "View details")}</Button>
     </article>
@@ -741,9 +727,7 @@ function GroupChat({ data, onBack }: { data: Recommend; onBack: () => void }) {
     <div data-id="zalo-oa-group" className="flex flex-col flex-1 min-h-0 animate-[zen-slide-in-right_var(--motion-slow)_var(--ease-spring)_both]">
       <div className={view === "chat" ? "contents" : "hidden"}>
       <header className="relative z-20 flex h-14 shrink-0 items-center gap-1 px-2 bg-(--chat-header-bg) bg-(image:--chat-header-gradient) text-(--chat-header-fg)">
-        <button type="button" onClick={onBack} aria-label={t("Quay lại OA", "Back to OA")} className="pressable group/hb inline-flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-(--chat-header-fg)/15">
-          <Icon name="arrow-left" size={24} className="transition-transform duration-[var(--motion-base)] group-hover/hb:-translate-x-0.5" />
-        </button>
+        <IconButton tone="inverse" icon="arrow-left" iconSize={24} label={t("Quay lại OA", "Back to OA")} onClick={onBack} />
         <span className="rounded-xl ring-2 ring-(--chat-header-fg)/30"><FactoryLogo name={factory} size={40} /></span>
         <button type="button" onClick={() => setView("info")} aria-label={t("Mở thông tin nhóm", "Open group info")} className="pressable ml-2 flex min-w-0 flex-1 flex-col text-left">
           <span className="truncate t-lg font-bold">{t(`Nhóm ${title} · ${factory}`, `${title} · ${factory} group`)}</span>
@@ -763,12 +747,12 @@ function GroupChat({ data, onBack }: { data: Recommend; onBack: () => void }) {
           const on = !!mine[p.id];
           return (
             <div key={p.id} className={`flex items-end gap-2 ${head ? "mt-3" : "mt-1"} ${SLIDE}`} style={{ animationDelay: `${i * 80}ms` }}>
-              <div className="w-8 shrink-0">{(posts[i + 1]?.by !== p.by) && <Avatar name={admin.name.split(" · ")[0]} size={32} />}</div>
+              <div className="w-8 shrink-0">{(posts[i + 1]?.by !== p.by) && <Avatar name={admin.name.split(" · ")[0]} size="xs" />}</div>
               <div className="flex min-w-0 flex-1 flex-col items-start">
                 {head && (
                   <span className="flex items-center gap-1.5 px-1 pb-1 t-sm text-(--chat-meta)">
                     {admin.name}
-                    <span className={`badge ${p.by === "lead" ? "bg-[var(--color-bg-warning-subtle)] text-[var(--color-content-warning-strongest)]" : "bg-brand-soft text-brand"}`}>{admin.role}</span>
+                    <Badge tone={p.by === "lead" ? "warning" : "brand"}>{admin.role}</Badge>
                   </span>
                 )}
                 <div className={`relative max-w-[92%] px-3 py-2 t-lg ${BUBBLE_IN} ${p.info ? "w-full" : ""}`}>
@@ -816,21 +800,14 @@ const GROUP_SIZE = 128;
 const notInDemo = () => toast(t("Mục này chỉ là mô phỏng trong bản demo", "This item is only simulated in the demo"), "info-circle");
 
 function HeaderIcon({ icon, label, onClick }: { icon: "menu-01" | "edit-02" | "search-md" | "users"; label: string; onClick?: () => void }) {
-  return (
-    <button type="button" onClick={onClick} aria-label={label} title={label}
-      className="pressable group/hb inline-flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-(--chat-header-fg)/15 active:bg-(--chat-header-fg)/25">
-      <Icon name={icon} size={24} className="transition-transform duration-[var(--motion-base)] [transition-timing-function:var(--ease-spring)] group-hover/hb:scale-110" />
-    </button>
-  );
+  return <IconButton tone="inverse" icon={icon} iconSize={24} label={label} title={label} onClick={onClick} />;
 }
 
 /** Thanh đầu side tab: nền gradient, nút quay lại, tiêu đề, tối đa 2 nút phải. */
 function PanelHeader({ title, onBack, children }: { title: string; onBack: () => void; children?: ReactNode }) {
   return (
     <header className="relative z-20 flex h-14 shrink-0 items-center gap-1 px-2 bg-(--chat-header-bg) bg-(image:--chat-header-gradient) text-(--chat-header-fg)">
-      <button type="button" onClick={onBack} aria-label={t("Quay lại", "Back")} className="pressable group/hb inline-flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-(--chat-header-fg)/15">
-        <span className="inline-flex transition-transform duration-[var(--motion-base)] group-hover/hb:-translate-x-0.5"><Icon name="chevron-down" size={26} className="rotate-90" /></span>
-      </button>
+      <IconButton tone="inverse" icon="arrow-left" iconSize={24} label={t("Quay lại", "Back")} onClick={onBack} />
       <h2 className="flex-1 min-w-0 truncate pl-1 t-h4 font-medium">{title}</h2>
       {children}
     </header>
@@ -849,7 +826,7 @@ function PanelRow({ icon, label, value, badge, danger, onClick, toggle, info }: 
       <Icon name={icon} size={24} className={danger ? "text-[var(--color-content-negative-base)]" : "text-(--chat-meta)"} />
       <span className="flex flex-1 min-w-0 items-center gap-2 self-stretch border-b border-hair group-last/rows:border-0">
         <span className={`truncate t-lg ${danger ? "text-[var(--color-content-negative-base)]" : ""}`}>{label}</span>
-        {badge && <span className="badge bg-[var(--color-bg-positive-solid)] text-white">{badge}</span>}
+        {badge && <Badge className="bg-[var(--color-bg-positive-solid)] text-white">{badge}</Badge>}
         <span className="flex-1" />
         {value && <span className="t-base font-medium text-(--chat-meta)">{value}</span>}
         {toggle ? <Toggle checked={toggle.on} onChange={toggle.set} label={label} /> : !danger && !info && <Icon name="chevron-down" size={20} className="-rotate-90 text-(--chat-meta)" />}
@@ -903,13 +880,13 @@ function OaProfilePanel({ onBack }: { onBack: () => void }) {
           <div className="grid justify-items-center gap-2 px-4 pt-6 pb-4 text-center">
             <OaAvatar size={88} />
             <h3 className="mt-1 flex items-center gap-1 t-h4">KINTRA<span className="inline-flex text-(--chat-verified)"><Icon name="check-verified" size={20} solid label={t("Đã xác thực", "Verified")} /></span></h3>
-            <span className="badge badge-md bg-(--chat-list-active) text-(--chat-link)">Official Account</span>
+            <Badge size="md" className="bg-(--chat-list-active) text-(--chat-link)">Official Account</Badge>
             <p className="t-base text-(--chat-meta)">{t("Việc làm · Aichi · 12,4k người quan tâm", "Jobs · Aichi · 12.4k followers")}</p>
             <div className="mt-2 grid w-full grid-cols-2 gap-2">
               <Button variant={follow ? "secondary" : "primary"} icon={follow ? "check" : "plus"} onClick={() => setFollow((v) => !v)}>
                 <span key={String(follow)} className="animate-[zen-fade-in_var(--motion-base)_var(--ease-standard)_both]">{follow ? t("Đã quan tâm", "Following") : t("Quan tâm", "Follow")}</span>
               </Button>
-              <Button variant="tertiary" icon="message-chat-circle" onClick={onBack}>{t("Nhắn tin", "Message")}</Button>
+              <Button variant="outline" icon="message-chat-circle" onClick={onBack}>{t("Nhắn tin", "Message")}</Button>
             </div>
           </div>
           <div className="grid grid-cols-3 gap-1 px-4 pb-4">
@@ -965,7 +942,7 @@ function GroupInfoPanel({ title, factory, onBack, onMembers, onLeave }: { title:
           <div className="grid justify-items-center gap-2 px-4 pt-6 pb-2 text-center">
             <span className="rounded-full overflow-hidden"><FactoryLogo name={factory} size={88} /></span>
             <h3 className="mt-1 t-h4">{title}</h3>
-            <span className="badge badge-md bg-(--chat-canvas) text-(--chat-link)">{t("Cộng đồng", "Community")}</span>
+            <Badge size="md" className="bg-(--chat-canvas) text-(--chat-link)">{t("Cộng đồng", "Community")}</Badge>
           </div>
           <div className="grid grid-cols-3 gap-1 px-4 pb-4">
             <RoundAction icon="search-md" label={t("Tìm tin nhắn", "Search messages")} />
@@ -1009,14 +986,14 @@ function MembersPanel({ onBack }: { onBack: () => void }) {
       <div className="flex-1 min-h-0 overflow-y-auto bg-(--chat-surface)">
         <div className="flex items-center justify-between px-4 pt-4 pb-2">
           <p className="t-base font-semibold text-(--chat-link)">{t(`Thành viên (${GROUP_SIZE})`, `Members (${GROUP_SIZE})`)}</p>
-          <button type="button" onClick={notInDemo} aria-label={t("Tuỳ chọn", "Options")} className="pressable icon-btn sm text-(--chat-meta)"><Icon name="dots-horizontal" /></button>
+          <IconButton size="sm" icon="dots-horizontal" label={t("Tuỳ chọn", "Options")} className="text-(--chat-meta)" onClick={notInDemo} />
         </div>
         <ul>
           {D().GROUP_MEMBERS.map((m, i) => (
             <li key={m.name} className={`flex items-center gap-2 pl-2 pr-4 ${SLIDE}`} style={{ animationDelay: `${i * 40}ms` }}>
               <button type="button" onClick={() => setOpen(m)} aria-label={t(`Xem trang cá nhân ${m.name}`, `View ${m.name}’s profile`)} className="pressable flex flex-1 min-w-0 items-center gap-4 rounded-[var(--radius-base)] px-2 py-2.5 text-left hover:bg-(--chat-list-hover)">
               <span className="relative">
-                <Avatar name={m.me ? D().profile.name : m.name.split(" · ")[0]} size={52} />
+                <Avatar name={m.me ? D().profile.name : m.name.split(" · ")[0]} size="md" />
                 {m.admin && (
                   <span className={`absolute -bottom-0.5 -right-0.5 grid size-5 place-items-center rounded-full ring-2 ring-(--chat-surface) ${m.admin === "lead" ? "bg-[var(--color-bg-warning-solid)] text-white" : "bg-[var(--color-content-neutral-light)] text-white"}`} aria-label={m.note}>
                     <Icon name="shield-tick" size={12} solid />
@@ -1028,7 +1005,7 @@ function MembersPanel({ onBack }: { onBack: () => void }) {
                 <span className="block truncate t-base text-(--chat-meta)">{m.note}</span>
               </span>
               </button>
-              {!m.me && <button type="button" onClick={notInDemo} aria-label={t(`Kết bạn với ${m.name}`, `Add ${m.name} as a friend`)} className="pressable icon-btn sm text-(--chat-meta)"><AddFriendIcon size={20} /></button>}
+              {!m.me && <IconButton size="sm" label={t(`Kết bạn với ${m.name}`, `Add ${m.name} as a friend`)} className="text-(--chat-meta)" onClick={notInDemo}><AddFriendIcon size={20} /></IconButton>}
             </li>
           ))}
         </ul>
@@ -1074,7 +1051,7 @@ function UserProfilePanel({ m, onBack }: { m: GroupMember; onBack: () => void })
       <div className="relative z-10 -mt-16 grid justify-items-center gap-2 px-6 pb-6 text-center">
         <span className="grid size-[120px] place-items-center rounded-full border-4 border-white bg-(--chat-header-bg) bg-(image:--chat-header-gradient) text-[44px] font-semibold text-white shadow-[var(--shadow-bottom-2)] animate-[zen-pop_var(--motion-slower)_var(--ease-bounce)]" aria-hidden>{initials(name)}</span>
         <h3 className="mt-2 flex items-center gap-2 t-h3">{m.me ? `${name} (${t("Bạn", "You")})` : name}</h3>
-        {m.admin && <span className={`badge badge-md ${m.admin === "lead" ? "bg-[var(--color-bg-warning-subtle)] text-[var(--color-content-warning-strongest)]" : "bg-brand-soft text-brand"}`}>{m.note}</span>}
+        {m.admin && <Badge size="md" tone={m.admin === "lead" ? "warning" : "brand"}>{m.note}</Badge>}
         {m.me ? (
           <p className="t-lg text-muted">{t("Đây là trang cá nhân của bạn trong cộng đồng.", "This is your profile in the community.")}</p>
         ) : (
@@ -1119,7 +1096,7 @@ function EventWidget({ data, radius = "", actions }: { data: OaEvent; radius?: s
       <EventCover data={data} />
       <div className="flex items-center justify-between gap-2">
         <p className="t-eyebrow">{data.type} · {data.jp}</p>
-        {data.seats && <span className="badge bg-[var(--color-bg-warning-subtle)] text-[var(--color-content-warning-strongest)]">{data.seats}</span>}
+        {data.seats && <Badge tone="warning">{data.seats}</Badge>}
       </div>
       <div className="flex items-center gap-3">
         <FactoryLogo name={data.host} />
@@ -1181,10 +1158,10 @@ function EventCover({ data }: { data: OaEvent }) {
           </g>
         )}
       </svg>
-      <span className="absolute left-3 top-3 badge badge-md bg-(--chat-surface) font-semibold text-fg tnum shadow-[var(--shadow-bottom-1)]">
+      <Badge size="md" className="absolute left-3 top-3 bg-(--chat-surface) font-semibold text-fg tnum shadow-[var(--shadow-bottom-1)]">
         <Icon name="calendar" size={14} className="text-(--chat-link)" />{data.badge}
-      </span>
-      <span className="absolute right-3 bottom-3 badge badge-md bg-(--chat-surface)/90 text-fg">{data.jp}</span>
+      </Badge>
+      <Badge size="md" className="absolute right-3 bottom-3 bg-(--chat-surface)/90 text-fg">{data.jp}</Badge>
     </div>
   );
 }

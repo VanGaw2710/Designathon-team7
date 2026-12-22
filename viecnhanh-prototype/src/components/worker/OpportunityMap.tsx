@@ -1,27 +1,27 @@
 "use client";
 // N04 · Bản đồ cơ hội (PRD L1-R09): khối ở cuối /worker/analyzing và đầu /worker/jobs. Chỉ hiện khi đã có hồ sơ.
 // Không cần Plus để xem (LC-02, N04.7). Không hiện điểm % (LC-10). Thời gian là "ước tính" (LC-04).
-import Link from "next/link";
 import { useMemo } from "react";
-import { Icon } from "../ui";
+import { ButtonLink, Icon, Surface } from "../ui";
 import { jobTitle, useLang, useT } from "@vn/lib/i18n";
 import { countFits, opportunities } from "@vn/lib/opportunity";
-import { useApp } from "@vn/lib/store";
+import { useApp, useJobs } from "@vn/lib/store";
 
 export function OpportunityMap({ compact }: { compact?: boolean }) {
   const t = useT();
   const lang = useLang();
+  const jobs = useJobs();
   const profile = useApp((s) => s.profile);
   const auth = useApp((s) => s.auth);
   const weights = useApp((s) => s.config.weights);
   const threshold = useApp((s) => s.config.threshold);
-  const data = useMemo(() => (profile ? { c: countFits(profile, weights, threshold), ops: opportunities(profile, weights, threshold) } : null), [profile, weights, threshold]);
+  const data = useMemo(() => (profile ? { c: countFits(profile, weights, threshold, jobs), ops: opportunities(profile, weights, threshold, jobs) } : null), [profile, weights, threshold, jobs]);
   if (!auth || !profile || !data) return null; // khách: không hiện khối
   const { c, ops } = data;
   const L = (o: { vi: string; en: string; ja: string }) => (lang === "ja" ? o.ja : lang === "en" ? o.en : o.vi);
 
   return (
-    <section className={`card ${compact ? "p-4" : "p-5 md:p-6"}`} data-id="opportunity-map" aria-labelledby="opp-title">
+    <Surface as="section" className={`${compact ? "p-4" : "p-5 md:p-6"}`} data-id="opportunity-map" aria-labelledby="opp-title">
       <div className="flex items-center gap-2 mb-1">
         <Icon name="route" size={18} />
         <h2 id="opp-title" className={compact ? "font-semibold" : "t-h4"}>{t("Bản đồ cơ hội", "チャンスマップ", "Opportunity map")}</h2>
@@ -49,7 +49,7 @@ export function OpportunityMap({ compact }: { compact?: boolean }) {
       ) : (
         <>
           <h3 className="font-semibold mt-5 mb-2">{t("Bổ sung gì để mở thêm việc", "何を追加すると求人が増えるか", "What would open more jobs")}</h3>
-          <ul className="grid gap-2">
+          <ul className="grid grid-cols-1 gap-2">
             {ops.map((o) => (
               <li key={o.id} className="rounded-2xl border border-line p-3 md:p-4">
                 <div className="flex items-start gap-3">
@@ -62,14 +62,14 @@ export function OpportunityMap({ compact }: { compact?: boolean }) {
                   </div>
                 </div>
                 <div className="flex flex-wrap gap-2 mt-3">
-                  <Link href={o.kind === "relocate" ? "/worker/onboarding?edit=1&step=2" : "/worker/onboarding?edit=1&step=1"} className="btn btn-sm btn-secondary pressable">{t("Tôi đã có", "すでにある", "I already have it")}</Link>
-                  {o.learn && <Link href={`/worker/learn?cert=${o.learn}`} className="btn btn-sm btn-tertiary pressable"><Icon name="graduation-hat" size={16} />{t("Học & ôn thi", "学習・試験対策", "Learn & prepare")}</Link>}
+                  <ButtonLink size="sm" variant="secondary" href={o.kind === "relocate" ? "/worker/onboarding?edit=1&step=2" : "/worker/onboarding?edit=1&step=1"}>{t("Tôi đã có", "すでにある", "I already have it")}</ButtonLink>
+                  {o.learn && <ButtonLink size="sm" variant="outline" icon="graduation-hat" href={`/worker/learn?cert=${o.learn}`}>{t("Học & ôn thi", "学習・試験対策", "Learn & prepare")}</ButtonLink>}
                 </div>
               </li>
             ))}
           </ul>
         </>
       )}
-    </section>
+    </Surface>
   );
 }

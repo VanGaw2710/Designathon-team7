@@ -3,14 +3,13 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Icon, InlineNote } from "@vn/components/ui";
-import { CandidateTable, type CandRow } from "@vn/components/hr/CandidateTable";
-import { JT, PostStatusBadge, postStats } from "@vn/components/hr/JobsTable";
-import { CITIES, VISAS } from "@vn/lib/data";
+import { ButtonLink, Icon, InlineNote, FilterGroup, PostStatusBadge, EmptyState } from "@vn/components/ui";
+import { CandidateTable, ExcludedCandidates, useCandidates, type CandRow } from "@vn/components/hr/CandidateTable";
+import { JT, postStats } from "@vn/components/hr/JobsTable";
+import { CITIES } from "@vn/lib/data";
 import { findJob } from "@vn/lib/hr-state";
 import { hrT } from "@vn/lib/hr-i18n";
-import { fitOf } from "@vn/lib/scoring";
-import { deadlineOf, displayStatus, matchOf, profileOf, urlParam, useApp, useNow } from "@vn/lib/store";
+import { urlParam, useApp } from "@vn/lib/store";
 import { useReveal } from "@vn/lib/motion";
 
 type Tab = "new" | "viewed" | "interview" | "hired" | "closed";
@@ -52,32 +51,24 @@ const C = {
 export default function JobApplicants() {
   const { id } = useParams<{ id: string }>();
   const s = useApp();
-  const now = useNow(1000);
+  const { rows, ranked, excluded, now } = useCandidates(id);
   const lang = s.config.hrLang;
   const c = C[lang];
   const t = hrT(lang);
   const [tab, setTab] = useState<Tab>("new");
-  const [showEx, setShowEx] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   useReveal(root);
   useEffect(() => { const v = urlParam("tab"); if (v && (TABS as string[]).includes(v)) setTab(v as Tab); }, []);
 
   const job = findJob(id, s.customJobs);
-  if (!job) return <div className="card p-8"><p>{c.notFound}</p><Link href="/hr/jobs" className="underline">{c.back}</Link></div>;
+  if (!job) return <EmptyState titleAs="h1" icon="briefcase" title={c.notFound} action={<ButtonLink variant="secondary" href="/hr/jobs">{c.back}</ButtonLink>} />;
   const post = s.posts[job.id];
   const status = post?.status ?? "open";
   const st = postStats(job, s.apps, s, now);
 
-  const rows: CandRow[] = s.apps
-    .filter((a) => a.jobId === job.id)
-    .map((a) => ({ a, p: profileOf(a.candidateId, s.profile)!, m: matchOf(a, s.profile, s.config.weights, now)!, st: displayStatus(a, s, now), left: deadlineOf(a, s) - now }))
-    .filter((r) => r.p && r.m);
-  const excluded = rows.filter((r) => !r.m.gate.pass);
-  const fitRank = { great: 0, possible: 1, not: 2 } as const;
-  const ok = rows.filter((r) => r.m.gate.pass).sort((x, y) => fitRank[fitOf(x.m, s.config.threshold)] - fitRank[fitOf(y.m, s.config.threshold)] || y.m.total - x.m.total);
   const tabOf = (r: CandRow): Tab => (r.st === "sent" ? "new" : r.st === "viewed" ? "viewed" : r.st === "approved" ? (r.a.accepted ? "hired" : "interview") : "closed");
-  const n = (k: Tab) => ok.filter((r) => tabOf(r) === k).length;
-  const shown = ok.filter((r) => tabOf(r) === tab);
+  const n = (k: Tab) => ranked.filter((r) => tabOf(r) === k).length;
+  const shown = ranked.filter((r) => tabOf(r) === tab);
 
   return (
     <div ref={root}>
@@ -88,51 +79,31 @@ export default function JobApplicants() {
           <h1 className="t-h2" lang="ja">{job.titleJa}</h1>
           <p className="text-muted">{job.titleEn}</p>
           <div className="flex flex-wrap items-center gap-3 mt-3">
-            <PostStatusBadge status={status} lang={lang} />
+            <PostStatusBadge status={status} />
             <span className="t-sm"><span className="text-muted">{c.hired}:</span> <b className="tnum">{st.hired}</b> / {st.headcount}</span>
             <span className="t-sm text-muted flex items-center gap-1"><Icon name="shield-tick" size={14} />{c.sorted}</span>
           </div>
         </div>
         <div className="flex gap-2">
-          <Link href="/hr" className="btn btn-md btn-tertiary pressable">{c.overview}</Link>
-          <Link href={`/hr/jobs/${job.id}/edit`} className="btn btn-md btn-secondary pressable"><Icon name="edit-02" />{c.edit}</Link>
+          <ButtonLink variant="outline" href="/hr">{c.overview}</ButtonLink>
+          <ButtonLink variant="secondary" icon="edit-02" href={`/hr/jobs/${job.id}/edit`}>{c.edit}</ButtonLink>
         </div>
       </div>
 
       {(status === "paused" || status === "closed") && (
-        <div className="mb-5" data-reveal><InlineNote icon="alert-triangle" tone="warn">{status === "paused" ? c.paused : c.closed}{st.pending > 0 && <> <b>({st.pending} {JT[lang].pending})</b></>}</InlineNote></div>
+        <div className="mb-5" data-reveal><InlineNote icon="alert-triangle" tone="warning">{status === "paused" ? c.paused : c.closed}{st.pending > 0 && <> <b>({st.pending} {JT[lang].pending})</b></>}</InlineNote></div>
       )}
 
       {rows.length === 0 ? (
-        <section className="card p-8 text-center text-muted" data-reveal><Icon name="users" size={28} className="mx-auto mb-3" />{c.emptyAll}</section>
+        <EmptyState as="section" icon="users" title={c.emptyAll} />
       ) : (
         <>
-          <div className="flex flex-wrap items-center gap-2 mb-4" role="tablist" aria-label={JT[lang].filter} data-reveal>
-            {TABS.map((k) => {
-              const active = tab === k;
-              return (
-                <button key={k} type="button" role="tab" aria-selected={active} onClick={() => setTab(k)}
-                  className={`rounded-full px-3.5 py-1.5 text-sm font-medium border transition-colors pressable ${active ? "bg-[var(--color-bg-accent-solid)] text-[var(--color-content-on-accent)] border-transparent" : "bg-[var(--color-bg-canvas)] border-hair text-muted hover:text-fg"}`}>
-                  {c.tabs[k]} ({n(k)})
-                </button>
-              );
-            })}
-          </div>
-          {shown.length > 0 ? <div data-reveal><CandidateTable rows={shown} lang={lang} threshold={s.config.threshold} reminderH={s.config.reminderH} /></div> : <p className="card p-8 text-center text-muted">{c.emptyTab}</p>}
+          <FilterGroup className="mb-4" data-reveal label={JT[lang].filter} value={tab} onChange={setTab} options={TABS.map((k) => ({ value: k, label: c.tabs[k], count: n(k) }))} />
+          <div data-reveal><CandidateTable rows={shown} empty={c.emptyTab} /></div>
         </>
       )}
 
-      <div className="mt-5 rounded-2xl border border-dashed border-line p-4" data-reveal>
-        <button className="w-full flex items-center justify-between gap-3 text-left" aria-expanded={showEx} onClick={() => setShowEx((v) => !v)} disabled={!excluded.length}>
-          <span className="flex items-center gap-3"><Icon name="shield-tick" /><span><b>{c.excluded(excluded.length)}</b><span className="block t-sm text-muted">{c.excludedHint}</span></span></span>
-          {excluded.length > 0 && <Icon name="chevron-down" className={`transition-transform ${showEx ? "rotate-180" : ""}`} />}
-        </button>
-        {showEx && (
-          <ul className="mt-3 grid md:grid-cols-3 gap-2 t-sm">
-            {excluded.map(({ a, p }) => <li key={a.id} className="well p-3"><b>{p.name}</b><span className="block text-muted" lang="ja">{VISAS[p.visa][lang]}</span></li>)}
-          </ul>
-        )}
-      </div>
+      <ExcludedCandidates rows={excluded} title={c.excluded(excluded.length)} hint={c.excludedHint} />
       <p className="sr-only">{t.sortedBy}</p>
     </div>
   );

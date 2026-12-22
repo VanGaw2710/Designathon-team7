@@ -1,6 +1,5 @@
 "use client";
-import Link from "next/link";
-import { Icon } from "@vn/components/ui";
+import { ButtonLink, Badge, EmptyState } from "@vn/components/ui";
 import { BellLink, Screen, TopBar } from "@vn/components/worker/Shell";
 import { AppCard, useMyApps } from "@vn/components/worker/Applications";
 import { useLang, useT } from "@vn/lib/i18n";
@@ -28,7 +27,7 @@ export default function Applications() {
 
   return (
     <Screen deps={[invites.length, open.length, closed.length]}>
-      <TopBar title={t("Hồ sơ đã gửi", "応募履歴", "Applications")} right={<BellLink />} />
+      <TopBar titleAs="p" title={t("Hồ sơ đã gửi", "応募履歴", "Applications")} right={<BellLink />} />
       <div className="px-5 lg:px-0 max-w-[760px]">
         <div className="mb-5" data-reveal>
           <h1 className="t-h2">{greeting}</h1>
@@ -36,17 +35,14 @@ export default function Applications() {
         </div>
         {groups.map((g) => (
           <section key={g.key} className="mb-6" aria-labelledby={`g-${g.key}`}>
-            <h2 id={`g-${g.key}`} className="t-sub mb-3 flex items-center gap-2" data-reveal>{g.title}<span className="badge tnum">{g.list.length}</span></h2>
+            <h2 id={`g-${g.key}`} className="t-sub mb-3 flex items-center gap-2" data-reveal>{g.title}<Badge className="tnum">{g.list.length}</Badge></h2>
             <div className="grid gap-3">{g.list.map((a) => <div key={a.id} data-reveal><AppCard a={a} now={now} /></div>)}</div>
           </section>
         ))}
         {mine.length === 0 && (
-          <div className="card-flat p-8 text-center" data-reveal>
-            <span className="mx-auto grid size-14 place-items-center rounded-full bg-subtle mb-4"><Icon name="file-check" size={24} /></span>
-            <p className="t-sub">{t("Chưa có hồ sơ nào", "応募はまだありません", "No applications yet")}</p>
-            <p className="text-muted mt-1 mb-5">{t("Ứng tuyển một việc để HR trả lời trong 24 giờ.", "応募するとHRから24時間以内に返答があります。", "Apply to a job and HR replies within 24 hours.")}</p>
-            <Link href="/worker/jobs" className="btn btn-primary pressable">{t("Xem việc phù hợp", "合う求人を見る", "Browse matching jobs")}</Link>
-          </div>
+          <EmptyState icon="file-check" title={t("Chưa có hồ sơ nào", "応募はまだありません", "No applications yet")} action={<ButtonLink href="/worker/jobs">{t("Xem việc phù hợp", "合う求人を見る", "Browse matching jobs")}</ButtonLink>}>
+            {t("Ứng tuyển một việc để HR trả lời trong 24 giờ.", "応募するとHRから24時間以内に返答があります。", "Apply to a job and HR replies within 24 hours.")}
+          </EmptyState>
         )}
       </div>
     </Screen>

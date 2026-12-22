@@ -4,7 +4,7 @@
 
 **PRD này giải quyết vấn đề gì:** người lao động xem việc đúng visa, hiểu vì sao việc đó hợp hay chưa hợp và lương thực nhận bao nhiêu, rồi gửi hồ sơ trong vài chạm mà không lộ giấy tờ.
 
-**Trạng thái:** Bản nháp · v0.1 · 2026-12-20 · Màn người lao động của KINTRA
+**Trạng thái:** Bản nháp · v0.2 · 2026-12-22 · Màn người lao động của KINTRA
 Người chốt: chưa có (PO team 7) · Ngày chốt: chưa có
 → Đây là bản nháp: dùng để dựng và QC thử, chưa phải căn cứ cuối.
 
@@ -17,11 +17,11 @@ Người chốt: chưa có (PO team 7) · Ngày chốt: chưa có
 
 | Ai | Đọc bắt buộc | Bỏ qua được | Đọc xong làm gì |
 |---|---|---|---|
-| Người code prototype | §0B, §5, §6, §7, §12 | §1, §3, §11 | Dựng hoặc sửa N06–N10 cho đủ yêu cầu |
-| AI QC | §0, §5, §6, và [00-chung](00-chung.md) §4–§5 | §1–§4, §11 | Chấm N06–N10 theo mẫu báo cáo ở 00-chung §5.5 |
+| Người code prototype | §0B, §5, §6, §7, §12 | §1, §3, §11 | Dựng hoặc sửa N06–N09 cho đủ yêu cầu |
+| AI QC | §0, §5, §6, và [00-chung](00-chung.md) §4–§5 | §1–§4, §11 | Chấm N06–N09 theo mẫu báo cáo ở 00-chung §5.5 |
 | Không cần đọc: designer, giám khảo | — | — | Đọc `docs/brainstorm/2026-12-20-tinh-nang-man-hinh-luong.md` |
 
-**Đọc xong thì làm được gì:** biết N06–N10 phải có thông tin gì, AC nào phải đạt, và mở từng màn trên prototype ra sao để kiểm.
+**Đọc xong thì làm được gì:** biết N06–N09 phải có thông tin gì, AC nào phải đạt, và mở từng màn trên prototype ra sao để kiểm.
 
 **Phần chưa quyết:**
 - Với khách chưa có hồ sơ, tin Tài trợ có được đưa lên đầu không. Hiện PRD chỉ yêu cầu hiện nhãn, giữ nguyên thứ tự (L2-Q1).
@@ -52,7 +52,7 @@ Ai cũng xem được việc mà không cần đăng nhập. Có hồ sơ rồi 
 
 Gửi hồ sơ cần thẻ cư trú đã kiểm. Bảng xác nhận nói rõ HR sẽ thấy gì và không thấy gì. Chưa tới mức Rất phù hợp thì người lao động chọn: cập nhật kinh nghiệm, hoặc vẫn gửi (HR sẽ thấy nhãn). Gửi xong là có hạn 24 giờ cho HR trả lời.
 
-Có thêm 2 cách hỏi trước khi quyết định: hỏi senpai ẩn danh, và hỏi trợ lý AI có dẫn nguồn.
+Cần hỏi thêm trước khi quyết định thì có trợ lý AI, trả lời có dẫn nguồn.
 
 Phần mới so với prototype: nhãn **Tài trợ** và **Tuyển gấp**. Đây là kết quả của gói HR, xem L8.
 
@@ -72,7 +72,7 @@ Tin tuyển trong các nhóm thường chỉ ghi lương giờ, không ghi lươ
 |---|---|---|---|
 | 1 | Tin chỉ ghi lương giờ, không trừ thuế, bảo hiểm, ký túc xá | Milestone 1 (nhóm việc làm, phỏng vấn) | Trung bình |
 | 2 | Không lọc theo tư cách lưu trú | Milestone 1, PH2 | Cao |
-| 3 | Không có người quen ở nhà máy để hỏi thật | Giả thuyết từ sơ đồ team và tính năng senpai | Thấp |
+| 3 | Không có người quen ở nhà máy để hỏi thật | Giả thuyết từ sơ đồ team; bản này chưa giải quyết | Thấp |
 | 4 | Đổi việc mất khoảng 2 tháng không lương, nên rất sợ chọn sai | Milestone 1, PH0 | Cao |
 
 ---
@@ -116,7 +116,7 @@ Tin tuyển trong các nhóm thường chỉ ghi lương giờ, không ghi lươ
 ### 4.2 Mong muốn
 1. N06 Danh sách việc. Khách thấy mọi việc; người đã có hồ sơ chỉ thấy việc đúng visa, xếp theo mức phù hợp.
 2. N07 Chi tiết việc: mức phù hợp, lý do ✓ ✗, lương thực nhận, ngày bắt đầu dự kiến.
-3. Nếu cần hỏi thêm: N10 Hỏi senpai, hoặc N09 Hỏi trợ lý AI.
+3. Nếu cần hỏi thêm: N09 Hỏi trợ lý AI.
 4. Bấm Ứng tuyển, mở N08:
    - chưa có thẻ cư trú thì quét thẻ trước;
    - xem lại HR sẽ thấy gì;
@@ -260,18 +260,7 @@ Tin tuyển trong các nhóm thường chỉ ghi lương giờ, không ghi lươ
 
 ### 5.3 Giai đoạn 3: hỏi thêm trước khi quyết định
 
-**[SHOULD] L2-R11 · Người Việt ở đây và hỏi senpai ẩn danh**
-- AC:
-  - [ ] L2-R11.a Khi tin có người Việt đang làm, thì N07 thấy số người Việt, một câu trích từ senpai, và lối "Hỏi Senpai · ẩn danh".
-  - [ ] L2-R11.b Khi tin chưa có người Việt nào, thì thấy câu "Chưa có người Việt nào làm ở đây. Bạn có thể là người đầu tiên."
-  - [ ] L2-R11.c Khi mở N10, thì thấy:
-    - senpai: số năm làm ở nhà máy, và "Đã xác minh chấm công";
-    - mình hiện ra với senpai là "Thợ ẩn danh";
-    - chọn được tối đa 3 câu gợi ý, hoặc tự viết câu hỏi.
-  - [ ] L2-R11.d Khi gửi câu hỏi, thì thấy câu trả lời của senpai (giả lập), và câu cho biết tên chỉ hiện với senpai sau khi bạn nhận việc.
-  - [ ] L2-R11.e Khi đã chọn 3 câu, thì không chọn thêm được câu thứ 4.
-- Phụ thuộc: L2-R04.
-- Ghi chú cho người code: `components/worker/SenpaiSheet.tsx`, `senpaiFor`, `senpaiQuestions`, `answerFor`, `askerLabel`, `isRevealed` (`lib/senpai.ts`), `PEERS` (`lib/data.ts`).
+**L2-R11 · Hỏi senpai ẩn danh:** Đã bỏ 2026-12-22 (PO chốt), không dùng lại mã.
 
 **[SHOULD] L2-R12 · Hỏi trợ lý AI có dẫn nguồn (N09)**
 - AC:
@@ -371,7 +360,6 @@ Tin tuyển trong các nhóm thường chỉ ghi lương giờ, không ghi lươ
 | N07.8 | Tư cách lưu trú yêu cầu | MUST | `visaGate`, `VISAS` | LC-01, L2-R04.c |
 | N07.9 | Lộ trình pháp lý: các bước, ngày "dự kiến", lý do; câu "trong lúc chờ vẫn làm chỗ cũ, ứng lương vẫn dùng được" | MUST | `legalPath`, `earliestStart` | L2-R06 |
 | N07.10 | Ảnh ký túc xá và tiện ích, ghi "ảnh minh hoạ" | SHOULD | `lib/showcase.ts` | LC-12 |
-| N07.11 | Người Việt ở đây: số người, câu trích senpai, lối "Hỏi Senpai · ẩn danh"; hoặc câu "bạn có thể là người đầu tiên" | SHOULD | `PEERS`, `components/worker/Bento.tsx` | L2-R11.a, L2-R11.b |
 | N07.12 | Lộ trình tay nghề: còn mấy bước để Rất phù hợp, lối sang N15 (khi chưa Rất phù hợp) | SHOULD | `suggestImprovements` | L2-R05.b |
 | N07.13 | Việc tương tự, công ty tương tự | SHOULD | `JOBS` | — |
 | N07.14 | Nút chính đúng trạng thái: khách "Đăng nhập để ứng tuyển · miễn phí"; đủ điều kiện "Ứng tuyển · HR trả lời trong 24h"; chưa Rất phù hợp "Cập nhật kinh nghiệm" và "Vẫn ứng tuyển ngay"; sai visa "Không ứng tuyển được với visa hiện tại" (khoá); đã gửi "Đã ứng tuyển · xem trạng thái"; được mời "Xem lời mời phỏng vấn" | MUST | `useApp` | L2-R01.d, L2-R05.c, L2-R09.a, L2-R10.b, L2-R10.c |
@@ -450,31 +438,15 @@ Tin tuyển trong các nhóm thường chỉ ghi lương giờ, không ghi lươ
 - khách;
 - có hồ sơ.
 
-### N10 · Hỏi senpai (bảng trong N07)
-- **Vị trí:** mở từ khối "Người Việt ở đây" ở N07 · **Tình trạng:** Có sẵn · **Ngôn ngữ:** Việt, Anh, Nhật · **Mức của màn:** SHOULD
-- **Cách mở để kiểm:** nạp hồ sơ mẫu Tuấn Anh, mở `/worker/jobs/mikawa-cnc`, bấm "Hỏi Senpai · ẩn danh". Tìm thêm một tin chưa có người Việt để kiểm trạng thái "người đầu tiên".
-
-| Mã | Thông tin phải có | Mức | Lấy từ đâu | Luật / AC |
-|---|---|---|---|---|
-| N10.1 | Senpai: tên rút gọn, số năm làm ở nhà máy, "Đã xác minh chấm công" | MUST | `senpaiFor`, `PEERS` | L2-R11.c |
-| N10.2 | Mình hiện ra với senpai là "Thợ ẩn danh" | MUST | `askerLabel` | L2-R11.c |
-| N10.3 | Đếm số câu đã chọn (n/3) và danh sách câu gợi ý | MUST | `senpaiQuestions` | L2-R11.c, L2-R11.e |
-| N10.4 | Ô tự viết câu hỏi, có ví dụ | MUST | — | L2-R11.c |
-| N10.5 | Câu trả lời của senpai (giả lập) | MUST | `answerFor` | L2-R11.d |
-| N10.6 | Câu cho biết tên chỉ hiện với senpai sau khi bạn nhận việc | MUST | `isRevealed` | L2-R11.d |
-
-**Trạng thái phải có:**
-- chưa chọn câu;
-- đã chọn 1–3 câu;
-- đã đủ 3 câu;
-- đã gửi, có trả lời.
+### N10 · Hỏi senpai
+Đã bỏ 2026-12-22 (PO chốt), không dùng lại mã.
 
 ---
 
 ## 7. Dữ liệu và ràng buộc kỹ thuật
 
 ### 7.1 Ràng buộc
-- Không gọi AI thật. Trợ lý trả lời theo từ khoá; câu trả lời của senpai là dữ liệu mẫu.
+- Không gọi AI thật. Trợ lý trả lời theo từ khoá.
 - Không tính lại lương ở màn; dùng `takeHome`.
 - Nhãn Tài trợ và Tuyển gấp đọc từ trạng thái đẩy tin do L8 tạo ra. Luồng này không tự tạo trạng thái đó.
 - Chữ mới thêm vào `lib/i18n.ts`, đủ Việt, Anh, Nhật.
@@ -488,8 +460,8 @@ Tin tuyển trong các nhóm thường chỉ ghi lương giờ, không ghi lươ
 | `lib/pay.ts` | Code | `takeHome`, `yen`, `vnd` |
 | `lib/start.ts` | Code | `earliestStart`, `legalPath`, `fmtDate` |
 | `lib/store.ts` | Code | `useApp`, `deadlineOf`, `isExpired`, `fmtLeft`, `simNow` |
-| `lib/senpai.ts`, `lib/ask.ts`, `lib/showcase.ts` | Code | Senpai, trợ lý, ảnh minh hoạ |
-| `app/worker/jobs/layout.tsx`, `components/worker/JobRow.tsx`, `Blocks.tsx`, `Bento.tsx`, `SenpaiSheet.tsx` | Code | Danh sách, chi tiết, khối phụ |
+| `lib/ask.ts`, `lib/showcase.ts` | Code | Trợ lý, ảnh minh hoạ |
+| `app/worker/jobs/layout.tsx`, `components/JobSummaryCard.tsx`, `components/worker/Blocks.tsx` | Code | Danh sách, chi tiết, khối phụ |
 | L1 | Luồng | Hồ sơ, đăng nhập rồi quay về đúng tin |
 | L3 | Luồng | Trạng thái hồ sơ sau khi gửi |
 | L4 | Luồng | N15 từ "Cập nhật kinh nghiệm" và "Lộ trình tay nghề" |
@@ -504,7 +476,6 @@ Tin tuyển trong các nhóm thường chỉ ghi lương giờ, không ghi lươ
 - [x] **Không lôi kéo bằng tiền hay quà** trên tin tuyển và trong bước gửi hồ sơ (LC-09). Lý do: quy định từ 1/4/2025 cấm đưa tiền hoặc quà để lôi kéo người tìm việc.
 - [x] **HR thấy tư cách lưu trú và trạng thái "đã kiểm", không thấy số thẻ.** Không hỏi tài khoản ngân hàng trước khi được duyệt (LC-05).
 - [x] **Tin Tài trợ luôn có nhãn**, để người lao động biết tin nào có trả tiền (LC-03). Chữ nhãn tiếng Nhật, tiếng Anh chưa chốt (00-chung Q6). Có cần nhãn theo luật Nhật không: chưa kiểm (00-chung Q4).
-- [x] **Câu hỏi ẩn danh cho senpai:** tên người hỏi chỉ lộ khi họ đã nhận việc.
 
 ---
 
@@ -555,6 +526,7 @@ Không áp dụng: đây là prototype cho bài thi, không phát hành thật.
 | Phiên bản | Ngày | Thay đổi | Người viết |
 |---|---|---|---|
 | 0.1 | 2026-12-20 | Bản nháp đầu | Claude, theo yêu cầu của PO team 7 |
+| 0.2 | 2026-12-22 | Bỏ hỏi senpai ẩn danh: L2-R11, N07.11, N10 | Claude, theo yêu cầu của PO team 7 |
 
 ---
 
@@ -562,14 +534,14 @@ Không áp dụng: đây là prototype cho bài thi, không phát hành thật.
 
 ```yaml
 prd: "L2 · Tìm việc và ứng tuyển"
-prd_version: "0.1"
+prd_version: "0.2"
 status: "Bản nháp"
-screens: [N06, N07, N08, N09, N10]
+screens: [N06, N07, N08, N09]
 
 execution_order:
   - giai_doan_1: [L2-R01, L2-R02, L2-R03, L2-R04, L2-R05, L2-R06]
   - giai_doan_2: [L2-R07, L2-R08, L2-R09, L2-R10]
-  - giai_doan_3_nen_co: [L2-R11, L2-R12]
+  - giai_doan_3_nen_co: [L2-R12]
   - giai_doan_4_nen_co_sau_L8: [L2-R13, L2-R14]
   - co_the: [L2-R15]
 
@@ -591,7 +563,7 @@ ask_before_proceeding:
 
 definition_of_done:
   - "Mọi dòng MUST ở §6 của N06, N07, N08 đạt, chấm theo 00-chung §5.4"
-  - "N09, N10 đã có thì mọi dòng MUST của chúng đạt"
+  - "N09 đã có thì mọi dòng MUST của nó đạt"
   - "Mọi AC mức MUST ở §5 đạt trên prototype nhánh main"
   - "Không vi phạm LC-01, LC-02, LC-03, LC-04, LC-05, LC-07, LC-08, LC-09, LC-10, LC-12"
 ```

@@ -1,7 +1,9 @@
 "use client";
 import { usePathname, useRouter } from "next/navigation";
 import { Suspense, useEffect, type ReactNode } from "react";
-import { loginThenReturn, useApp, useHydrated } from "@vn/lib/store";
+import { loginThenReturn, useApp, useAutoReview, useHydrated } from "@vn/lib/store";
+import { UiScope } from "@vn/components/UiScope";
+import { useLang } from "@vn/lib/i18n";
 import { BottomNav, StatusNotifier, TopNav } from "@vn/components/worker/Shell";
 
 // Routes that run full-screen (no nav): auth, onboarding, AI analysis, focused task flows.
@@ -13,8 +15,10 @@ const isPublic = (p: string) => PUBLIC.some((x) => p === x || p.startsWith(x + "
 
 export default function WorkerLayout({ children }: { children: ReactNode }) {
   const ready = useHydrated();
+  useAutoReview();
   const path = usePathname();
   const router = useRouter();
+  const lang = useLang();
   const auth = useApp((s) => s.auth);
   const profile = useApp((s) => s.profile);
   const bare = path === "/worker" || BARE.some((p) => path.startsWith(p));
@@ -30,7 +34,7 @@ export default function WorkerLayout({ children }: { children: ReactNode }) {
   const guarded = path !== "/worker" && !isPublic(path) && (!auth || (!profile && !path.startsWith("/worker/onboarding")));
 
   return (
-    <div data-type="base-16" data-density="comfortable" className="min-h-dvh bg-canvas text-fg">
+    <UiScope role="worker" lang={lang} className="min-h-dvh bg-canvas text-fg">
       <StatusNotifier />
       {guarded ? null : bare ? (
         children
@@ -43,6 +47,6 @@ export default function WorkerLayout({ children }: { children: ReactNode }) {
         </>
       )}
       {!bare && !guarded && !NO_BOTTOM_NAV.some((p) => path.startsWith(p)) && <BottomNav />}
-    </div>
+    </UiScope>
   );
 }

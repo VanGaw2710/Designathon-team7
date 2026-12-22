@@ -18,12 +18,6 @@ export const RECOMMEND_MIN = 85;
 /** BR5: tối đa 3 widget gợi ý / tuần / người. */
 export const RECOMMEND_WEEKLY_CAP = 3;
 
-export type FitLevelId = "great" | "possible" | "not";
-/** BR2: thang dùng chung với web. */
-export const fitLevel = (n: number): FitLevelId => (n >= 85 ? "great" : n >= 60 ? "possible" : "not");
-/** Nhãn hiển thị trên tin tuyển dụng (không hiện %). */
-export const FIT_LABEL: Record<FitLevelId, string> = { great: "Rất phù hợp", possible: "Phù hợp", not: "Chưa phù hợp" };
-
 // ---- Nhóm chat của việc ("Mở box chat"): chỉ trưởng nhóm / phó nhóm được nhắn ------
 export type GroupPost = { id: string; by: "lead" | "deputy"; text?: string; info?: { k: string; v: string }[]; up: number; seen: number; at: string };
 type Admins = Record<"lead" | "deputy", { name: string; role: string }>;

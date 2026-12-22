@@ -11,7 +11,7 @@ import { gsap, resolveViewTransition, withViewTransition } from "@vn/lib/motion"
 const quiet = () =>
   document.documentElement.dataset.motion === "off" || matchMedia("(prefers-reduced-motion: reduce)").matches;
 const fine = () => matchMedia("(pointer: fine)").matches;
-const BLUES = ["#1B22A7", "#2F43D2", "#4260E6", "#9FB1FF"];
+const BLUES = ["var(--color-brand-mark-1)", "var(--color-brand-mark-3)", "var(--color-brand-mark-2)", "var(--color-brand-mark-4)"];
 
 export function MotionLayer() {
   const router = useRouter();
@@ -178,7 +178,7 @@ function confetti(from: HTMLElement) {
   for (let i = 0; i < 26; i++) {
     const s = document.createElement("span");
     const size = 6 + Math.random() * 8;
-    Object.assign(s.style, { position: "fixed", left: `${cx}px`, top: `${cy}px`, width: `${size}px`, height: `${size}px`, background: BLUES[i % BLUES.length], borderRadius: "2px", zIndex: "120", pointerEvents: "none" });
+    Object.assign(s.style, { position: "fixed", left: `${cx}px`, top: `${cy}px`, width: `${size}px`, height: `${size}px`, background: BLUES[i % BLUES.length], borderRadius: "2px", zIndex: "var(--z-confetti)", pointerEvents: "none" });
     document.body.appendChild(s);
     const angle = Math.random() * Math.PI * 2, dist = 70 + Math.random() * 120;
     gsap.timeline({ onComplete: () => s.remove() })
@@ -191,10 +191,10 @@ function confetti(from: HTMLElement) {
 function curtain(go: () => void) {
   const host = document.createElement("div");
   host.setAttribute("aria-hidden", "true");
-  Object.assign(host.style, { position: "fixed", inset: "0", zIndex: "110", pointerEvents: "none", display: "grid", gridTemplateColumns: "repeat(4, 1fr)" });
+  Object.assign(host.style, { position: "fixed", inset: "0", zIndex: "var(--z-curtain)", pointerEvents: "none", display: "grid", gridTemplateColumns: "repeat(4, 1fr)" });
   const cols = Array.from({ length: 4 }, () => {
     const c = document.createElement("span");
-    c.style.background = "#1B22A7";
+    c.style.background = "var(--color-bg-brand-curtain)";
     host.appendChild(c);
     return c;
   });
@@ -211,19 +211,19 @@ function curtain(go: () => void) {
 function enterApp() {
   const host = document.createElement("div");
   host.setAttribute("aria-hidden", "true");
-  Object.assign(host.style, { position: "fixed", inset: "0", zIndex: "110", pointerEvents: "none" });
+  Object.assign(host.style, { position: "fixed", inset: "0", zIndex: "var(--z-curtain)", pointerEvents: "none" });
   const grid = document.createElement("div");
   Object.assign(grid.style, { position: "absolute", inset: "0", display: "grid", gridTemplateColumns: "repeat(4, 1fr)" });
   const cols = Array.from({ length: 4 }, () => {
     const c = document.createElement("span");
-    c.style.background = "#1B22A7";
+    c.style.background = "var(--color-bg-brand-curtain)";
     grid.appendChild(c);
     return c;
   });
   host.appendChild(grid);
   const mark = document.createElement("div");
   Object.assign(mark.style, { position: "absolute", inset: "0", display: "grid", placeItems: "center" });
-  mark.innerHTML = '<svg width="96" height="96" viewBox="0 0 256 256"><g transform="translate(-6 0)" fill="#fff"><path data-k d="M48 32h44v192H48z"/><path data-k d="M112 152h44l64 72h-44z"/><path data-s d="M92 152v-40h40v40z"/><path data-s d="M132 112V72h40v40z"/><path data-s d="M172 72V32h40v40z"/></g></svg>';
+  mark.innerHTML = '<svg width="96" height="96" viewBox="0 0 256 256"><g transform="translate(-6 0)" style="fill:var(--color-content-on-accent)"><path data-k d="M48 32h44v192H48z"/><path data-k d="M112 152h44l64 72h-44z"/><path data-s d="M92 152v-40h40v40z"/><path data-s d="M132 112V72h40v40z"/><path data-s d="M172 72V32h40v40z"/></g></svg>';
   host.appendChild(mark);
   document.body.appendChild(host);
   const steps = mark.querySelectorAll("[data-s]");

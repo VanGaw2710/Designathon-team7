@@ -16,10 +16,10 @@ states:
     breakpoints: [375, 1440]
     desc: "Rút trước phần lương đã làm, phí hiện rõ trước khi xác nhận."
   - id: hoi-senpai
-    title: "Hỏi người Việt đang làm (Senpai)"
+    title: "Hỏi trợ lý AI"
     path: "/worker/ask?demo=accepted"
     breakpoints: [375, 1440]
-    desc: "Hỏi ẩn danh người Việt đang làm ở nhà máy."
+    desc: "Hỏi về việc làm, lương, ngày bắt đầu. Câu trả lời có dẫn nguồn tới tin."
   - id: ho-so
     title: "Hồ sơ của tôi"
     path: "/worker/profile?demo=accepted"
@@ -29,7 +29,7 @@ states:
 
 ## Luồng này là gì
 
-Những việc người lao động làm sau khi nhận việc: học an toàn, ứng lương, hỏi người đi trước, quản lý hồ sơ.
+Những việc người lao động làm sau khi nhận việc: học an toàn, ứng lương, hỏi trợ lý AI, quản lý hồ sơ.
 
 ## Mục tiêu
 
@@ -43,5 +43,5 @@ Màn mở rộng ngoài 8 bước M2, theo các phát hiện M1.
 ## Đi tiếp
 
 - an-toan → ung-luong · Mở ví
-- ung-luong → hoi-senpai · Hỏi người đi trước
+- ung-luong → hoi-senpai · Hỏi trợ lý AI
 - hoi-senpai → ho-so · Tôi

@@ -32,7 +32,7 @@ Người chốt: chưa có (PO team 7) · Ngày chốt: chưa có
 | Luồng | File | Màn trong luồng |
 |---|---|---|
 | L1 · Người lao động vào app và dựng hồ sơ | [L1-vao-app-dung-ho-so.md](L1-vao-app-dung-ho-so.md) | N01–N05 |
-| L2 · Tìm việc và ứng tuyển | [L2-tim-viec-ung-tuyen.md](L2-tim-viec-ung-tuyen.md) | N06–N10 |
+| L2 · Tìm việc và ứng tuyển | [L2-tim-viec-ung-tuyen.md](L2-tim-viec-ung-tuyen.md) | N06–N09 |
 | L3 · Theo dõi kết quả, nhận việc, ứng lương | [L3-theo-doi-nhan-viec-ung-luong.md](L3-theo-doi-nhan-viec-ung-luong.md) | N11–N14, H09 |
 | L4 · Nâng hồ sơ, học và gói Plus | [L4-nang-ho-so-hoc-plus.md](L4-nang-ho-so-hoc-plus.md) | N15–N18 |
 | L5 · HR đăng ký và xác minh công ty | [L5-hr-dang-ky.md](L5-hr-dang-ky.md) | H01 |
@@ -57,7 +57,6 @@ Mã màn: **N** là màn của người lao động, **H** là màn của HR. "M
 | N07 | Chi tiết việc | `/worker/jobs/[id]` | L2 | Có sẵn, sửa nhẹ | MUST |
 | N08 | Gửi hồ sơ (bảng xác nhận + câu hỏi thêm) | trong N07 | L2 | Có sẵn | MUST |
 | N09 | Hỏi trợ lý AI | `/worker/ask` | L2 | Có sẵn | SHOULD |
-| N10 | Hỏi senpai (bảng trượt) | trong N07 | L2 | Có sẵn | SHOULD |
 | N11 | Hồ sơ đã gửi | `/worker/applications` | L3 | Có sẵn | MUST |
 | N12 | Kênh Zalo OA | `/zalo-oa` | L3 | Có sẵn | SHOULD |
 | N13 | Học an toàn | `/worker/safety` | L3 | Có sẵn | SHOULD |
@@ -112,7 +111,7 @@ Luật chung có mã **LC**. Vi phạm một luật chung thì màn đó **chưa
 | Mã | Luật | Cách kiểm |
 |---|---|---|
 | LC-01 | **Visa.** Người đã có hồ sơ không thấy tin sai visa trong danh sách việc. Mở thẳng link một tin sai visa thì thấy lý do và không có nút gửi hồ sơ. HR không thấy hồ sơ của người sai visa. | Sửa hồ sơ sang visa Kỹ sư, rồi mở N06, N07 và H04 |
-| LC-02 | **Miễn phí cho người lao động.** Xem việc, AI chấm, ứng tuyển, theo dõi hồ sơ, hỏi AI, hỏi senpai, học an toàn, báo việc qua Zalo luôn miễn phí. Không màn nào khoá những phần này sau gói trả phí. Gói Plus không xuất hiện trong bước gửi hồ sơ (N08) và không có quyền lợi kiểu "ưu tiên hồ sơ". | Đi hết N01–N14 khi chưa có Plus |
+| LC-02 | **Miễn phí cho người lao động.** Xem việc, AI chấm, ứng tuyển, theo dõi hồ sơ, hỏi AI, học an toàn, báo việc qua Zalo luôn miễn phí. Không màn nào khoá những phần này sau gói trả phí. Gói Plus không xuất hiện trong bước gửi hồ sơ (N08) và không có quyền lợi kiểu "ưu tiên hồ sơ". | Đi hết N01–N14 khi chưa có Plus |
 | LC-03 | **Tin Tài trợ.** Chỉ lên đầu trong nhóm cùng mức phù hợp. Luôn có nhãn "Tài trợ" ở cả 3 ngôn ngữ. Không bao giờ hiện cho người sai visa. | Đẩy một tin ở mức "Có thể phù hợp", rồi xem N06 |
 | LC-04 | **Số dự đoán phải ghi rõ.** Lương thực nhận, ngày bắt đầu sớm nhất, dự báo số ứng viên, khoản tiết kiệm so với agency luôn có chữ "ước tính" hoặc "dự kiến" ngay cạnh. | Tìm chữ đó cạnh mỗi con số |
 | LC-05 | **Giấy tờ riêng tư.** Trước khi được nhận việc, app không có ô nhập số My Number hay số tài khoản ngân hàng. HR thấy tư cách lưu trú và trạng thái "đã kiểm", không thấy số thẻ cư trú. Số tài khoản luôn bị che (ví dụ ••4821). | N08, H06, N14 |
@@ -206,7 +205,7 @@ Cần sửa (MUST trước, rồi tới SHOULD):
 | Cổng visa | Bước kiểm tư cách lưu trú có được làm ngành của tin hay không. Trượt cổng thì luôn "Chưa phù hợp" và không ứng tuyển được. Code: `visaGate` |
 | Lương thực nhận | Lương mỗi tháng **ước tính** sau khi trừ thuế, bảo hiểm, ký túc xá. Code: `takeHome` trong `lib/pay.ts` |
 | Bắt đầu sớm nhất | Ngày **dự kiến** sớm nhất được đi làm, có tính thủ tục đổi tư cách lưu trú (khoảng 45 + 7 ngày). Code: `earliestStart`, `legalPath` trong `lib/start.ts` |
-| Senpai | Người Việt đang làm ở chính nhà máy đó, đã xác minh chấm công, trả lời câu hỏi của người đang tìm việc (người hỏi được ẩn danh) |
+| Senpai | Người Việt đang làm ở chính nhà máy đó, đã xác minh chấm công, đón người mới ngày đầu sau khi họ nhận việc |
 | Thẻ cư trú (在留カード) | Thẻ người nước ngoài ở Nhật. Trên thẻ có ghi tư cách lưu trú và hạn thẻ |
 | Tư cách lưu trú (在留資格) | Loại visa, quyết định người đó được làm ngành nào |
 | Kỹ năng đặc định (特定技能) | Loại visa lao động có tay nghề, gồm số 1 và số 2, mỗi loại gắn với một ngành |

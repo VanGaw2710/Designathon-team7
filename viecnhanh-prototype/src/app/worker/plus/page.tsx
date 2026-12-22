@@ -4,7 +4,7 @@
 // URL: ?demo=profile (chưa dùng) · ?demo=plus-trial · ?demo=plus-gifted · ?state=expired · ?sheet=open (mở sẵn bảng mua).
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Button, Icon, InlineNote, Sheet, toast } from "@vn/components/ui";
+import { Button, Icon, InlineNote, Dialog, toast, Surface, Badge } from "@vn/components/ui";
 import { Screen, TopBar } from "@vn/components/worker/Shell";
 import { PRICES, type PlusState } from "@vn/lib/hr-state";
 import { useLang, useT } from "@vn/lib/i18n";
@@ -49,7 +49,7 @@ export default function PlusPage() {
   const free = [
     t("Xem việc, AI chấm mức phù hợp", "求人閲覧・AI適合判定", "Browse jobs, AI fit check"),
     t("Ứng tuyển, theo dõi hồ sơ, HR trả lời trong 24 giờ", "応募・状況確認・HRは24時間以内に返信", "Apply, track, HR replies within 24h"),
-    t("Hỏi trợ lý AI, hỏi senpai", "AIアシスタント・先輩への質問", "Ask the AI assistant, ask a senpai"),
+    t("Hỏi trợ lý AI", "AIアシスタントへの質問", "Ask the AI assistant"),
     t("Học an toàn trước ngày đầu", "初日前の安全教育", "Safety training before day 1"),
     t("Báo việc qua Zalo, ứng lương đã làm", "Zalo通知・勤務済み給与の前払い", "Zalo job alerts, earned-wage access"),
   ];
@@ -58,8 +58,8 @@ export default function PlusPage() {
     <Screen className="max-w-[760px] lg:pt-4">
       <TopBar back="/worker/profile" title="KINTRA Plus" />
       <div className="px-5 lg:px-4 pb-28 lg:pb-10 grid gap-4">
-        <section className="card p-6" data-reveal data-id="plus-status">
-          <span className="badge badge-solid mb-3">Plus</span>
+        <Surface as="section" pad="lg" data-reveal data-id="plus-status">
+          <Badge tone="solid" className="mb-3">Plus</Badge>
           <h1 className="t-h3">{t("Gói học và giấy tờ cho người đi làm ở Nhật", "日本で働く人のための学習・書類サポート", "Learning and paperwork help for working in Japan")}</h1>
           <p className="text-muted mt-2">{t("Plus giúp bạn học thêm chứng chỉ và lo giấy tờ. Plus không làm hồ sơ được ưu tiên hay xếp cao hơn khi ứng tuyển.", "Plusは資格学習と書類手続きを助けます。応募時にプロフィールが優先・上位表示されることはありません。", "Plus helps you earn certificates and handle paperwork. It never prioritises or ranks your applications higher.")}</p>
 
@@ -69,18 +69,18 @@ export default function PlusPage() {
             {st === "gifted" && <p><b>{t(`Được ${plus.by} tặng.`, `${plus.by}からのプレゼント。`, `Gifted by ${plus.by}.`)}</b> {t(`Dùng tới ${dateStr(plus.until)}. Bạn không phải trả gì.`, `${dateStr(plus.until)}まで無料で利用できます。`, `Yours until ${dateStr(plus.until)}, nothing to pay.`)}</p>}
             {st === "expired" && <p><b>{t("Gói Plus đã hết hạn.", "Plusの有効期限が切れました。", "Your Plus has expired.")}</b> {t("Tiến độ học vẫn được giữ. Gia hạn để học tiếp.", "学習の進捗は保存されています。更新すると続きから再開できます。", "Your progress is saved. Renew to continue.")}</p>}
           </div>
-        </section>
+        </Surface>
 
-        <section className="card p-6" data-reveal>
+        <Surface as="section" pad="lg" data-reveal>
           <h2 className="t-h4 mb-3">{t("5 quyền lợi của Plus", "Plusの5つの特典", "5 things Plus gives you")}</h2>
           <ul className="grid gap-3">
             {perks.map((p) => (
               <li key={p.n} className="flex gap-3"><span className="grid size-9 shrink-0 place-items-center rounded-full bg-subtle"><Icon name={p.icon} size={18} /></span><span><b className="block">{p.n}</b><span className="t-sm text-muted">{p.d}</span></span></li>
             ))}
           </ul>
-        </section>
+        </Surface>
 
-        <section className="card p-6" data-reveal data-id="plus-compare">
+        <Surface as="section" pad="lg" data-reveal data-id="plus-compare">
           <h2 className="t-h4 mb-3">{t("Miễn phí và Plus", "無料とPlusの比較", "Free vs Plus")}</h2>
           <table className="w-full t-sm">
             <thead><tr className="text-left text-muted"><th className="py-2 font-medium" /><th className="py-2 font-medium w-20 text-center">{t("Miễn phí", "無料", "Free")}</th><th className="py-2 font-medium w-20 text-center">Plus</th></tr></thead>
@@ -90,7 +90,7 @@ export default function PlusPage() {
               {perks.map((p) => <tr key={p.n} className="hair-b last:border-0"><td className="py-2">{p.n}</td><td className="text-center text-faint">—</td><td className="text-center"><Icon name="check" label="✓" /></td></tr>)}
             </tbody>
           </table>
-        </section>
+        </Surface>
 
         <div data-reveal><InlineNote icon="info-circle">{t(`${price}/tháng · giá minh hoạ, team chưa chốt giá. Thanh toán trong bản demo là mô phỏng.`, `月${price}・価格は例示（未確定）。デモの決済はシミュレーションです。`, `${price}/month · illustrative price, not final. Payment in this demo is simulated.`)}</InlineNote></div>
       </div>
@@ -103,7 +103,7 @@ export default function PlusPage() {
         </div>
       )}
 
-      <Sheet open={sheet} onClose={() => setSheet(false)} title={t("Xác nhận gói Plus", "Plusの確認", "Confirm Plus")}
+      <Dialog open={sheet} onClose={() => setSheet(false)} title={t("Xác nhận gói Plus", "Plusの確認", "Confirm Plus")}
         footer={<Button size="lg" block onClick={startTrial}>{st === "expired" ? t(`Gia hạn · ${price}/tháng`, `更新する・月${price}`, `Renew · ${price}/month`) : t("Bắt đầu dùng thử", "無料体験を開始", "Start free trial")}</Button>}>
         <dl className="grid gap-3">
           {[
@@ -115,7 +115,7 @@ export default function PlusPage() {
         </dl>
         <div className="mt-4"><InlineNote icon="lock-01">{t("Thanh toán mô phỏng: bản demo không hỏi số thẻ và không trừ tiền thật.", "決済はシミュレーションです。カード番号の入力や実際の請求はありません。", "Simulated payment: the demo never asks for a card number or charges you.")}</InlineNote></div>
         <p className="t-sm text-muted mt-3">{t("Tìm việc và ứng tuyển vẫn miễn phí dù bạn có Plus hay không.", "Plusの有無にかかわらず、求人検索と応募は無料です。", "Finding and applying for jobs stays free with or without Plus.")}</p>
-      </Sheet>
+      </Dialog>
       <p className="sr-only"><Link href="/worker/learn">learn</Link></p>
     </Screen>
   );

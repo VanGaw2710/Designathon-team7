@@ -1,7 +1,6 @@
 "use client";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { Button, Icon } from "@vn/components/ui";
+import { ButtonLink, Button, Icon, Radio, RadioGroup, Surface, Progress } from "@vn/components/ui";
 import { Screen, TopBar } from "@vn/components/worker/Shell";
 import { useLang, useT } from "@vn/lib/i18n";
 import { urlParam, useApp } from "@vn/lib/store";
@@ -74,11 +73,11 @@ export default function Safety() {
     <Screen className="max-w-[760px]">
       <TopBar back={fromStart ? "/worker/start" : "/worker/applications"} title={t("An toàn trước ngày 1", "入社前 安全教育", "Day-1 safety training")} sub={t("8 phút · tiếng Việt · bắt buộc", "8分 · 多言語 · 必須", "8 min · English · required")} />
       <div className="px-5 lg:px-4 grid gap-6 pb-6">
-        <section className="card p-5" data-reveal>
+        <Surface as="section" pad="md" data-reveal>
           <div className="flex items-center justify-between mb-2"><span className="font-semibold">{t("Tiến độ", "進捗", "Progress")}</span><span className="tnum font-semibold">{done ? 100 : progress}%</span></div>
-          <div className="meter"><i style={{ transform: `scaleX(${(done ? 100 : progress) / 100})`, transition: "transform var(--motion-slow) var(--ease-emphasized)" }} /></div>
+          <Progress value={done ? 100 : progress} label={t("Tiến độ", "進捗", "Progress")} />
           <p className="t-sm text-muted mt-2">{t("Theo Điều 59 Luật An toàn & Vệ sinh lao động Nhật, nhà máy phải đào tạo an toàn trước khi bạn vào xưởng.", "日本の労働安全衛生法第59条に基づき、工場では作業開始前の安全教育が義務付けられています。", "Under Article 59 of Japan's Industrial Safety and Health Act, factories must provide safety training before you enter the floor.")}</p>
-        </section>
+        </Surface>
 
         <section data-reveal aria-labelledby="signs-h">
           <h2 id="signs-h" className="t-h4">{t("1 · Biển báo Kanji", "1 · 工場の安全標識", "1 · Kanji warning signs")}</h2>
@@ -98,7 +97,7 @@ export default function Safety() {
         {done ? (
           <>
             <Certificate onSave={() => completeSafety()} saved={safetyDone} />
-            {fromStart && <Link href="/worker/start" className="btn btn-lg btn-primary pressable" data-id="btn-back-day1">{t("Về Chuẩn bị ngày 1", "初日の準備に戻る", "Back to Day-1 prep")}</Link>}
+            {fromStart && <ButtonLink size="lg" href="/worker/start" data-id="btn-back-day1">{t("Về Chuẩn bị ngày 1", "初日の準備に戻る", "Back to Day-1 prep")}</ButtonLink>}
           </>
         ) : (
           <p className="t-sm text-muted text-center">{t("Trả lời đúng cả 3 câu để hoàn thành.", "全3問に正解すると完了します。", "Answer all 3 questions correctly to complete.")}</p>
@@ -153,24 +152,24 @@ function Question({ n, item, value, onPick }: { n: number; item: (typeof QUIZ)[n
   const options = lang === "ja" ? item.aJa : lang === "en" ? item.aEn : item.a;
   const why = lang === "ja" ? item.whyJa : lang === "en" ? item.whyEn : item.why;
   return (
-    <li ref={ref} className="card p-5">
+    <Surface as="li" pad="md" ref={ref}>
       <p className="font-semibold"><span className="tnum text-muted mr-2">{n}.</span>{qText}</p>
-      <div className="grid gap-2 mt-3" role="radiogroup" aria-label={t(`Câu ${n}`, `質問 ${n}`, `Question ${n}`)}>
+      <RadioGroup manual label={`${t(`Câu ${n}`, `質問 ${n}`, `Question ${n}`)}: ${qText}`} value={value} onChange={pick} className="grid gap-2 mt-3">
         {options.map((a, i) => {
           const chosen = value === i;
           const right = i === item.ok;
           return (
-            <button key={a} role="radio" aria-checked={chosen} onClick={() => pick(i)}
+            <Radio key={a} value={i}
               className={`pressable text-left rounded-2xl border px-4 py-3 flex items-center gap-3 ${chosen && right ? "ink border-transparent" : chosen ? "border-dashed border-line-strong" : "border-line"}`}>
               <span className={`grid size-5 place-items-center rounded-full border shrink-0 ${chosen ? "border-current" : "border-line"}`}>{chosen && <span className="size-2.5 rounded-full bg-current" />}</span>
               <span className="flex-1">{a}</span>
               {chosen && <Icon name={right ? "check-circle" : "x-circle"} solid />}
-            </button>
+            </Radio>
           );
         })}
-      </div>
+      </RadioGroup>
       {answered && <p className="t-sm mt-3 flex gap-2" aria-live="polite"><Icon name={value === item.ok ? "check" : "info-circle"} size={16} className="mt-0.5" /><span><b>{value === item.ok ? t("Đúng.", "正解。", "Correct.") : t("Chưa đúng.", "不正解。", "Not quite.")}</b> {why}</span></p>}
-    </li>
+    </Surface>
   );
 }
 
@@ -189,9 +188,9 @@ function Certificate({ onSave, saved }: { onSave: () => void; saved: boolean }) 
       <p className="t-h3 mt-2.5">{t("Hoàn thành an toàn", "安全教育 完了", "Safety training complete")}</p>
       <p className="muted-ink mt-1">{t("Nhà máy sẽ thấy trạng thái này trong hồ sơ của bạn.", "この完了ステータスが工場側の画面に表示されます。", "Factories will see this verified status on your application.")}</p>
       {saved ? (
-        <Link href="/worker/applications" className="btn btn-lg btn-inverse btn-block pressable mt-5">{t("Về hồ sơ đã gửi", "応募履歴に戻る", "Back to applications")}</Link>
+        <ButtonLink size="lg" tone="inverse" block className="mt-5" href="/worker/applications">{t("Về hồ sơ đã gửi", "応募履歴に戻る", "Back to applications")}</ButtonLink>
       ) : (
-        <Button size="lg" block variant="inverse" className="mt-5" onClick={onSave}>{t("Gửi kết quả cho nhà máy", "完了ステータスを送信", "Send completion status")}</Button>
+        <Button size="lg" block tone="inverse" className="mt-5" onClick={onSave}>{t("Gửi kết quả cho nhà máy", "完了ステータスを送信", "Send completion status")}</Button>
       )}
     </div>
   );

@@ -1,13 +1,14 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { DEMO_PROFILE, jobById } from "@vn/lib/data";
+import { useEffect, useRef, useState } from "react";
+import { DEMO_PROFILE } from "@vn/lib/data";
+import { findJob } from "@vn/lib/hr-state";
 import { DEFAULT_WEIGHTS, type Weights } from "@vn/lib/scoring";
-import { DEFAULT_CONFIG, displayStatus, useApp, useNow } from "@vn/lib/store";
+import { DEFAULT_CONFIG, INTERVIEW_SLOTS, displayStatus, useApp, useNow } from "@vn/lib/store";
 import { gsap, useGSAP } from "@vn/lib/motion";
-import { STATUS_VI } from "@vn/lib/labels";
-import { Button, containDialogFocus, Icon, Segmented, toast } from "./ui";
+import { workerStatus } from "@vn/lib/status";
+import { ButtonLink, Button, Dialog, Icon, Segmented, toast, Surface } from "./ui";
 
 const SCREENS: { group: string; items: { href: string; label: string; needsProfile?: boolean }[] }[] = [
   {
@@ -67,7 +68,7 @@ export function DemoPanel() {
 
   return (
     <>
-      {show && !open && !framed && (
+      {show && !framed && (
         // Icon-only, translucent until hovered, so it does not cover card text during a pitch. Shift + D still toggles it.
         <button
           onClick={() => setOpen(true)}
@@ -78,41 +79,21 @@ export function DemoPanel() {
           <Icon name="sliders-02" size={18} />
         </button>
       )}
-      {open && <Drawer onClose={() => setOpen(false)} />}
+      <Dialog variant="drawer" open={open} onClose={() => setOpen(false)} title="Bảng điều khiển demo">
+        <Controls close={() => setOpen(false)} />
+      </Dialog>
     </>
   );
 }
 
-function Drawer({ onClose }: { onClose: () => void }) {
+function Controls({ close }: { close: () => void }) {
   const s = useApp();
   const now = useNow(500);
   const router = useRouter();
-  const dialog = useRef<HTMLDialogElement>(null);
-  const panel = useRef<HTMLDivElement>(null);
-  const scrim = useRef<HTMLDivElement>(null);
-  const closing = useRef(false);
+  const root = useRef<HTMLDivElement>(null);
   const [confirmReset, setConfirmReset] = useState(false);
 
-  useLayoutEffect(() => {
-    const el = dialog.current!;
-    const prev = document.body.style.overflow;
-    el.showModal();
-    document.body.style.overflow = "hidden";
-    return () => { el.close(); document.body.style.overflow = prev; };
-  }, []);
-
-  useGSAP(() => {
-    gsap.from(scrim.current, { autoAlpha: 0, duration: 0.3 });
-    gsap.from(panel.current, { xPercent: 104, duration: 0.7, ease: "expo.out" });
-    gsap.from("[data-d]", { x: 24, autoAlpha: 0, stagger: 0.03, duration: 0.6, delay: 0.1 });
-  }, { scope: panel });
-
-  const close = () => {
-    if (closing.current) return;
-    closing.current = true;
-    gsap.to(scrim.current, { autoAlpha: 0, duration: 0.2 });
-    gsap.to(panel.current, { xPercent: 104, duration: 0.35, ease: "power2.in", onComplete: onClose });
-  };
+  useGSAP(() => { gsap.from("[data-d]", { x: 24, autoAlpha: 0, stagger: 0.03, duration: 0.6, delay: 0.1 }); }, { scope: root });
 
   const go = (href: string, needsProfile?: boolean) => {
     if (needsProfile && !s.profile) {
@@ -131,22 +112,12 @@ function Drawer({ onClose }: { onClose: () => void }) {
   const wSum = Object.values(s.config.weights).reduce((a, b) => a + b, 0);
 
   return (
-    <dialog ref={dialog} className="modal-shell" aria-modal="true" aria-label="Bảng điều khiển demo" onKeyDown={containDialogFocus} onCancel={(e) => { e.preventDefault(); close(); }}>
-      <div ref={scrim} className="absolute inset-0 scrim" onClick={close} />
-      <div ref={panel} className="absolute right-0 top-0 bottom-0 w-full max-w-[420px] bg-surface shadow-[var(--shadow-bottom-4)] flex flex-col" data-type="base-16">
-        <header className="flex items-center justify-between px-5 h-16 hair-b shrink-0">
-          <div>
-            <p className="t-eyebrow">Prototype controls</p>
-            <h2 className="t-sub">Bảng điều khiển demo</h2>
-          </div>
-          <button className="icon-btn pressable" onClick={close} aria-label="Đóng"><Icon name="x-medium" /></button>
-        </header>
-        <div className="flex-1 overflow-y-auto px-5 py-5 space-y-7 t-sm">
+    <div ref={root} className="space-y-7 t-sm pt-2" data-type="base-16">
           <section data-d>
             <h3 className="t-eyebrow mb-3">Mở song song để xem đồng bộ</h3>
             <div className="grid grid-cols-2 gap-2">
-              <a className="btn btn-tertiary btn-sm pressable" href="/worker" target="_blank" rel="noreferrer"><Icon name="phone" />Tab người lao động</a>
-              <a className="btn btn-tertiary btn-sm pressable" href="/hr" target="_blank" rel="noreferrer"><Icon name="monitor-01" />Tab HR</a>
+              <ButtonLink block size="sm" variant="outline" icon="phone" href="/worker" target="_blank" rel="noreferrer">Tab người lao động</ButtonLink>
+              <ButtonLink block size="sm" variant="outline" icon="monitor-01" href="/hr" target="_blank" rel="noreferrer">Tab HR</ButtonLink>
             </div>
           </section>
 
@@ -170,10 +141,10 @@ function Drawer({ onClose }: { onClose: () => void }) {
 
           <section data-d>
             <h3 className="t-eyebrow mb-3">Thời gian mô phỏng</h3>
-            <div className="well p-4 flex items-baseline justify-between">
+            <Surface variant="inset" pad="sm" className="flex items-baseline justify-between">
               <span className="text-muted">Bây giờ</span>
               <span className="mono t-lg font-semibold tnum">{new Date(now).toLocaleString("vi-VN", { weekday: "short", hour: "2-digit", minute: "2-digit", second: "2-digit", day: "2-digit", month: "2-digit" })}</span>
-            </div>
+            </Surface>
             <div className="mt-3">
               <Segmented label="Tốc độ thời gian" value={s.config.speed} onChange={(v) => s.setSpeed(v)} options={[{ value: 1, label: "×1" }, { value: 60, label: "×60" }, { value: 3600, label: "×3600" }]} />
             </div>
@@ -188,10 +159,10 @@ function Drawer({ onClose }: { onClose: () => void }) {
             <h3 className="t-eyebrow mb-3">Giả lập HR cho hồ sơ của bạn</h3>
             {mine ? (
               <>
-                <p className="mb-2 text-muted">{jobById(mine.jobId)?.company} · trạng thái: <b className="text-fg">{mineStatus && STATUS_VI[mineStatus]}</b></p>
+                <p className="mb-2 text-muted">{findJob(mine.jobId, s.customJobs)?.company} · trạng thái: <b className="text-fg">{mineStatus && workerStatus(mineStatus, "vi")}</b></p>
                 <div className="grid grid-cols-3 gap-2">
                   <Button size="sm" variant="secondary" disabled={mineStatus !== "sent"} onClick={() => s.markViewed(mine.id)}>HR xem</Button>
-                  <Button size="sm" variant="secondary" disabled={!(mineStatus === "sent" || mineStatus === "viewed")} onClick={() => s.decide(mine.id, "approved", { interview: { slot: "2026-11-18T10:00", mode: "onsite" } })}>Mời phỏng vấn</Button>
+                  <Button size="sm" variant="secondary" disabled={!(mineStatus === "sent" || mineStatus === "viewed")} onClick={() => s.decide(mine.id, "approved", { interview: { slot: INTERVIEW_SLOTS[0], mode: "onsite" } })}>Mời phỏng vấn</Button>
                   <Button size="sm" variant="secondary" disabled={!(mineStatus === "sent" || mineStatus === "viewed")} onClick={() => s.decide(mine.id, "rejected", { reason: "filled" })}>Từ chối</Button>
                 </div>
               </>
@@ -223,26 +194,24 @@ function Drawer({ onClose }: { onClose: () => void }) {
             <Row label="Đối tác ứng lương"><Segmented size="sm" label="Đối tác ứng lương" value={s.config.ewaDown ? "down" : "ok"} onChange={(v) => s.setConfig({ ewaDown: v === "down" })} options={[{ value: "ok", label: "Bình thường" }, { value: "down", label: "Tạm lỗi" }]} /></Row>
             <Row label="Ngôn ngữ Worker"><Segmented size="sm" label="Ngôn ngữ Worker" value={s.config.workerLang} onChange={(v) => s.setConfig({ workerLang: v })} options={[{ value: "vi", label: "VI" }, { value: "en", label: "EN" }, { value: "ja", label: "日本語" }]} /></Row>
             <Row label="Ngôn ngữ HR"><Segmented size="sm" label="Ngôn ngữ HR" value={s.config.hrLang} onChange={(v) => s.setConfig({ hrLang: v })} options={[{ value: "en", label: "EN" }, { value: "ja", label: "日本語" }]} /></Row>
-            <Row label="Nút Demo"><button className="btn btn-xs btn-secondary pressable" onClick={() => { s.setConfig({ showDemo: false }); close(); toast("Đã ẩn · nhấn Shift + D để mở lại", "eye"); }}>Ẩn khi thuyết trình</button></Row>
+            <Row label="Nút Demo"><Button size="xs" variant="secondary" onClick={() => { s.setConfig({ showDemo: false }); close(); toast("Đã ẩn · nhấn Shift + D để mở lại", "eye"); }}>Ẩn khi thuyết trình</Button></Row>
           </section>
 
           <section data-d className="pb-6">
             {confirmReset ? (
-              <div className="well p-4">
+              <Surface variant="inset" pad="sm">
                 <p className="mb-3">Xoá hồ sơ, đơn ứng tuyển và lịch sử ứng lương của bản demo này?</p>
                 <div className="flex gap-2">
                   <Button size="sm" variant="primary" onClick={() => { s.reset(); setConfirmReset(false); toast("Đã reset dữ liệu demo", "refresh-ccw-01"); router.push("/hub"); close(); }}>Reset</Button>
-                  <Button size="sm" variant="flat" onClick={() => setConfirmReset(false)}>Huỷ</Button>
+                  <Button size="sm" variant="ghost" onClick={() => setConfirmReset(false)}>Huỷ</Button>
                 </div>
-              </div>
+              </Surface>
             ) : (
-              <Button block variant="danger" icon="refresh-ccw-01" onClick={() => setConfirmReset(true)}>Reset dữ liệu demo</Button>
+              <Button block variant="outline" tone="danger" icon="refresh-ccw-01" onClick={() => setConfirmReset(true)}>Reset dữ liệu demo</Button>
             )}
             <p className="mt-4 text-muted"><Link href="/hub" className="underline underline-offset-4" onClick={close}>Về trang giới thiệu</Link> · Phím tắt <kbd className="mono">Shift + D</kbd></p>
           </section>
-        </div>
-      </div>
-    </dialog>
+    </div>
   );
 }
 

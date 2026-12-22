@@ -1,19 +1,11 @@
 "use client";
 // Chữ + số liệu dùng chung cho H02 · Tin tuyển dụng và H05 · Hồ sơ theo tin (docs/prd L6, L7).
-import { Icon } from "@vn/components/ui";
+import { Badge } from "@vn/components/ui";
 import { HIRE_PLAN, KEY_JOB_ID, type Job } from "@vn/lib/data";
-import type { Boost, PostStatus } from "@vn/lib/hr-state";
+import type { Boost } from "@vn/lib/hr-state";
 import { deadlineOf, displayStatus, type Application } from "@vn/lib/store";
 
 type L = "en" | "ja";
-
-export const POST_STATUS: Record<PostStatus, { en: string; ja: string }> = {
-  draft: { en: "Draft", ja: "下書き" },
-  review: { en: "In review", ja: "審査中" },
-  open: { en: "Hiring", ja: "募集中" },
-  paused: { en: "Paused", ja: "一時停止" },
-  closed: { en: "Closed", ja: "募集終了" },
-};
 
 export const JT = {
   en: {
@@ -120,11 +112,6 @@ export function postStats(job: Job, apps: Application[], s: Clocked & { config: 
   };
 }
 
-export function PostStatusBadge({ status, lang }: { status: PostStatus; lang: L }) {
-  const cls = status === "open" ? "badge-solid" : status === "review" ? "badge-outline" : status === "draft" ? "" : "badge-dash";
-  return <span className={`badge ${cls} whitespace-nowrap`}>{status === "open" && <Icon name="check" size={12} />}{status === "review" && <Icon name="hourglass" size={12} />}{POST_STATUS[status][lang]}</span>;
-}
-
 export function BoostBadges({ boost, lang, now }: { boost?: Boost; lang: L; now: number }) {
   const t = JT[lang];
   if (!boost || (boost.until && boost.until < now)) return <span className="text-faint">—</span>;
@@ -133,7 +120,7 @@ export function BoostBadges({ boost, lang, now }: { boost?: Boost; lang: L; now:
   const until = boost.until ? new Date(boost.until).toLocaleDateString(lang === "ja" ? "ja-JP" : "en-GB", { month: "short", day: "numeric" }) : "";
   return (
     <span className="flex flex-wrap items-center gap-1">
-      {items.map((x) => <span key={x} className="badge bg-brand-soft text-brand whitespace-nowrap"><Icon name="zap" size={12} />{x}</span>)}
+      {items.map((x) => <Badge key={x} tone="brand" icon="zap" className="whitespace-nowrap">{x}</Badge>)}
       {until && <span className="t-sm text-muted whitespace-nowrap">{t.until(until)}</span>}
     </span>
   );

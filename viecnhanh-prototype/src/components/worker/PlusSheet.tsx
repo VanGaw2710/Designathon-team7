@@ -1,8 +1,7 @@
 "use client";
 // N18 · Gợi ý Plus (PRD L4-R07): chỉ mở khi người dùng bấm một mục "Có trong Plus" ở N05, N14, N16.
 // Không tự bật lên, không dùng ở N06 · N07 · N08 · N11 · N13 (LC-02). Không nhắc nhà máy tặng Plus (LC-09).
-import Link from "next/link";
-import { Icon, Sheet } from "../ui";
+import { Button, ButtonLink, Icon, Dialog, Badge } from "../ui";
 import { PRICES } from "@vn/lib/hr-state";
 import { yen } from "@vn/lib/pay";
 import { useT } from "@vn/lib/i18n";
@@ -20,11 +19,11 @@ export function PlusSheet({ open, onClose, reason = "learn" }: { open: boolean; 
   }[reason];
 
   return (
-    <Sheet open={open} onClose={onClose} title={<span className="flex items-center gap-2"><span className="badge badge-solid">Plus</span>{feat.name}</span>}
+    <Dialog open={open} onClose={onClose} title={<span className="flex items-center gap-2"><Badge tone="solid">Plus</Badge>{feat.name}</span>}
       footer={
         <div className="grid gap-2">
-          <Link href="/worker/plus" onClick={onClose} className="btn btn-lg btn-primary pressable">{t("Xem gói Plus", "Plusプランを見る", "See the Plus plan")}<Icon name="arrow-right" /></Link>
-          <button className="btn btn-lg btn-flat pressable" onClick={onClose}>{t("Để sau", "あとで", "Not now")}</button>
+          <ButtonLink size="lg" iconRight="arrow-right" href="/worker/plus" onClick={onClose}>{t("Xem gói Plus", "Plusプランを見る", "See the Plus plan")}</ButtonLink>
+          <Button size="lg" variant="ghost" onClick={onClose}>{t("Để sau", "あとで", "Not now")}</Button>
         </div>
       }>
       <div className="grid gap-4">
@@ -35,6 +34,6 @@ export function PlusSheet({ open, onClose, reason = "learn" }: { open: boolean; 
         <p className="t-sm text-muted">{t(`${yen(PRICES.plusMonthly)}/tháng · giá minh hoạ · dùng thử 1 tháng`, `月${yen(PRICES.plusMonthly)}・価格は例示・1ヶ月無料体験`, `${yen(PRICES.plusMonthly)}/month · illustrative price · 1-month trial`)}</p>
         <p className="flex gap-2 font-medium"><Icon name="shield-tick" />{t("Tìm việc và ứng tuyển vẫn miễn phí.", "求人検索と応募はずっと無料です。", "Finding and applying for jobs stays free.")}</p>
       </div>
-    </Sheet>
+    </Dialog>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { Icon } from "@vn/components/ui";
+import { IconButtonLink, ButtonLink, Icon, Surface } from "@vn/components/ui";
 import { CITIES, JLPT, SKILLS, START_OPTIONS, VISAS, type SkillId } from "@vn/lib/data";
 import { useViewer } from "@vn/lib/store";
 import { cityName, useLang, useT } from "@vn/lib/i18n";
@@ -38,18 +38,18 @@ export default function JobsIndex() {
   return (
     <div className="grid gap-4 lg:sticky lg:top-6">
       {guest ? (
-        <section className="card p-5">
+        <Surface as="section" pad="md">
           <p className="t-eyebrow mb-3 flex items-center gap-2"><Icon name="stars-01" solid size={16} />{t("AI tóm tắt về bạn", "AIによるあなたの要約")}</p>
           <h2 className="t-sub">{t("Chưa đăng nhập", "未ログイン")}</h2>
           <p className="t-sm text-muted mt-1">{t("Đăng nhập bằng Zalo, trả lời 3 câu để AI chấm mức phù hợp cho từng việc.", "Zaloでログインし3つの質問に答えると、AIが各求人の適合度を評価します。")}</p>
-          <Link href="/worker" className="btn btn-primary btn-sm pressable mt-4 w-full">{t("Đăng nhập", "ログイン")}</Link>
-        </section>
+          <ButtonLink size="sm" block className="mt-4" href="/worker">{t("Đăng nhập", "ログイン")}</ButtonLink>
+        </Surface>
       ) : (
-      <section className="card p-5">
+      <Surface as="section" pad="md">
         <p className="t-eyebrow mb-3 flex items-center gap-2"><Icon name="stars-01" solid size={16} />{t("AI tóm tắt về bạn", "AIによるあなたの要約")}</p>
         <div className="flex items-center justify-between gap-2">
           <h2 className="t-sub min-w-0 truncate">{p.name}</h2>
-          <Link href="/worker/profile" className="icon-btn sm pressable shrink-0 -mr-2 text-muted hover:text-fg" aria-label={t("Sửa hồ sơ", "プロフィールを編集")} title={t("Sửa hồ sơ", "プロフィールを編集")}><Icon name="edit-02" size={18} /></Link>
+          <IconButtonLink size="sm" icon="edit-02" label={t("Sửa hồ sơ", "プロフィールを編集")} title={t("Sửa hồ sơ", "プロフィールを編集")} className="shrink-0 -mr-2 text-muted hover:text-fg" href="/worker/profile" />
         </div>
         <p className="t-sm text-muted">{t(`Đang ở ${CITIES[p.city].vi}`, `現住所：${cityName(p.city, "ja")}`, `Living in ${CITIES[p.city].vi}`)}</p>
         <dl className="mt-4 grid gap-2.5 t-sm">
@@ -58,14 +58,14 @@ export default function JobsIndex() {
           <Row k={t("Visa", "在留資格")} v={VISAS[p.visa][lang]} />
           <Row k={t("Sẵn sàng", "開始可能")} v={availText} />
         </dl>
-      </section>
+      </Surface>
       )}
 
-      <Link href="/worker/ask" className="card-flat p-5 pressable block bg-brand-soft">
+      <Surface as={Link} variant="outline" pad="md" href="/worker/ask" className="pressable block bg-brand-soft">
         <p className="font-semibold flex items-center gap-2"><Icon name="stars-01" solid size={18} />{t("Trợ lý AI của bạn", "あなたのAIアシスタント")}</p>
         <p className="t-sm text-muted mt-1">{t("Hỏi về lương, ký túc xá hay ngày bắt đầu, bằng tiếng Việt.", "給与・寮・開始日についてベトナム語で質問できます。")}</p>
         <span className="mt-3 block rounded-full bg-surface border border-hair px-4 py-2.5 t-sm font-medium">{t("“Việc nào lương thực nhận trên ¥200k?”", "「手取り¥20万以上の求人は？」")}</span>
-      </Link>
+      </Surface>
     </div>
   );
 }

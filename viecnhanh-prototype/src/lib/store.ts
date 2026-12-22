@@ -1,14 +1,20 @@
 "use client";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { useEffect, useState } from "react";
-import { DEMO_PROFILE, GUEST_PROFILE, KEY_JOB_ID, SEED_CANDIDATES, jobById, type Profile } from "./data";
+import { useEffect, useMemo, useState } from "react";
+import { DEMO_PROFILE, GUEST_PROFILE, KEY_JOB_ID, SEED_CANDIDATES, type Profile } from "./data";
 import { DEFAULT_WEIGHTS, scoreMatch, type Weights } from "./scoring";
-import { answerFor, type Thread } from "./senpai";
-import { DEMO_COMPANY, SEED_COMPANY_JOBS, findJob, seedPosts, seedShifts, type Boost, type Company, type HrPlan, type PlusState, type Post, type PostStatus, type Shift } from "./hr-state";
+import { DEMO_COMPANY, REVIEW_MS, SEED_COMPANY_JOBS, findJob, postStatusOf, publicJobs, seedPosts, seedShifts, type Boost, type Company, type HrPlan, type PlusState, type Post, type PostStatus, type Shift } from "./hr-state";
 import type { Job } from "./data";
 
-export const INTERVIEW_SLOTS = ["2026-11-18T10:00", "2026-11-18T14:00", "2026-11-19T10:00"];
+/** Khung giờ phỏng vấn mẫu: 2 ngày làm việc kế tiếp, để bản demo mở ngày nào cũng không mời vào ngày đã qua. */
+const workday = (n: number) => {
+  const d = new Date();
+  while (n > 0) { d.setDate(d.getDate() + 1); if (d.getDay() % 6 !== 0) n--; }
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+};
+export const INTERVIEW_SLOTS = [`${workday(1)}T10:00`, `${workday(1)}T14:00`, `${workday(2)}T10:00`];
+const START_DATE = workday(10); // ngày vào làm mẫu, luôn sau lịch phỏng vấn
 export const fmtSlot = (iso: string, lang: "vi" | "en" | "ja" = "vi") =>
   new Date(iso).toLocaleString(lang === "vi" ? "vi-VN" : lang === "ja" ? "ja-JP" : "en-GB", { weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
 
@@ -69,7 +75,6 @@ type State = {
   seedSafety: Record<string, boolean>;
   safetyDone: boolean;
   withdrawals: Withdrawal[];
-  threads: Thread[];
   saved: string[]; // saved job ids
   // --- màn mới sau brainstorm 2026-12-20 (lib/hr-state.ts) ---
   company: Company | null; // null = HR chưa đăng ký (H01)
@@ -90,13 +95,12 @@ type Actions = {
   logout: () => void;
   setProfile: (p: Profile) => void;
   setScanned: (v: boolean) => void;
-  apply: (jobId: string, opts?: { flagged?: boolean; answers?: Record<string, string> }) => string;
+  apply: (jobId: string, opts?: { flagged?: boolean; answers?: Record<string, string> }) => string | null;
   markViewed: (appId: string) => void;
   decide: (appId: string, status: "approved" | "rejected", extra?: { reason?: string; startDate?: string; interview?: Application["interview"] }) => void;
   completeSafety: () => void;
   withdraw: (amount: number, fee: number) => void;
   decideMany: (appIds: string[], interview: Application["interview"]) => void;
-  askSenpai: (jobId: string, peerId: string, questions: string[]) => string;
   acceptOffer: (appId: string) => void;
   toggleSave: (jobId: string) => void;
   reset: () => void;
@@ -129,13 +133,12 @@ const initial = (): State => {
       viewedAt: c.status !== "sent" ? now - (c.hoursAgo - 0.5) * 36e5 : undefined,
       decidedAt: c.status === "approved" || c.status === "rejected" ? now - (c.hoursAgo - 2) * 36e5 : undefined,
       rejectReason: c.status === "rejected" ? "skills" : undefined,
-      startDate: c.status === "approved" ? "2026-12-01" : undefined,
+      startDate: c.status === "approved" ? START_DATE : undefined,
       interview: c.status === "approved" ? { slot: INTERVIEW_SLOTS[0], mode: "onsite" as const } : undefined,
     })),
     seedSafety: Object.fromEntries(SEED_CANDIDATES.map((c) => [c.id, !!c.safetyDone])),
     safetyDone: false,
     withdrawals: [],
-    threads: [],
     saved: [],
     company: DEMO_COMPANY,
     customJobs: SEED_COMPANY_JOBS,
@@ -166,6 +169,7 @@ export const useApp = create<State & Actions>()(
       apply: (jobId, opts) => {
         const existing = get().apps.find((a) => a.candidateId === "me" && a.jobId === jobId && !isClosed(a, get()));
         if (existing) return existing.id;
+        if (postStatusOf(jobId, get().posts) !== "open") return null; // tin vừa dừng / đóng (L6-R11.a)
         const id = `a-me-${jobId}-${Date.now()}`;
         const at = simNow(get().clock, get().config.speed);
         set((s) => ({ apps: [{ id, jobId, candidateId: "me", appliedAt: at, status: "sent", flagged: opts?.flagged, answers: opts?.answers }, ...s.apps] }));
@@ -189,12 +193,6 @@ export const useApp = create<State & Actions>()(
       withdraw: (amount, fee) =>
         set((s) => ({ withdrawals: [{ id: `w${Date.now()}`, amount, fee, at: simNow(s.clock, s.config.speed) }, ...s.withdrawals] })),
       decideMany: (appIds, interview) => appIds.forEach((id) => get().decide(id, "approved", { interview })),
-      askSenpai: (jobId, peerId, questions) => {
-        const id = `t${Date.now()}`;
-        const qs = questions.slice(0, 3);
-        set((s) => ({ threads: [...s.threads, { id, jobId, peerId, questions: qs, answers: qs.map(answerFor), at: simNow(s.clock, s.config.speed) }] }));
-        return id;
-      },
       toggleSave: (jobId) => set((s) => ({ saved: s.saved.includes(jobId) ? s.saved.filter((x) => x !== jobId) : [...s.saved, jobId] })),
       acceptOffer: (appId) =>
         set((s) => ({ apps: s.apps.map((a) => (a.id === appId && a.status === "approved" ? { ...a, accepted: true } : a)) })),
@@ -292,7 +290,7 @@ function scenario(id: ScenarioId, config: Config): State {
     id: `a-me-${patch.jobId ?? KEY_JOB_ID}-demo`, jobId: KEY_JOB_ID, candidateId: "me", appliedAt: h(1), status: "sent", ...patch,
   });
   if (id === "shift-ok" || id === "plus-gifted") {
-    const app = mine({ appliedAt: h(30), status: "approved", viewedAt: h(29), decidedAt: h(28), interview: { slot: INTERVIEW_SLOTS[0], mode: "onsite" }, startDate: "2026-12-01", accepted: true });
+    const app = mine({ appliedAt: h(30), status: "approved", viewedAt: h(29), decidedAt: h(28), interview: { slot: INTERVIEW_SLOTS[0], mode: "onsite" }, startDate: START_DATE, accepted: true });
     return {
       ...withProfile, apps: [app, ...base.apps], safetyDone: true,
       shifts: { ...base.shifts, me: base.shifts.me.map((x, i) => ({ ...x, confirmed: i < 2 })) },
@@ -305,7 +303,7 @@ function scenario(id: ScenarioId, config: Config): State {
     viewed: [mine({ appliedAt: h(3), status: "viewed", viewedAt: h(2) })],
     due: [mine({ appliedAt: h(config.deadlineH - 2), status: "viewed", viewedAt: h(config.deadlineH - 4) })],
     approved: [mine({ appliedAt: h(6), status: "approved", viewedAt: h(5), decidedAt: h(4), interview: { slot: INTERVIEW_SLOTS[0], mode: "onsite" } })],
-    accepted: [mine({ appliedAt: h(30), status: "approved", viewedAt: h(29), decidedAt: h(28), interview: { slot: INTERVIEW_SLOTS[0], mode: "onsite" }, startDate: "2026-12-01", accepted: true })],
+    accepted: [mine({ appliedAt: h(30), status: "approved", viewedAt: h(29), decidedAt: h(28), interview: { slot: INTERVIEW_SLOTS[0], mode: "onsite" }, startDate: START_DATE, accepted: true })],
     rejected: [mine({ jobId: "kariya-mill", appliedAt: h(8), status: "rejected", flagged: true, viewedAt: h(7), decidedAt: h(6), rejectReason: "skills" })],
     expired: [mine({ appliedAt: h(config.deadlineH + 1), status: "sent" })],
   };
@@ -338,6 +336,26 @@ export function matchOf(a: Application, me: Profile | null, w: Weights, now?: nu
 }
 
 // --- hooks -----------------------------------------------------------------
+
+/** Danh sách việc người lao động được thấy: tin gốc + tin HR đã duyệt, bỏ tin nháp / chờ duyệt / tạm dừng / đã đóng. */
+export function useJobs() {
+  const custom = useApp((s) => s.customJobs);
+  const posts = useApp((s) => s.posts);
+  return useMemo(() => publicJobs(custom, posts), [custom, posts]);
+}
+
+/** Tự duyệt tin đang chờ khi hết thời gian giả lập, dù HR đã rời màn chờ duyệt. Gắn ở layout của cả 2 vai. */
+export function useAutoReview() {
+  useEffect(() => {
+    const id = setInterval(() => {
+      const s = useApp.getState();
+      if (!useApp.persist.hasHydrated()) return;
+      const now = simNow(s.clock, s.config.speed);
+      for (const p of Object.values(s.posts)) if (p.status === "review" && now - (p.submittedAt ?? 0) >= REVIEW_MS) s.setPostStatus(p.jobId, "open");
+    }, 1000);
+    return () => clearInterval(id);
+  }, []);
+}
 
 /** Rehydrate once on the client and keep tabs in sync (worker tab ↔ HR tab). */
 /** Who is looking: the worker's profile, or the guest profile while browsing logged out. */

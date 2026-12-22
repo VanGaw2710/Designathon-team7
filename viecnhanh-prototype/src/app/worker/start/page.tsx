@@ -4,8 +4,9 @@
 // URL: /worker/start?app=<id> · thiếu ?app → hồ sơ được duyệt đầu tiên của "me". Kịch bản: ?demo=approved · accepted · shift-ok · plus-gifted
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
-import { Button, Icon, InlineNote, toast } from "@vn/components/ui";
+import { useEffect, useState } from "react";
+import { ButtonLink, Button, Icon, InlineNote, toast, Surface, Step, Stepper } from "@vn/components/ui";
+import { Checkbox } from "@vn/components/Field";
 import { Screen, TopBar } from "@vn/components/worker/Shell";
 import { cityName, jobTitle, useLang, useT } from "@vn/lib/i18n";
 import { yen } from "@vn/lib/pay";
@@ -17,7 +18,6 @@ import { urlParam, useApp, useHydrated } from "@vn/lib/store";
 const SHARE = 0.5; // tối đa 50% lương ca đã xác nhận (LC-06) — khớp app/worker/wallet
 const FEE = 330;
 
-type IconName = Parameters<typeof Icon>[0]["name"];
 
 export default function Day1() {
   const ready = useHydrated();
@@ -56,7 +56,7 @@ export default function Day1() {
 
   return (
     <Screen className="max-w-[760px]">
-      <TopBar back="/worker/applications" title={t("Chuẩn bị ngày 1", "初日の準備", "Prepare for day 1")} sub={t(`${doneCount}/4 bước xong`, `${doneCount}/4 完了`, `${doneCount}/4 steps done`)} />
+      <TopBar titleAs="p" back="/worker/applications" title={t("Chuẩn bị ngày 1", "初日の準備", "Prepare for day 1")} sub={t(`${doneCount}/4 bước xong`, `${doneCount}/4 完了`, `${doneCount}/4 steps done`)} />
       <div className="px-5 lg:px-0 pb-24 lg:pb-10 grid gap-4">
         {/* Thẻ việc đã nhận */}
         <section className="ink rounded-[28px] p-6" data-reveal data-id="day1-job">
@@ -71,18 +71,18 @@ export default function Day1() {
         </section>
 
         {plusGift && (
-          <Link href="/worker/plus" className="card p-4 flex items-center gap-3 pressable" data-reveal data-id="day1-plus-gift">
+          <Surface as={Link} pad="sm" href="/worker/plus" className="flex items-center gap-3 pressable" data-reveal data-id="day1-plus-gift">
             <Icon name="stars-01" />
             <span className="flex-1"><b className="block">{t(`Được ${s.plus.by ?? job.company} tặng KINTRA Plus`, `${s.plus.by ?? job.company} から KINTRA Plus のプレゼント`, `KINTRA Plus gifted by ${s.plus.by ?? job.company}`)}</b><span className="t-sm text-muted">{t("Học & ôn thi bằng tiếng Việt, xem chi tiết", "ベトナム語で学習・試験対策。詳細を見る", "Learn & exam prep in Vietnamese. See details")}</span></span>
             <Icon name="chevron-right-01" />
-          </Link>
+          </Surface>
         )}
 
         {/* Checklist 4 bước */}
-        <section className="card p-5" data-reveal aria-labelledby="d1-steps" data-id="day1-steps">
+        <Surface as="section" pad="md" data-reveal aria-labelledby="d1-steps" data-id="day1-steps">
           <h2 id="d1-steps" className="t-sub mb-2">{t("4 bước trước ngày đầu", "初日までの4ステップ", "4 steps before day one")}</h2>
-          <ol className="grid">
-            <Step n={1} done={accepted} icon="users-check" title={t("Xác nhận nhận việc", "内定を承諾", "Accept the offer")}
+          <Stepper label={t("4 bước trước ngày đầu", "初日までの4ステップ", "4 steps before day one")}>
+            <Step state={accepted ? "done" : "todo"} icon="users-check" label={t("Xác nhận nhận việc", "内定を承諾", "Accept the offer")}
               note={accepted ? t("Đã xác nhận. Nhà máy đã nhận được.", "承諾済み。工場に通知しました。", "Confirmed. The factory has been notified.") : t("Bấm để báo nhà máy bạn sẽ đi làm.", "工場に入社の意思を伝えます。", "Tell the factory you're joining.")}>
               {!accepted && (
                 <Button size="sm" className="mt-3" icon="check-circle" data-id="btn-accept" onClick={() => { s.acceptOffer(app.id); toast(t("Đã nhận việc", "内定を承諾しました", "Offer accepted"), "users-check"); }}>
@@ -91,27 +91,24 @@ export default function Day1() {
               )}
             </Step>
 
-            <Step n={2} done={docsDone} icon="passport" title={t("Giấy tờ mang theo ngày 1", "初日の持ち物", "Documents to bring on day 1")}
+            <Step state={docsDone ? "done" : "todo"} icon="passport" label={t("Giấy tờ mang theo ngày 1", "初日の持ち物", "Documents to bring on day 1")}
               note={t("Chỉ cần mang bản gốc. App không hỏi các số này.", "原本を持参してください。アプリでは番号を入力しません。", "Bring the originals. The app never asks for these numbers.")}>
               <ul className="mt-3 grid gap-2 t-sm">
                 <Doc ok label={t("Thẻ cư trú (在留カード)", "在留カード", "Residence card (在留カード)")} hint={t("Đã quét khi tạo hồ sơ", "プロフィール作成時に読み取り済み", "Scanned when you built your profile")} />
                 <Doc label={t("Thẻ My Number (マイナンバーカード)", "マイナンバーカード", "My Number card (マイナンバーカード)")} hint={t("Mã số cá nhân ở Nhật, nhà máy cần để đóng thuế", "税・社会保険の手続きに必要", "Personal number in Japan, needed for tax")} />
                 <Doc label={t("Sổ / thẻ ngân hàng (通帳)", "通帳・キャッシュカード", "Bank book / card (通帳)")} hint={t("Để nhận lương, nhà máy ghi lại ngày đầu", "給与振込先として初日に登録", "For your pay account, registered on day one")} />
               </ul>
-              <label className="mt-3 flex items-center gap-2 t-sm font-medium">
-                <input type="checkbox" className="size-5 accent-[var(--color-bg-neutral-solid)]" checked={docsDone} onChange={(e) => s.setDay1("docs", e.target.checked)} data-id="chk-docs" />
-                {t("Tôi đã chuẩn bị đủ", "準備できました", "I have them ready")}
-              </label>
+              <Checkbox className="mt-3 font-medium" label={t("Tôi đã chuẩn bị đủ", "準備できました", "I have them ready")} checked={docsDone} onChange={(v) => s.setDay1("docs", v)} data-id="chk-docs" />
             </Step>
 
-            <Step n={3} done={s.safetyDone} icon="shield-tick" title={t("Học an toàn", "安全教育", "Safety training")}
+            <Step state={s.safetyDone ? "done" : "todo"} icon="shield-tick" label={t("Học an toàn", "安全教育", "Safety training")}
               note={s.safetyDone ? t("Đã hoàn thành · nhà máy đã thấy", "修了済み · 工場に共有済み", "Completed · shared with the factory") : t("8 phút bằng tiếng Việt · 0% · bắt buộc trước ca đầu", "8分 · 0% · 初回シフト前に必須", "8 min in Vietnamese · 0% · required before the first shift")}>
-              <Link href="/worker/safety?from=start" className="btn btn-sm btn-secondary pressable mt-3" data-id="btn-safety">
+              <ButtonLink size="sm" variant="secondary" className="mt-3" href="/worker/safety?from=start" data-id="btn-safety">
                 {s.safetyDone ? t("Xem lại", "もう一度見る", "Review") : t("Học ngay", "今すぐ受講", "Start now")}
-              </Link>
+              </ButtonLink>
             </Step>
 
-            <Step n={4} done={scheduleSeen} icon="calendar-check" title={t("Lịch ngày đầu", "初日のスケジュール", "Day-one schedule")}
+            <Step state={scheduleSeen ? "done" : "todo"} icon="calendar-check" label={t("Lịch ngày đầu", "初日のスケジュール", "Day-one schedule")}
               note={t("Dữ liệu minh hoạ", "サンプルデータ", "Sample data")}>
               <dl className="mt-3 grid gap-2 t-sm">
                 <Info k={t("Có mặt", "集合", "Be there")} v={`${start} · 07:30`} />
@@ -122,11 +119,11 @@ export default function Day1() {
               </dl>
               {!scheduleSeen && <Button size="sm" variant="secondary" className="mt-3" icon="calendar" data-id="btn-schedule" onClick={() => { s.setDay1("schedule", true); toast(t("Đã thêm vào lịch", "カレンダーに追加しました", "Added to calendar"), "calendar-check"); }}>{t("Thêm vào lịch", "カレンダーに追加", "Add to calendar")}</Button>}
             </Step>
-          </ol>
-        </section>
+          </Stepper>
+        </Surface>
 
         {/* Ô Ứng lương: khoá tới khi có ca được nhà máy xác nhận */}
-        <section className={`card p-5 ${confirmed.length ? "" : "opacity-90"}`} data-reveal data-id="day1-wallet">
+        <Surface as="section" pad="md" className={`${confirmed.length ? "" : "opacity-90"}`} data-reveal data-id="day1-wallet">
           <div className="flex items-start gap-3">
             <span className="grid size-10 place-items-center rounded-full bg-subtle shrink-0"><Icon name={confirmed.length ? "wallet-02" : "lock-01"} /></span>
             <div className="flex-1">
@@ -136,7 +133,7 @@ export default function Day1() {
                   <p className="t-sm text-muted mt-1">{t(`${confirmed.length} ca đã được nhà máy xác nhận`, `${confirmed.length}シフトが工場により確認済み`, `${confirmed.length} shifts confirmed by the factory`)}</p>
                   <p className="t-h3 tnum mt-2">{t("Có thể ứng", "受取可能", "Available")}: {yen(available)} <span className="t-sm text-muted font-normal">· {t("ước tính", "見込み", "estimated")}</span></p>
                   <p className="t-sm text-muted mt-1">{t(`Tối đa 50% · phí cố định ${yen(FEE)} · không lãi, không phải khoản vay`, `上限50% · 定額手数料${yen(FEE)} · 利息なし・借入ではありません`, `Up to 50% · flat ${yen(FEE)} fee · no interest, not a loan`)}</p>
-                  <Link href="/worker/wallet" className="btn btn-primary pressable mt-3" data-id="btn-wallet">{t("Mở Ví ứng lương", "ウォレットを開く", "Open pay wallet")}</Link>
+                  <ButtonLink className="mt-3" href="/worker/wallet" data-id="btn-wallet">{t("Mở Ví ứng lương", "ウォレットを開く", "Open pay wallet")}</ButtonLink>
                 </>
               ) : (
                 <p className="t-sm text-muted mt-1">{accepted
@@ -145,26 +142,11 @@ export default function Day1() {
               )}
             </div>
           </div>
-        </section>
+        </Surface>
 
-        {doneCount === 4 && <div data-reveal><InlineNote icon="check-verified">{t("Bạn đã sẵn sàng cho ngày đầu. Chúc đi làm thuận lợi!", "初日の準備が整いました。", "You're ready for day one.")}</InlineNote></div>}
+        {doneCount === 4 && <div data-reveal><InlineNote tone="positive">{t("Bạn đã sẵn sàng cho ngày đầu. Chúc đi làm thuận lợi!", "初日の準備が整いました。", "You're ready for day one.")}</InlineNote></div>}
       </div>
     </Screen>
-  );
-}
-
-function Step({ n, done, icon, title, note, children }: { n: number; done: boolean; icon: IconName; title: string; note: string; children?: ReactNode }) {
-  return (
-    <li className="flex gap-3 py-4 hair-b last:border-0">
-      <span className={`grid size-8 place-items-center rounded-full shrink-0 ${done ? "bg-[var(--color-bg-inverse-solid)] text-[var(--color-content-neutral-strongest)]" : "ring-1 ring-[color:var(--color-border-overlay-subtle-pressed)]"}`} aria-hidden>
-        {done ? <Icon name="check" size={16} /> : <span className="t-sm tnum">{n}</span>}
-      </span>
-      <div className="flex-1 min-w-0">
-        <p className="font-semibold flex items-center gap-2"><Icon name={icon} size={18} />{title}<span className="sr-only">{done ? " · done" : ""}</span></p>
-        <p className="t-sm text-muted mt-0.5">{note}</p>
-        {children}
-      </div>
-    </li>
   );
 }
 

@@ -189,7 +189,7 @@ Thấy yêu cầu trong tin → không biết mình thiếu bao nhiêu → ứng
     - luyện trả lời phỏng vấn;
     - soi phiếu lương;
     - trợ lý giấy tờ.
-  - [ ] L4-R06.b Khi mở N17, thì thấy danh sách những gì luôn miễn phí: xem việc, AI chấm, ứng tuyển, theo dõi hồ sơ, hỏi trợ lý AI, hỏi senpai, học an toàn, báo việc qua Zalo. Có câu "Tìm việc và ứng tuyển luôn miễn phí".
+  - [ ] L4-R06.b Khi mở N17, thì thấy danh sách những gì luôn miễn phí: xem việc, AI chấm, ứng tuyển, theo dõi hồ sơ, hỏi trợ lý AI, học an toàn, báo việc qua Zalo. Có câu "Tìm việc và ứng tuyển luôn miễn phí".
   - [ ] L4-R06.c Khi mở N17, thì thấy câu Plus không làm hồ sơ được ưu tiên hay xếp cao hơn.
   - [ ] L4-R06.d Khi xem giá, thì giá ghi "giá minh hoạ". Trước khi mua thấy đủ: giá, chu kỳ, có tự gia hạn không, cách huỷ.
   - [ ] L4-R06.e Khi đổi trạng thái Plus, thì N17 hiện đúng 1 trong 4 trạng thái:

@@ -276,7 +276,6 @@ export const FIT_VI: Record<Fit, string> = { great: "Rất phù hợp", possible
 export const FIT_EN: Record<Fit, string> = { great: "Great fit", possible: "Possible fit", not: "Not a fit yet" };
 export const FIT_JA: Record<Fit, string> = { great: "高い適合", possible: "適合の可能性", not: "現時点で不適合" };
 export const fitLabel = (fit: Fit, lang: WLang) => (lang === "ja" ? FIT_JA : lang === "en" ? FIT_EN : FIT_VI)[fit];
-export const matchLabel = (n: number, threshold: number) => (n >= threshold ? FIT_VI.great : n >= threshold - 20 ? FIT_VI.possible : FIT_VI.not);
 
 export type Chip = { ok: boolean; vi: string; en: string; ja: string };
 /** ✓ / ✗ chips explaining a match at a glance. */

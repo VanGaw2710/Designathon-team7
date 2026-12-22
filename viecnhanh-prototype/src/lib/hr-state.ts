@@ -1,7 +1,7 @@
 // Dữ liệu dùng chung cho các màn mới sau brainstorm 2026-12-20 (docs/brainstorm · docs/prd L3–L8):
 // công ty HR (H01), tin tuyển của công ty (H02–H05), gói HR + đẩy tin (H07–H08), gói Plus người lao động (N16–N18), ca đã xác nhận (H09 → N14).
 // Mọi số ở đây là dữ liệu minh hoạ (LC-12).
-import { CITIES, JOBS, KEY_JOB_ID, jobById, type CityId, type Job } from "./data";
+import { JOBS, KEY_JOB_ID, jobById, type CityId, type Job } from "./data";
 
 export type CompanyStatus = "pending" | "verified" | "needs_info";
 export type Plant = { id: string; name: string; city: CityId; field: Job["field"]; dorm: number | null };
@@ -52,9 +52,15 @@ export const seedPosts = (now: number): Record<string, Post> => ({
   "mikawa-fork": { jobId: "mikawa-fork", status: "closed", createdAt: now - 40 * 864e5 },
 });
 
-/** Tìm việc ở cả dữ liệu gốc lẫn tin HR tự tạo. */
-export const findJob = (id: string, custom: Job[]) => jobById(id) ?? custom.find((j) => j.id === id);
-export const allJobs = (custom: Job[]) => [...JOBS, ...custom];
+/** Tìm việc ở cả dữ liệu gốc lẫn tin HR tự tạo. Tin gốc đã được HR sửa thì lấy bản sửa (L6-R14.b). */
+export const findJob = (id: string, custom: Job[]) => custom.find((j) => j.id === id) ?? jobById(id);
+/** Trạng thái tin. Tin của công ty khác không nằm trong `posts` → luôn đang tuyển. */
+export const postStatusOf = (id: string, posts: Record<string, Post>): PostStatus => posts[id]?.status ?? (jobById(id) ? "open" : "draft");
+/** Tin người lao động được thấy: chỉ tin đang tuyển (L6-R09.c, L6-R11.a). */
+export const publicJobs = (custom: Job[], posts: Record<string, Post>) =>
+  [...JOBS.map((j) => findJob(j.id, custom)!), ...custom.filter((j) => !jobById(j.id))].filter((j) => postStatusOf(j.id, posts) === "open");
+/** Thời gian duyệt giả lập (L6-R09.b). */
+export const REVIEW_MS = 10_000;
 
 export type HrPlan = "basic" | "fast";
 /** Giá minh hoạ (00-chung Q1 chưa chốt). */
@@ -78,4 +84,3 @@ export const seedShifts = (): Record<string, Shift[]> => ({
     { date: "2026-12-02", start: "20:00", end: "05:00", confirmed: false },
   ],
 });
-export const cityJa = (c: CityId) => CITIES[c].ja;

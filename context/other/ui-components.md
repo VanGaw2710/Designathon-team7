@@ -7,6 +7,8 @@ dong_bo: 2026-12-21
 
 # Danh mục UI component — KINTRA (Việc Nhanh)
 
+> Bản chụp ngày 2026-12-21, trước khi dựng Design System. Danh mục hiện tại: `ds-kintra-danh-muc.md`.
+
 Mục đích: đầu vào để build Design System cho Kintra. Tài liệu này chỉ mô tả cái ĐANG CÓ trong code (đọc trực tiếp từ `viecnhanh-prototype/src`), không đề xuất thiết kế mới. Mọi trạng thái ghi "CÓ" đều kèm bằng chứng class / prop; ghi "KHÔNG thấy" nghĩa là đã grep và không có trong code.
 
 Quy ước tham chiếu: `file:dòng` tính từ `viecnhanh-prototype/src/`. Ba ngôn ngữ (vi / ja / en) đi qua hàm `t(...)` của `lib/i18n`, không tính là biến thể UI.

@@ -72,6 +72,56 @@ items:
     href: context/other/audit-component-codex.md
     type: Research
     date: 2026-12-21
+  - id: ds-kintra-token
+    title: Token KINTRA — hợp đồng bước 1 Design System
+    href: context/other/ds-kintra-token.md
+    type: Note
+    date: 2026-12-22
+  - id: ds-kintra-nut
+    title: Bộ nút KINTRA — bước 2 Design System
+    href: context/other/ds-kintra-nut.md
+    type: Note
+    date: 2026-12-22
+  - id: ds-kintra-o-nhap
+    title: Bộ ô nhập liệu KINTRA — bước 3 Design System
+    href: context/other/ds-kintra-o-nhap.md
+    type: Note
+    date: 2026-12-22
+  - id: ds-kintra-dialog
+    title: Bảng bật lên KINTRA (Dialog) — bước 4 Design System
+    href: context/other/ds-kintra-dialog.md
+    type: Note
+    date: 2026-12-22
+  - id: ds-kintra-lua-chon
+    title: Lựa chọn và menu KINTRA — bước 5 Design System
+    href: context/other/ds-kintra-lua-chon.md
+    type: Note
+    date: 2026-12-22
+  - id: ds-kintra-nhan-trang-thai
+    title: Khung nền, nhãn, ảnh đại diện, trạng thái KINTRA — bước 6 Design System
+    href: context/other/ds-kintra-nhan-trang-thai.md
+    type: Note
+    date: 2026-12-22
+  - id: ds-kintra-phan-hoi-tien-do
+    title: Phản hồi và tiến độ KINTRA — bước 7 Design System
+    href: context/other/ds-kintra-phan-hoi-tien-do.md
+    type: Note
+    date: 2026-12-22
+  - id: ds-kintra-the-viec
+    title: Thẻ việc KINTRA — bước 8 Design System
+    href: context/other/ds-kintra-the-viec.md
+    type: Note
+    date: 2026-12-22
+  - id: ds-kintra-bang
+    title: Bảng dữ liệu KINTRA — bước 9 Design System
+    href: context/other/ds-kintra-bang.md
+    type: Note
+    date: 2026-12-22
+  - id: ds-kintra-danh-muc
+    title: Danh mục component và kết quả QA KINTRA — bước 10 Design System
+    href: context/other/ds-kintra-danh-muc.md
+    type: Note
+    date: 2026-12-22
 ---
 
 Danh sách tài liệu nằm ở frontmatter `items` — phần thân file này không hiển thị trên UI.

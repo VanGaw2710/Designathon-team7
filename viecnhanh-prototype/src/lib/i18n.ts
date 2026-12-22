@@ -1,11 +1,16 @@
 "use client";
+import { useUiScope } from "@vn/components/UiScope";
 import { CITIES, type CityId } from "./data";
 import { useApp } from "./store";
 
 /** Worker app language: Vietnamese (default), English, or Japanese (for demos & judges). */
 export type WLang = "vi" | "ja" | "en";
 
-export const useLang = (): WLang => useApp((s) => s.config.workerLang ?? "vi");
+/** Ngôn ngữ của vùng đang đứng: component dùng chung nằm trong màn HR thì theo tiếng của HR, không theo người lao động. */
+export const useLang = (): WLang => {
+  const worker = useApp((s) => s.config.workerLang ?? "vi");
+  return (useUiScope().lang as WLang | undefined) ?? worker;
+};
 export const getLang = (): WLang => useApp.getState().config.workerLang ?? "vi";
 
 const EN_DICT: Record<string, string> = {
@@ -83,11 +88,6 @@ const EN_DICT: Record<string, string> = {
   "thực nhận mỗi tháng · ước tính": "est. monthly take-home",
   " · cùng thành phố với bạn": " · in your city",
 
-  // Bento & PeersTile
-  "Người Việt ở đây": "Vietnamese coworkers",
-  "Chưa có người Việt nào làm ở đây. Bạn có thể là người đầu tiên.": "No Vietnamese workers here yet. You could be the first.",
-  "Xem việc có người Việt": "See jobs with Vietnamese coworkers",
-  "Hỏi Senpai · ẩn danh": "Ask a Senpai · anonymous",
   "Tiêu chí": "Criteria",
   "HR còn bao lâu": "HR response timer",
   "HR trả lời trong": "HR replies in",

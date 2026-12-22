@@ -2,9 +2,9 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useMemo, useState } from "react";
-import { Button, FitBadge, Icon, InlineNote, toast } from "@vn/components/ui";
+import { Button, Icon, InlineNote, toast, Surface, Badge, FitIndicator, EmptyState, ButtonLink } from "@vn/components/ui";
 import { Screen, TopBar } from "@vn/components/worker/Shell";
-import { jobById } from "@vn/lib/data";
+import { findJob } from "@vn/lib/hr-state";
 import { jobTitle, useLang, useT } from "@vn/lib/i18n";
 import { fitLabel, fitOf, scoreMatch, suggestImprovements } from "@vn/lib/scoring";
 import { useApp } from "@vn/lib/store";
@@ -16,14 +16,14 @@ export default function Page() {
 function Improve() {
   const router = useRouter();
   const jobId = useSearchParams().get("job") ?? "";
-  const job = jobById(jobId);
-  const { profile, config, setProfile } = useApp();
+  const { profile, config, setProfile, customJobs } = useApp();
+  const job = findJob(jobId, customJobs);
   const lang = useLang();
   const t = useT();
   const p = profile!;
   const [picked, setPicked] = useState<string[]>([]);
   const suggestions = useMemo(() => (job ? suggestImprovements(p, job, config.weights) : []), [p, job, config.weights]);
-  if (!job) return <div className="p-8"><Link className="underline" href="/worker/jobs">{t("Về danh sách việc", "求人一覧に戻る", "Back to jobs")}</Link></div>;
+  if (!job) return <EmptyState className="m-5" titleAs="h1" icon="briefcase" title={t("Không tìm thấy việc này.", "この求人は見つかりません。")} action={<ButtonLink variant="secondary" href="/worker/jobs">{t("Về danh sách việc", "求人一覧に戻る", "Back to jobs")}</ButtonLink>} />;
 
   const draft = suggestions.filter((x) => picked.includes(x.id)).reduce((q, x) => x.apply(q), p);
   const mb = scoreMatch(p, job, config.weights), ma = scoreMatch(draft, job, config.weights);
@@ -41,19 +41,19 @@ function Improve() {
     <Screen className="max-w-[760px] lg:pt-4">
       <TopBar back={`/worker/jobs/${job.id}`} title={t("Bổ sung thông tin", "プロフィールを追加", "Add profile details")} sub={`${jobTitle(job, lang)} · ${job.company}`} />
       <div className="px-5 lg:px-4 grid gap-4">
-        <section className="card p-6 flex items-center gap-5" data-reveal aria-live="polite">
+        <Surface as="section" pad="lg" className="flex items-center gap-5" data-reveal aria-live="polite">
           <div className="grid gap-2">
             <p className="t-sm text-muted">{t("Mức phù hợp sau khi bổ sung", "追加後のマッチ度", "Match after updates")}</p>
-            <div className="flex flex-wrap items-center gap-2"><FitBadge level={fb} />{after !== before && <><Icon name="arrow-right" className="text-muted" /><FitBadge level={fa} size="lg" /></>}</div>
+            <div className="flex flex-wrap items-center gap-2"><FitIndicator level={fb} />{after !== before && <><Icon name="arrow-right" className="text-muted" /><FitIndicator level={fa} size="lg" /></>}</div>
             <p className={`t-sm ${ok ? "font-semibold text-brand" : "text-muted"}`}>
               {ok
-                ? t("Đã lên mức Rất phù hợp", "「とても合う」に上がりました", "Upgraded to Great match")
+                ? t("Đã lên mức Rất phù hợp", "「高い適合」に上がりました", "Upgraded to Great fit")
                 : after > before
-                  ? t("Đã tăng, thêm mục nữa để lên Rất phù hợp", "上がりました。さらに追加すると「とても合う」になります", "Improved—add one more to reach Great match")
+                  ? t("Đã tăng, thêm mục nữa để lên Rất phù hợp", "上がりました。さらに追加すると「高い適合」になります", "Improved—add one more to reach Great fit")
                   : t("Chọn mục bên dưới để AI chấm lại", "下の項目を選んでAIに再判定させる", "Select items below for AI rescoring")}
             </p>
           </div>
-        </section>
+        </Surface>
 
         <div data-reveal>
           <h2 className="t-h4 mb-1">{t("AI gợi ý bổ sung", "AIからの追加提案", "AI-suggested updates")}</h2>
@@ -79,11 +79,11 @@ function Improve() {
                         <span className="font-semibold block">{x.label}</span>
                         <span className="t-sm text-muted">{x.detail}</span>
                       </span>
-                      <span className="badge badge-md bg-brand-soft text-brand shrink-0">
+                      <Badge tone="brand" size="md" className="shrink-0">
                         {fitOf({ ...mb, total: before + x.gain }, config.threshold) === "great"
-                          ? t("→ Rất phù hợp", "→ とても合う", "→ Great match")
+                          ? t("→ Rất phù hợp", "→ 高い適合", "→ Great fit")
                           : t("Tăng mức", "マッチ度UP", "Higher fit")}
-                      </span>
+                      </Badge>
                     </button>
                     {/* N15.9 · lối sang Học & ôn thi (không mời Plus ở đây, N15.10) */}
                     {(x.id.startsWith("cert-") || x.id === "jlpt") && (

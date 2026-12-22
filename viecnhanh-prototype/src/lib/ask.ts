@@ -1,9 +1,8 @@
 // AI Q&A assistant (demo): answers from the job data in the app, citing jobs by number.
 // Keyword routing, not an LLM — enough to show the interaction in the prototype.
-import { CITIES, JOBS, PEERS, type Profile } from "./data";
+import { CITIES, PEERS, type Job, type Profile } from "./data";
 import { getLang, jobTitle, tNow, type WLang } from "./i18n";
 import { takeHome, yen } from "./pay";
-import { senpaiFor } from "./senpai";
 import { earliestStart, fmtDate } from "./start";
 import { visaGate } from "./scoring";
 
@@ -30,14 +29,13 @@ const SUGGESTED_BY_LANG: Record<WLang, string[]> = {
   ],
 };
 
-export const SUGGESTED = SUGGESTED_BY_LANG.vi;
 export const suggestedQuestions = (lang: WLang) => SUGGESTED_BY_LANG[lang];
 
 // Same rule as the job list: never point a worker at a job their residence status forbids.
-const legal = (p: Profile) => JOBS.filter((j) => visaGate(p, j).pass);
+const legal = (p: Profile, jobs: Job[]) => jobs.filter((j) => visaGate(p, j).pass);
 const has = (q: string, ...words: string[]) => words.some((w) => q.toLowerCase().includes(w));
 
-export function answer(q: string, p: Profile, now = Date.now()): Answer {
+export function answer(q: string, p: Profile, jobs: Job[], now = Date.now()): Answer {
   const lang = getLang();
   const sug = SUGGESTED_BY_LANG[lang];
   if (has(q, "ứng lương", "trong lúc chờ", "advance", "earned wage", "pay advance", "前払い")) {
@@ -53,7 +51,7 @@ export function answer(q: string, p: Profile, now = Date.now()): Answer {
     };
   }
   if (has(q, "lương", "200k", "thực nhận", "tiền", "pay", "salary", "take-home", "¥200", "手取り", "給与", "20万")) {
-    const rows = legal(p).map((j) => ({ j, net: takeHome(j, p.relocate).net })).filter((r) => r.net > 200000).sort((a, b) => b.net - a.net);
+    const rows = legal(p, jobs).map((j) => ({ j, net: takeHome(j, p.relocate).net })).filter((r) => r.net > 200000).sort((a, b) => b.net - a.net);
     return {
       q,
       a: rows.length
@@ -89,20 +87,20 @@ export function answer(q: string, p: Profile, now = Date.now()): Answer {
   }
   if (has(q, "người việt", "senpai", "mikawa", "vietnamese", "coworker", "ベトナム", "先輩", "三河")) {
     const id = "mikawa-cnc";
-    const peer = senpaiFor(p, id);
+    const cite = jobs.some((j) => j.id === id) ? " [1]" : ""; // tin đang dừng thì không dẫn link
     return {
       q,
       a: tNow(
-        `Ở Mikawa Precision có ${PEERS[id].count} người Việt đang làm [1].${peer ? ` Anh ${peer.name} sẵn sàng trả lời ẩn danh 3 câu hỏi của bạn.` : ""}`,
-        `三河精密工業（Mikawa Precision）では${PEERS[id].count}名のベトナム人が働いています [1]。${peer ? `${peer.name}さんが匿名で3つの質問に回答可能です。` : ""}`,
-        `${PEERS[id].count} Vietnamese workers work at Mikawa Precision [1].${peer ? ` ${peer.name} is verified to answer up to 3 anonymous questions.` : ""}`,
+        `Ở Mikawa Precision có ${PEERS[id].count} người Việt đang làm${cite}.`,
+        `三河精密工業（Mikawa Precision）では${PEERS[id].count}名のベトナム人が働いています${cite}。`,
+        `${PEERS[id].count} Vietnamese workers work at Mikawa Precision${cite}.`,
       ),
-      cites: [id],
+      cites: cite ? [id] : [],
       follow: [sug[3], sug[1]],
     };
   }
   if (has(q, "ký túc", "chỗ ở", "nhà", "dorm", "housing", "寮")) {
-    const rows = legal(p).filter((j) => j.dorm !== null);
+    const rows = legal(p, jobs).filter((j) => j.dorm !== null);
     return {
       q,
       a: tNow(

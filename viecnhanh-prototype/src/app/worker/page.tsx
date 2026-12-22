@@ -2,7 +2,8 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Button, Icon, Logo, Segmented, Sheet, KintraMark } from "@vn/components/ui";
+import { Button, Icon, Logo, Segmented, Dialog, KintraMark, Surface } from "@vn/components/ui";
+import { Field, Input, OTPField, Select } from "@vn/components/Field";
 import { useLang, useT, type WLang } from "@vn/lib/i18n";
 import { useApp, takeNext, urlParam } from "@vn/lib/store";
 import { gsap, useGSAP, useReveal } from "@vn/lib/motion";
@@ -58,7 +59,7 @@ export default function Login() {
             </h1>
             <p className="t-lg text-muted mt-3 mb-8">{t("Hồ sơ của bạn đã được lưu. Xem trạng thái hoặc tìm thêm việc.", "プロフィールは保存済みです。応募状況の確認や求人検索ができます。", "Your profile is saved. Check your application status or browse more jobs.")}</p>
             <Button size="lg" block iconRight="arrow-right" onClick={() => { login(auth.method, auth.name); router.push(takeNext("/worker/applications")); }}>{t("Vào trang của tôi", "マイページへ", "Continue to my account")}</Button>
-            <Button size="lg" block variant="flat" className="mt-2" onClick={() => useApp.getState().logout()}>{t("Đăng nhập tài khoản khác", "別のアカウントでログイン", "Use another account")}</Button>
+            <Button size="lg" block variant="ghost" className="mt-2" onClick={() => useApp.getState().logout()}>{t("Đăng nhập tài khoản khác", "別のアカウントでログイン", "Use another account")}</Button>
           </div>
         ) : (
           <>
@@ -67,7 +68,7 @@ export default function Login() {
             <div className="mt-8 grid gap-3" data-reveal>
               <Button size="lg" block onClick={() => setSheet("zalo")}><ZaloMark />{t("Tiếp tục với Zalo", "Zaloで続ける", "Continue with Zalo")}</Button>
               <Button size="lg" block variant="secondary" onClick={() => setSheet("line")}><LineMark />{t("Tiếp tục với LINE", "LINEで続ける", "Continue with LINE")}</Button>
-              <Button size="lg" block variant="tertiary" icon="phone" onClick={() => setSheet("phone")}>{t("Dùng số điện thoại", "電話番号を使う", "Use phone number")}</Button>
+              <Button size="lg" block variant="outline" icon="phone" onClick={() => setSheet("phone")}>{t("Dùng số điện thoại", "電話番号を使う", "Use phone number")}</Button>
             </div>
             <ul className="mt-8 grid gap-3 t-sm text-muted" data-reveal>
               <li className="flex gap-3"><Icon name="shield-tick" className="text-fg" />{t("Miễn phí cho người lao động. Không thu phí giới thiệu.", "求職者は完全無料。紹介手数料は一切ありません。", "Free for workers. Zero placement or referral fees.")}</li>
@@ -130,7 +131,7 @@ function HeroArt({ compact }: { compact?: boolean }) {
   return (
     <div ref={ref} className="grid justify-items-center gap-10" aria-hidden>
       <div className="orb grid place-items-center">
-        <KintraMark size={200} mono="#fff" />
+        <KintraMark size={200} mono="var(--color-content-on-accent)" />
         <p className="mt-6 text-[40px] font-extrabold tracking-[0.22em] leading-none text-white">KINTRA</p>
         <p className="mt-3 t-sm tracking-[0.08em] muted-ink">Your skills. Your next move.</p>
       </div>
@@ -157,18 +158,18 @@ function ZaloSheet({ open, onClose, onAllow, onPhone }: { open: boolean; onClose
   useEffect(() => { if (open) setBusy(false); }, [open]);
   const openZaloText = t("Mở Zalo trên điện thoại này", "この端末でZaloを開く", "Open Zalo on this device");
   return (
-    <Sheet open={open} onClose={onClose} title={t("Đăng nhập bằng Zalo", "Zaloでログイン", "Sign in with Zalo")}
+    <Dialog open={open} onClose={onClose} busy={busy} title={t("Đăng nhập bằng Zalo", "Zaloでログイン", "Sign in with Zalo")}
       footer={
         <div className="grid gap-2">
           <Button size="lg" block loading={busy} onClick={() => { setBusy(true); setTimeout(onAllow, 700); }}><ZaloMark />{openZaloText}</Button>
-          <Button size="lg" block variant="tertiary" icon="phone" onClick={onPhone}>{t("Nhập số điện thoại", "電話番号を入力", "Enter phone number")}</Button>
+          <Button size="lg" block variant="outline" icon="phone" onClick={onPhone}>{t("Nhập số điện thoại", "電話番号を入力", "Enter phone number")}</Button>
         </div>
       }>
       <p className="text-muted mb-4">{t("Chạm", "「", "Tap")} <b className="text-fg">{openZaloText}</b> {t("để xác nhận một chạm. Nếu bạn đang mở trên máy tính, dùng điện thoại quét mã QR bên dưới.", "」をタップしてワンタップ認証。PCで開いている場合は下のQRコードをスマホで読み取ってください。", "for one-tap sign-in. On a computer, scan the QR code below with your phone.")}</p>
       <div className="mx-auto w-fit rounded-[28px] bg-[var(--color-bg-surface)] p-4 border border-hair shadow-[var(--shadow-bottom-1)]"><FakeQR label={t("Mã QR đăng nhập Zalo (minh hoạ)", "Zaloログイン用QRコード（サンプル）", "Zalo sign-in QR code (demo)")} /></div>
       <p className="t-sm text-muted text-center mt-3 flex items-center justify-center gap-2"><Icon name="clock" size={16} />{t("Hoặc quét mã QR nếu bạn đang mở trên máy tính · bản demo", "PCではQRコード読み取りにも対応 · デモ", "Or scan QR code if on desktop · demo")}</p>
       <p className="t-sm text-muted mt-4 flex gap-2"><Icon name="lock-01" size={16} className="mt-0.5" />{t("KINTRA chỉ lấy tên, ảnh đại diện và số điện thoại. Không đọc tin nhắn hay danh bạ.", "KINTRAは氏名・アイコン・電話番号のみを取得します。トーク履歴や連絡先は読み取りません。", "KINTRA only receives your name, photo, and phone number—never messages or contacts.")}</p>
-    </Sheet>
+    </Dialog>
   );
 }
 
@@ -177,23 +178,23 @@ function LineSheet({ open, onClose, onAllow, onPhone }: { open: boolean; onClose
   const [busy, setBusy] = useState(false);
   useEffect(() => { if (open) setBusy(false); }, [open]);
   return (
-    <Sheet open={open} onClose={onClose} title={t("Đăng nhập bằng LINE", "LINEでログイン", "Sign in with LINE")}
+    <Dialog open={open} onClose={onClose} busy={busy} title={t("Đăng nhập bằng LINE", "LINEでログイン", "Sign in with LINE")}
       footer={
         <div className="grid gap-2">
           <Button size="lg" block loading={busy} onClick={() => { setBusy(true); setTimeout(onAllow, 700); }}><LineMark />{t("Mở LINE trên điện thoại này", "この端末でLINEを開く", "Open LINE on this device")}</Button>
-          <Button size="lg" block variant="tertiary" icon="phone" onClick={onPhone}>{t("Nhập số điện thoại", "電話番号を入力", "Enter phone number")}</Button>
+          <Button size="lg" block variant="outline" icon="phone" onClick={onPhone}>{t("Nhập số điện thoại", "電話番号を入力", "Enter phone number")}</Button>
         </div>
       }>
       <p className="text-muted mb-4">{t("Dùng tài khoản LINE tại Nhật để đăng nhập nhanh và nhận lịch phỏng vấn từ nhà máy qua tin nhắn.", "日本でお使いのLINEアカウントでかんたんログインし、面接日程の通知をLINEで受け取れます。", "Use your LINE account in Japan for quick sign-in and interview schedule alerts.")}</p>
-      <div className="well p-4 flex items-center gap-3">
+      <Surface variant="inset" pad="sm" className="flex items-center gap-3">
         <LineMark big />
         <div className="min-w-0">
           <p className="font-semibold">KINTRA · Official</p>
           <p className="t-sm text-muted">{t("Chỉ nhận tên hiển thị và ID để báo lịch phỏng vấn", "面接日程の通知用に表示名とIDのみを使用します", "Uses only display name & ID for interview alerts")}</p>
         </div>
-      </div>
+      </Surface>
       <p className="t-sm text-muted mt-4 flex gap-2"><Icon name="lock-01" size={16} className="mt-0.5" />{t("Không tự gửi tin cho bạn bè hoặc đọc nhóm chat của bạn.", "友だちへの自動送信やグループトークの閲覧は行いません。", "Never messages your friends or reads group chats.")}</p>
-    </Sheet>
+    </Dialog>
   );
 }
 
@@ -210,7 +211,7 @@ function FakeQR({ label }: { label: string }) {
       {cells.map(([x, y]) => <rect key={`${x}-${y}`} x={x + 0.1} y={y + 0.1} width="0.8" height="0.8" rx="0.25" />)}
       <F x={0} y={0} /><F x={n - 7} y={0} /><F x={0} y={n - 7} />
       <rect x="10" y="10" width="5" height="5" rx="1.4" className="fill-[var(--color-bg-accent-solid)]" />
-      <text x="12.5" y="13.1" textAnchor="middle" fontSize="1.7" fontWeight="700" fill="#fff">Zalo</text>
+      <text x="12.5" y="13.1" textAnchor="middle" fontSize="1.7" fontWeight="700" className="fill-[var(--color-content-on-accent)]">Zalo</text>
     </svg>
   );
 }
@@ -221,7 +222,6 @@ function PhoneSheet({ open, onClose, onDone }: { open: boolean; onClose: () => v
   const [cc, setCc] = useState("+81");
   const [phone, setPhone] = useState("");
   const [otp, setOtp] = useState("");
-  const boxes = useRef<HTMLDivElement>(null);
   useEffect(() => { if (open) { setStep("phone"); setOtp(""); } }, [open]);
   // Demo: the code "arrives" and fills itself in.
   useEffect(() => {
@@ -230,10 +230,9 @@ function PhoneSheet({ open, onClose, onDone }: { open: boolean; onClose: () => v
     const timers = code.split("").map((_, i) => setTimeout(() => setOtp(code.slice(0, i + 1)), 900 + i * 120));
     return () => timers.forEach(clearTimeout);
   }, [step]);
-  useGSAP(() => { if (otp) gsap.fromTo(boxes.current?.children[otp.length - 1] ?? null, { scale: 0.8 }, { scale: 1, duration: 0.5, ease: "back.out(2.5)" }); }, { dependencies: [otp] });
   const valid = phone.replace(/\D/g, "").length >= 9;
   return (
-    <Sheet open={open} onClose={onClose} title={step === "phone" ? t("Số điện thoại của bạn", "電話番号を入力", "Your phone number") : t("Nhập mã xác nhận", "認証コードを入力", "Enter verification code")}
+    <Dialog open={open} onClose={onClose} dirty={step === "otp" || phone !== ""} title={step === "phone" ? t("Số điện thoại của bạn", "電話番号を入力", "Your phone number") : t("Nhập mã xác nhận", "認証コードを入力", "Enter verification code")}
       footer={
         step === "phone" ? (
           <Button size="lg" block disabled={!valid} onClick={() => setStep("otp")}>{t("Gửi mã qua SMS", "SMSでコード送信", "Send SMS code")}</Button>
@@ -242,47 +241,25 @@ function PhoneSheet({ open, onClose, onDone }: { open: boolean; onClose: () => v
         )
       }>
       {step === "phone" ? (
-        <div className="field">
-          <label htmlFor="ph">{t("Số điện thoại Nhật hoặc Việt Nam", "日本またはベトナムの電話番号", "Japan or Vietnam phone number")}</label>
+        <Field label={t("Số điện thoại Nhật hoặc Việt Nam", "日本またはベトナムの電話番号", "Japan or Vietnam phone number")}
+          hint={t("Chúng tôi gửi mã 6 số. Không dùng cho quảng cáo.", "6桁の認証コードをお送りします。広告目的には使用しません。", "We send a 6-digit code. Never used for marketing.")}>
           <div className="flex gap-2">
-            <select aria-label={t("Mã quốc gia", "国番号", "Country code")} className="input !w-[104px]" value={cc} onChange={(e) => setCc(e.target.value)}>
+            <Select id="phone-cc" aria-label={t("Mã quốc gia", "国番号", "Country code")} className="!w-auto shrink-0 !pr-8" value={cc} onChange={(e) => setCc(e.target.value)}>
               <option value="+81">+81 JP</option>
               <option value="+84">+84 VN</option>
-            </select>
-            <input id="ph" className="input tnum" inputMode="tel" autoComplete="tel-national" placeholder="090 1234 5678" value={phone} onChange={(e) => setPhone(e.target.value)} />
+            </Select>
+            <Input autoFocus type="tel" className="tnum" autoComplete="tel-national" placeholder="090 1234 5678" value={phone} onChange={(e) => setPhone(e.target.value)} />
           </div>
-          <p className="t-sm text-muted">{t("Chúng tôi gửi mã 6 số. Không dùng cho quảng cáo.", "6桁の認証コードをお送りします。広告目的には使用しません。", "We send a 6-digit code. Never used for marketing.")}</p>
-        </div>
+        </Field>
       ) : (
         <div>
           <p className="text-muted mb-4">{t("Đã gửi tới", "送信先:", "Sent to")} {cc} {phone}. <button type="button" className="underline underline-offset-4 text-fg" onClick={() => setStep("phone")}>{t("Đổi số", "番号を変更", "Change number")}</button></p>
-          <div className="relative">
-            <input
-              autoFocus
-              type="text"
-              inputMode="numeric"
-              autoComplete="one-time-code"
-              maxLength={6}
-              aria-label={t("Mã xác nhận 6 số", "6桁の認証コード", "6-digit verification code")}
-              value={otp}
-              onChange={(e) => setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))}
-              className="peer absolute inset-0 z-10 size-full opacity-0 cursor-text"
-            />
-            <div ref={boxes} className="grid grid-cols-6 gap-2 peer-focus-visible:[&>div:first-child]:ring-2 peer-focus-visible:[&>div]:border-line-strong" aria-hidden="true">
-              {Array.from({ length: 6 }).map((_, i) => {
-                const active = i === Math.min(otp.length, 5);
-                return (
-                  <div key={i} className={`h-14 rounded-2xl grid place-items-center t-h4 tnum border transition-colors ${otp[i] ? "border-line-strong bg-surface" : active ? "border-[var(--color-border-accent-solid)] bg-surface" : "border-line"}`}>
-                    {otp[i] ?? ""}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-          <p className="t-sm text-muted mt-3">{otp.length < 6 ? t("Gõ hoặc dán mã 6 số (bản demo cũng tự điền)…", "6桁コードを入力または貼り付け（デモでは自動入力されます）…", "Enter or paste the 6-digit code (auto-fills in demo)…") : t("Đã nhận mã.", "コードを確認しました。", "Code received.")}</p>
+          <Field label={t("Mã xác nhận 6 số", "6桁の認証コード", "6-digit verification code")} hint={otp.length < 6 ? t("Gõ hoặc dán mã 6 số (bản demo cũng tự điền)…", "6桁コードを入力または貼り付け（デモでは自動入力されます）…", "Enter or paste the 6-digit code (auto-fills in demo)…") : t("Đã nhận mã.", "コードを確認しました。", "Code received.")}>
+            <OTPField value={otp} onValue={setOtp} />
+          </Field>
         </div>
       )}
-    </Sheet>
+    </Dialog>
   );
 }
 
@@ -291,5 +268,5 @@ function ZaloMark({ big }: { big?: boolean }) {
 }
 
 function LineMark({ big }: { big?: boolean }) {
-  return <span className={`grid place-items-center rounded-[8px] bg-[#06C755] text-white font-bold ${big ? "size-11 rounded-2xl text-[13px]" : "size-6 text-[9px]"}`} aria-hidden>LINE</span>;
+  return <span className={`grid place-items-center rounded-[8px] bg-[var(--color-partner-line)] text-white font-bold ${big ? "size-11 rounded-2xl text-[13px]" : "size-6 text-[9px]"}`} aria-hidden>LINE</span>;
 }

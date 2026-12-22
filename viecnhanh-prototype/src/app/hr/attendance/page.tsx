@@ -3,7 +3,9 @@
 // HR xác nhận ca → Ví ứng lương phía người lao động (/worker/wallet) cập nhật ngay (cùng store, đồng bộ tab). URL: /hr/attendance?date=YYYY-MM-DD
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Avatar, Button, Icon, InlineNote, toast } from "@vn/components/ui";
+import { Avatar, Button, InlineNote, toast, FilterGroup, Surface, Badge, EmptyState } from "@vn/components/ui";
+import { DataTable } from "@vn/components/DataTable";
+import { hrT } from "@vn/lib/hr-i18n";
 import { findJob } from "@vn/lib/hr-state";
 import { profileOf, urlParam, useApp } from "@vn/lib/store";
 
@@ -102,57 +104,24 @@ export default function Attendance() {
 
       <InlineNote icon="shield-tick">{t.why}</InlineNote>
 
-      <div role="group" aria-label={t.date} className="flex flex-wrap gap-2" data-id="att-dates">
-        {dates.map((d) => {
-          const n = ids.reduce((c, id) => c + (s.shifts[id].some((x) => x.date === d && !x.confirmed) ? 1 : 0), 0);
-          return (
-            <button key={d} className="chip pressable !h-10" aria-pressed={d === date} onClick={() => setDate(d)}>
-              {fmtDay(d)}{n > 0 && <span className="badge badge-solid tnum ml-1">{n}</span>}
-            </button>
-          );
-        })}
-      </div>
+      <FilterGroup size="md" data-id="att-dates" label={t.date} value={date} onChange={setDate} options={dates.map((d) => ({ value: d, label: fmtDay(d), badge: ids.reduce((c, id) => c + (s.shifts[id].some((x) => x.date === d && !x.confirmed) ? 1 : 0), 0) }))} />
 
-      <section className="card overflow-hidden" data-id="att-table">
+      <Surface as="section" className="overflow-hidden" data-id="att-table">
         <div className="px-5 py-3 hair-b flex justify-between t-sm text-muted">
           <span>{fmtDay(date)}</span>
           <span>{t.total(rows.length - pending.length, rows.length)}</span>
         </div>
-        {rows.length === 0 ? (
-          <p className="p-6 text-muted">{t.empty}</p>
-        ) : (
-          <table className="w-full text-left">
-            <thead className="t-sm text-muted">
-              <tr className="hair-b">
-                <th className="px-5 py-3 font-medium">{t.th.worker}</th>
-                <th className="px-3 py-3 font-medium">{t.th.job}</th>
-                <th className="px-3 py-3 font-medium">{t.th.shift}</th>
-                <th className="px-3 py-3 font-medium">{t.th.hours}</th>
-                <th className="px-3 py-3 font-medium">{t.th.status}</th>
-                <th className="px-5 py-3" />
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((r) => (
-                <tr key={r.id} className="hair-b last:border-0" data-id={`att-row-${r.id}`}>
-                  <td className="px-5 py-3"><span className="flex items-center gap-3"><Avatar name={r.name} size={32} /><span><b className="block">{r.name}</b>{r.nat && <span className="t-sm text-muted">{r.nat}</span>}</span></span></td>
-                  <td className="px-3 py-3 t-sm">{r.job ? (lang === "ja" ? r.job.titleJa : r.job.titleEn) : "—"}</td>
-                  <td className="px-3 py-3 t-sm tnum">{isNight(r.sh.start) ? t.night : t.day} · {r.sh.start}–{r.sh.end}</td>
-                  <td className="px-3 py-3 tnum">{t.hrs(hoursOf(r.sh.start, r.sh.end))}</td>
-                  <td className="px-3 py-3">
-                    <span className={`badge ${r.sh.confirmed ? "badge-outline" : "badge-solid"}`}>{r.sh.confirmed && <Icon name="check" size={12} />}{r.sh.confirmed ? t.confirmed : t.pending}</span>
-                  </td>
-                  <td className="px-5 py-3 text-right">
-                    {r.sh.confirmed
-                      ? <Button size="sm" variant="flat" onClick={() => s.confirmShift(r.id, date, false)}>{t.undo}</Button>
-                      : <Button size="sm" onClick={() => { s.confirmShift(r.id, date); toast(t.done(1), "check-verified"); }} data-id={`btn-confirm-${r.id}`}>{t.confirm}</Button>}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
-      </section>
+        <DataTable flat caption={`${t.title} · ${fmtDay(date)}`} rows={rows} rowKey={(r) => r.id} rowId={(r) => `att-row-${r.id}`} empty={<EmptyState variant="plain" live title={t.empty} />} columns={[
+          { key: "worker", header: t.th.worker, rowHeader: true, cell: (r) => <span className="flex items-center gap-3"><Avatar name={r.name} size="xs" /><span><b className="block">{r.name}</b>{r.nat && <span className="t-sm text-muted">{hrT(lang).nationality[r.nat]}</span>}</span></span> },
+          { key: "job", header: t.th.job, wrap: true, className: "t-sm", cell: (r) => (r.job ? (lang === "ja" ? r.job.titleJa : r.job.titleEn) : "—") },
+          { key: "shift", header: t.th.shift, className: "t-sm tnum", cell: (r) => `${isNight(r.sh.start) ? t.night : t.day} · ${r.sh.start}–${r.sh.end}` },
+          { key: "hours", header: t.th.hours, className: "tnum", cell: (r) => t.hrs(hoursOf(r.sh.start, r.sh.end)) },
+          { key: "status", header: t.th.status, cell: (r) => <Badge tone={r.sh.confirmed ? "outline" : "solid"} icon={r.sh.confirmed ? "check" : undefined}>{r.sh.confirmed ? t.confirmed : t.pending}</Badge> },
+          { key: "action", header: t.confirm, hideHeader: true, align: "right", cell: (r) => (r.sh.confirmed
+            ? <Button size="sm" variant="ghost" onClick={() => s.confirmShift(r.id, date, false)}>{t.undo}</Button>
+            : <Button size="sm" onClick={() => { s.confirmShift(r.id, date); toast(t.done(1), "check-verified"); }} data-id={`btn-confirm-${r.id}`}>{t.confirm}</Button>) },
+        ]} />
+      </Surface>
       <p className="t-sm text-muted"><Link href="/hr" className="underline underline-offset-4">{lang === "ja" ? "ダッシュボードへ" : "Back to overview"}</Link></p>
     </div>
   );

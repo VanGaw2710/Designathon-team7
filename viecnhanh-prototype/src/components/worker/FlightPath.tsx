@@ -5,7 +5,7 @@ import type { Job, Profile } from "@vn/lib/data";
 import { jobTitle, useLang, useT } from "@vn/lib/i18n";
 import { takeHome, yen } from "@vn/lib/pay";
 import { fmtDate, legalPath } from "@vn/lib/start";
-import { Icon, Sheet } from "../ui";
+import { Icon, Dialog } from "../ui";
 
 /** Legal flight-path: the immigration steps between "HR approves" and day one, locked to the worker's visa. */
 export function FlightPath({ p, job, from, open, onClose }: { p: Profile; job: Job; from: number; open: boolean; onClose: () => void }) {
@@ -28,7 +28,7 @@ export function FlightPath({ p, job, from, open, onClose }: { p: Profile; job: J
   const net = takeHome(job, p.relocate).net;
   const last = steps[steps.length - 1];
   return (
-    <Sheet
+    <Dialog
       open={open}
       onClose={onClose}
       title={t("Lộ trình đến ngày đi làm", "初出勤までの手続き", "Timeline to day one")}
@@ -53,8 +53,8 @@ export function FlightPath({ p, job, from, open, onClose }: { p: Profile; job: J
         {steps.map((st, i) => {
           const isOpen = openKey === st.key;
           return (
-            <li key={st.key} className="relative pl-9 pb-4">
-              {i < steps.length - 1 && <span data-fp-line className="absolute left-[11px] top-6 bottom-0 w-0.5 bg-[#4260E6]/40" aria-hidden />}
+            <li key={st.key} className="relative pl-9 pb-4" aria-current={i === 0 ? "step" : undefined}>
+              {i < steps.length - 1 && <span data-fp-line className="absolute left-[11px] top-6 bottom-0 w-0.5 bg-[var(--color-bg-data-track)]" aria-hidden />}
               <span data-fp-dot className={`absolute left-0 top-0.5 grid size-6 place-items-center rounded-full ${i === 0 ? "fp-now bg-[var(--color-bg-accent-solid)] text-white" : st.legal ? "ink" : "bg-subtle"}`} aria-hidden>
                 {st.legal ? <Icon name="lock-01" size={12} /> : <span className="size-1.5 rounded-full bg-current" />}
               </span>
@@ -70,6 +70,6 @@ export function FlightPath({ p, job, from, open, onClose }: { p: Profile; job: J
           );
         })}
       </ol>
-    </Sheet>
+    </Dialog>
   );
 }

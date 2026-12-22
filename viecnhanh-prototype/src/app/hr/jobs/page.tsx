@@ -3,9 +3,11 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Button, Icon, InlineNote, Sheet, toast } from "@vn/components/ui";
+import { ButtonLink, Button, Icon, InlineNote, Dialog, toast, FilterGroup, PostStatusBadge, EmptyState } from "@vn/components/ui";
+import { DataTable } from "@vn/components/DataTable";
 import { BoostSheet } from "@vn/components/hr/BoostSheet";
-import { BoostBadges, JT, POST_STATUS, PostStatusBadge, postStats } from "@vn/components/hr/JobsTable";
+import { BoostBadges, JT, postStats } from "@vn/components/hr/JobsTable";
+import { POST } from "@vn/lib/status";
 import { CITIES } from "@vn/lib/data";
 import { findJob, type PostStatus } from "@vn/lib/hr-state";
 import { simNow, urlParam, useApp, useNow } from "@vn/lib/store";
@@ -65,107 +67,70 @@ export default function HRJobs() {
           <h1 className="t-h2">{t.title}</h1>
           <p className="text-muted mt-1 max-w-[640px]">{t.sub}</p>
         </div>
-        <Link href="/hr/jobs/new" className="btn btn-md btn-primary pressable"><Icon name="magic-wand-01" />{t.newPost}</Link>
+        <ButtonLink icon="magic-wand-01" href="/hr/jobs/new">{t.newPost}</ButtonLink>
       </div>
 
       {co && co.status !== "verified" && (
         <div className="mb-5" data-reveal>
-          <InlineNote icon={co.status === "pending" ? "hourglass" : "alert-triangle"} tone={co.status === "pending" ? "neutral" : "warn"}>
+          <InlineNote icon={co.status === "pending" ? "hourglass" : "alert-triangle"} tone={co.status === "pending" ? "neutral" : "warning"}>
             {co.status === "pending" ? t.pendingCo : <>{t.needsCo} <Link href="/hr/signup?view=status" className="font-semibold underline underline-offset-2">{t.fixCo}</Link></>}
           </InlineNote>
         </div>
       )}
 
       {rows.length === 0 ? (
-        <section className="card p-8 md:p-12 text-center grid place-items-center gap-3" data-reveal>
-          <span className="grid size-14 place-items-center rounded-full bg-subtle"><Icon name="briefcase" size={26} /></span>
-          <h2 className="t-h3">{t.emptyTitle}</h2>
-          <p className="text-muted max-w-[520px]">{t.emptyBody}</p>
-          <Link href="/hr/jobs/new" className="btn btn-lg btn-primary pressable mt-2"><Icon name="magic-wand-01" />{t.emptyCta}</Link>
-        </section>
+        <EmptyState as="section" titleAs="h2" icon="briefcase" title={t.emptyTitle} action={<ButtonLink size="lg" icon="magic-wand-01" href="/hr/jobs/new">{t.emptyCta}</ButtonLink>}>{t.emptyBody}</EmptyState>
       ) : (
         <>
-          <div className="flex flex-wrap items-center gap-2 mb-4" role="tablist" aria-label={t.filter} data-reveal>
-            {FILTERS.map((f) => {
-              const active = filter === f;
-              return (
-                <button key={f} type="button" role="tab" aria-selected={active} onClick={() => setFilter(f)}
-                  className={`rounded-full px-3.5 py-1.5 text-sm font-medium border transition-colors pressable ${active ? "bg-[var(--color-bg-accent-solid)] text-[var(--color-content-on-accent)] border-transparent" : "bg-[var(--color-bg-canvas)] border-hair text-muted hover:text-fg"}`}>
-                  {f === "all" ? t.all : POST_STATUS[f][lang]} ({count(f)})
-                </button>
-              );
-            })}
-          </div>
+          <FilterGroup className="mb-4" data-reveal label={t.filter} value={filter} onChange={setFilter} options={FILTERS.map((f) => ({ value: f, label: f === "all" ? t.all : POST[f][lang], count: count(f) }))} />
 
-          <div className="card overflow-hidden" data-reveal>
-            <div className="overflow-x-auto">
-              <table className="w-full t-base">
-                <thead>
-                  <tr className="text-left t-sm text-muted hair-b">
-                    <th className="font-medium py-3 pl-5 px-3">{t.th.job}</th>
-                    <th className="font-medium py-3 px-3 whitespace-nowrap">{t.th.status}</th>
-                    <th className="font-medium py-3 px-3 whitespace-nowrap">{t.th.hired}</th>
-                    <th className="font-medium py-3 px-3 whitespace-nowrap">{t.th.apps}</th>
-                    <th className="font-medium py-3 px-3 whitespace-nowrap hidden lg:table-cell">{t.th.boost}</th>
-                    <th className="font-medium py-3 pl-3 pr-5 whitespace-nowrap text-right">{t.th.actions}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {shown.map(({ post, job, st }) => {
-                    const canBoost = post.status === "open";
-                    return (
-                      <tr key={post.jobId} className="hair-b last:border-0 align-top">
-                        <td className="py-4 pl-5 px-3 min-w-[240px]">
-                          <Link href={`/hr/jobs/${job.id}`} className="font-semibold hover:underline underline-offset-4" lang="ja">{job.titleJa}</Link>
-                          <span className="block t-sm text-muted">{job.titleEn}</span>
-                          <span className="block t-sm text-muted mt-1 flex items-center gap-1"><Icon name="marker-pin-02" size={14} />{plantOf(job.city)} · {CITIES[job.city][lang === "ja" ? "ja" : "vi"]}</span>
-                        </td>
-                        <td className="py-4 px-3"><PostStatusBadge status={post.status} lang={lang} /></td>
-                        <td className="py-4 px-3 tnum whitespace-nowrap"><b>{st.hired}</b><span className="text-muted"> / {st.headcount}{t.hiredUnit}</span></td>
-                        <td className="py-4 px-3 t-sm whitespace-nowrap">
-                          <span className="block"><b className="tnum">{st.fresh}</b> {t.fresh}</span>
-                          <span className="block text-muted"><b className="tnum text-fg">{st.pending}</b> {t.pending}</span>
-                          <span className={`block ${st.due > 0 ? "font-semibold text-fg" : "text-muted"}`}>{st.due > 0 && <Icon name="alert-triangle" size={14} className="inline mr-1 -mt-0.5" />}<b className="tnum">{st.due}</b> {t.due}</span>
-                        </td>
-                        <td className="py-4 px-3 hidden lg:table-cell"><BoostBadges boost={post.boost} lang={lang} now={now} /></td>
-                        <td className="py-4 pl-3 pr-5">
-                          <div className="flex flex-wrap justify-end gap-1.5 min-w-[260px]">
-                            <Link href={`/hr/jobs/${job.id}`} className="btn btn-xs btn-secondary pressable"><Icon name="users" size={14} />{t.view}</Link>
-                            <Link href={`/hr/jobs/${job.id}/edit`} className="btn btn-xs btn-tertiary pressable"><Icon name="edit-02" size={14} />{t.edit}</Link>
-                            <button className="btn btn-xs btn-tertiary pressable" onClick={() => duplicate(job.id)}>{t.clone}</button>
-                            {(post.status === "open" || post.status === "paused") && <button className="btn btn-xs btn-tertiary pressable" onClick={() => togglePause(job.id, post.status)}>{post.status === "paused" ? t.resume : t.pause}</button>}
-                            {post.status !== "closed" && <button className="btn btn-xs btn-tertiary pressable" onClick={() => setClosing(job.id)}>{t.close}</button>}
-                            <button className="btn btn-xs btn-primary pressable" disabled={!canBoost} title={canBoost ? undefined : t.boostOnlyOpen} onClick={() => setBoosting(job.id)}><Icon name="zap" size={14} />{t.boost}</button>
-                          </div>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-            {shown.length === 0 && <p className="p-8 text-center text-muted">{t.noMatch}</p>}
+          <div data-reveal>
+            <DataTable top caption={lang === "ja" ? "求人一覧" : "Job posts"} rows={shown} rowKey={(r) => r.post.jobId} empty={<EmptyState variant="plain" live title={t.noMatch} />} columns={[
+              { key: "job", header: t.th.job, rowHeader: true, wrap: true, className: "min-w-[240px]", cell: ({ job }) => <>
+                <Link href={`/hr/jobs/${job.id}`} className="font-semibold hover:underline underline-offset-4" lang="ja">{job.titleJa}</Link>
+                <span className="block t-sm text-muted">{job.titleEn}</span>
+                <span className="block t-sm text-muted mt-1 flex items-center gap-1"><Icon name="marker-pin-02" size={14} />{plantOf(job.city)} · {CITIES[job.city][lang === "ja" ? "ja" : "vi"]}</span>
+              </> },
+              { key: "status", header: t.th.status, cell: ({ post }) => <PostStatusBadge status={post.status} /> },
+              { key: "hired", header: t.th.hired, className: "tnum", cell: ({ st }) => <><b>{st.hired}</b><span className="text-muted"> / {st.headcount}{t.hiredUnit}</span></> },
+              { key: "apps", header: t.th.apps, className: "t-sm", cell: ({ st }) => <>
+                <span className="block"><b className="tnum">{st.fresh}</b> {t.fresh}</span>
+                <span className="block text-muted"><b className="tnum text-fg">{st.pending}</b> {t.pending}</span>
+                <span className={`block ${st.due > 0 ? "font-semibold text-fg" : "text-muted"}`}>{st.due > 0 && <Icon name="alert-triangle" size={14} className="inline mr-1 -mt-0.5" />}<b className="tnum">{st.due}</b> {t.due}</span>
+              </> },
+              { key: "boost", header: t.th.boost, from: "lg", wrap: true, cell: ({ post }) => <BoostBadges boost={post.boost} lang={lang} now={now} /> },
+              { key: "actions", header: t.th.actions, align: "right", cell: ({ post, job }) => (
+                <div className="flex flex-wrap justify-end gap-1.5 min-w-[260px]">
+                  <ButtonLink size="xs" variant="secondary" icon="users" href={`/hr/jobs/${job.id}`}>{t.view}</ButtonLink>
+                  <ButtonLink size="xs" variant="outline" icon="edit-02" href={`/hr/jobs/${job.id}/edit`}>{t.edit}</ButtonLink>
+                  <Button size="xs" variant="outline" onClick={() => duplicate(job.id)}>{t.clone}</Button>
+                  {(post.status === "open" || post.status === "paused") && <Button size="xs" variant="outline" onClick={() => togglePause(job.id, post.status)}>{post.status === "paused" ? t.resume : t.pause}</Button>}
+                  {post.status !== "closed" && <Button size="xs" variant="outline" onClick={() => setClosing(job.id)}>{t.close}</Button>}
+                  <Button size="xs" icon="zap" disabled={post.status !== "open"} title={post.status === "open" ? undefined : t.boostOnlyOpen} onClick={() => setBoosting(job.id)}>{t.boost}</Button>
+                </div>
+              ) },
+            ]} />
           </div>
         </>
       )}
 
-      <Sheet open={!!closingRow} onClose={() => setClosing(null)} title={t.closeTitle}
+      <Dialog open={!!closingRow} onClose={() => setClosing(null)} title={t.closeTitle}
         footer={closingRow && (
           <div className="grid gap-2">
             {closingRow.st.pending > 0 && <Button size="lg" block variant="secondary" icon="users" onClick={() => router.push(`/hr/jobs/${closingRow.job.id}?tab=new`)}>{t.closeReview}</Button>}
             <Button size="lg" block onClick={() => { s.setPostStatus(closingRow.job.id, "closed"); setClosing(null); toast(t.closed, "check-circle"); }}>{t.closeConfirm}</Button>
-            <Button size="lg" block variant="flat" onClick={() => setClosing(null)}>{t.cancel}</Button>
+            <Button size="lg" block variant="ghost" onClick={() => setClosing(null)}>{t.cancel}</Button>
           </div>
         )}>
         {closingRow && (
           <div className="grid gap-3">
             <p className="font-semibold" lang="ja">{closingRow.job.titleJa}</p>
-            <InlineNote icon={closingRow.st.pending > 0 ? "alert-triangle" : "info-circle"} tone={closingRow.st.pending > 0 ? "warn" : "neutral"}>
+            <InlineNote icon={closingRow.st.pending > 0 ? "alert-triangle" : "info-circle"} tone={closingRow.st.pending > 0 ? "warning" : "neutral"}>
               {closingRow.st.pending > 0 ? t.closeBody(closingRow.st.pending) : t.closeNone}
             </InlineNote>
           </div>
         )}
-      </Sheet>
+      </Dialog>
 
       {boosting && <BoostSheet open={!!boosting} onClose={() => setBoosting(null)} jobId={boosting} />}
     </div>

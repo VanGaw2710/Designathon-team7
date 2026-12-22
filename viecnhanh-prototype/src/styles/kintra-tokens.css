@@ -1,0 +1,130 @@
+/* KINTRA — hợp đồng token (bước 1 build Design System, 2026-12-22). Tài liệu: context/other/ds-kintra-token.md
+   3 lớp, chỉ đọc xuống 1 chiều:
+     1 RAW        giá trị gốc. Dải blue / sky / neutral ở zen-tokens.css (--color-viecnhanh-*), phần riêng của brand ở đây
+     2 SEMANTIC   tên theo vai trò (--color-bg-* · --color-content-* · --color-border-* · --z-* · --ease-*). Component và màn chỉ dùng lớp này
+     3 COMPONENT  --c-* (màu) và --<tên>-h / -px (cỡ), nối từ lớp 2
+   Chỉ có giao diện sáng. Độ thoáng và cỡ chữ đi theo vai, gắn bằng <UiScope> (components/UiScope.tsx). */
+
+:root {
+  color-scheme: light;
+
+  /* ---------- 1 · RAW riêng của brand ---------- */
+  --color-kintra-blue-mid: #2f43d2;   /* bậc giữa của dấu K */
+  --color-kintra-blue-bright: #2b33c9; /* đầu sáng của nền thẻ việc */
+  --color-kintra-blue-deep: #121882;  /* đầu tối của nền thẻ việc */
+  --color-kintra-ice: #dce3fc;        /* chữ phụ trên nền xanh đậm */
+  --color-kintra-periwinkle: #9fb1ff; /* mảnh confetti sáng */
+  --color-partner-line: #06c755;      /* màu của LINE, chỉ dùng cho dấu LINE */
+
+  /* ---------- 2 · SEMANTIC ---------- */
+  /* Nền trang */
+  --color-bg-canvas: var(--color-viecnhanh-neutral-1);
+  --color-bg-surface-alt: var(--color-viecnhanh-blue-1);
+
+  /* Vai CTA: 1 màn 1 nút nổi trội */
+  --color-bg-accent-solid: var(--color-viecnhanh-blue-9);
+  --color-bg-accent-solid-hover: var(--color-viecnhanh-blue-10);
+  --color-bg-accent-solid-pressed: var(--color-viecnhanh-blue-11);
+  --color-content-on-accent: #fff;
+  --color-content-on-accent-muted: var(--color-kintra-ice);
+
+  /* Vai ĐANG CHỌN: chip, segmented, checkbox, toggle, mục menu */
+  --color-bg-active-accent-solid: var(--color-viecnhanh-blue-9);
+  --color-bg-active-accent-subtle: var(--color-viecnhanh-blue-2);
+  --color-border-active-accent-solid: var(--color-viecnhanh-blue-9);
+  --color-border-active-accent-subtle: var(--color-viecnhanh-blue-4);
+
+  /* Vai NHẤN DỮ LIỆU: biểu đồ, thanh tiến độ, mốc thời gian */
+  --color-bg-data-current: var(--color-viecnhanh-blue-9);
+  --color-bg-data-past: color-mix(in oklab, var(--color-viecnhanh-sky-9) 60%, transparent);
+  --color-bg-data-track: color-mix(in oklab, var(--color-viecnhanh-sky-9) 40%, transparent);
+
+  /* Vai CẢNH BÁO: dùng --color-*-warning-* / --color-*-negative-* của ZEN, không dùng màu brand */
+
+  /* Nền nhạt, viền, chữ màu brand */
+  --color-bg-accent-subtle: var(--color-viecnhanh-blue-2);
+  --color-bg-accent-subtle-hover: var(--color-viecnhanh-blue-3);
+  --color-bg-accent-subtle-pressed: var(--color-viecnhanh-blue-4);
+  --color-bg-accent-flat-hover: var(--color-viecnhanh-blue-2);
+  --color-bg-accent-ghost-hover: var(--color-viecnhanh-blue-2);
+  --color-border-accent-solid: var(--color-viecnhanh-blue-9);
+  --color-border-accent-subtle: var(--color-viecnhanh-blue-4);
+  --color-content-accent-strongest: var(--color-viecnhanh-blue-12);
+  --color-content-accent-base: var(--color-viecnhanh-blue-9);
+  --color-content-accent-light: var(--color-viecnhanh-sky-9);
+  --color-focus-accent-solid: var(--color-viecnhanh-sky-9);
+  --brand-2: var(--color-viecnhanh-sky-9);
+  --brand-soft: var(--color-viecnhanh-blue-2);
+
+  /* Dấu K và màn mở đầu: màu brand cố định, scope Zalo không đổi được */
+  --color-brand-mark-1: var(--color-viecnhanh-blue-9);
+  --color-brand-mark-2: var(--color-viecnhanh-sky-9);
+  --color-brand-mark-3: var(--color-kintra-blue-mid);
+  --color-brand-mark-4: var(--color-kintra-periwinkle);
+  --color-bg-brand-curtain: var(--color-viecnhanh-blue-9);
+
+  /* Viền focus */
+  --focus-ring-w: 2px;
+  --focus-ring-offset: 2px;
+  --focus-ring-color: var(--color-focus-accent-solid);
+
+  /* Thứ tự lớp chồng. Dialog dùng top layer của trình duyệt nên không cần z-index */
+  --z-sticky: 20;
+  --z-toast: 70;
+  --z-intro: 100;
+  --z-curtain: 110;
+  --z-confetti: 120;
+
+  /* Nhịp chuyển động có tên (thời lượng: --motion-*) */
+  --ease-morph: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ---------- 3 · COMPONENT riêng của KINTRA ---------- */
+  --c-pass-bg: linear-gradient(150deg, var(--color-kintra-blue-bright) 0%, var(--color-viecnhanh-blue-9) 55%, var(--color-kintra-blue-deep) 100%);
+  --c-pass-shadow: 0 12px 28px -14px color-mix(in srgb, var(--color-viecnhanh-blue-9) 55%, transparent);
+  --c-pass-fg: var(--color-content-on-accent);
+  --c-pass-fg-muted: var(--color-content-on-accent-muted);
+  /* Nút (primary: lấy từ [data-emphasis=brand] của ZEN) */
+  --c-button-secondary-bg: var(--color-bg-neutral-subtle);
+  --c-button-secondary-bg-hover: var(--color-bg-neutral-subtle-hover);
+  --c-button-secondary-bg-pressed: var(--color-bg-neutral-subtle-pressed);
+  --c-button-outline-bg: var(--c-button-tertiary-bg);
+  --c-button-outline-bg-hover: var(--c-button-tertiary-bg-hover);
+  --c-button-outline-bg-pressed: var(--c-button-tertiary-bg-pressed);
+  --c-button-outline-border: var(--c-button-tertiary-border);
+  --c-button-ghost-bg-hover: var(--color-bg-neutral-flat-hover);
+  --c-button-ghost-bg-pressed: var(--color-bg-neutral-flat-pressed);
+  --c-button-danger-bg-hover: var(--color-bg-negative-subtle);
+  --c-button-danger-bg-pressed: var(--color-bg-negative-subtle-hover);
+  --c-button-inverse-bg: var(--color-content-on-accent);
+  --c-button-inverse-bg-hover: color-mix(in oklab, var(--color-content-on-accent) 92%, var(--color-bg-accent-solid));
+  --c-button-inverse-bg-pressed: color-mix(in oklab, var(--color-content-on-accent) 85%, var(--color-bg-accent-solid));
+  --c-button-inverse-soft-bg: color-mix(in srgb, var(--color-content-on-accent) 16%, transparent);
+  --c-button-inverse-soft-bg-hover: color-mix(in srgb, var(--color-content-on-accent) 24%, transparent);
+  --c-button-inverse-soft-bg-pressed: color-mix(in srgb, var(--color-content-on-accent) 30%, transparent);
+  /* Ô nhập liệu. Nền và viền tĩnh lấy --c-input-* của ZEN */
+  --c-field-border-hover: var(--color-border-neutral-subtle-hover);
+  --c-field-border-focus: var(--color-border-accent-solid);
+  --c-field-ring: var(--color-bg-accent-subtle-hover);
+  --c-field-border-invalid: var(--color-border-negative-solid-hover);
+  --c-field-ring-invalid: var(--color-bg-negative-subtle);
+  --c-field-bg-readonly: transparent;
+  --c-field-border-readonly: var(--color-border-neutral-subtle-hover);
+  --c-field-bg-disabled: var(--color-bg-subtle-disabled);
+  --c-field-fg-disabled: var(--color-content-disabled);
+  --c-toggle-bar-bg-unselected: var(--color-content-neutral-light); /* đủ 3:1 với nền khi chưa bật */
+  --dialog-w: 480px;
+  --drawer-w: 420px;
+  --dialog-radius: var(--radius-3xl);
+}
+
+/* Kênh Zalo (mô phỏng): biến ở :root đã tính xong tại :root, nên phải khai lại trong scope để nút đổi sang dải zalo-blue.
+   Nút dùng zalo-blue-10 vì chữ trắng trên blue-9 chỉ đạt 3,55:1, blue-10 đạt 4,51:1. */
+[data-chat-theme="zalo"] {
+  --c-button-primary-bg: var(--color-zalo-blue-10);
+  --c-button-primary-bg-hover: var(--color-zalo-blue-11);
+  --c-button-primary-bg-pressed: var(--color-zalo-blue-11);
+  --c-button-primary-fg: var(--color-content-on-accent);
+  --brand-soft: var(--color-bg-accent-subtle);
+  --color-focus-accent-solid: var(--color-zalo-blue-10);
+  --focus-ring-color: var(--color-zalo-blue-12);
+}

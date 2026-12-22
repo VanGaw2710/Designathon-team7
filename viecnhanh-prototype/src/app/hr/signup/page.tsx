@@ -4,7 +4,8 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Button, Icon, InlineNote, Logo, Segmented, toast } from "@vn/components/ui";
+import { ButtonLink, Button, Icon, InlineNote, Logo, Segmented, toast, Surface, VerifyBadge, Step, Stepper, stepAt } from "@vn/components/ui";
+import { Checkbox, DigitInput, Field, focusFirstInvalid, Input, NumberInput, Select } from "@vn/components/Field";
 import { CITIES, type CityId } from "@vn/lib/data";
 import { CORP_LOOKUP, DEMO_COMPANY, type Company, type Plant } from "@vn/lib/hr-state";
 import { simNow, urlParam, useApp, useNow } from "@vn/lib/store";
@@ -54,7 +55,6 @@ const T = {
     waitBody: "Usually within 1 business day. Meanwhile you can prepare job posts as drafts; they go live after verification.",
     waitCta: "Prepare a job post",
     statusTitle: "Company information",
-    st: { pending: "Verifying", verified: "Verified", needs_info: "Needs more information" },
     verifiedBody: "Your company is verified. Job posts go live after a short content check.",
     needsBody: "Our team needs one more thing before we can verify you:",
     needsAddress: "The head office address does not match the registry. Please upload a registry certificate (登記簿謄本) or correct the address.",
@@ -106,7 +106,6 @@ const T = {
     waitBody: "通常1営業日で完了します。その間に求人を下書きとして作成できます（確認完了後に公開）。",
     waitCta: "求人を準備する",
     statusTitle: "会社情報",
-    st: { pending: "確認中", verified: "確認済み", needs_info: "追加情報が必要" },
     verifiedBody: "会社の確認が完了しました。求人は内容確認後に公開されます。",
     needsBody: "確認のため、以下の対応をお願いします：",
     needsAddress: "本社所在地が法人登記と一致しません。登記簿謄本をアップロードするか、住所を修正してください。",
@@ -140,7 +139,7 @@ export default function HRSignup() {
 
   const runLookup = (no: string) => {
     const hit = CORP_LOOKUP[no];
-    if (!/^\d{13}$/.test(no)) { setLookup("idle"); setCheck(true); return; }
+    if (!/^\d{13}$/.test(no)) { setLookup("idle"); setCheck(true); focusFirstInvalid(); return; }
     setCheck(false);
     if (hit) { setCo(hit); setLookup("found"); } else { setCo({ nameJa: "", name: "", address: "" }); setLookup("notfound"); }
   };
@@ -172,9 +171,9 @@ export default function HRSignup() {
   const emailOk = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contact.email);
   const step3Ok = contact.name.trim() !== "" && emailOk && contact.phone.trim() !== "" && agree;
 
-  const go = (ok: boolean, next: Step) => { if (!ok) { setCheck(true); return; } setCheck(false); setStep(next); };
+  const go = (ok: boolean, next: Step) => { if (!ok) { setCheck(true); focusFirstInvalid(); return; } setCheck(false); setStep(next); };
   const submit = () => {
-    if (!step3Ok) { setCheck(true); return; }
+    if (!step3Ok) { setCheck(true); focusFirstInvalid(); return; }
     const c: Company = { status: "pending", corpNo: corp, ...co, name: co.name || co.nameJa, plants, contact: { ...contact, lang }, submittedAt: simNow(s.clock, s.config.speed) };
     s.setCompany(c);
     toast(t.submitted, "send-01");
@@ -199,28 +198,26 @@ export default function HRSignup() {
     const c = s.company;
     if (!c) {
       return shell(
-        <section className="card p-6 grid gap-3 text-center">
+        <Surface as="section" pad="lg" className="grid gap-3 text-center">
           <Icon name="building-02" size={28} className="mx-auto" />
           <p>{lang === "ja" ? "会社情報がまだ登録されていません。" : "No company registered yet."}</p>
           <Button onClick={() => setView("form")}>{t.title}</Button>
-        </section>,
+        </Surface>,
       );
     }
     return shell(
-      <section className="card p-6 grid gap-4" data-id="hr-company-status">
+      <Surface as="section" pad="lg" className="grid gap-4" data-id="hr-company-status">
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="t-eyebrow mb-1">{t.statusTitle}</p>
             <h1 className="t-h3" lang="ja">{c.nameJa}</h1>
             <p className="text-muted">{c.name}</p>
           </div>
-          <span className={`badge ${c.status === "verified" ? "badge-solid" : c.status === "pending" ? "badge-outline" : "badge-dash"} whitespace-nowrap`}>
-            <Icon name={c.status === "verified" ? "check-verified" : c.status === "pending" ? "hourglass" : "alert-triangle"} size={12} />{t.st[c.status]}
-          </span>
+          <VerifyBadge state={c.status} />
         </div>
         {c.status === "pending" && <InlineNote icon="hourglass">{t.waitBody}</InlineNote>}
-        {c.status === "verified" && <InlineNote icon="check-verified">{t.verifiedBody}</InlineNote>}
-        {c.status === "needs_info" && <InlineNote icon="alert-triangle" tone="warn"><b>{t.needsBody}</b> {t.needsAddress}</InlineNote>}
+        {c.status === "verified" && <InlineNote tone="positive">{t.verifiedBody}</InlineNote>}
+        {c.status === "needs_info" && <InlineNote icon="alert-triangle" tone="warning"><b>{t.needsBody}</b> {t.needsAddress}</InlineNote>}
         <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 t-sm">
           <dt className="text-muted">{t.corp}</dt><dd className="tnum">{c.corpNo}</dd>
           <dt className="text-muted">{t.address}</dt><dd lang="ja">{c.address}</dd>
@@ -231,69 +228,57 @@ export default function HRSignup() {
           {c.status === "needs_info" && <Button icon="edit-02" onClick={() => { setCorp(c.corpNo); setCo({ nameJa: c.nameJa, name: c.name, address: c.address }); setLookup("found"); setPlants(c.plants); setContact({ name: c.contact.name, role: c.contact.role, email: c.contact.email, phone: c.contact.phone }); setStep(1); setView("form"); }}>{t.fix}</Button>}
           <Button variant={c.status === "needs_info" ? "secondary" : "primary"} iconRight="arrow-right" onClick={() => router.push("/hr/jobs")}>{t.toJobs}</Button>
         </div>
-      </section>,
+      </Surface>,
     );
   }
 
   /* ---------- Đã gửi (H01.12) ---------- */
   if (step === "wait") {
     return shell(
-      <section className="card p-8 grid gap-4 text-center place-items-center" data-id="hr-signup-wait">
+      <Surface as="section" pad="xl" className="grid gap-4 text-center place-items-center" data-id="hr-signup-wait">
         <span className="grid size-14 place-items-center rounded-full bg-subtle"><Icon name="hourglass" size={26} /></span>
         <h1 className="t-h3">{t.waitTitle}</h1>
         <p className="text-muted">{t.waitBody}</p>
-        <span className="badge badge-outline"><Icon name="hourglass" size={12} />{t.st.pending}</span>
+        <VerifyBadge state="pending" />
         <div className="flex flex-wrap justify-center gap-2 mt-2">
           <Button icon="magic-wand-01" onClick={() => router.push("/hr/jobs/new")}>{t.waitCta}</Button>
           <Button variant="secondary" onClick={() => router.push("/hr/signup?view=status")}>{t.statusTitle}</Button>
         </div>
-      </section>,
+      </Surface>,
     );
   }
 
-  const err = (show: boolean, msg: string) => (check && show ? <p className="t-sm font-medium text-[var(--color-content-negative-base)] flex items-center gap-1" role="alert"><Icon name="alert-circle" size={14} />{msg}</p> : null);
-
   return shell(
-    <section className="card p-6 md:p-8 grid gap-6" data-id="hr-signup">
+    <Surface as="section" className="p-6 md:p-8 grid gap-6" data-id="hr-signup">
       <div>
         <h1 className="t-h3">{t.title}</h1>
         <p className="text-muted mt-1">{t.sub}</p>
-        <ol className="flex gap-2 mt-5" aria-label="steps">
-          {t.steps.map((label, i) => {
-            const n = i + 1, cur = step === n, done = typeof step === "number" && step > n;
-            return (
-              <li key={label} className="flex-1" aria-current={cur ? "step" : undefined}>
-                <span className={`block h-1.5 rounded-full ${cur || done ? "bg-solid" : "bg-subtle"}`} />
-                <span className={`block t-sm mt-1.5 ${cur ? "font-semibold" : "text-muted"}`}>{n}. {label}</span>
-              </li>
-            );
-          })}
-        </ol>
+        <p className="t-sm text-muted mt-1">{lang === "ja" ? "* は必須項目です。" : "* marks a required field."}</p>
+        <Stepper variant="bar" className="mt-5" label={lang === "ja" ? "進捗" : "Progress"}>
+          {t.steps.map((label, i) => <Step key={label} state={stepAt(i, typeof step === "number" ? step - 1 : 0)} label={`${i + 1}. ${label}`} />)}
+        </Stepper>
       </div>
 
       {step === 1 && (
         <div className="grid gap-4">
-          <div className="field">
-            <label htmlFor="corp">{t.corp} <span className="text-faint">· {t.required}</span></label>
+          <Field label={t.corp} required error={check && !corpOk && t.corpErr}
+            hint={<>{t.corpHint} {t.tryNo}: <button type="button" className="underline tnum" onClick={() => { setCorp("1180001012345"); runLookup("1180001012345"); }}>1180001012345</button></>}>
             <div className="flex gap-2">
-              <input id="corp" className="input tnum" inputMode="numeric" maxLength={13} value={corp} placeholder="1180001012345"
-                onChange={(e) => { setCorp(e.target.value.replace(/\D/g, "")); setLookup("idle"); }} onKeyDown={(e) => e.key === "Enter" && runLookup(corp)} aria-invalid={check && !corpOk} />
+              <DigitInput maxLength={13} value={corp} placeholder="1180001012345" onValue={(v) => { setCorp(v); setLookup("idle"); }} onKeyDown={(e) => e.key === "Enter" && !e.nativeEvent.isComposing && runLookup(corp)} />
               <Button variant="secondary" icon="search-md" onClick={() => runLookup(corp)}>{t.lookup}</Button>
             </div>
-            <p className="t-sm text-muted">{t.corpHint} {t.tryNo}: <button type="button" className="underline tnum" onClick={() => { setCorp("1180001012345"); runLookup("1180001012345"); }}>1180001012345</button></p>
-            {err(!corpOk, t.corpErr)}
-          </div>
-          {lookup === "found" && <InlineNote icon="check-verified" tone="ink">{t.found}</InlineNote>}
-          {lookup === "notfound" && <InlineNote icon="info-circle" tone="warn">{t.notFound}</InlineNote>}
+          </Field>
+          {lookup === "found" && <InlineNote tone="positive" live="polite">{t.found}</InlineNote>}
+          {lookup === "notfound" && <InlineNote tone="warning" live="polite">{t.notFound}</InlineNote>}
           {lookup !== "idle" && (
             <div className="grid gap-3">
-              <div className="field"><label htmlFor="nja">{t.nameJa}</label><input id="nja" className="input" lang="ja" value={co.nameJa} readOnly={lookup === "found"} onChange={(e) => setCo({ ...co, nameJa: e.target.value })} />{err(!co.nameJa.trim(), t.required)}</div>
-              <div className="field"><label htmlFor="nen">{t.nameEn}</label><input id="nen" className="input" value={co.name} onChange={(e) => setCo({ ...co, name: e.target.value })} /></div>
-              <div className="field"><label htmlFor="adr">{t.address}</label><input id="adr" className="input" lang="ja" value={co.address} readOnly={lookup === "found"} onChange={(e) => setCo({ ...co, address: e.target.value })} />{err(!co.address.trim(), t.required)}</div>
+              <Field label={t.nameJa} required error={check && !co.nameJa.trim() && t.required}><Input lang="ja" value={co.nameJa} readOnly={lookup === "found"} onChange={(e) => setCo({ ...co, nameJa: e.target.value })} /></Field>
+              <Field label={t.nameEn}><Input value={co.name} onChange={(e) => setCo({ ...co, name: e.target.value })} /></Field>
+              <Field label={t.address} required error={check && !co.address.trim() && t.required}><Input lang="ja" value={co.address} readOnly={lookup === "found"} onChange={(e) => setCo({ ...co, address: e.target.value })} /></Field>
             </div>
           )}
-          <div className="flex justify-between gap-2">
-            <Link href="/hr" className="btn btn-md btn-tertiary pressable">{t.have} {t.signIn}</Link>
+          <div className="flex flex-wrap justify-between gap-2">
+            <ButtonLink variant="outline" href="/hr">{t.have} {t.signIn}</ButtonLink>
             <Button iconRight="arrow-right" onClick={() => (lookup === "idle" ? runLookup(corp) : go(step1Ok, 2))}>{t.next}</Button>
           </div>
         </div>
@@ -305,28 +290,28 @@ export default function HRSignup() {
           {plants.map((p, i) => {
             const set = (patch: Partial<Plant>) => setPlants(plants.map((x, j) => (j === i ? { ...x, ...patch } : x)));
             return (
-              <div key={p.id} className="well p-4 grid gap-3">
+              <Surface variant="inset" pad="sm" key={p.id} className="grid gap-3">
                 <div className="flex items-center justify-between"><b className="t-sm">#{i + 1}</b>{plants.length > 1 && <button type="button" className="t-sm underline text-muted" onClick={() => setPlants(plants.filter((_, j) => j !== i))}>{t.remove}</button>}</div>
-                <div className="field"><label htmlFor={`pn${i}`}>{t.plantName}</label><input id={`pn${i}`} className="input" value={p.name} onChange={(e) => set({ name: e.target.value })} />{err(!p.name.trim(), t.required)}</div>
+                <Field label={t.plantName} required error={check && !p.name.trim() && t.required}><Input value={p.name} onChange={(e) => set({ name: e.target.value })} /></Field>
                 <div className="grid md:grid-cols-2 gap-3">
-                  <div className="field"><label htmlFor={`pc${i}`}>{t.city}</label>
-                    <select id={`pc${i}`} className="input" value={p.city} onChange={(e) => set({ city: e.target.value as CityId })}>
+                  <Field label={t.city}>
+                    <Select value={p.city} onChange={(e) => set({ city: e.target.value as CityId })}>
                       {(Object.keys(CITIES) as CityId[]).map((c) => <option key={c} value={c}>{CITIES[c][lang === "ja" ? "ja" : "vi"]}</option>)}
-                    </select>
-                  </div>
-                  <div className="field"><label htmlFor={`pf${i}`}>{t.field}</label>
-                    <select id={`pf${i}`} className="input" value={p.field} onChange={(e) => set({ field: e.target.value as Plant["field"] })}>
+                    </Select>
+                  </Field>
+                  <Field label={t.field}>
+                    <Select value={p.field} onChange={(e) => set({ field: e.target.value as Plant["field"] })}>
                       <option value="mfg">{t.mfg}</option><option value="food">{t.food}</option>
-                    </select>
-                  </div>
+                    </Select>
+                  </Field>
                 </div>
-                <div className="field"><label htmlFor={`pd${i}`}>{t.dorm}</label><input id={`pd${i}`} className="input tnum" inputMode="numeric" value={p.dorm ?? ""} onChange={(e) => set({ dorm: e.target.value ? Number(e.target.value.replace(/\D/g, "")) : null })} /></div>
-              </div>
+                <Field label={t.dorm}><NumberInput value={p.dorm} onValue={(v) => set({ dorm: v })} /></Field>
+              </Surface>
             );
           })}
-          <Button variant="tertiary" icon="plus" onClick={() => setPlants([...plants, blankPlant(plants.length + 1)])}>{t.addPlant}</Button>
-          <div className="flex justify-between gap-2">
-            <Button variant="tertiary" icon="arrow-left" onClick={() => setStep(1)}>{t.back}</Button>
+          <Button variant="outline" icon="plus" onClick={() => setPlants([...plants, blankPlant(plants.length + 1)])}>{t.addPlant}</Button>
+          <div className="flex flex-wrap justify-between gap-2">
+            <Button variant="outline" icon="arrow-left" onClick={() => setStep(1)}>{t.back}</Button>
             <Button iconRight="arrow-right" onClick={() => go(step2Ok, 3)}>{t.next}</Button>
           </div>
         </div>
@@ -336,23 +321,19 @@ export default function HRSignup() {
         <div className="grid gap-4">
           <h2 className="font-semibold">{t.contactTitle}</h2>
           <div className="grid md:grid-cols-2 gap-3">
-            <div className="field"><label htmlFor="cn">{t.cName} <span className="text-faint">· {t.required}</span></label><input id="cn" className="input" value={contact.name} onChange={(e) => setContact({ ...contact, name: e.target.value })} />{err(!contact.name.trim(), t.required)}</div>
-            <div className="field"><label htmlFor="cr">{t.cRole}</label><input id="cr" className="input" value={contact.role} onChange={(e) => setContact({ ...contact, role: e.target.value })} /></div>
-            <div className="field"><label htmlFor="ce">{t.cEmail} <span className="text-faint">· {t.required}</span></label><input id="ce" type="email" className="input" value={contact.email} onChange={(e) => setContact({ ...contact, email: e.target.value })} />{err(!emailOk, t.emailErr)}</div>
-            <div className="field"><label htmlFor="cp">{t.cPhone} <span className="text-faint">· {t.required}</span></label><input id="cp" type="tel" className="input tnum" value={contact.phone} onChange={(e) => setContact({ ...contact, phone: e.target.value })} />{err(!contact.phone.trim(), t.required)}</div>
+            <Field label={t.cName} required error={check && !contact.name.trim() && t.required}><Input value={contact.name} onChange={(e) => setContact({ ...contact, name: e.target.value })} /></Field>
+            <Field label={t.cRole}><Input value={contact.role} onChange={(e) => setContact({ ...contact, role: e.target.value })} /></Field>
+            <Field label={t.cEmail} required error={check && !emailOk && t.emailErr}><Input type="email" value={contact.email} onChange={(e) => setContact({ ...contact, email: e.target.value })} /></Field>
+            <Field label={t.cPhone} required error={check && !contact.phone.trim() && t.required}><Input type="tel" className="tnum" value={contact.phone} onChange={(e) => setContact({ ...contact, phone: e.target.value })} /></Field>
           </div>
-          <div className="field"><span className="label">{t.cLang}</span><Segmented value={lang} onChange={(v) => s.setConfig({ hrLang: v as "en" | "ja" })} label={t.cLang} options={[{ value: "ja", label: "日本語" }, { value: "en", label: "English" }]} /></div>
-          <label className="flex items-start gap-3 cursor-pointer">
-            <input type="checkbox" className="size-5 mt-0.5 accent-[var(--color-bg-accent-solid)]" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
-            <span className="t-sm">{t.consent}</span>
-          </label>
-          {err(!agree, t.consentErr)}
-          <div className="flex justify-between gap-2">
-            <Button variant="tertiary" icon="arrow-left" onClick={() => setStep(2)}>{t.back}</Button>
+          <Field group label={t.cLang}><Segmented value={lang} onChange={(v) => s.setConfig({ hrLang: v as "en" | "ja" })} label={t.cLang} options={[{ value: "ja", label: "日本語" }, { value: "en", label: "English" }]} /></Field>
+          <Checkbox label={t.consent} checked={agree} onChange={setAgree} error={check && !agree && t.consentErr} />
+          <div className="flex flex-wrap justify-between gap-2">
+            <Button variant="outline" icon="arrow-left" onClick={() => setStep(2)}>{t.back}</Button>
             <Button icon="send-01" onClick={submit}>{t.submit}</Button>
           </div>
         </div>
       )}
-    </section>,
+    </Surface>,
   );
 }

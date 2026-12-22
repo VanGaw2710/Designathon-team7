@@ -45,7 +45,7 @@ dong_bo: 2026-12-21
 
 | # | Vấn đề | Đạt khi |
 |---|---|---|
-| 1 | **Tin HR chưa tới người lao động.** HR lưu vào `customJobs/posts`, màn người lao động vẫn đọc `JOBS` gốc; tạm dừng / đóng tin không phản ánh sang | Tin chỉ hiện sau khi duyệt; sửa / dừng / đóng cập nhật ở list, chi tiết, gợi ý |
+| 1 | **Tin HR chưa tới người lao động — xong 2026-12-22**, xem `ds-kintra-the-viec.md` mục 6. Lúc audit: HR lưu vào `customJobs/posts`, màn người lao động vẫn đọc `JOBS` gốc; tạm dừng / đóng tin không phản ánh sang | Tin chỉ hiện sau khi duyệt; sửa / dừng / đóng cập nhật ở list, chi tiết, gợi ý |
 | 2 | **Điều kiện ứng tuyển không thống nhất.** Nút, sheet và store kiểm khác nhau; máy quét thẻ luôn trả dữ liệu mẫu | 1 luật kiểm visa, giấy tờ, trạng thái tin lúc gửi; tài liệu mẫu ghi nhãn rõ |
 | 3 | **Mời phỏng vấn và nhận việc dùng chung 1 trạng thái** (`approved`) | Tách Phỏng vấn → Offer → Đã nhận; Chuẩn bị ngày 1, Senpai, tặng Plus chỉ mở ở Đã nhận |
 | 4 | **Ví ứng lương chưa có sổ ca thật.** Ca chỉ có đúng/sai (chưa có vắng), lương mặc định 8h/ca, ví mẫu dùng chung lịch sử | Đã làm = đã ứng + có thể ứng + phần giữ lại; ca vắng bị loại |
@@ -90,16 +90,16 @@ FitIndicator · ApplicationStatus / PostStatus / BoostBadges · JobSummaryCard (
 
 | # | Việc | Cỡ |
 |---|---|---|
-| 1 | Chốt token: raw → semantic → component, light-only, locale + density | S |
-| 2 | Button / ButtonLink / IconButton + công thức focus | M |
-| 3 | Field family; tách field ra khỏi render của JobForm | M |
-| 4 | Gộp Sheet / Drawer thành Dialog (focus trap, trả focus, khoá cuộn) | M |
-| 5 | Lựa chọn & menu theo chuẩn WAI-ARIA APG; 3 bộ lọc HR → FilterGroup | L |
-| 6 | Surface · Badge · Avatar · FitIndicator + bảng map trạng thái 2 vai | M |
-| 7 | Bộ phản hồi (Empty / Inline / Toast) + Progress / Stepper | M |
-| 8 | JobSummaryCard: 1 model cho list 375, thẻ nổi bật và xem trước của HR | L |
-| 9 | DataTable + CandidateTable, gộp 2 bảng ứng viên | L |
-| 10 | QA 2 lát cắt (Worker tìm → ứng tuyển · HR lọc → xem hồ sơ), xuất catalog, dọn code chết | M |
+| 1 | Chốt token: raw → semantic → component, light-only, locale + density — **xong 2026-12-22**, xem `ds-kintra-token.md` | S |
+| 2 | Button / ButtonLink / IconButton + công thức focus — **xong 2026-12-22**, xem `ds-kintra-nut.md` | M |
+| 3 | Field family; tách field ra khỏi render của JobForm — **xong 2026-12-22**, xem `ds-kintra-o-nhap.md` | M |
+| 4 | Gộp Sheet / Drawer thành Dialog (focus trap, trả focus, khoá cuộn) — **xong 2026-12-22**, xem `ds-kintra-dialog.md` | M |
+| 5 | Lựa chọn & menu theo chuẩn WAI-ARIA APG; 3 bộ lọc HR → FilterGroup — **xong 2026-12-22**, xem `ds-kintra-lua-chon.md` | L |
+| 6 | Surface · Badge · Avatar · FitIndicator + bảng map trạng thái 2 vai — **xong 2026-12-22**, xem `ds-kintra-nhan-trang-thai.md` | M |
+| 7 | Bộ phản hồi (Empty / Inline / Toast) + Progress / Stepper — **xong 2026-12-22**, xem `ds-kintra-phan-hoi-tien-do.md` | M |
+| 8 | JobSummaryCard: 1 model cho list 375, thẻ nổi bật và xem trước của HR — **xong 2026-12-22**, xem `ds-kintra-the-viec.md` | L |
+| 9 | DataTable + CandidateTable, gộp 2 bảng ứng viên — **xong 2026-12-22**, xem `ds-kintra-bang.md` | L |
+| 10 | QA 2 lát cắt (Worker tìm → ứng tuyển · HR lọc → xem hồ sơ), xuất catalog, dọn code chết — **xong 2026-12-22**, xem `ds-kintra-danh-muc.md` | M |
 
 Song song với bước 1–7: chốt 4 hợp đồng P0 ở mục 3 cùng PO, rồi mới làm bước 8–9.
 

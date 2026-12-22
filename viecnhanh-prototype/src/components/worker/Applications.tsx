@@ -1,15 +1,16 @@
 "use client";
 import { flushSync } from "react-dom";
 import Link from "next/link";
-import { Button, FitBadge, Icon, toast } from "@vn/components/ui";
+import { ButtonLink, Button, Icon, toast, Surface, ApplicationBadge, Step, Stepper } from "@vn/components/ui";
+import { JobSummaryCard } from "@vn/components/JobSummaryCard";
 import { StatusSteps } from "@vn/components/worker/Blocks";
-import { JOBS, jobById } from "@vn/lib/data";
-import { REJECT_REASONS, statusLabel } from "@vn/lib/labels";
+import { findJob } from "@vn/lib/hr-state";
+import { REJECT_REASONS } from "@vn/lib/labels";
+import { appState } from "@vn/lib/status";
 import { cityName, jobTitle, useLang, useT } from "@vn/lib/i18n";
 import { withViewTransition } from "@vn/lib/motion";
-import { takeHome, yen } from "@vn/lib/pay";
 import { fitOf, scoreMatch, suggestImprovements } from "@vn/lib/scoring";
-import { deadlineOf, displayStatus, fmtLeft, fmtSlot, useApp, useNow, type Application } from "@vn/lib/store";
+import { deadlineOf, displayStatus, fmtLeft, fmtSlot, useApp, useJobs, useNow, type Application } from "@vn/lib/store";
 import { senpaiFor } from "@vn/lib/senpai";
 import { earliestStart, fmtDate } from "@vn/lib/start";
 
@@ -29,7 +30,7 @@ export function AppCard({ a, now }: { a: Application; now: number }) {
   const lang = useLang();
   const t = useT();
   const s = useApp();
-  const job = jobById(a.jobId)!;
+  const job = findJob(a.jobId, s.customJobs)!;
   const st = displayStatus(a, s, now);
   const deadline = deadlineOf(a, s);
   const left = deadline - now;
@@ -46,7 +47,7 @@ export function AppCard({ a, now }: { a: Application; now: number }) {
           <h2 className="t-sub">{jobTitle(job, lang)}</h2>
         </div>
         <div className="flex shrink-0 flex-col items-end gap-1">
-          <span className={`badge badge-md shrink-0 ${st === "approved" ? "bg-[var(--color-bg-inverse-solid)] text-[var(--color-content-neutral-strongest)]" : st === "expired" || st === "rejected" ? "badge-dash" : "badge-solid"}`}>{statusLabel(st, lang)}</span>
+          <ApplicationBadge role="worker" size="md" state={appState(a, st)} />
           <Link href={`/worker/jobs/${job.id}`} data-id="app-detail" className="pressable t-sm font-semibold underline underline-offset-2 py-1">{t("Xem chi tiết", "詳細を見る", "View details")}</Link>
         </div>
       </div>
@@ -54,7 +55,7 @@ export function AppCard({ a, now }: { a: Application; now: number }) {
       {(st === "sent" || st === "viewed") && (
         <>
           <div className="mt-5"><StatusSteps status={st} /></div>
-          <div className="mt-5 well p-4">
+          <Surface variant="inset" pad="sm" className="mt-5">
             <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
               <div>
                 <p className="t-sm text-muted">{st === "viewed" ? t("HR đang xem hồ sơ · phản hồi trước", "HR確認中 · 返信期限", "HR reviewing · replies by") : t("HR phản hồi trước", "HR返信期限", "HR replies by")}</p>
@@ -76,17 +77,17 @@ export function AppCard({ a, now }: { a: Application; now: number }) {
               {t(`Nếu HR chưa trả lời trong ${s.config.deadlineH} giờ, bạn được gợi ý ngay 3 việc khác.`, `${s.config.deadlineH}時間以内にHRから返信がない場合、すぐに他の求人を3件ご紹介します。`)}{" "}
               <Link href="/worker/jobs" className="font-semibold underline underline-offset-2">{t("Xem 3 việc khác", "他の求人を3件見る")}</Link>
             </p>
-          </div>
+          </Surface>
         </>
       )}
 
       {st === "approved" && <Approved a={a} />}
       {st === "rejected" && (
         <>
-          <div className="mt-3 well p-4">
+          <Surface variant="inset" pad="sm" className="mt-3">
             <p className="t-sm text-muted">{t("Lý do từ nhà máy", "工場からの理由", "Feedback from plant")}</p>
             <p className="font-medium">{REJECT_REASONS.find((r) => r.id === a.rejectReason)?.[lang] ?? t("Nhà máy chưa chọn hồ sơ lần này.", "今回は見送りとなりました。", "The employer went with another candidate this time.")}</p>
-          </div>
+          </Surface>
           <UpSkill jobId={a.jobId} />
           <Alternatives exclude={a.jobId} title={t("Việc khác hợp với bạn", "あなたに合う他の求人", "Other jobs that fit you")} />
         </>
@@ -114,7 +115,8 @@ function Approved({ a }: { a: Application }) {
   const profile = useApp((s) => s.profile);
   const acceptOffer = useApp((s) => s.acceptOffer);
   const senpai = profile ? senpaiFor(profile, a.jobId) : null;
-  const job = jobById(a.jobId)!;
+  const custom = useApp((s) => s.customJobs);
+  const job = findJob(a.jobId, custom)!;
   const start = profile ? fmtDate(earliestStart(profile, a.decidedAt ?? a.appliedAt).date) : null;
   const iv = a.interview;
   // Order matches reality: invite → interview → (if hired) safety before day 1 → wallet after first shift.
@@ -129,30 +131,15 @@ function Approved({ a }: { a: Application }) {
     <div className="mt-5">
       <p className="t-h3">{t("Bạn được mời phỏng vấn", "面接に招待されました", "Interview invitation")}</p>
       {iv && (
-        <div className="mt-4 rounded-2xl bg-[var(--color-bg-inverse-solid)] text-[var(--color-content-neutral-strongest)] p-4 grid gap-3">
+        <div data-on-surface className="mt-4 rounded-2xl bg-[var(--color-bg-inverse-solid)] text-[var(--color-content-neutral-strongest)] p-4 grid gap-3">
           <div className="flex gap-3"><Icon name="calendar-check" /><span><span className="t-sm text-muted block">{t("Lịch phỏng vấn", "面接日時", "Interview time")}</span><b>{fmtSlot(iv.slot, lang)}</b></span></div>
           <div className="flex gap-3"><Icon name={iv.mode === "onsite" ? "marker-pin-02" : "phone-call"} /><span><span className="t-sm text-muted block">{iv.mode === "onsite" ? t("Tại nhà máy", "工場で対面", "On-site at plant") : t("Online", "オンライン", "Online")}</span><b>{iv.mode === "onsite" ? t(`${job.company} · ${cityName(job.city, lang)} (xem cổng vào trong tin nhắn Zalo OA). Mang thẻ cư trú.`, `${job.company} · ${cityName(job.city, lang)}（正門案内はZalo OA参照）。在留カード持参。`, `${job.company} · ${cityName(job.city, lang)} (gate info in Zalo OA message). Bring residence card.`) : t("Gọi video qua Zalo, HR sẽ gọi đúng giờ.", "Zaloビデオ通話。時間通りにHRから発信します。", "Zalo video call — HR will call at the scheduled time.")}</b></span></div>
           <Button size="sm" variant="secondary" icon="calendar" onClick={() => toast(t("Đã thêm vào lịch và nhắc trước 1 giờ qua Zalo OA", "カレンダーに追加し、1時間前にZalo OAで通知します", "Added to calendar with a 1h reminder via Zalo OA"), "calendar-check")}>{t("Thêm vào lịch", "カレンダーに追加", "Add to calendar")}</Button>
         </div>
       )}
-      <ol className="mt-4 grid gap-1">
-        {steps.map((x, i) => {
-          const inner = (
-            <>
-              <span className={`grid size-7 place-items-center rounded-full shrink-0 ${x.done ? "bg-[var(--color-bg-inverse-solid)] text-[var(--color-content-neutral-strongest)]" : "ring-1 ring-[color:var(--color-border-overlay-subtle-pressed)]"}`}>
-                {x.done ? <Icon name="check" size={16} /> : <span className="t-sm tnum">{i + 1}</span>}
-              </span>
-              <span className="flex-1"><b className="block">{x.t}</b><span className="t-sm muted-ink">{x.d}</span></span>
-              {x.href && <Icon name="chevron-right-01" />}
-            </>
-          );
-          return (
-            <li key={x.t}>
-              {x.href ? <Link href={x.href} className="flex items-center gap-3 py-2.5 rounded-xl pressable">{inner}</Link> : <div className="flex items-center gap-3 py-2.5">{inner}</div>}
-            </li>
-          );
-        })}
-      </ol>
+      <Stepper className="mt-4" label={t("Các bước tiếp theo", "今後の流れ", "Next steps")}>
+        {steps.map((x, i) => <Step key={x.t} state={x.done ? "done" : i === steps.findIndex((y) => !y.done) ? "current" : "todo"} label={x.t} note={x.d} href={x.href} />)}
+      </Stepper>
       {a.accepted ? (
         <div className="mt-4 rounded-2xl bg-[var(--color-bg-inverse-solid)] text-[var(--color-content-neutral-strongest)] p-4 flex gap-3" role="status">
           <Icon name="users-check" />
@@ -160,15 +147,14 @@ function Approved({ a }: { a: Application }) {
         </div>
       ) : null}
       {/* W2 · Chuẩn bị ngày 1 — lối vào từ hồ sơ được duyệt / đã nhận việc */}
-      <Link href={`/worker/start?app=${a.id}`} className="btn btn-lg btn-secondary pressable w-full mt-2" data-id="btn-day1">
-        <Icon name="rocket" />{t("Chuẩn bị ngày 1", "初日の準備", "Prepare for day 1")}
-      </Link>
+      <ButtonLink size="lg" variant="secondary" tone="inverse" block className="mt-2" icon="rocket" href={`/worker/start?app=${a.id}`} data-id="btn-day1">{t("Chuẩn bị ngày 1", "初日の準備", "Prepare for day 1")}
+      </ButtonLink>
       {a.accepted ? null : (
         <div className="mt-4 grid gap-2">
           <Button
             size="lg"
             block
-            variant="inverse"
+            tone="inverse"
             icon="check-circle"
             onClick={() => {
               withViewTransition(() => {
@@ -189,12 +175,11 @@ function Approved({ a }: { a: Application }) {
 }
 
 function Alternatives({ exclude, title }: { exclude: string; title: string }) {
-  const lang = useLang();
   const t = useT();
   const s = useApp();
   const p = s.profile!;
   const applied = new Set(s.apps.filter((x) => x.candidateId === "me").map((x) => x.jobId));
-  const alts = JOBS.filter((j) => j.id !== exclude && !applied.has(j.id))
+  const alts = useJobs().filter((j) => j.id !== exclude && !applied.has(j.id))
     .map((j) => ({ j, m: scoreMatch(p, j, s.config.weights) }))
     .filter((r) => r.m.gate.pass)
     .sort((a, b) => b.m.total - a.m.total)
@@ -202,23 +187,8 @@ function Alternatives({ exclude, title }: { exclude: string; title: string }) {
   return (
     <div className="mt-4">
       <p className="t-sm font-semibold mb-2">{title}</p>
-      <ul className="grid gap-2">
-        {alts.map(({ j, m }) => {
-          const pay = takeHome(j, p.relocate);
-          return (
-            <li key={j.id}>
-              <Link href={`/worker/jobs/${j.id}`} className="flex items-center gap-3 well p-3 pressable">
-                <span className="flex-1 min-w-0">
-                  <b className="block truncate">{jobTitle(j, lang)}</b>
-                  <span className="t-sm text-muted block">{j.company} · {yen(pay.net)}{t("/tháng ước tính", "/月目安", "/mo est.")}</span>
-                  <span className="t-sm text-muted block mt-1">{pay.housingNote}</span>
-                  <span className="mt-1.5 inline-block"><FitBadge level={fitOf(m, s.config.threshold)} /></span>
-                </span>
-                <Icon name="chevron-right-01" className="text-faint" />
-              </Link>
-            </li>
-          );
-        })}
+      <ul className="grid grid-cols-1 gap-2">
+        {alts.map(({ j, m }) => <li key={j.id}><JobSummaryCard variant="compact" nested job={j} dorm={p.relocate} fit={fitOf(m, s.config.threshold)} /></li>)}
       </ul>
       {alts.length === 0 && <Button variant="secondary" onClick={() => location.assign("/worker/jobs")}>{t("Xem tất cả việc", "すべての求人を見る", "Browse all jobs")}</Button>}
     </div>
@@ -228,7 +198,7 @@ function Alternatives({ exclude, title }: { exclude: string; title: string }) {
 function UpSkill({ jobId }: { jobId: string }) {
   const t = useT();
   const s = useApp();
-  const job = jobById(jobId)!;
+  const job = findJob(jobId, s.customJobs)!;
   const m = scoreMatch(s.profile!, job, s.config.weights);
   if (fitOf(m, s.config.threshold) === "great") return null;
   const ups = suggestImprovements(s.profile!, job, s.config.weights).slice(0, 2);
@@ -237,7 +207,7 @@ function UpSkill({ jobId }: { jobId: string }) {
     <div className="mt-4">
       <p className="t-sm font-semibold mb-2">{t("Gợi ý nâng tay nghề cho lần sau", "次回に向けたスキル提案", "Suggestions for next time")}</p>
       <ul className="grid gap-2">{ups.map((u) => <li key={u.id} className="flex gap-3 rounded-2xl bg-brand-soft p-3"><Icon name="trend-up-01" className="text-brand mt-0.5" /><span><b className="block">{u.label}</b><span className="t-sm text-muted">{u.detail}</span></span></li>)}</ul>
-      <Link href={`/worker/improve?job=${jobId}`} className="btn btn-sm btn-secondary pressable mt-2">{t("Cập nhật hồ sơ", "プロフィールを更新", "Update profile")}</Link>
+      <ButtonLink size="sm" variant="secondary" className="mt-2" href={`/worker/improve?job=${jobId}`}>{t("Cập nhật hồ sơ", "プロフィールを更新", "Update profile")}</ButtonLink>
     </div>
   );
 }

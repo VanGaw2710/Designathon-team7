@@ -39,7 +39,7 @@ flowchart TD
   WST --> WWA["/worker/wallet<br/>Ví ứng lương"]
   WK --> WPR["/worker/profile<br/>Tôi (menu)"]
   WPR --> WPL["/worker/plus<br/>Gói KINTRA Plus"]
-  WJ --> WAS["/worker/ask<br/>Hỏi Senpai"]
+  WJ --> WAS["/worker/ask<br/>Hỏi trợ lý AI"]
   WAN --> WLE["/worker/learn<br/>Học & ôn thi"]
 
   HR --> HSU["/hr/signup<br/>Đăng ký công ty"]
@@ -72,7 +72,7 @@ flowchart TD
 | Chuẩn bị ngày 1 | `/worker/start?app=:id` | Có · đã được duyệt |
 | Học an toàn | `/worker/safety` · `?from=start` | Có · đã nhận việc |
 | Ví ứng lương | `/worker/wallet` | Có · mở khi có ca đã xác nhận |
-| Hỏi Senpai | `/worker/ask` | Có |
+| Hỏi trợ lý AI | `/worker/ask` | Có |
 | **Tôi** | `/worker/profile` | Có |
 | Gói Plus | `/worker/plus` · sheet `open` | Có |
 | Học & ôn thi | `/worker/learn` · `?cert=:id` · `?job=:id` | Có |

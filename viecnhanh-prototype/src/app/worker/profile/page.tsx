@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Avatar, Button, Icon, InlineNote, Segmented, toast } from "@vn/components/ui";
+import { ButtonLink, Avatar, Button, Icon, InlineNote, Segmented, toast, Surface, Badge, VerifyBadge, EmptyState } from "@vn/components/ui";
 import { Screen, TopBar } from "@vn/components/worker/Shell";
 import { AppCard, useMyApps } from "@vn/components/worker/Applications";
 import { PlusSheet, type PlusReason } from "@vn/components/worker/PlusSheet";
@@ -49,23 +49,23 @@ export default function Profile() {
       {/* Desktop: 2 cột — trái là thông tin cá nhân (sticky), phải là dashboard ứng tuyển. Mobile xếp chồng. */}
       <div className="px-5 lg:px-0 grid gap-6 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:items-start">
       <div className="grid gap-4 max-w-[640px] lg:sticky lg:top-[136px]">
-        <section className="card p-6 flex items-center gap-4" data-reveal>
-          <Avatar name={p.name} size={64} />
+        <Surface as="section" pad="lg" className="flex items-center gap-4" data-reveal>
+          <Avatar name={p.name} size="lg" />
           <div className="min-w-0">
             <h1 className="t-h4 truncate">{p.name}</h1>
             <p className="t-sm text-muted">
               {lang === "ja" ? `${authLabel}でログイン中` : lang === "en" ? `Signed in with ${authLabel}` : `Đăng nhập bằng ${authLabel}`}
             </p>
             <div className="mt-2 flex flex-wrap gap-1.5">
-              <Verify label={t("Visa", "在留資格", "Visa")} state={scanned ? "ok" : "none"} />
-              <Verify label={t("Thẻ cư trú", "在留カード", "Residence card")} state={scanned ? "ok" : "none"} />
-              <Verify label={t("Chứng chỉ", "資格", "Certificates")} state={p.certs.length ? "pending" : "none"} />
-              {safetyDone && <span className="badge"><Icon name="award-01" size={14} />{t("An toàn: hoàn thành", "安全教育：完了", "Safety: done")}</span>}
+              <VerifyBadge label={t("Visa", "在留資格", "Visa")} state={scanned ? "verified" : "none"} />
+              <VerifyBadge label={t("Thẻ cư trú", "在留カード", "Residence card")} state={scanned ? "verified" : "none"} />
+              <VerifyBadge label={t("Chứng chỉ", "資格", "Certificates")} state={p.certs.length ? "pending" : "none"} />
+              {safetyDone && <Badge icon="award-01">{t("An toàn: hoàn thành", "安全教育：完了", "Safety: done")}</Badge>}
             </div>
           </div>
-        </section>
+        </Surface>
 
-        <section className="card p-6" data-reveal aria-labelledby="pf-h">
+        <Surface as="section" pad="lg" data-reveal aria-labelledby="pf-h">
           <div className="flex items-center justify-between mb-4">
             <h2 id="pf-h" className="t-sub">{t("Hồ sơ AI dùng để chấm điểm", "AIが照合に使うプロフィール", "Profile used for AI matching")}</h2>
           </div>
@@ -89,15 +89,15 @@ export default function Profile() {
               <Row k={t("Tiếng Nhật", "日本語", "Japanese")} v={p.jlpt === 0 ? t("Chưa có", "なし", "None") : JLPT[p.jlpt]} />
             </Group>
           </dl>
-        </section>
+        </Surface>
 
         {/* N05.8 · N05.9 · lối vào Ví và Plus; nhắc hạn thẻ cư trú; CV tiếng Nhật thuộc Plus */}
-        <section className="card p-6 grid gap-1" data-reveal data-id="profile-extras">
+        <Surface as="section" pad="lg" className="grid gap-1" data-reveal data-id="profile-extras">
           {cardDays !== null && cardDays <= 120 && (
-            <div className="mb-2"><InlineNote icon="calendar" tone="warn">{t(`Thẻ cư trú hết hạn ngày ${expiry} (còn ${Math.max(0, cardDays)} ngày). Nộp gia hạn sớm ở cục xuất nhập cảnh.`, `在留カードの期限は${expiry}（残り${Math.max(0, cardDays)}日）。早めに更新申請を。`, `Residence card expires ${expiry} (${Math.max(0, cardDays)} days left). Apply to renew early.`)}</InlineNote></div>
+            <div className="mb-2"><InlineNote icon="calendar" tone="warning">{t(`Thẻ cư trú hết hạn ngày ${expiry} (còn ${Math.max(0, cardDays)} ngày). Nộp gia hạn sớm ở cục xuất nhập cảnh.`, `在留カードの期限は${expiry}（残り${Math.max(0, cardDays)}日）。早めに更新申請を。`, `Residence card expires ${expiry} (${Math.max(0, cardDays)} days left). Apply to renew early.`)}</InlineNote></div>
           )}
           <Link href="/worker/plus" className="flex items-center gap-3 py-2">
-            <span className={`badge ${hasPlus ? "badge-solid" : "badge-dash"}`}>Plus</span>
+            <Badge tone={hasPlus ? "solid" : "dashed"}>Plus</Badge>
             <span className="flex-1 min-w-0"><b className="block">{t("Gói Plus", "Plusプラン", "Plus plan")}</b><span className="t-sm text-muted">{plusText}</span></span>
             <Icon name="chevron-right-01" className="text-faint" />
           </Link>
@@ -111,9 +111,9 @@ export default function Profile() {
             <span className="flex-1"><b className="block">{t("Ví ứng lương", "給与前払い", "Earned-wage wallet")}</b><span className="t-sm text-muted">{t("Rút phần lương đã làm", "勤務済み分を前払い", "Withdraw pay you've already earned")}</span></span>
             <Icon name="chevron-right-01" className="text-faint" />
           </Link>
-        </section>
+        </Surface>
 
-        <section className="card p-6 grid gap-4" data-reveal>
+        <Surface as="section" pad="lg" className="grid gap-4" data-reveal>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="font-medium">{t("Ngôn ngữ", "言語", "Language")}</span>
             <div className="w-full sm:w-[240px]">
@@ -134,10 +134,10 @@ export default function Profile() {
             </span>
             <Icon name="chevron-right-01" className="text-faint" />
           </button>
-        </section>
+        </Surface>
 
         <div data-reveal>
-          <Button block variant="flat" icon="log-out-01" onClick={() => { logout(); router.push("/worker"); }}>{t("Đăng xuất", "ログアウト", "Sign out")}</Button>
+          <Button block variant="ghost" icon="log-out-01" onClick={() => { logout(); router.push("/worker"); }}>{t("Đăng xuất", "ログアウト", "Sign out")}</Button>
         </div>
       </div>
       <ApplicationsDashboard />
@@ -171,17 +171,17 @@ function ApplicationsDashboard() {
 
   return (
     <div id="ung-tuyen" className="grid gap-4 min-w-0 scroll-mt-[140px]">
-      <section className="card p-6" data-reveal aria-labelledby="dash-h">
+      <Surface as="section" pad="lg" data-reveal aria-labelledby="dash-h">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
           <h2 id="dash-h" className="t-h4">{t("Tiến độ ứng tuyển", "応募の進捗", "Application progress")}</h2>
-          <Link href="/worker/jobs" className="btn btn-sm btn-secondary pressable"><Icon name="search-md" size={16} />{t("Tìm thêm việc", "求人を探す", "Find more jobs")}</Link>
+          <ButtonLink size="sm" variant="secondary" icon="search-md" href="/worker/jobs">{t("Tìm thêm việc", "求人を探す", "Find more jobs")}</ButtonLink>
         </div>
         <dl className="grid grid-cols-2 xl:grid-cols-4 gap-3">
           {stats.map((x) => (
-            <div key={x.k} className="well p-4">
+            <Surface variant="inset" pad="sm" key={x.k}>
               <dt className="flex items-center gap-2 t-sm text-muted"><Icon name={x.icon} size={16} />{x.k}</dt>
               <dd className="mt-2 t-h2 tnum">{x.v}</dd>
-            </div>
+            </Surface>
           ))}
         </dl>
         {total > 0 && (
@@ -194,20 +194,18 @@ function ApplicationsDashboard() {
             </ul>
           </div>
         )}
-      </section>
+      </Surface>
 
       {groups.map((g) => (
         <section key={g.key} aria-labelledby={`pg-${g.key}`}>
-          <h3 id={`pg-${g.key}`} className="t-sub mb-3 flex items-center gap-2" data-reveal>{g.title}<span className="badge tnum">{g.list.length}</span></h3>
+          <h3 id={`pg-${g.key}`} className="t-sub mb-3 flex items-center gap-2" data-reveal>{g.title}<Badge className="tnum">{g.list.length}</Badge></h3>
           <div className="grid gap-3">{g.list.map((a) => <div key={a.id} data-reveal><AppCard a={a} now={now} /></div>)}</div>
         </section>
       ))}
       {total === 0 && (
-        <div className="card-flat p-8 text-center" data-reveal>
-          <span className="mx-auto grid size-14 place-items-center rounded-full bg-subtle mb-4"><Icon name="file-check" size={24} /></span>
-          <p className="t-sub">{t("Chưa có hồ sơ nào", "応募はまだありません", "No applications yet")}</p>
-          <Link href="/worker/jobs" className="btn btn-primary pressable mt-4">{t("Xem việc phù hợp", "合う求人を見る", "Browse matching jobs")}</Link>
-        </div>
+        <EmptyState icon="file-check" title={t("Chưa có hồ sơ nào", "応募はまだありません", "No applications yet")} action={<ButtonLink href="/worker/jobs">{t("Xem việc phù hợp", "合う求人を見る", "Browse matching jobs")}</ButtonLink>}>
+          {t("Ứng tuyển một việc để HR trả lời trong 24 giờ.", "応募するとHRから24時間以内に返答があります。", "Apply to a job and HR replies within 24 hours.")}
+        </EmptyState>
       )}
     </div>
   );
@@ -220,20 +218,10 @@ function Group({ title, step, children }: { title: string; step: number; childre
     <div className="grid gap-3 pb-4 hair-b last:border-0 last:pb-0">
       <div className="flex items-center justify-between gap-3">
         <p className="font-semibold">{title}</p>
-        <Link href={`/worker/onboarding?edit=1&step=${step}`} className="btn btn-xs btn-secondary pressable" aria-label={`${editWord} ${title}`}><Icon name="edit-02" size={16} />{editWord}</Link>
+        <ButtonLink size="xs" variant="secondary" icon="edit-02" href={`/worker/onboarding?edit=1&step=${step}`} aria-label={`${editWord} ${title}`}>{editWord}</ButtonLink>
       </div>
       {children}
     </div>
-  );
-}
-
-function Verify({ label, state }: { label: string; state: "ok" | "pending" | "none" }) {
-  const t = useT();
-  const text = state === "ok" ? t("Đã xác minh", "確認済み", "Verified") : state === "pending" ? t("Đang xác minh", "確認中", "Pending") : t("Chưa có", "未提出", "None");
-  return (
-    <span className={`badge ${state === "ok" ? "bg-[var(--color-bg-positive-subtle)] text-[var(--color-content-positive-base)]" : state === "pending" ? "bg-brand-soft text-brand" : "badge-dash"}`}>
-      <Icon name={state === "ok" ? "shield-tick" : state === "pending" ? "hourglass" : "info-circle"} size={14} />{label}: {text}
-    </span>
   );
 }
 

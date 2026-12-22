@@ -1,28 +1,28 @@
 "use client";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useRef, useState } from "react";
-import { Button, FitBadge, Icon } from "@vn/components/ui";
+import { Button, Icon, Surface, Badge } from "@vn/components/ui";
+import { JobSummaryCard } from "@vn/components/JobSummaryCard";
 import { AIThinking } from "@vn/components/worker/Blocks";
 import { OpportunityMap } from "@vn/components/worker/OpportunityMap";
-import { CERTS, JLPT, JOBS, SKILLS, VISAS, type SkillId } from "@vn/lib/data";
-import { cityName, jobTitle, useLang, useT } from "@vn/lib/i18n";
-import { takeHome, yen } from "@vn/lib/pay";
+import { CERTS, JLPT, SKILLS, VISAS, type SkillId } from "@vn/lib/data";
+import { cityName, useLang, useT } from "@vn/lib/i18n";
 import { fitOf, scoreMatch } from "@vn/lib/scoring";
-import { useApp, takeNext } from "@vn/lib/store";
+import { useApp, useJobs, takeNext } from "@vn/lib/store";
 import { enter, useGSAP } from "@vn/lib/motion";
 
 export default function Analyzing() {
   const router = useRouter();
   const profile = useApp((s) => s.profile)!;
   const cfg = useApp((s) => s.config);
+  const jobs = useJobs();
   const lang = useLang();
   const t = useT();
   const [done, setDone] = useState(false);
   const result = useRef<HTMLDivElement>(null);
 
   const ranked = useMemo(
-    () => JOBS.map((j) => { const m = scoreMatch(profile, j, cfg.weights); return { j, m, fit: fitOf(m, cfg.threshold) }; }).sort((a, b) => b.m.total - a.m.total),
+    () => jobs.map((j) => { const m = scoreMatch(profile, j, cfg.weights); return { j, m, fit: fitOf(m, cfg.threshold) }; }).sort((a, b) => b.m.total - a.m.total),
     [profile, cfg.weights, cfg.threshold],
   );
   const great = ranked.filter((r) => r.fit === "great");
@@ -39,7 +39,7 @@ export default function Analyzing() {
   const steps = [
     { title: t("Đọc thẻ cư trú", "在留カードを読み取り中", "Reading residence card"), sub: `${VISAS[profile.visa][lang]}` },
     {
-      title: t(`Kiểm tra visa với ${JOBS.length} nhà máy`, `${JOBS.length}社の工場と在留資格を照合`, `Checking visa against ${JOBS.length} factories`),
+      title: t(`Kiểm tra visa với ${jobs.length} nhà máy`, `${jobs.length}社の工場と在留資格を照合`, `Checking visa against ${jobs.length} factories`),
       sub: hidden.length ? t(`Ẩn ${hidden.length} việc visa không cho phép`, `在留資格に合わない${hidden.length}件を非表示`, `Hiding ${hidden.length} visa-ineligible jobs`) : t("Visa hợp lệ với tất cả việc", "すべての求人で在留資格が適合", "Eligible for all open jobs"),
     },
     { title: t("So kỹ năng & chứng chỉ", "スキル・資格を照合", "Matching skills & certificates"), sub: skills.join(", ") },
@@ -49,7 +49,7 @@ export default function Analyzing() {
     },
     {
       title: t("Xếp việc theo mức phù hợp", "マッチ度順に並べ替え", "Ranking jobs by fit"),
-      sub: t(`${great.length} việc rất phù hợp`, `とても合う求人 ${great.length}件`, `${great.length} great ${great.length === 1 ? "match" : "matches"}`),
+      sub: t(`${great.length} việc rất phù hợp`, `「高い適合」の求人 ${great.length}件`, `${great.length} great ${great.length === 1 ? "match" : "matches"}`),
     },
   ];
 
@@ -70,19 +70,19 @@ export default function Analyzing() {
       <p className="t-eyebrow mb-3 flex items-center gap-2 !text-brand"><Icon name="stars-01" solid size={16} />{t("AI đang dựng hồ sơ", "AIがプロフィール作成中", "AI building your profile")}</p>
       <h1 className="t-h2 mb-6">
         {done
-          ? (great.length ? t(`Có ${great.length} việc rất phù hợp với bạn`, `とても合う求人が${great.length}件あります`, `${great.length} great ${great.length === 1 ? "match" : "matches"} found`) : t("AI đã kiểm tra hồ sơ của bạn", "プロフィールを確認しました", "AI finished checking your profile"))
+          ? (great.length ? t(`Có ${great.length} việc rất phù hợp với bạn`, `「高い適合」の求人が${great.length}件あります`, `${great.length} great ${great.length === 1 ? "match" : "matches"} found`) : t("AI đã kiểm tra hồ sơ của bạn", "プロフィールを確認しました", "AI finished checking your profile"))
           : t("Chờ một chút, AI đang đọc hồ sơ…", "プロフィールを読み取り中…", "One moment, AI is reading your profile…")}
       </h1>
 
-      <div className={`card p-5 ${done ? "hidden" : ""}`}>
+      <Surface pad="md" className={`${done ? "hidden" : ""}`}>
         <AIThinking steps={steps} onDone={() => setDone(true)} />
         <div className="mt-4 pt-3 hair-t flex justify-end">
-          <Button size="sm" variant="flat" iconRight="arrow-right" onClick={() => setDone(true)}>{t("Xem kết quả ngay", "今すぐ結果を見る", "Skip to results")}</Button>
+          <Button size="sm" variant="ghost" iconRight="arrow-right" onClick={() => setDone(true)}>{t("Xem kết quả ngay", "今すぐ結果を見る", "Skip to results")}</Button>
         </div>
-      </div>
+      </Surface>
 
-      <div ref={result} className={done ? "grid gap-4" : "hidden"}>
-        <section data-res className="card p-5" aria-labelledby="ai-h">
+      <div ref={result} className={done ? "grid grid-cols-1 gap-4" : "hidden"}>
+        <Surface as="section" pad="md" data-res aria-labelledby="ai-h">
           <h2 id="ai-h" className="t-sub mb-1">{t("AI hiểu về bạn như sau", "AIが読み取った内容", "What AI understood")}</h2>
           <p className="t-sm text-muted mb-4">{t("Sai chỗ nào bạn có thể sửa lại sau trong mục Tôi.", "間違いがあればマイページからいつでも修正できます。", "You can fix anything later in the Me tab.")}</p>
           <ul className="grid gap-3">
@@ -93,25 +93,25 @@ export default function Analyzing() {
               </li>
             ))}
           </ul>
-        </section>
+        </Surface>
 
         <section data-res aria-labelledby="great-h">
-          <h2 id="great-h" className="t-h4 mb-3 flex items-center gap-2">{t("Rất phù hợp", "とても合う", "Great match")} <span className="badge badge-md bg-brand-soft text-brand tnum">{great.length}</span></h2>
-          <ul className="grid gap-2">{great.map((r) => <JobRow key={r.j.id} r={r} relocate={profile.relocate} />)}</ul>
+          <h2 id="great-h" className="t-h4 mb-3 flex items-center gap-2">{t("Rất phù hợp", "高い適合", "Great fit")} <Badge tone="brand" size="md" className="tnum">{great.length}</Badge></h2>
+          <ul className="grid grid-cols-1 gap-2">{great.map((r) => <li key={r.j.id}><JobSummaryCard variant="compact" job={r.j} dorm={profile.relocate} fit={r.fit} /></li>)}</ul>
           {!great.length && (
             <p className="text-muted">
               {possible.length
-                ? t("Chưa có việc rất phù hợp. Xem các việc có thể phù hợp bên dưới.", "「とても合う」求人はありません。下の「合いそう」をご覧ください。", "No great matches yet. Check the possible matches below.")
-                : t("Chưa có việc rất phù hợp. Xem tất cả việc để biết lý do và kiểm tra lại hồ sơ.", "「とても合う」求人はありません。すべての求人で理由を確認してください。", "No great matches yet. View all jobs to see why and update your profile.")}
+                ? t("Chưa có việc rất phù hợp. Xem các việc có thể phù hợp bên dưới.", "「高い適合」求人はありません。下の「適合の可能性」をご覧ください。", "No great matches yet. Check the possible matches below.")
+                : t("Chưa có việc rất phù hợp. Xem tất cả việc để biết lý do và kiểm tra lại hồ sơ.", "「高い適合」求人はありません。すべての求人で理由を確認してください。", "No great matches yet. View all jobs to see why and update your profile.")}
             </p>
           )}
         </section>
 
         {possible.length > 0 && (
           <section data-res aria-labelledby="pos-h">
-            <h2 id="pos-h" className="t-h4 mb-1 flex items-center gap-2">{t("Có thể phù hợp", "合いそう", "Possible match")} <span className="badge badge-md tnum">{possible.length}</span></h2>
+            <h2 id="pos-h" className="t-h4 mb-1 flex items-center gap-2">{t("Có thể phù hợp", "適合の可能性", "Possible fit")} <Badge size="md" className="tnum">{possible.length}</Badge></h2>
             <p className="t-sm text-muted mb-3">{t("Mức gợi ý tổng hợp nhiều tiêu chí. Bạn vẫn có thể xem và quyết định ứng tuyển.", "複数条件での総合評価です。詳細を見て応募するか決められます。", "Combined across multiple criteria. You can still review and decide.")}</p>
-            <ul className="grid gap-2">{possible.map((r) => <JobRow key={r.j.id} r={r} relocate={profile.relocate} />)}</ul>
+            <ul className="grid grid-cols-1 gap-2">{possible.map((r) => <li key={r.j.id}><JobSummaryCard variant="compact" job={r.j} dorm={profile.relocate} fit={r.fit} /></li>)}</ul>
           </section>
         )}
 
@@ -134,25 +134,5 @@ export default function Analyzing() {
         </div>
       </div>
     </div>
-  );
-}
-
-function JobRow({ r, relocate }: { r: { j: (typeof JOBS)[number]; fit: "great" | "possible" | "not" }; relocate: boolean }) {
-  const lang = useLang();
-  const t = useT();
-  const pay = takeHome(r.j, relocate);
-  return (
-    <li>
-      <Link href={`/worker/jobs/${r.j.id}`} className="card pressable flex items-center gap-4 p-4 hover:shadow-[var(--shadow-bottom-2)]">
-        <span className={`grid size-12 shrink-0 place-items-center rounded-2xl ${r.fit === "great" ? "ink" : "bg-brand-soft text-brand"}`}><Icon name="building-02" /></span>
-        <span className="flex-1 min-w-0">
-          <span className="font-semibold block truncate">{jobTitle(r.j, lang)}</span>
-          <span className="t-sm text-muted block truncate">{r.j.company} · {cityName(r.j.city, lang)}</span>
-          <span className="mt-1.5 flex flex-wrap items-center gap-2"><FitBadge level={r.fit} /><span className="t-sm font-semibold tnum">{yen(pay.net)}<span className="text-muted font-normal">{t("/tháng ước tính", "/月（推定）", "/mo est.")}</span></span></span>
-          <span className="t-sm text-muted block mt-1">{pay.housingNote}</span>
-        </span>
-        <Icon name="chevron-right-01" className="text-faint" />
-      </Link>
-    </li>
   );
 }

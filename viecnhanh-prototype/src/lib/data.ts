@@ -449,21 +449,21 @@ export const SEED_CANDIDATES: SeedCandidate[] = [
 ];
 
 // Demo data — mô phỏng, không phải số liệu thật.
-// Vietnamese workers already at each plant. Only askable + attendance-verified people can be asked (hometown senpai).
-export type Peer = { id: string; name: string; years: number; quote: string; rating: number; askable: boolean; province: string; attendanceVerified: boolean };
+// Vietnamese workers already at each plant. Only askable + attendance-verified people can welcome a newcomer (senpai).
+export type Peer = { id: string; name: string; years: number; askable: boolean; province: string; attendanceVerified: boolean };
 export const PEERS: Record<string, { count: number; peers: Peer[] }> = {
   "mikawa-cnc": {
     count: 12,
     peers: [
-      { id: "pe1", name: "Đặng Văn Hùng", years: 2, quote: "Tăng ca đúng mô tả, ký túc xá sạch.", rating: 4.6, askable: true, province: "Nghệ An", attendanceVerified: true },
-      { id: "pe2", name: "Lý Thị Thu", years: 1, quote: "Tổ trưởng người Nhật dễ tính, dạy kỹ.", rating: 4.4, askable: true, province: "Thanh Hoá", attendanceVerified: true },
-      { id: "pe3", name: "Cao Minh Đức", years: 3, quote: "Ca đêm hơi mệt nhưng phụ cấp tốt.", rating: 4.2, askable: false, province: "Nam Định", attendanceVerified: true },
+      { id: "pe1", name: "Đặng Văn Hùng", years: 2, askable: true, province: "Nghệ An", attendanceVerified: true },
+      { id: "pe2", name: "Lý Thị Thu", years: 1, askable: true, province: "Thanh Hoá", attendanceVerified: true },
+      { id: "pe3", name: "Cao Minh Đức", years: 3, askable: false, province: "Nam Định", attendanceVerified: true },
     ],
   },
   "okazaki-nc": {
     count: 5,
     peers: [
-      { id: "pe4", name: "Vương Quốc Huy", years: 2, quote: "Việc đều, ít tăng ca hơn quảng cáo.", rating: 4.0, askable: true, province: "Hà Tĩnh", attendanceVerified: true },
+      { id: "pe4", name: "Vương Quốc Huy", years: 2, askable: true, province: "Hà Tĩnh", attendanceVerified: true },
     ],
   },
 };

@@ -3,10 +3,11 @@
 // Mọi giá là giá minh hoạ, thanh toán là mô phỏng (LC-12). Tin mời Zalo không nhắc quà (LC-09).
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { Button, Icon, InlineNote, Segmented, Sheet, Toggle, toast } from "@vn/components/ui";
+import { ButtonLink, Button, Icon, InlineNote, Segmented, Dialog, Toggle, toast, Surface, PostStatusBadge } from "@vn/components/ui";
 import { DEMO_PROFILE, SEED_CANDIDATES, type Profile } from "@vn/lib/data";
 import { PRICES, findJob, type PostStatus } from "@vn/lib/hr-state";
 import { fitOf, scoreMatch, visaGate } from "@vn/lib/scoring";
+import { POST } from "@vn/lib/status";
 import { simNow, useApp } from "@vn/lib/store";
 
 /** Tập ứng viên demo ít người → nhân hệ số để ra số gần thật, luôn ghi "ước tính". */
@@ -15,7 +16,6 @@ const SCALE = 12;
 const T = {
   en: {
     title: "Boost this post",
-    status: { draft: "Draft", review: "In review", open: "Open", paused: "Paused", closed: "Closed" } as Record<PostStatus, string>,
     notOpen: (st: string) => `Only open posts can be boosted. This post is ${st.toLowerCase()} — reopen it in Job posts first.`,
     locked: "Boosting is part of the Fast Hire plan. Your Basic plan still includes posting, AI ranking, visa-checked applicants and the 24h rule.",
     seePlans: "Compare plans",
@@ -50,7 +50,6 @@ const T = {
   },
   ja: {
     title: "求人をブースト",
-    status: { draft: "下書き", review: "審査中", open: "募集中", paused: "一時停止", closed: "募集終了" } as Record<PostStatus, string>,
     notOpen: (st: string) => `ブーストできるのは「募集中」の求人のみです。この求人は「${st}」です。求人管理で再開してください。`,
     locked: "ブーストは「スピード採用」プランの機能です。ベーシックでも掲載・AI順位付け・在留資格確認済みの応募・24時間ルールは利用できます。",
     seePlans: "プランを比較",
@@ -139,15 +138,16 @@ export function BoostSheet({ open, onClose, jobId }: { open: boolean; onClose: (
   );
 
   return (
-    <Sheet
+    <Dialog
       open={open}
       onClose={onClose}
+      dirty={step === "confirm" || sponsored !== !!b.sponsored || urgent !== !!b.urgent || gift !== !!b.giftPlus || zalo}
       title={step === "edit" ? t.title : t.confirmTitle}
       footer={
         blocked ? (
-          <Link href="/hr/jobs" className="btn btn-lg btn-secondary pressable w-full" onClick={onClose}>{lang === "ja" ? "求人管理へ" : "Go to Job posts"}</Link>
+          <ButtonLink size="lg" variant="secondary" block href="/hr/jobs" onClick={onClose}>{lang === "ja" ? "求人管理へ" : "Go to Job posts"}</ButtonLink>
         ) : !fast ? (
-          <Link href="/hr/plan?change=fast" className="btn btn-lg btn-primary pressable w-full" onClick={onClose}>{t.seePlans}</Link>
+          <ButtonLink size="lg" block href="/hr/plan?change=fast" onClick={onClose}>{t.seePlans}</ButtonLink>
         ) : step === "edit" ? (
           <Button size="lg" block iconRight="arrow-right" onClick={() => setStep("confirm")}>{t.review}</Button>
         ) : (
@@ -155,14 +155,14 @@ export function BoostSheet({ open, onClose, jobId }: { open: boolean; onClose: (
         )
       }
     >
-      <div className="rounded-2xl well p-4 mb-4">
+      <Surface variant="inset" pad="sm" className="rounded-2xl mb-4">
         <p className="t-sm text-muted">{job.companyJa} · {job.company}</p>
         <p className="font-semibold">{name}</p>
-        <span className={`badge mt-2 ${status === "open" ? "badge-solid" : "badge-dash"}`}>{t.status[status]}</span>
-      </div>
+        <PostStatusBadge status={status} className="mt-2" />
+      </Surface>
 
       {blocked ? (
-        <InlineNote icon="lock-01" tone="warn">{t.notOpen(t.status[status])}</InlineNote>
+        <InlineNote icon="lock-01" tone="warning">{t.notOpen(POST[status][lang])}</InlineNote>
       ) : step === "confirm" ? (
         <div className="grid gap-4">
           <section>
@@ -179,15 +179,15 @@ export function BoostSheet({ open, onClose, jobId }: { open: boolean; onClose: (
         </div>
       ) : (
         <div className="grid gap-4">
-          {!fast && <InlineNote icon="lock-01" tone="warn">{t.locked}</InlineNote>}
+          {!fast && <InlineNote icon="lock-01" tone="warning">{t.locked}</InlineNote>}
           <fieldset disabled={!fast} className={`grid gap-4 ${fast ? "" : "opacity-50"}`}>
-            <section className="card p-4">
+            <Surface as="section" pad="sm">
               <div className="flex items-center justify-between gap-3"><h3 className="font-semibold flex items-center gap-2"><Icon name="trend-up-01" size={18} />{t.sponsored}</h3><Toggle checked={sponsored} onChange={setSponsored} label={t.sponsored} /></div>
               <ul className="mt-3 grid gap-2 t-sm text-muted">{t.sponsoredRules.map((r) => <li key={r} className="flex gap-2"><Icon name="check" size={16} className="text-fg shrink-0" />{r}</li>)}</ul>
               {sponsored && <div className="mt-3"><Segmented size="sm" label={t.period} value={days} onChange={(v) => setDays(v)} options={[7, 14, 30].map((d) => ({ value: d as 7 | 14 | 30, label: t.days(d) }))} /></div>}
-            </section>
+            </Surface>
 
-            <section className="card p-4">
+            <Surface as="section" pad="sm">
               <div className="flex items-center justify-between gap-3"><h3 className="font-semibold flex items-center gap-2"><Icon name="message-chat-circle" size={18} />{t.zalo}</h3><Toggle checked={zalo && left > 0} onChange={(v) => setZalo(v && left > 0)} label={t.zalo} /></div>
               <ul className="mt-3 grid gap-2 t-sm text-muted">{t.zaloRules.map((r) => <li key={r} className="flex gap-2"><Icon name="check" size={16} className="text-fg shrink-0" />{r}</li>)}</ul>
               <p className="mt-3 font-medium">{t.recipients(send)}</p>
@@ -200,21 +200,21 @@ export function BoostSheet({ open, onClose, jobId }: { open: boolean; onClose: (
                   <Link href={`/worker/jobs/${job.id}`} className="underline underline-offset-2 mt-1 inline-block" target="_blank">{t.open}</Link>
                 </div>
               )}
-            </section>
+            </Surface>
 
-            <section className="card p-4">
+            <Surface as="section" pad="sm">
               <div className="flex items-center justify-between gap-3"><h3 className="font-semibold flex items-center gap-2"><Icon name="zap" size={18} />{t.urgent}</h3><Toggle checked={urgent} onChange={setUrgent} label={t.urgent} /></div>
               <p className="mt-2 t-sm text-muted">{t.urgentNote}</p>
-            </section>
+            </Surface>
 
-            <section className="card p-4">
+            <Surface as="section" pad="sm">
               <div className="flex items-center justify-between gap-3"><h3 className="font-semibold flex items-center gap-2"><Icon name="graduation-hat" size={18} />{t.gift}</h3><Toggle checked={gift} onChange={setGift} label={t.gift} /></div>
               <ul className="mt-3 grid gap-2 t-sm text-muted">{t.giftNotes.map((r) => <li key={r} className="flex gap-2"><Icon name="info-circle" size={16} className="text-fg shrink-0" />{r}</li>)}</ul>
-            </section>
+            </Surface>
           </fieldset>
           <p className="t-sm text-muted">{t.priceNote(yenFmt(PRICES.fastMonthly))}</p>
         </div>
       )}
-    </Sheet>
+    </Dialog>
   );
 }

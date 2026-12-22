@@ -2,11 +2,12 @@
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { CITIES, jobById } from "@vn/lib/data";
+import { CITIES } from "@vn/lib/data";
+import { findJob } from "@vn/lib/hr-state";
 import { displayStatus, useApp, useNow } from "@vn/lib/store";
 import { useReveal } from "@vn/lib/motion";
 import { cityName, tNow, useLang, useT } from "@vn/lib/i18n";
-import { Avatar, Icon, Logo, Segmented, toast } from "../ui";
+import { IconButton, IconButtonLink, Avatar, Icon, Logo, toast, Menu, MenuItem, MenuSeparator, Badge } from "../ui";
 
 const NAV = [
   { href: "/worker/jobs", vi: "Việc làm", en: "Jobs", ja: "求人", icon: "briefcase" },
@@ -90,33 +91,10 @@ function HeaderSearch() {
       <label htmlFor="top-q" className="sr-only">{t("Tìm việc", "求人を検索")}</label>
       <input id="top-q" className="flex-1 min-w-0 bg-transparent outline-none t-sm" placeholder={t("Tìm theo nghề, công ty, thành phố…", "職種・会社・市町村で検索…")} value={q}
         onChange={(e) => { setQ(e.target.value); if (onJobs) go(e.target.value); }} />
-      {q && <button type="button" className="icon-btn sm pressable !size-8 text-muted" aria-label={t("Xoá từ khoá", "キーワードを消去")} onClick={() => { setQ(""); if (onJobs) go(""); }}><Icon name="x-medium" size={16} /></button>}
+      {q && <IconButton size="xs" icon="x-medium" label={t("Xoá từ khoá", "キーワードを消去")} className="text-muted" onClick={() => { setQ(""); if (onJobs) go(""); }} />}
     </form>
   );
 }
-
-/** Small popover that opens on hover (mouse) and on click/focus (keyboard, touch); Esc or outside click closes. */
-function usePopover() {
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  useEffect(() => {
-    if (!open) return;
-    const away = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false); };
-    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
-    document.addEventListener("mousedown", away);
-    document.addEventListener("keydown", esc);
-    return () => { document.removeEventListener("mousedown", away); document.removeEventListener("keydown", esc); };
-  }, [open]);
-  const hover = {
-    onMouseEnter: () => { if (timer.current) clearTimeout(timer.current); setOpen(true); },
-    onMouseLeave: () => { timer.current = setTimeout(() => setOpen(false), 160); },
-  };
-  return { open, setOpen, ref, hover };
-}
-
-const POP = "absolute right-0 top-[calc(100%+8px)] z-50 w-72 rounded-2xl border border-hair bg-surface p-2 shadow-[var(--shadow-bottom-3)] animate-[zen-slide-down_var(--motion-slow)_var(--ease-spring)_both]";
-const ITEM = "pressable flex w-full items-center gap-3 rounded-xl px-3 h-11 text-left t-sm hover:bg-pale";
 
 const LANGS = [
   { id: "vi", label: "Tiếng Việt" },
@@ -129,28 +107,12 @@ export function LangMenu({ compact }: { compact?: boolean }) {
   const lang = useLang();
   const setConfig = useApp((s) => s.setConfig);
   const current = LANGS.find((l) => l.id === lang)?.label ?? "Tiếng Việt";
-  const { open, setOpen, ref, hover } = usePopover();
   return (
-    // compact không mở theo hover: màn cảm ứng bắn mouseenter rồi click → vừa mở đã đóng
-    <div ref={ref} data-id={compact ? "lang-menu-mobile" : "lang-menu"} className={`relative shrink-0 ${compact ? "lg:hidden" : ""}`} {...(compact ? {} : hover)}>
-      <button type="button" className={`pressable flex items-center rounded-full t-sm hover:bg-pale ${compact ? "size-11 justify-center" : "h-10 gap-2 px-3"}`} aria-haspopup="menu" aria-expanded={open} aria-label={compact ? `${t("Ngôn ngữ", "言語")}: ${current}` : undefined} onClick={() => setOpen((v) => !v)}>
-        <Icon name="globe-02" size={compact ? 24 : 18} />{!compact && <>{current}<Icon name="chevron-down" size={16} className={`transition-transform duration-[var(--motion-base)] ${open ? "rotate-180" : ""}`} /></>}
-      </button>
-      {open && (
-        <div role="menu" aria-label={t("Ngôn ngữ", "言語")} className={`${POP} w-52`}>
-          {LANGS.map((l) => (
-            <button key={l.id} type="button" role="menuitemradio" aria-checked={l.id === lang} className={ITEM}
-              onClick={() => {
-                setOpen(false);
-                setConfig({ workerLang: l.id });
-              }}>
-              <span className="flex-1">{l.label}</span>
-              {l.id === lang && <Icon name="check" size={16} className="text-brand" />}
-            </button>
-          ))}
-        </div>
-      )}
-    </div>
+    <Menu data-id={compact ? "lang-menu-mobile" : "lang-menu"} className={compact ? "lg:hidden" : ""} size="sm" hover={!compact} label={t("Ngôn ngữ", "言語")} triggerLabel={compact ? `${t("Ngôn ngữ", "言語")}: ${current}` : undefined}
+      triggerClassName={`pressable flex items-center rounded-full t-sm hover:bg-pale ${compact ? "size-11 justify-center" : "h-10 gap-2 px-3"}`}
+      trigger={(open) => <><Icon name="globe-02" size={compact ? 24 : 18} />{!compact && <>{current}<Icon name="chevron-down" size={16} className={`transition-transform duration-[var(--motion-base)] ${open ? "rotate-180" : ""}`} /></>}</>}>
+      {LANGS.map((l) => <MenuItem key={l.id} checked={l.id === lang} onSelect={() => setConfig({ workerLang: l.id })}>{l.label}</MenuItem>)}
+    </Menu>
   );
 }
 
@@ -158,7 +120,6 @@ export function LangMenu({ compact }: { compact?: boolean }) {
 function AccountMenu() {
   const t = useT();
   const lang = useLang();
-  const { open, setOpen, ref, hover } = usePopover();
   const router = useRouter();
   const p = useApp((s) => s.profile);
   const pending = usePending();
@@ -166,54 +127,45 @@ function AccountMenu() {
   if (!p) return null;
   const city = p.city && CITIES[p.city] ? cityName(p.city, lang) : "";
   return (
-    <div ref={ref} className="relative shrink-0" {...hover}>
-      <button type="button" className="pressable flex h-11 items-center gap-2.5 rounded-full pl-1 pr-3 hover:bg-pale" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
-        <span className="relative"><Avatar name={p.name} size={36} />{pending > 0 && <span aria-hidden className="absolute -top-0.5 -right-0.5 size-2.5 rounded-full bg-solid ring-2 ring-[var(--color-bg-canvas)]" />}</span>
+    <Menu hover label={t("Tài khoản", "アカウント")} triggerClassName="pressable flex h-11 items-center gap-2.5 rounded-full pl-1 pr-3 hover:bg-pale"
+      trigger={(open) => <>
+        <span className="relative"><Avatar name={p.name} size="xs" />{pending > 0 && <span aria-hidden className="absolute -top-0.5 -right-0.5 size-2.5 rounded-full bg-solid ring-2 ring-[var(--color-bg-canvas)]" />}</span>
         <span className="flex min-w-0 flex-col items-start text-left leading-tight">
           <span className="max-w-[160px] truncate t-sm font-semibold">{p.name}</span>
           <span className="max-w-[160px] truncate text-[12px] text-muted">{city ? `${city} · ${p.prefecture ?? "Aichi"}` : p.prefecture ?? "Aichi"}</span>
         </span>
         <Icon name="chevron-down" size={16} className={`text-muted transition-transform duration-[var(--motion-base)] ${open ? "rotate-180" : ""}`} />
-      </button>
-      {open && (
-        <div role="menu" aria-label={t("Tài khoản", "アカウント")} className={POP}>
-          <div className="flex items-center gap-3 px-3 pt-2 pb-3 border-b border-hair mb-1">
-            <Avatar name={p.name} size={44} />
+      </>}
+      header={<div className="flex items-center gap-3">
+            <Avatar name={p.name} size="md" />
             <span className="min-w-0">
               <span className="block truncate font-semibold">{p.name}</span>
               <span className="block truncate t-sm text-muted">{city ? `${city} · ${p.prefecture ?? "Aichi"}` : p.prefecture ?? "Aichi"}</span>
             </span>
-          </div>
-          <Link role="menuitem" href="/worker/profile" className={ITEM} onClick={() => setOpen(false)}><Icon name="user-circle" size={18} /><span className="flex-1">{t("Hồ sơ của tôi", "マイページ")}</span></Link>
-          <Link role="menuitem" href="/worker/profile#ung-tuyen" className={ITEM} onClick={() => setOpen(false)}><Icon name="bell-01" size={18} /><span className="flex-1">{t("Thông báo", "お知らせ")}</span>{pending > 0 && <span className="badge badge-solid tnum" aria-label={t(`${pending} hồ sơ đang chờ`, `${pending}件が返信待ち`)}>{pending}</span>}</Link>
-          <Link role="menuitem" href="/worker/onboarding?edit=1" className={ITEM} onClick={() => setOpen(false)}><Icon name="file-check" size={18} />{t("Quản lý hồ sơ", "プロフィール管理")}</Link>
-          <div className="border-t border-hair mt-1 pt-1">
-            <button role="menuitem" type="button" className={`${ITEM} text-[var(--color-content-negative-base)]`}
-              onClick={() => { setOpen(false); logout(); router.replace("/worker"); toast(t("Đã đăng xuất", "ログアウトしました"), "log-out-01"); }}>
-              <Icon name="log-out-01" size={18} />{t("Đăng xuất", "ログアウト")}
-            </button>
-          </div>
-        </div>
-      )}
-    </div>
+      </div>}>
+      <MenuItem icon="user-circle" href="/worker/profile">{t("Hồ sơ của tôi", "マイページ")}</MenuItem>
+      <MenuItem icon="bell-01" href="/worker/profile#ung-tuyen" end={pending > 0 && <Badge tone="solid" className="tnum" aria-label={t(`${pending} hồ sơ đang chờ`, `${pending}件が返信待ち`)}>{pending}</Badge>}>{t("Thông báo", "お知らせ")}</MenuItem>
+      <MenuItem icon="file-check" href="/worker/onboarding?edit=1">{t("Quản lý hồ sơ", "プロフィール管理")}</MenuItem>
+      <MenuSeparator />
+      <MenuItem danger icon="log-out-01" onSelect={() => { logout(); router.replace("/worker"); toast(t("Đã đăng xuất", "ログアウトしました"), "log-out-01"); }}>{t("Đăng xuất", "ログアウト")}</MenuItem>
+    </Menu>
   );
 }
 
-export function TopBar({ title, back, right, sub }: { title?: ReactNode; back?: string | true; right?: ReactNode; sub?: ReactNode }) {
+/** `titleAs="p"` khi trong trang đã có tiêu đề h1 riêng: mỗi màn chỉ 1 h1. */
+export function TopBar({ title, titleAs: Title = "h1", back, right, sub }: { title?: ReactNode; titleAs?: "h1" | "p"; back?: string | true; right?: ReactNode; sub?: ReactNode }) {
   const t = useT();
   const router = useRouter();
   return (
     <header className="sticky top-0 lg:top-16 z-20 bg-[color-mix(in_oklab,var(--color-bg-surface)_92%,transparent)] lg:bg-[color-mix(in_oklab,var(--color-bg-canvas)_92%,transparent)] backdrop-blur-xl border-b border-[var(--color-border-neutral-pale)] shadow-[var(--shadow-bottom-1)] mb-4 lg:mb-0 lg:border-0 lg:shadow-none">
       <div className="h-16 flex items-center gap-2 px-4 lg:px-0">
         {back ? (
-          <button className="icon-btn pressable" aria-label={t("Quay lại", "戻る")} onClick={() => (back === true ? router.back() : router.push(back))}>
-            <Icon name="arrow-left" />
-          </button>
+          <IconButton icon="arrow-left" label={t("Quay lại", "戻る")} onClick={() => (back === true ? router.back() : router.push(back))} />
         ) : (
           <Link href="/worker/jobs" className="pr-1 lg:hidden" aria-label={t("Việc làm", "求人")}><Logo compact /></Link>
         )}
         <div className="flex-1 min-w-0 px-1">
-          {title && <h1 className="t-sub max-lg:text-[18px] truncate !text-nowrap text-[var(--color-content-accent-base)]">{title}</h1>}
+          {title && <Title className="t-sub max-lg:text-[18px] truncate !text-nowrap text-[var(--color-content-accent-base)]">{title}</Title>}
           {sub && <p className="t-sm text-muted truncate">{sub}</p>}
         </div>
         {right}
@@ -227,10 +179,9 @@ export function BellLink() {
   const t = useT();
   const pending = usePending();
   return (
-    <Link href="/worker/applications" className="icon-btn pressable relative lg:hidden" aria-label={t(`Thông báo${pending ? `, ${pending} hồ sơ đang chờ` : ""}`, `お知らせ${pending ? `、${pending}件が返信待ち` : ""}`)}>
-      <Icon name="bell-01" />
+    <IconButtonLink icon="bell-01" label={t(`Thông báo${pending ? `, ${pending} hồ sơ đang chờ` : ""}`, `お知らせ${pending ? `、${pending}件が返信待ち` : ""}`)} className="relative lg:hidden" href="/worker/applications">
       {pending > 0 && <span className="absolute top-3 right-3 size-2 rounded-full bg-solid ring-2 ring-[var(--color-bg-canvas)]" />}
-    </Link>
+    </IconButtonLink>
   );
 }
 
@@ -258,7 +209,7 @@ export function StatusNotifier() {
       if (prev === st) continue;
       shown.current[a.id] = st;
       if (!prev) continue; // just applied — no toast
-      const co = jobById(a.jobId)?.company ?? tNow("Nhà máy", "工場");
+      const co = findJob(a.jobId, s.customJobs)?.company ?? tNow("Nhà máy", "工場");
       if (st === "viewed") toast(tNow(`${co} đang xem hồ sơ của bạn`, `${co}があなたの応募を確認中です`), "eye");
       if (st === "approved") toast(tNow(`${co} mời bạn phỏng vấn · đã gửi qua Zalo OA`, `${co}から面接の案内 · Zalo OAにも送信しました`), "check-verified");
       if (st === "rejected") toast(tNow(`${co} đã trả lời · xem lý do và gợi ý`, `${co}から返信がありました · 理由と提案を確認`), "info-circle");

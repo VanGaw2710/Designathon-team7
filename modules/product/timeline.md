@@ -39,7 +39,7 @@ items:
     status: done
     link: /flow/05-hr-duyet/chi-tiet
   - month: 2026-12
-    screen: Học an toàn · ứng lương · hỏi Senpai
+    screen: Học an toàn · ứng lương · hỏi trợ lý AI
     status: done
     link: /flow/04-sau-nhan-viec/an-toan
   - month: 2026-12

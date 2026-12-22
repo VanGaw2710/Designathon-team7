@@ -2,7 +2,8 @@
 import { useRef, useState } from "react";
 import { useT } from "@vn/lib/i18n";
 import { gsap, useGSAP } from "@vn/lib/motion";
-import { Button, Icon } from "../ui";
+import { FilePicker } from "../Field";
+import { Button, Icon, Badge } from "../ui";
 
 export type ScanResult = { name: string; visa: "ssw1_mfg"; cardExpiry: string };
 
@@ -15,7 +16,6 @@ export function Scanner({ onResult, done }: { onResult: (r: ScanResult) => void;
   const [phase, setPhase] = useState<"idle" | "scan" | "done">(done ? "done" : "idle");
   const [photo, setPhoto] = useState<string | null>(null);
   const root = useRef<HTMLDivElement>(null);
-  const file = useRef<HTMLInputElement>(null);
 
   const { contextSafe } = useGSAP({ scope: root });
   const run = contextSafe(() => {
@@ -52,9 +52,9 @@ export function Scanner({ onResult, done }: { onResult: (r: ScanResult) => void;
             <span key={c} className={`corner absolute size-8 border-[var(--color-content-on-accent)] ${c}`} aria-hidden />
           ))}
           {phase === "done" && (
-            <span className="absolute right-2 bottom-2 badge badge-md bg-[var(--color-bg-inverse-solid)] text-[var(--color-content-neutral-strongest)] animate-[zen-pop_var(--motion-slow)_var(--ease-bounce)]">
-              <Icon name="check" size={16} />{t("Đã đọc", "読取済み", "Scanned")}
-            </span>
+            <Badge size="md" icon="check" className="absolute right-2 bottom-2 bg-[var(--color-bg-inverse-solid)] text-[var(--color-content-neutral-strongest)] animate-[zen-pop_var(--motion-slow)_var(--ease-bounce)]">
+              {t("Đã đọc", "読取済み", "Scanned")}
+            </Badge>
           )}
         </div>
         <p className="text-center t-sm mt-4 muted-ink" aria-live="polite">
@@ -63,25 +63,16 @@ export function Scanner({ onResult, done }: { onResult: (r: ScanResult) => void;
           {phase === "done" && t("Đọc xong. Kiểm tra lại thông tin bên dưới.", "読み取り完了。下の情報をご確認ください。", "Scan complete. Review details below.")}
         </p>
       </div>
-      <div className="grid grid-cols-2 gap-2 mt-3">
+      <div className="flex flex-wrap gap-2 mt-3 [&>*]:grow">
         <Button variant="secondary" icon="scan" onClick={run} loading={phase === "scan"}>
           {phase === "done" ? t("Quét lại", "再スキャン", "Scan again") : t("Quét thẻ mẫu", "サンプルをスキャン", "Scan sample card")}
         </Button>
-        <Button variant="tertiary" icon="image-plus" onClick={() => file.current?.click()} disabled={phase === "scan"}>
+        <FilePicker accept="image/*" disabled={phase === "scan"} onPick={(f) => {
+          setPhoto((old) => { if (old) URL.revokeObjectURL(old); return URL.createObjectURL(f); });
+          setTimeout(run, 50);
+        }}>
           {t("Chọn ảnh", "写真を選択", "Choose photo")}
-        </Button>
-        <input
-          ref={file}
-          type="file"
-          accept="image/*"
-          className="hidden"
-          onChange={(e) => {
-            const f = e.target.files?.[0];
-            if (!f) return;
-            setPhoto((old) => { if (old) URL.revokeObjectURL(old); return URL.createObjectURL(f); });
-            setTimeout(run, 50);
-          }}
-        />
+        </FilePicker>
       </div>
       <p className="t-sm text-muted mt-3 flex gap-2">
         <Icon name="lock-01" size={16} className="mt-0.5" />

@@ -198,9 +198,9 @@ Gửi hồ sơ → không biết nhà máy đã xem chưa → được gọi ph�
 - AC:
   - [ ] L3-R05.a Khi chưa bấm, thì nút "Nhận việc" có câu đi kèm: khi nhận việc thì tên bạn mới được mở cho senpai ở nhà máy để hỗ trợ ngày đầu.
   - [ ] L3-R05.b Khi bấm "Nhận việc", thì hồ sơ thành "Đã nhận việc". Có câu Zalo OA đã mở hồ sơ hai bên và senpai sẽ đón ngày đầu; hoặc, nếu không có senpai, Zalo OA sẽ gửi hướng dẫn ngày đầu.
-  - [ ] L3-R05.c Khi đã nhận việc, thì N10 hiện tên thật của người hỏi với senpai, và N14 hết khoá.
+  - [ ] L3-R05.c Khi đã nhận việc, thì N14 hết khoá.
 - Phụ thuộc: L3-R04.
-- Ghi chú cho người code: cờ `accepted` của hồ sơ; `isRevealed` (`lib/senpai.ts`).
+- Ghi chú cho người code: cờ `accepted` của hồ sơ; `senpaiFor` (`lib/senpai.ts`).
 
 ### 5.2 Giai đoạn 2: báo tin và chuẩn bị đi làm (nên có)
 
@@ -436,7 +436,7 @@ Gửi hồ sơ → không biết nhà máy đã xem chưa → được gọi ph�
 |---|---|---|
 | `lib/store.ts` | Code | `useApp`, `displayStatus`, `deadlineOf`, `isExpired`, `fmtLeft`, `simNow`, `INTERVIEW_SLOTS`, `fmtSlot`, cờ `accepted` |
 | `lib/start.ts` | Code | `earliestStart` |
-| `lib/senpai.ts` | Code | `senpaiFor`, `isRevealed` |
+| `lib/senpai.ts` | Code | `senpaiFor` |
 | `lib/zalo-oa.ts` | Code | Dữ liệu OA |
 | `components/worker/Applications.tsx` | Code | Thẻ hồ sơ đã gửi |
 | `components/DemoPanel.tsx` | Code | Tốc độ thời gian, hạn trả lời, quyết định HR, đối tác ứng lương |
@@ -451,7 +451,7 @@ Gửi hồ sơ → không biết nhà máy đã xem chưa → được gọi ph�
 - [x] **Ứng lương phải là ứng lương đã làm, không phải cho vay** (LC-06, PH5). Chỉ tính ca đã xác nhận, tối đa 50%, phí cố định, không lãi. Chưa có ý kiến luật sư về mô hình và về đối tác (L3-Q3, 00-chung Q4).
 - [x] **Đào tạo an toàn khi tuyển** theo Điều 59 Luật An toàn và Vệ sinh lao động Nhật. KINTRA chỉ hỗ trợ học trước; nghĩa vụ đào tạo vẫn là của nhà máy.
 - [x] **Số tài khoản luôn che.** Không hỏi tài khoản trước khi được duyệt (LC-05).
-- [x] **Tên người hỏi senpai chỉ lộ sau khi nhận việc.**
+- [x] **Tên người lao động chỉ mở cho senpai sau khi nhận việc.**
 - [x] **Có dữ liệu chấm công** ở H09: chỉ nhà máy đó và người lao động đó thấy.
 
 ---
@@ -526,7 +526,7 @@ hard_constraints:
   - "Ví chỉ tính ca đã xác nhận, tối đa 50%, phí cố định, không lãi, luôn ghi 'không phải khoản vay' (LC-06)"
   - "Không chuyển tiền thật; mọi giao dịch ghi rõ mô phỏng (LC-12)"
   - "Số tài khoản luôn che (LC-05)"
-  - "Tên người hỏi senpai chỉ lộ sau khi nhận việc"
+  - "Tên người lao động chỉ mở cho senpai sau khi nhận việc"
 
 undecided_do_not_infer:
   - "Trạng thái kết quả phỏng vấn riêng (L3-Q1)"

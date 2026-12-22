@@ -17,15 +17,15 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#fafafa",
+  themeColor: "#fafafa", // = --color-bg-canvas; thẻ meta không đọc được biến CSS
 };
 
-// Luôn giao diện sáng (bỏ dark mode 2026-12-21). Sets motion before first paint from the persisted demo config (no flash).
-const boot = `try{var s=JSON.parse(localStorage.getItem("viecnhanh-demo-v2")||"{}").state||{};var c=s.config||{};document.documentElement.dataset.theme="light";document.documentElement.dataset.motion=c.motion||"normal";}catch(e){}try{if(self!==top||/[?&](demo|scenario)=/.test(location.search)||sessionStorage.getItem("kintra-intro"))document.documentElement.dataset.intro="seen";}catch(e){}`;
+// Sets motion before first paint from the persisted demo config (no flash).
+const boot = `try{var s=JSON.parse(localStorage.getItem("viecnhanh-demo-v2")||"{}").state||{};var c=s.config||{};document.documentElement.dataset.motion=c.motion||"normal";}catch(e){}try{if(self!==top||/[?&](demo|scenario)=/.test(location.search)||sessionStorage.getItem("kintra-intro"))document.documentElement.dataset.intro="seen";}catch(e){}`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="vi" data-emphasis="brand" className={`${bevn.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="vi" data-theme="light" data-emphasis="brand" className={`${bevn.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: boot }} />
       </head>

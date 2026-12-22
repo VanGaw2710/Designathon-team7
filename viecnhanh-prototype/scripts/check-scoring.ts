@@ -1,5 +1,6 @@
 // Self-check for the matching rules. Run: npx tsx scripts/check-scoring.ts
 import assert from "node:assert/strict";
+import "../src/lib/store"; // nạp đầu tiên: store và scoring nhập vòng qua i18n, nạp scoring trước là lỗi "before initialization"
 import { DEMO_PROFILE, JOBS, jobById } from "../src/lib/data";
 import { matchChips, matchGuidance, scoreMatch, suggestImprovements } from "../src/lib/scoring";
 import { takeHome, yen } from "../src/lib/pay";
@@ -71,15 +72,10 @@ assert.ok(PEERS["mikawa-cnc"].peers.every((x) => x.attendanceVerified || !x.aska
 assert.equal(HIRE_PLAN.jobId, "mikawa-cnc"); assert.equal(HIRE_PLAN.target, 300); assert.equal(HIRE_PLAN.filledByDay.length, HIRE_PLAN.days);
 console.log("M4 data checks OK");
 
-// --- M4: anonymous senpai (hometown matching removed) ---
-import { askerLabel, senpaiFor, isRevealed } from "../src/lib/senpai";
+// --- Senpai đón ngày đầu ---
+import { senpaiFor } from "../src/lib/senpai";
 assert.equal(senpaiFor(p, "mikawa-cnc")!.years, Math.max(...PEERS["mikawa-cnc"].peers.filter((x) => x.askable && x.attendanceVerified).map((x) => x.years)), "most experienced first");
 assert.equal(senpaiFor({ ...p, currentCompany: jobById("mikawa-cnc")!.company }, "mikawa-cnc"), null, "never match a senpai at the asker's current company");
-assert.equal(askerLabel(p, false), "Thợ ẩn danh");
-assert.ok(!askerLabel(p, false).includes(p.name) && !askerLabel(p, false).includes(p.currentCompany!), "no identity leaks before accept");
-const offer = { id: "x", jobId: "mikawa-cnc", candidateId: "me", appliedAt: 0, status: "approved" as const };
-assert.equal(isRevealed([offer], "mikawa-cnc"), false, "approval alone does not reveal");
-assert.equal(isRevealed([{ ...offer, accepted: true }], "mikawa-cnc"), true);
 console.log("M4 senpai checks OK");
 
 // --- M4: HR 300-hire plan, batch approve ---
@@ -99,12 +95,12 @@ console.log("M4 HR checks OK");
 
 // --- M4: AI Q&A assistant ---
 import { answer } from "../src/lib/ask";
-assert.ok(answer("đổi công ty mất bao lâu", p).a.includes("dự kiến"), "start-date answers stay estimates");
-assert.equal(answer("xyz", p).cites.length, 0, "unknown questions cite nothing");
-assert.ok(answer("Có người Việt nào làm ở Mikawa không?", p).cites.includes("mikawa-cnc"));
-assert.ok(answer("Việc nào lương thực nhận trên ¥200k?", p).cites.every((id) => takeHome(jobById(id)!, p.relocate).net > 200000), "pay answer cites only jobs above 200k");
-assert.match(answer("Trong lúc chờ có ứng lương được không?", p).a, /ngày công/, "wage-advance follow-up is not routed to the pay answer");
-assert.ok(answer("Việc nào lương thực nhận trên ¥200k?", p).cites.every((id) => scoreMatch(p, jobById(id)!).gate.pass), "assistant never suggests jobs the visa forbids");
-assert.ok(answer("Việc nào có ký túc xá?", p).cites.every((id) => scoreMatch(p, jobById(id)!).gate.pass), "dorm answer respects the visa gate too");
-assert.match(answer("đổi công ty mất bao lâu", p, hrDay - 864e5).a, /07\/01\/2027/, "assistant uses the simulated clock it is given");
+assert.ok(answer("đổi công ty mất bao lâu", p, JOBS).a.includes("dự kiến"), "start-date answers stay estimates");
+assert.equal(answer("xyz", p, JOBS).cites.length, 0, "unknown questions cite nothing");
+assert.ok(answer("Có người Việt nào làm ở Mikawa không?", p, JOBS).cites.includes("mikawa-cnc"));
+assert.ok(answer("Việc nào lương thực nhận trên ¥200k?", p, JOBS).cites.every((id) => takeHome(jobById(id)!, p.relocate).net > 200000), "pay answer cites only jobs above 200k");
+assert.match(answer("Trong lúc chờ có ứng lương được không?", p, JOBS).a, /ngày công/, "wage-advance follow-up is not routed to the pay answer");
+assert.ok(answer("Việc nào lương thực nhận trên ¥200k?", p, JOBS).cites.every((id) => scoreMatch(p, jobById(id)!).gate.pass), "assistant never suggests jobs the visa forbids");
+assert.ok(answer("Việc nào có ký túc xá?", p, JOBS).cites.every((id) => scoreMatch(p, jobById(id)!).gate.pass), "dorm answer respects the visa gate too");
+assert.match(answer("đổi công ty mất bao lâu", p, JOBS, hrDay - 864e5).a, /07\/01\/2027/, "assistant uses the simulated clock it is given");
 console.log("M4 ask checks OK");

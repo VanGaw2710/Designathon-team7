@@ -3,7 +3,8 @@
 // URL: ?change=fast|basic mở sẵn bước đổi gói · ?boost=<jobId> mở sẵn bảng Đẩy tin (H08).
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Button, Icon, InlineNote, toast } from "@vn/components/ui";
+import { Button, Icon, InlineNote, toast, Surface, Badge } from "@vn/components/ui";
+import { DataTable } from "@vn/components/DataTable";
 import { BoostSheet } from "@vn/components/hr/BoostSheet";
 import { AGENCY_MARKUP, PRICES, agencyCostPerHire, findJob, type HrPlan } from "@vn/lib/hr-state";
 import { profileOf, simNow, urlParam, useApp } from "@vn/lib/store";
@@ -176,7 +177,7 @@ export default function PlanPage() {
         <p className="text-muted mt-1">{t.sub}</p>
       </div>
 
-      <section className="card p-5 md:p-6 flex flex-wrap items-center gap-4">
+      <Surface as="section" className="p-5 md:p-6 flex flex-wrap items-center gap-4">
         <span className="grid size-12 place-items-center rounded-2xl bg-subtle"><Icon name={fast ? "rocket" : "briefcase"} /></span>
         <div className="flex-1 min-w-48">
           <p className="t-sm text-muted">{t.current}</p>
@@ -185,22 +186,22 @@ export default function PlanPage() {
         </div>
         <Button variant="secondary" icon="sliders-02" onClick={() => setChange(fast ? "basic" : "fast")}>{t.change}</Button>
         {fast && firstOpen && <Button icon="rocket" onClick={() => setBoost(firstOpen)}>{t.boost}</Button>}
-      </section>
+      </Surface>
 
       {change && (
-        <section className="card p-5 md:p-6 ring-2 ring-[var(--color-border-accent-solid)]" aria-live="polite">
+        <Surface as="section" className="p-5 md:p-6 ring-2 ring-[var(--color-border-accent-solid)]" aria-live="polite">
           <h2 className="t-h4">{t.confirmTitle(t.plan[change])}</h2>
           <ul className="mt-3 grid gap-2">{t.terms(change).map((x) => <li key={x} className="flex gap-2"><Icon name="check" size={18} className="shrink-0" />{x}</li>)}</ul>
-          <div className="mt-4 rounded-2xl well p-4">
+          <Surface variant="inset" pad="sm" className="mt-4 rounded-2xl">
             <p className="font-semibold flex items-center gap-2"><Icon name="receipt" size={18} />{t.payment}</p>
             <p className="t-sm text-muted mt-1">{t.paymentNote}</p>
-          </div>
+          </Surface>
           <p className="t-sm text-muted mt-3">{t.illustrative}</p>
           <div className="mt-4 flex gap-2"><Button variant="secondary" onClick={() => setChange(null)}>{t.cancel}</Button><Button icon="check" onClick={confirmChange}>{t.confirm}</Button></div>
-        </section>
+        </Surface>
       )}
 
-      <section className="card p-5 md:p-6">
+      <Surface as="section" className="p-5 md:p-6">
         <h2 className="t-h4">{t.compare}</h2>
         <p className="t-sm text-muted mt-1">{t.illustrative}</p>
         <div className="overflow-x-auto mt-4">
@@ -209,7 +210,7 @@ export default function PlanPage() {
               <tr className="hair-b text-left">
                 <th className="py-2 pr-4 font-medium text-muted" />
                 {(["basic", "fast"] as HrPlan[]).map((p) => (
-                  <th key={p} className="py-2 px-3 font-semibold min-w-36">{t.plan[p]}{s.hrPlan === p && <span className="badge badge-solid ml-2">{t.using}</span>}</th>
+                  <th key={p} className="py-2 px-3 font-semibold min-w-36">{t.plan[p]}{s.hrPlan === p && <Badge tone="solid" className="ml-2">{t.using}</Badge>}</th>
                 ))}
               </tr>
             </thead>
@@ -229,10 +230,10 @@ export default function PlanPage() {
         <div className="mt-4 flex gap-2">
           {(["basic", "fast"] as HrPlan[]).filter((p) => p !== s.hrPlan).map((p) => <Button key={p} variant={p === "fast" ? "primary" : "secondary"} onClick={() => setChange(p)}>{t.choose(t.plan[p])}</Button>)}
         </div>
-      </section>
+      </Surface>
 
       <div className="grid md:grid-cols-2 gap-6">
-        <section className="card p-5 md:p-6">
+        <Surface as="section" className="p-5 md:p-6">
           <h2 className="t-h4">{t.savings}</h2>
           {hires.length ? (
             <>
@@ -243,8 +244,8 @@ export default function PlanPage() {
               </details>
             </>
           ) : <p className="text-muted mt-2">{t.savingsNone}</p>}
-        </section>
-        <section className="card p-5 md:p-6 grid gap-4">
+        </Surface>
+        <Surface as="section" className="p-5 md:p-6 grid gap-4">
           <div>
             <h2 className="t-h4">{t.plus}</h2>
             <p className="text-muted mt-1">{gifted.length ? t.plusLine(gifted.length, dfmt(now + 90 * 864e5)) : t.plusNone}</p>
@@ -253,51 +254,31 @@ export default function PlanPage() {
             <h2 className="t-h4">{t.zalo}</h2>
             <p className="text-muted mt-1">{fast ? t.zaloLeft(left, PRICES.zaloQuota) : t.zaloBasic}</p>
           </div>
-        </section>
+        </Surface>
       </div>
 
-      <section className="card p-5 md:p-6">
+      <Surface as="section" className="p-5 md:p-6">
         <h2 className="t-h4">{t.fees}</h2>
         <p className="t-sm text-muted mt-1">{t.feesSub}</p>
-        {hires.length ? (
-          <div className="overflow-x-auto mt-4">
-            <table className="w-full t-sm">
-              <thead><tr className="hair-b text-left text-muted">{[t.th.name, t.th.job, t.th.date, t.th.fee, t.th.inv].map((h) => <th key={h} className="py-2 pr-4 font-medium">{h}</th>)}</tr></thead>
-              <tbody>
-                {hires.map((r) => (
-                  <tr key={r.a.id} className="hair-b last:border-0">
-                    <td className="py-2 pr-4 font-medium">{r.name}</td>
-                    <td className="py-2 pr-4">{lang === "ja" ? r.job!.titleJa : r.job!.titleEn}</td>
-                    <td className="py-2 pr-4 tnum">{r.a.startDate ?? "—"}</td>
-                    <td className="py-2 pr-4 tnum">{yen(PRICES.referralFee)}</td>
-                    <td className="py-2 pr-4"><span className="badge">{t.invStatus.due}</span></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        ) : <p className="text-muted mt-3">{t.noHires}</p>}
-      </section>
+        <DataTable size="sm" className="mt-4" caption={t.fees} rows={hires} rowKey={(r) => r.a.id} empty={<p className="text-muted">{t.noHires}</p>} columns={[
+          { key: "name", header: t.th.name, rowHeader: true, cell: (r) => r.name },
+          { key: "job", header: t.th.job, wrap: true, cell: (r) => (lang === "ja" ? r.job!.titleJa : r.job!.titleEn) },
+          { key: "date", header: t.th.date, className: "tnum", cell: (r) => r.a.startDate ?? "—" },
+          { key: "fee", header: t.th.fee, className: "tnum", cell: () => yen(PRICES.referralFee) },
+          { key: "inv", header: t.th.inv, cell: () => <Badge>{t.invStatus.due}</Badge> },
+        ]} />
+      </Surface>
 
-      <section className="card p-5 md:p-6">
+      <Surface as="section" className="p-5 md:p-6">
         <h2 className="t-h4">{t.invoices}</h2>
-        <div className="overflow-x-auto mt-4">
-          <table className="w-full t-sm">
-            <thead><tr className="hair-b text-left text-muted">{[t.thInv.month, t.thInv.plan, t.thInv.fees, t.thInv.total].map((h) => <th key={h} className="py-2 pr-4 font-medium">{h}</th>)}</tr></thead>
-            <tbody>
-              {invoices.map((v) => (
-                <tr key={v.m} className="hair-b last:border-0">
-                  <td className="py-2 pr-4">{v.m}</td>
-                  <td className="py-2 pr-4 tnum">{yen(v.plan)}</td>
-                  <td className="py-2 pr-4 tnum">{yen(v.fees)}</td>
-                  <td className="py-2 pr-4 tnum font-semibold">{yen(v.plan + v.fees)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <DataTable size="sm" className="mt-4" caption={t.invoices} rows={invoices} rowKey={(v) => v.m} columns={[
+          { key: "month", header: t.thInv.month, rowHeader: true, cell: (v) => v.m },
+          { key: "plan", header: t.thInv.plan, className: "tnum", cell: (v) => yen(v.plan) },
+          { key: "fees", header: t.thInv.fees, className: "tnum", cell: (v) => yen(v.fees) },
+          { key: "total", header: t.thInv.total, className: "tnum", cell: (v) => <b className="font-semibold">{yen(v.plan + v.fees)}</b> },
+        ]} />
         <p className="t-sm text-muted mt-3">{t.illustrative} <Link href="/hr/jobs" className="underline underline-offset-2">{t.posts}</Link></p>
-      </section>
+      </Surface>
 
       {boost && <BoostSheet open={!!boost} onClose={() => setBoost(null)} jobId={boost} />}
     </div>
