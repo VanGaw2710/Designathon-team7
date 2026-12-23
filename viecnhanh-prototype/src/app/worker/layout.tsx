@@ -49,13 +49,13 @@ export default function WorkerLayout({ children }: { children: ReactNode }) {
       ) : (
         <>
           <Suspense><TopNav mobile={inSection(path, MOBILE_HEADER)} /></Suspense>
-          {/* QC 2026-12-24 (đợt 2): nền trắng có thành phố, nhà máy ở đáy mọi trang, ngay trên chân trang */}
-          <div className={`page-skyline lg:flex-1 ${footer ? "" : "page-skyline-wide"}`}>
-          <picture aria-hidden data-id="page-skyline">
+          {/* QC 2026-12-24 (đợt 2): nền trắng có thành phố, nhà máy luôn dính đáy màn hình, gặp chân trang thì dừng (đợt 3) */}
+          <div className={`page-skyline lg:flex-1 ${footer ? "" : "page-skyline-wide"} ${noNav ? "page-skyline-dock" : ""}`}>
+          <div className="page-skyline-bg" aria-hidden data-id="page-skyline"><picture>
             <source media="(min-width: 744px)" srcSet={SHOWCASE.brand.skyline} />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={SHOWCASE.brand.skylineMobile} alt="" loading="lazy" className="w-full" />
-          </picture>
+          </picture></div>
           <div className="mx-auto w-full max-w-[1440px] lg:px-6">
           <main className={`flex-1 min-w-0 ${footer ? "pb-6" : noNav ? "pb-32" : "pb-28"} lg:pb-12`}>{children}</main>
           </div>

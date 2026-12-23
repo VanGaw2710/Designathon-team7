@@ -493,11 +493,13 @@ h1, h2, h3, [data-balance] { text-wrap: balance; }
 .nav-dot { position: absolute; top: -3px; right: -4px; width: 10px; height: 10px; border-radius: 999px; background: var(--color-bg-notify); box-shadow: 0 0 0 2px var(--color-bg-surface); }
 .bell-count { position: absolute; top: -4px; right: -4px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px; background: var(--color-bg-notify); color: var(--color-content-on-accent); font-size: 12px; line-height: 16px; font-weight: 700; text-align: center; box-shadow: 0 0 0 2px var(--color-bg-canvas); }
 
-/* Hình chân trời ở đáy trang: hình chiếm 1/3 dưới của ảnh, chừa đúng phần đó để nội dung không đè lên. `-wide`: chỉ có từ 1024px */
+/* Hình chân trời luôn dính đáy màn hình, nằm sau nội dung, cuộn tới chân trang thì dừng ngay trên nó (QC 2026-12-24, đợt 3). Hình chiếm 1/3 dưới của ảnh, chừa đúng phần đó để nội dung không đè lên. `-wide`: chỉ có từ 1024px */
 .page-skyline { position: relative; isolation: isolate; padding-bottom: 24vw; }
-.page-skyline > picture { position: absolute; inset-inline: 0; bottom: 0; z-index: -1; pointer-events: none; }
+.page-skyline-bg { position: absolute; inset: 0; z-index: -1; display: flex; flex-direction: column; justify-content: flex-end; pointer-events: none; }
+.page-skyline-bg > picture { position: sticky; bottom: 0; }
+@media (max-width: 1023px) { .page-skyline-dock > .page-skyline-bg > picture { bottom: 56px; } } /* có thanh nút đáy thì đứng trên thanh */
 @media (min-width: 744px) { .page-skyline { padding-bottom: 12vw; } }
-@media (max-width: 1023px) { .page-skyline-wide { padding-bottom: 0; } .page-skyline-wide > picture { display: none; } }
+@media (max-width: 1023px) { .page-skyline-wide { padding-bottom: 0; } .page-skyline-wide > .page-skyline-bg { display: none; } }
 
 /* Thanh nút ở đáy màn chi tiết và form */
 .dock { position: fixed; inset-inline: 0; bottom: 0; z-index: 20; background: var(--color-bg-canvas); border-top: 1px solid var(--color-border-neutral-pale); padding: 8px var(--page-x) max(8px, env(safe-area-inset-bottom)); }

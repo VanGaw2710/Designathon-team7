@@ -91,7 +91,7 @@ Mỗi component có đủ: mặc định, rê chuột, đang bấm, focus viền
 
 **QC 14 ghi chú, 2026-12-24** (đợt 2, thay các dòng trùng ý ở đợt 1)
 - Điện thoại có header (logo, đổi tiếng, đăng nhập hoặc chuông và ảnh) và chân trang ở Trang chủ, Danh sách, Chi tiết việc, Hồ sơ đã gửi. Trang Tôi giữ thanh tiêu đề riêng, thêm chân trang. Trợ lý chỉ thêm header
-- Hình chân trời thành phố và nhà máy ở đáy trang, ngay trên chân trang, 1 bản desktop và 1 bản điện thoại (ảnh AI)
+- Hình chân trời thành phố và nhà máy luôn dính đáy màn hình, nằm sau nội dung, gặp chân trang thì dừng (đợt 3), 1 bản desktop và 1 bản điện thoại (ảnh AI)
 - Tìm theo nghề còn 2 hàng: 6 cột từ 1024px, 3 cột ở dưới. "Xem tất cả" mở hết tại chỗ
 - Điện thoại: tỉnh 1 hàng cuộn ngang, Tin tức cuộn ngang với thẻ 220px
 - Chi tiết việc: điện thoại có đường dẫn trang thay nút quay lại, nút lưu ở góc phải ảnh

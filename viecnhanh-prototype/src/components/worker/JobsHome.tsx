@@ -99,7 +99,7 @@ export function JobsHome({ ranked, quick }: { ranked: Ranked[]; quick: { id: str
       <Group title={t("Lương về tay cao", "手取りが高い求人", "Highest take-home")} href={jobsUrl({ sort: "pay" })} id="home-pay"><Cards rows={groups.pay} dorm={p.relocate} /></Group>
       <Group title={t("Có ký túc xá giá rẻ", "寮費が安い求人", "Low-cost dorms")} href={jobsUrl({ f: "dorm" })} id="home-dorm"><Cards rows={groups.dorm} dorm={p.relocate} /></Group>
       <Group title={t("Mới đăng", "新着求人", "New jobs")} href={jobsUrl({ sort: "new" })} id="home-new"><Cards rows={groups.fresh} dorm={p.relocate} /></Group>
-      <ButtonLink block className="lg:w-auto lg:justify-self-center" variant="secondary" href={jobsUrl({})} data-id="btn-all-jobs">{t(`Xem tất cả ${ranked.length} việc`, `すべての求人${ranked.length}件を見る`, `See all ${ranked.length} jobs`)}</ButtonLink>
+      <ButtonLink block className="lg:w-auto lg:justify-self-center" variant="outline" href={jobsUrl({})} data-id="btn-all-jobs">{t(`Xem tất cả ${ranked.length} việc`, `すべての求人${ranked.length}件を見る`, `See all ${ranked.length} jobs`)}</ButtonLink>
       <HomeNews />
       <HomeAbout />
     </div>
