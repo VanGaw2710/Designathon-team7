@@ -8,6 +8,7 @@
  *      Trang lỗi JS / không thấy focus → chụp lại 1 lần
  *   2. cuộn qua vùng chụp cho ảnh lazy / hiệu ứng theo cuộn chạy, về đầu trang, chờ ảnh trong vùng nạp xong
  *   3. ẩn lớp nổi = mọi phần tử position: fixed không chứa focus (thanh mua dính đáy, nút chat nổi, banner cookie…) · dừng video ·
+ *      lớp sticky dính đáy trả về chỗ gốc ·
  *      animation / transition: Playwright `animations: 'disabled'` (hữu hạn → nhảy tới cuối, vô hạn → về đầu)
  *   4. chụp DẢI đủ bề ngang màn, cao = vùng `focus` (+PAD trên dưới): nhiều data-id = gộp vùng; 1 data-id khớp nhiều chỗ
  *      (vd 1 khối bị tách thành nhiều khúc ở mobile) = cụm đầu tiên, các khúc cách nhau ≤ 1 màn. Không focus = cả trang. Tối đa MAX_H
@@ -168,7 +169,13 @@ const FREEZE = (focus: string[]) => {
   const keep = focus.flatMap((id) => [...document.querySelectorAll(`[data-id="${id}"]`)]);
   const hidden: string[] = [];
   for (const el of document.querySelectorAll('body *')) {
-    if (getComputedStyle(el).position !== 'fixed' || keep.some((k) => el.contains(k) || k.contains(el))) continue;
+    const cs = getComputedStyle(el);
+    if (!['fixed', 'sticky'].includes(cs.position) || keep.some((k) => el.contains(k) || k.contains(el))) continue;
+    // Dính đáy (sticky bottom) trong ảnh cả trang sẽ nằm lơ lửng giữa ảnh → trả về chỗ gốc của nó (2026-12-24)
+    if (cs.position === 'sticky') {
+      if (cs.bottom !== 'auto') (el as HTMLElement).style.position = 'static';
+      continue;
+    }
     if (el.parentElement?.closest('[data-shot-hidden]')) continue; // nằm trong lớp đã ẩn
     el.setAttribute('data-shot-hidden', '');
     hidden.push(el.getAttribute('data-id') || el.tagName.toLowerCase());
