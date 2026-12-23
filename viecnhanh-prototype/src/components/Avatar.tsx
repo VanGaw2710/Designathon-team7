@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 
-/* Ảnh đại diện KINTRA. CSS: globals.css › Avatar */
+/* Ảnh đại diện HitoGo. CSS: globals.css › Avatar */
 
 const PX = { xs: 32, sm: 40, md: 48, lg: 64 };
 export type AvatarProps = {

@@ -30,7 +30,7 @@ export default function Day1() {
   useEffect(() => { setAppParam(urlParam("app")); setChecked(true); }, []);
 
   const mine = s.apps.filter((a) => a.candidateId === "me" && a.status === "approved");
-  const app = (appParam && mine.find((a) => a.id === appParam)) || mine.find((a) => a.accepted) || mine[0];
+  const app = (appParam && mine.find((a) => a.id === appParam && a.offerAt)) || mine.find((a) => a.accepted) || mine.find((a) => a.offerAt && !a.declined);
   const job = app ? findJob(app.jobId, s.customJobs) : undefined;
 
   // Không có việc nào được duyệt → về danh sách việc
@@ -55,25 +55,25 @@ export default function Day1() {
   const plusGift = accepted && s.plus.status === "gifted";
 
   return (
-    <Screen className="max-w-[760px]">
+    <Screen className="max-w-[760px] lg:mx-auto">
       <TopBar titleAs="p" back="/worker/applications" title={t("Chuẩn bị ngày 1", "初日の準備", "Prepare for day 1")} sub={t(`${doneCount}/4 bước xong`, `${doneCount}/4 完了`, `${doneCount}/4 steps done`)} />
-      <div className="px-5 lg:px-0 pb-24 lg:pb-10 grid gap-4">
+      <div className="px-3 lg:px-0 pb-24 lg:pb-10 grid gap-3">
         {/* Thẻ việc đã nhận */}
-        <section className="ink rounded-[28px] p-6" data-reveal data-id="day1-job">
-          <p className="t-sm muted-ink">{accepted ? t("Việc bạn đã nhận", "承諾した仕事", "Your accepted job") : t("Việc bạn được mời", "内定の仕事", "Job you were offered")}</p>
+        <section className="card p-4" data-reveal data-id="day1-job">
+          <p className="t-sm text-muted">{accepted ? t("Việc bạn đã nhận", "承諾した仕事", "Your accepted job") : t("Việc bạn được mời", "内定の仕事", "Job you were offered")}</p>
           <h1 className="t-h3 mt-1">{jobTitle(job, lang)}</h1>
-          <p className="muted-ink mt-1">{job.company} · {cityName(job.city, lang)}</p>
-          <dl className="mt-5 grid grid-cols-2 gap-3 t-sm">
-            <div><dt className="muted-ink">{t("Bắt đầu", "開始日", "Start date")}</dt><dd className="font-semibold">{start} · {t("dự kiến", "予定", "estimated")}</dd></div>
-            <div><dt className="muted-ink">{t("Lương giờ", "時給", "Hourly wage")}</dt><dd className="font-semibold tnum">{yen(job.hourly)}</dd></div>
+          <p className="text-muted mt-1">{job.company} · {cityName(job.city, lang)}</p>
+          <dl className="mt-3 grid grid-cols-2 gap-3 t-sm">
+            <div><dt className="text-muted">{t("Bắt đầu", "開始日", "Start date")}</dt><dd className="font-semibold">{start} · {t("dự kiến", "予定", "estimated")}</dd></div>
+            <div><dt className="text-muted">{t("Lương giờ", "時給", "Hourly wage")}</dt><dd className="font-semibold tnum">{yen(job.hourly)}</dd></div>
           </dl>
-          <p className="t-sm muted-ink mt-3">{t("Ngày bắt đầu có thể lùi nếu cần đổi tư cách lưu trú (khoảng 45 ngày).", "在留資格の変更が必要な場合、開始日が遅れることがあります（約45日）。", "Start may move later if a status change is needed (about 45 days).")}</p>
+          <p className="t-sm text-muted mt-3">{t("Ngày bắt đầu có thể lùi nếu cần đổi tư cách lưu trú (khoảng 45 ngày).", "在留資格の変更が必要な場合、開始日が遅れることがあります（約45日）。", "Start may move later if a status change is needed (about 45 days).")}</p>
         </section>
 
         {plusGift && (
           <Surface as={Link} pad="sm" href="/worker/plus" className="flex items-center gap-3 pressable" data-reveal data-id="day1-plus-gift">
             <Icon name="stars-01" />
-            <span className="flex-1"><b className="block">{t(`Được ${s.plus.by ?? job.company} tặng KINTRA Plus`, `${s.plus.by ?? job.company} から KINTRA Plus のプレゼント`, `KINTRA Plus gifted by ${s.plus.by ?? job.company}`)}</b><span className="t-sm text-muted">{t("Học & ôn thi bằng tiếng Việt, xem chi tiết", "ベトナム語で学習・試験対策。詳細を見る", "Learn & exam prep in Vietnamese. See details")}</span></span>
+            <span className="flex-1"><b className="block">{t(`Được ${s.plus.by ?? job.company} tặng HitoGo Plus`, `${s.plus.by ?? job.company} から HitoGo Plus のプレゼント`, `HitoGo Plus gifted by ${s.plus.by ?? job.company}`)}</b><span className="t-sm text-muted">{t("Học & ôn thi bằng tiếng Việt, xem chi tiết", "ベトナム語で学習・試験対策。詳細を見る", "Learn & exam prep in Vietnamese. See details")}</span></span>
             <Icon name="chevron-right-01" />
           </Surface>
         )}
@@ -84,17 +84,16 @@ export default function Day1() {
           <Stepper label={t("4 bước trước ngày đầu", "初日までの4ステップ", "4 steps before day one")}>
             <Step state={accepted ? "done" : "todo"} icon="users-check" label={t("Xác nhận nhận việc", "内定を承諾", "Accept the offer")}
               note={accepted ? t("Đã xác nhận. Nhà máy đã nhận được.", "承諾済み。工場に通知しました。", "Confirmed. The factory has been notified.") : t("Bấm để báo nhà máy bạn sẽ đi làm.", "工場に入社の意思を伝えます。", "Tell the factory you're joining.")}>
-              {!accepted && (
-                <Button size="sm" className="mt-3" icon="check-circle" data-id="btn-accept" onClick={() => { s.acceptOffer(app.id); toast(t("Đã nhận việc", "内定を承諾しました", "Offer accepted"), "users-check"); }}>
-                  {t("Xác nhận nhận việc", "内定を承諾する", "Accept offer")}
-                </Button>
-              )}
+              {!accepted && <ButtonLink className="mt-3" data-id="btn-accept" href="/worker/applications">{t("Trả lời lời mời", "内定に返答する", "Reply to the offer")}</ButtonLink>}
             </Step>
 
             <Step state={docsDone ? "done" : "todo"} icon="passport" label={t("Giấy tờ mang theo ngày 1", "初日の持ち物", "Documents to bring on day 1")}
               note={t("Chỉ cần mang bản gốc. App không hỏi các số này.", "原本を持参してください。アプリでは番号を入力しません。", "Bring the originals. The app never asks for these numbers.")}>
               <ul className="mt-3 grid gap-2 t-sm">
-                <Doc ok label={t("Thẻ cư trú (在留カード)", "在留カード", "Residence card (在留カード)")} hint={t("Đã quét khi tạo hồ sơ", "プロフィール作成時に読み取り済み", "Scanned when you built your profile")} />
+                {/* QC 2026-12-23: theo cờ đã quét thật (quét ở bước tạo hồ sơ hoặc lúc ứng tuyển), trước ghi cứng "Đã quét" */}
+                <Doc ok={s.scanned} label={t("Thẻ cư trú (在留カード)", "在留カード", "Residence card (在留カード)")} hint={s.scanned
+                  ? t("Đã quét trong app", "アプリで読み取り済み", "Scanned in the app")
+                  : t("Chưa quét trong app. Nhà máy kiểm tra bản gốc ngày 1.", "アプリでは未読み取り。初日に工場が原本を確認します。", "Not scanned in the app yet. The factory checks the original on day 1.")} />
                 <Doc label={t("Thẻ My Number (マイナンバーカード)", "マイナンバーカード", "My Number card (マイナンバーカード)")} hint={t("Mã số cá nhân ở Nhật, nhà máy cần để đóng thuế", "税・社会保険の手続きに必要", "Personal number in Japan, needed for tax")} />
                 <Doc label={t("Sổ / thẻ ngân hàng (通帳)", "通帳・キャッシュカード", "Bank book / card (通帳)")} hint={t("Để nhận lương, nhà máy ghi lại ngày đầu", "給与振込先として初日に登録", "For your pay account, registered on day one")} />
               </ul>
@@ -112,9 +111,9 @@ export default function Day1() {
               note={t("Dữ liệu minh hoạ", "サンプルデータ", "Sample data")}>
               <dl className="mt-3 grid gap-2 t-sm">
                 <Info k={t("Có mặt", "集合", "Be there")} v={`${start} · 07:30`} />
-                <Info k={t("Điểm đón", "送迎", "Pick-up")} v={t(`Ga ${cityName(job.city, lang)}, cửa Bắc · xe KINTRA 07:00`, `${cityName(job.city, lang)}駅 北口 · 7:00 送迎バス`, `${cityName(job.city, lang)} Station, North exit · shuttle 07:00`)} />
+                <Info k={t("Điểm đón", "送迎", "Pick-up")} v={t(`Ga ${cityName(job.city, lang)}, cửa Bắc · xe HitoGo 07:00`, `${cityName(job.city, lang)}駅 北口 · 7:00 送迎バス`, `${cityName(job.city, lang)} Station, North exit · shuttle 07:00`)} />
                 <Info k={t("Ký túc xá", "寮", "Dorm")} v={job.dorm !== null ? t(`Nhận phòng chiều hôm trước · ${yen(job.dorm)}/tháng`, `前日午後に入寮 · 月${yen(job.dorm)}`, `Check in the afternoon before · ${yen(job.dorm)}/month`) : t("Không có ký túc xá", "寮なし", "No dorm")} />
-                <Info k={t("Liên hệ", "連絡先", "Contact")} v={t("KINTRA tiếng Việt 7h–22h · 052-000-0000", "KINTRA 多言語窓口 7–22時 · 052-000-0000", "KINTRA support 7am–10pm · 052-000-0000")} />
+                <Info k={t("Liên hệ", "連絡先", "Contact")} v={t("HitoGo tiếng Việt 7h–22h · 052-000-0000", "HitoGo 多言語窓口 7–22時 · 052-000-0000", "HitoGo support 7am–10pm · 052-000-0000")} />
                 {senpai && <Info k="Senpai" v={t(`${senpai.name} · ${senpai.years} năm ở đây · đón bạn ngày đầu`, `${senpai.name}さん · 勤続${senpai.years}年 · 初日にお迎え`, `${senpai.name} · ${senpai.years} yrs here · meets you on day one`)} />}
               </dl>
               {!scheduleSeen && <Button size="sm" variant="secondary" className="mt-3" icon="calendar" data-id="btn-schedule" onClick={() => { s.setDay1("schedule", true); toast(t("Đã thêm vào lịch", "カレンダーに追加しました", "Added to calendar"), "calendar-check"); }}>{t("Thêm vào lịch", "カレンダーに追加", "Add to calendar")}</Button>}

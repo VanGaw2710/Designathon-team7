@@ -12,7 +12,7 @@ export type Company = {
   name: string;
   address: string;
   plants: Plant[];
-  contact: { name: string; role: string; email: string; phone: string; lang: "ja" | "en" };
+  contact: { name: string; role: string; email: string; phone: string; lang: "ja" | "vi" };
   submittedAt: number;
   needsInfo?: string; // lý do cần bổ sung (H01.14)
 };
@@ -56,6 +56,12 @@ export const seedPosts = (now: number): Record<string, Post> => ({
 export const findJob = (id: string, custom: Job[]) => custom.find((j) => j.id === id) ?? jobById(id);
 /** Trạng thái tin. Tin của công ty khác không nằm trong `posts` → luôn đang tuyển. */
 export const postStatusOf = (id: string, posts: Record<string, Post>): PostStatus => posts[id]?.status ?? (jobById(id) ? "open" : "draft");
+/** Tin chính của công ty ở trang tổng quan HR: tin mẫu nếu công ty có, không thì tin đang tuyển mới nhất, rồi tới tin mới nhất. Chưa có tin → undefined. */
+export const mainPostId = (posts: Record<string, Post>): string | undefined => {
+  if (posts[KEY_JOB_ID]) return KEY_JOB_ID;
+  const all = Object.values(posts).sort((a, b) => b.createdAt - a.createdAt);
+  return (all.find((p) => p.status === "open") ?? all[0])?.jobId;
+};
 /** Tin người lao động được thấy: chỉ tin đang tuyển (L6-R09.c, L6-R11.a). */
 export const publicJobs = (custom: Job[], posts: Record<string, Post>) =>
   [...JOBS.map((j) => findJob(j.id, custom)!), ...custom.filter((j) => !jobById(j.id))].filter((j) => postStatusOf(j.id, posts) === "open");
@@ -71,7 +77,7 @@ export const agencyCostPerHire = (job: Job, months = 3) => Math.round(job.hourly
 
 export type PlusState = { status: "none" | "trial" | "gifted" | "expired"; until?: number; by?: string };
 
-/** Ca của người lao động qua KINTRA (H09). key = candidateId ("me" = người dùng demo). */
+/** Ca của người lao động qua HitoGo (H09). key = candidateId ("me" = người dùng demo). */
 export type Shift = { date: string; start: string; end: string; confirmed: boolean };
 export const seedShifts = (): Record<string, Shift[]> => ({
   me: [

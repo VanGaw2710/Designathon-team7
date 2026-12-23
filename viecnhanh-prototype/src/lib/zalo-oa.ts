@@ -18,6 +18,24 @@ export const RECOMMEND_MIN = 85;
 /** BR5: tối đa 3 widget gợi ý / tuần / người. */
 export const RECOMMEND_WEEKLY_CAP = 3;
 
+// ---- Ngày hẹn trong dữ liệu dựng ---------------------------------------------------
+// QC 2026-12-23: tính từ hôm nay (giờ Nhật) nên lịch hẹn luôn ở phía trước. Trước ghi cứng tháng 11, tới tháng 12 vẫn mời đăng ký.
+/** Ngày gần nhất cách hôm nay ít nhất `min` ngày và rơi đúng thứ cần (0 = Chủ nhật). Đọc bằng getUTC… là ra ngày ở Nhật. */
+function coming(min: number, days: number[]) {
+  const d = new Date(Date.now() + 9 * 36e5 + min * 864e5);
+  while (!days.includes(d.getUTCDay())) d.setUTCDate(d.getUTCDate() + 1);
+  return d;
+}
+const dm = (d: Date) => `${String(d.getUTCDate()).padStart(2, "0")}/${String(d.getUTCMonth() + 1).padStart(2, "0")}`; // 26/12
+const md = (d: Date) => d.toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric" }); // Dec 26
+const at = (d: Date, time: string) => `${d.toISOString().slice(0, 10)}T${time}:00+09:00`;
+const INTERVIEW = coming(2, [1, 2, 3, 4, 5]);
+const INTERVIEW_VI = `${["thứ Hai", "thứ Ba", "thứ Tư", "thứ Năm", "thứ Sáu"][INTERVIEW.getUTCDay() - 1]} ${dm(INTERVIEW)}, 10:00`;
+const INTERVIEW_EN = `${INTERVIEW.toLocaleDateString("en-US", { timeZone: "UTC", weekday: "short" })} ${md(INTERVIEW)}, 10:00`;
+const APPLY_BY = coming(14, [5]);
+const VISIT = coming(3, [6]);
+const FAIR = coming(14, [0]);
+
 // ---- Nhóm chat của việc ("Mở box chat"): chỉ trưởng nhóm / phó nhóm được nhắn ------
 export type GroupPost = { id: string; by: "lead" | "deputy"; text?: string; info?: { k: string; v: string }[]; up: number; seen: number; at: string };
 type Admins = Record<"lead" | "deputy", { name: string; role: string }>;
@@ -27,16 +45,16 @@ export const GROUP_ADMINS: Admins = {
 };
 export function groupPosts(job: string, factory: string, area: string, km: number, monthly: string, hourly: string): GroupPost[] {
   return [
-    { id: "g1", by: "lead", at: "08:30", up: 24, seen: 96, text: `Chào mừng các bạn đến nhóm tuyển ${job} của ${factory}. Nhóm dùng để thông báo, câu hỏi riêng vui lòng nhắn OA KINTRA.` },
+    { id: "g1", by: "lead", at: "08:30", up: 24, seen: 96, text: `Chào mừng các bạn đến nhóm tuyển ${job} của ${factory}. Nhóm dùng để thông báo, câu hỏi riêng vui lòng nhắn OA HitoGo.` },
     { id: "g2", by: "lead", at: "08:31", up: 31, seen: 94, info: [
       { k: "Lương", v: `${monthly} (${hourly})` },
       { k: "Ca làm", v: "Ca ngày 8:00–17:00, nghỉ T7, CN" },
       { k: "Ký túc xá", v: "Có, 25.000 ¥/tháng, 2 người/phòng" },
       { k: "Địa điểm", v: `${area} · cách bạn ${km} km` },
-      { k: "Cần tuyển", v: "5 người, nhận đến 30/11" },
+      { k: "Cần tuyển", v: `5 người, nhận đến ${dm(APPLY_BY)}` },
     ] },
     { id: "g3", by: "deputy", at: "09:05", up: 18, seen: 81, text: "Xưởng hiện có 6 bạn người Việt. Hôm phỏng vấn có phiên dịch tiếng Việt, các bạn yên tâm nhé." },
-    { id: "g4", by: "lead", at: "10:12", up: 12, seen: 64, text: "Lịch phỏng vấn online: thứ Tư 18/11, 10:00. Bạn nào đã nộp hồ sơ sẽ nhận link riêng qua OA." },
+    { id: "g4", by: "lead", at: "10:12", up: 12, seen: 64, text: `Lịch phỏng vấn online: ${INTERVIEW_VI}. Bạn nào đã nộp hồ sơ sẽ nhận link riêng qua OA.` },
   ];
 }
 
@@ -126,7 +144,7 @@ export const STATUS_TONE: Record<StatusId, "neutral" | "positive" | "negative"> 
 export type StatusUpdate = { job: string; pay: number; from: StatusId; to: StatusId; note: string; upskill?: string; alternatives?: OaJob[]; at: string };
 export const STATUS_UPDATES: Record<Exclude<StatusId, "pending">, StatusUpdate> = {
   viewed: { job: "Hàn MIG · Nhà máy A", pay: 1350, from: "pending", to: "viewed", note: "HR Nhà máy A đang xem hồ sơ của bạn. Cam kết trả lời trong 24h.", at: "09:12" },
-  interview: { job: "Hàn MIG · Nhà máy A", pay: 1350, from: "viewed", to: "interview", note: "Nhà máy đã duyệt hồ sơ. Lịch phỏng vấn: thứ Tư 18/11, 10:00 (online).", at: "14:30" },
+  interview: { job: "Hàn MIG · Nhà máy A", pay: 1350, from: "viewed", to: "interview", note: `Nhà máy đã duyệt hồ sơ. Lịch phỏng vấn: ${INTERVIEW_VI} (online).`, at: "14:30" },
   rejected: {
     job: "Tiện CNC · Nhà máy B",
     pay: 1400,
@@ -165,20 +183,21 @@ export const RECOMMEND_BELOW: Recommend = { job: "Lắp ráp · Nhà máy C", ar
 // ---- Sự kiện: tham quan nhà máy (職場見学) và hội chợ việc làm ---------------------
 export type OaEvent = {
   id: string; type: string; jp: string; title: string; host: string; place: string; km: number;
-  /** badge = ngày ngắn trên cover ("Thứ 7 · 21/11"). */
-  date: string; badge: string; time: string; start: string; end: string; scope: string; age: string; who: string; seats?: string; perks: string[];
+  /** badge = ngày ngắn trên cover ("Thứ 7 · 26/12"). */
+  date: string; badge: string; time: string; start: string; end: string; scope: string; who: string; seats?: string; perks: string[];
 };
+// QC 2026-12-23: bỏ giới hạn tuổi (18–35, 18–40). Luật Nhật về nguyên tắc cấm giới hạn tuổi khi tuyển
 export const EVENTS: OaEvent[] = [
   {
     id: "kengaku-d", type: "Tham quan nhà máy", jp: "職場見学", title: "Tham quan dây chuyền hàn · Nhà máy D", host: "Nhà máy D",
-    place: "Toyota-shi", km: 4, date: "Thứ Bảy 21/11", badge: "Thứ 7 · 21/11", time: "9:30–12:00", start: "2026-11-21T09:30:00+09:00", end: "2026-11-21T12:00:00+09:00",
-    scope: "Xem dây chuyền hàn MIG, gặp tổ trưởng người Việt, hỏi về lương và ký túc xá", age: "18–35 tuổi",
+    place: "Toyota-shi", km: 4, date: `Thứ Bảy ${dm(VISIT)}`, badge: `Thứ 7 · ${dm(VISIT)}`, time: "9:30–12:00", start: at(VISIT, "09:30"), end: at(VISIT, "12:00"),
+    scope: "Xem dây chuyền hàn MIG, gặp tổ trưởng người Việt, hỏi về lương và ký túc xá",
     who: "Visa Kỹ năng đặc định hoặc Thực tập sinh", seats: "Còn 12 chỗ", perks: ["Miễn phí", "Xe đưa đón từ ga Toyotashi", "Có phiên dịch"],
   },
   {
-    id: "fair-nagoya", type: "Hội chợ việc làm", jp: "就職フェア", title: "Hội chợ việc làm cho người Việt tại Aichi", host: "KINTRA",
-    place: "Nagoya", km: 28, date: "Chủ nhật 29/11", badge: "Chủ nhật · 29/11", time: "10:00–16:00", start: "2026-11-29T10:00:00+09:00", end: "2026-11-29T16:00:00+09:00",
-    scope: "25 nhà máy sản xuất, phỏng vấn tại chỗ, tư vấn đổi visa", age: "18–40 tuổi",
+    id: "fair-nagoya", type: "Hội chợ việc làm", jp: "就職フェア", title: "Hội chợ việc làm cho người Việt tại Aichi", host: "HitoGo",
+    place: "Nagoya", km: 28, date: `Chủ nhật ${dm(FAIR)}`, badge: `Chủ nhật · ${dm(FAIR)}`, time: "10:00–16:00", start: at(FAIR, "10:00"), end: at(FAIR, "16:00"),
+    scope: "25 nhà máy sản xuất, phỏng vấn tại chỗ, tư vấn đổi visa",
     who: "Người Việt đang sống ở Aichi", perks: ["Miễn phí", "Phỏng vấn tại chỗ", "Mang theo thẻ cư trú"],
   },
 ];
@@ -190,7 +209,7 @@ export function eventIcs(e: OaEvent) {
     "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ViecNhanh Aichi//Zalo OA demo//VI", "BEGIN:VEVENT",
     `UID:${e.id}@viecnhanh-demo`, `DTSTAMP:${z(new Date().toISOString())}`, `DTSTART:${z(e.start)}`, `DTEND:${z(e.end)}`,
     `SUMMARY:${e.title}`, `LOCATION:${e.place}, Aichi`, `DESCRIPTION:${e.type} (${e.jp}) · ${e.scope}`,
-    "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", `DESCRIPTION:${t("Nhắc lịch KINTRA", "KINTRA reminder")}`, "END:VALARM",
+    "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", `DESCRIPTION:${t("Nhắc lịch HitoGo", "HitoGo reminder")}`, "END:VALARM",
     "END:VEVENT", "END:VCALENDAR",
   ].join("\r\n");
 }
@@ -203,10 +222,10 @@ export const GROUP_MEMBERS: GroupMember[] = [
   { name: "Chị Linh · Phiên dịch", note: "Phó cộng đồng", admin: "deputy" },
   { name: "Trần Văn Hùng", note: "Tham gia qua link cộng đồng" },
   { name: "Lê Thị Mai", note: "Thêm bởi Chị Sato · HR" },
-  { name: "Phạm Đức Long", note: "Tham gia qua KINTRA" },
+  { name: "Phạm Đức Long", note: "Tham gia qua HitoGo" },
   { name: "Nguyễn Thu Hà", note: "Tham gia qua link cộng đồng" },
   { name: "Đỗ Quang Vinh", note: "Thêm bởi Anh Minh · Tổ trưởng" },
-  { name: "Bạn", note: "Tham gia qua KINTRA", me: true },
+  { name: "Bạn", note: "Tham gia qua HitoGo", me: true },
 ];
 
 
@@ -224,16 +243,16 @@ const EN_ADMINS: Admins = {
 };
 function enGroupPosts(job: string, factory: string, area: string, km: number, monthly: string, hourly: string): GroupPost[] {
   return [
-    { id: "g1", by: "lead", at: "08:30", up: 24, seen: 96, text: `Welcome to the ${job} hiring group of ${factory}. This group is for announcements; for personal questions, please message the KINTRA OA.` },
+    { id: "g1", by: "lead", at: "08:30", up: 24, seen: 96, text: `Welcome to the ${job} hiring group of ${factory}. This group is for announcements; for personal questions, please message the HitoGo OA.` },
     { id: "g2", by: "lead", at: "08:31", up: 31, seen: 94, info: [
       { k: "Pay", v: `${monthly} (${hourly})` },
       { k: "Shift", v: "Day shift 8:00–17:00, Sat & Sun off" },
       { k: "Dormitory", v: "Yes, ¥25,000/month, 2 per room" },
       { k: "Location", v: `${area} · ${km} km from you` },
-      { k: "Openings", v: "5 people, until Nov 30" },
+      { k: "Openings", v: `5 people, until ${md(APPLY_BY)}` },
     ] },
     { id: "g3", by: "deputy", at: "09:05", up: 18, seen: 81, text: "There are 6 Vietnamese workers on site. A Vietnamese interpreter will join the interview, so don't worry." },
-    { id: "g4", by: "lead", at: "10:12", up: 12, seen: 64, text: "Online interview: Wednesday Nov 18, 10:00. Everyone who applied will get a private link through the OA." },
+    { id: "g4", by: "lead", at: "10:12", up: 12, seen: 64, text: `Online interview: ${INTERVIEW_EN}. Everyone who applied will get a private link through the OA.` },
   ];
 }
 
@@ -286,7 +305,7 @@ const EN_STATUS_LABEL: Record<StatusId, string> = {
 
 const EN_STATUS_UPDATES: typeof STATUS_UPDATES = {
   viewed: { job: "MIG welding · Factory A", pay: 1350, from: "pending", to: "viewed", note: "HR at Factory A is reviewing your profile. They commit to reply within 24h.", at: "09:12" },
-  interview: { job: "MIG welding · Factory A", pay: 1350, from: "viewed", to: "interview", note: "The factory approved your profile. Interview: Wednesday Nov 18, 10:00 (online).", at: "14:30" },
+  interview: { job: "MIG welding · Factory A", pay: 1350, from: "viewed", to: "interview", note: `The factory approved your profile. Interview: ${INTERVIEW_EN} (online).`, at: "14:30" },
   rejected: {
     job: "CNC lathe · Factory B", pay: 1400, from: "viewed", to: "rejected",
     note: "This position needs a forklift certificate, which your profile doesn't have yet.",
@@ -316,14 +335,14 @@ const EN_RECOMMEND_BELOW: Recommend = { job: "Assembly · Factory C", area: "Anj
 const EN_EVENTS: OaEvent[] = [
   {
     id: "kengaku-d", type: "Factory visit", jp: "職場見学", title: "Welding line tour · Factory D", host: "Factory D",
-    place: "Toyota-shi", km: 4, date: "Saturday, Nov 21", badge: "Sat · Nov 21", time: "9:30–12:00", start: "2026-11-21T09:30:00+09:00", end: "2026-11-21T12:00:00+09:00",
-    scope: "See the MIG welding line, meet the Vietnamese team lead, ask about pay and the dormitory", age: "Age 18–35",
+    place: "Toyota-shi", km: 4, date: `Saturday, ${md(VISIT)}`, badge: `Sat · ${md(VISIT)}`, time: "9:30–12:00", start: at(VISIT, "09:30"), end: at(VISIT, "12:00"),
+    scope: "See the MIG welding line, meet the Vietnamese team lead, ask about pay and the dormitory",
     who: "Specified Skilled Worker or Technical Intern visa", seats: "12 seats left", perks: ["Free", "Shuttle from Toyotashi station", "Interpreter"],
   },
   {
-    id: "fair-nagoya", type: "Job fair", jp: "就職フェア", title: "Job fair for Vietnamese workers in Aichi", host: "KINTRA",
-    place: "Nagoya", km: 28, date: "Sunday, Nov 29", badge: "Sunday · Nov 29", time: "10:00–16:00", start: "2026-11-29T10:00:00+09:00", end: "2026-11-29T16:00:00+09:00",
-    scope: "25 manufacturing companies, on-the-spot interviews, visa change advice", age: "Age 18–40",
+    id: "fair-nagoya", type: "Job fair", jp: "就職フェア", title: "Job fair for Vietnamese workers in Aichi", host: "HitoGo",
+    place: "Nagoya", km: 28, date: `Sunday, ${md(FAIR)}`, badge: `Sunday · ${md(FAIR)}`, time: "10:00–16:00", start: at(FAIR, "10:00"), end: at(FAIR, "16:00"),
+    scope: "25 manufacturing companies, on-the-spot interviews, visa change advice",
     who: "Vietnamese people living in Aichi", perks: ["Free", "On-the-spot interviews", "Bring your residence card"],
   },
 ];
@@ -334,10 +353,10 @@ const EN_GROUP_MEMBERS: GroupMember[] = [
   { name: "Ms. Linh · Interpreter", note: "Community deputy", admin: "deputy" },
   { name: "Trần Văn Hùng", note: "Joined via community link" },
   { name: "Lê Thị Mai", note: "Added by Ms. Sato · HR" },
-  { name: "Phạm Đức Long", note: "Joined via KINTRA" },
+  { name: "Phạm Đức Long", note: "Joined via HitoGo" },
   { name: "Nguyễn Thu Hà", note: "Joined via community link" },
   { name: "Đỗ Quang Vinh", note: "Added by Mr. Minh · Team lead" },
-  { name: "You", note: "Joined via KINTRA", me: true },
+  { name: "You", note: "Joined via HitoGo", me: true },
 ];
 
 const EN_PROFILE: typeof profile = {
@@ -350,12 +369,12 @@ const EN_PROFILE: typeof profile = {
 
 const VI_SET = {
   profile, top3, QUESTIONS, STATUS_LABEL, STATUS_UPDATES, RECOMMENDS, RECOMMEND_BELOW, EVENTS, GROUP_ADMINS, GROUP_MEMBERS,
-  groupPosts, fmtPay, fmtMonthly, fmtMonthlyYen, parseAnswer,
+  groupPosts, fmtPay, fmtMonthly, fmtMonthlyYen, parseAnswer, INTERVIEW_AT: INTERVIEW_VI,
 };
 const EN_SET: typeof VI_SET = {
   profile: EN_PROFILE, top3: EN_TOP3, QUESTIONS: EN_QUESTIONS, STATUS_LABEL: EN_STATUS_LABEL, STATUS_UPDATES: EN_STATUS_UPDATES,
   RECOMMENDS: EN_RECOMMENDS, RECOMMEND_BELOW: EN_RECOMMEND_BELOW, EVENTS: EN_EVENTS, GROUP_ADMINS: EN_ADMINS, GROUP_MEMBERS: EN_GROUP_MEMBERS,
-  groupPosts: enGroupPosts, fmtPay: enPay, fmtMonthly: enMonthly, fmtMonthlyYen: enMonthlyYen, parseAnswer: enParseAnswer,
+  groupPosts: enGroupPosts, fmtPay: enPay, fmtMonthly: enMonthly, fmtMonthlyYen: enMonthlyYen, parseAnswer: enParseAnswer, INTERVIEW_AT: INTERVIEW_EN,
 };
 /** Bộ dữ liệu theo ngôn ngữ đang bật. */
 export const D = () => (LANG === "en" ? EN_SET : VI_SET);

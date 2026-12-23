@@ -66,7 +66,7 @@ flowchart TD
   A["Trang giới thiệu<br/>/hub"] --> B["Danh sách việc — khách<br/>/worker/jobs"]
   B --> C["Chi tiết việc — khách<br/>/worker/jobs/:id"]
   C --> D{"Muốn ứng tuyển?"}
-  D -- "Có" --> E["Chọn cách đăng nhập<br/>/worker"]
+  D -- "Có" --> E["Chọn cách đăng nhập<br/>/worker/login"]
   D -- "Chưa" --> B
   E --> F{"Đăng nhập bằng"}
   F -- "Zalo" --> G1["Cho phép Zalo<br/>sheet"]
@@ -78,7 +78,7 @@ flowchart TD
   H["Câu 1 · Tư cách lưu trú<br/>quét thẻ cư trú<br/>/worker/onboarding"] --> I["Câu 2 · Kỹ năng & chứng chỉ<br/>?step=1"]
   I --> J["Câu 3 · Ngày bắt đầu & khu vực<br/>?step=2"]
   J --> K["AI dựng hồ sơ & chấm điểm<br/>/worker/analyzing"]
-  K --> L["Bản đồ cơ hội<br/>cuối màn AI chấm"]
+  K --> L["Bản đồ cơ hội<br/>trong tab Tôi"]
   L --> M{"Bước tiếp"}
   M -- "Xem việc" --> N["Danh sách việc phù hợp<br/>→ tính năng 2"]
   M -- "Bổ sung để mở thêm việc" --> O["→ tính năng 5"]
@@ -90,7 +90,7 @@ flowchart TD
 **Điểm cần nhớ**
 
 - Khách xem việc được, chỉ bắt đăng nhập khi bấm ứng tuyển. Đăng nhập xong quay về đúng việc đang xem
-- Sai visa → việc bị ẩn khỏi danh sách, Bản đồ cơ hội ghi rõ "N việc đã ẩn vì visa" (LC-01)
+- Sai visa → việc xếp cuối danh sách, Bản đồ cơ hội ghi rõ "N việc chưa hợp visa của bạn" (LC-01)
 - Người lao động chỉ thấy mức bằng chữ (Rất phù hợp / Có thể phù hợp / Chưa phù hợp), không thấy điểm % (LC-10)
 
 ---
@@ -101,7 +101,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  A["Danh sách việc phù hợp<br/>/worker/jobs<br/>có Bản đồ cơ hội thu gọn ở đầu"] --> B["Chi tiết việc<br/>/worker/jobs/:id"]
+  A["Danh sách việc phù hợp<br/>/worker/jobs"] --> B["Chi tiết việc<br/>/worker/jobs/:id"]
   B --> C{"Mức phù hợp<br/>so với ngưỡng 85%"}
   C -- "Đủ ngưỡng" --> D["Xem lộ trình tới ngày đi làm<br/>?sheet=path"]
   C -- "Đủ ngưỡng" --> E["Xác nhận gửi hồ sơ<br/>?sheet=apply"]
@@ -198,7 +198,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  A["Bản đồ cơ hội<br/>/worker/analyzing · đầu /worker/jobs"] --> B{"Gợi ý +N việc<br/>nếu có chứng chỉ / JLPT / chuyển chỗ"}
+  A["Bản đồ cơ hội<br/>tab Tôi · /worker/profile"] --> B{"Gợi ý +N việc<br/>nếu có chứng chỉ / JLPT / chuyển chỗ"}
   B -- "Tôi đã có" --> C["Cập nhật hồ sơ<br/>/worker/onboarding?edit=1 · /worker/improve"]
   B -- "Học & ôn thi" --> D["Học & ôn thi<br/>/worker/learn?cert=:id"]
   E["Danh mục chứng chỉ<br/>/worker/learn"] --> D

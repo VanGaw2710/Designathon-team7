@@ -2,7 +2,7 @@
 // anything missing falls back to initials, so a half-finished manifest never breaks a screen.
 import manifest from "../../public/showcase/manifest.json";
 
-type Manifest = { logos?: Record<string, string>; covers?: Record<string, string>; avatars?: Record<string, string>; gallery?: Record<string, string[]> };
+type Manifest = { logos?: Record<string, string>; covers?: Record<string, string>; avatars?: Record<string, string>; gallery?: Record<string, string[]>; hero?: Record<string, string>; news?: Record<string, string>; brand?: Record<string, string> };
 const m = manifest as Manifest;
 
 export const SHOWCASE = {
@@ -10,4 +10,7 @@ export const SHOWCASE = {
   covers: m.covers ?? {},
   avatars: m.avatars ?? {},
   gallery: m.gallery ?? {},
+  hero: m.hero ?? {},
+  news: m.news ?? {},
+  brand: m.brand ?? {},
 };

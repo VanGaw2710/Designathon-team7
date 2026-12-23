@@ -105,12 +105,12 @@ Khuôn: `src/lib/store/screen-scaffold.ts` — Template mới cần thêm khuôn
 
 Luồng mẫu chuẩn (đã điền đủ, để tham khảo cách viết): `flows/mua-hang-mau-dmx/` — 4 màn `dmx-home` → `dmx-listing-tivi` → `dmx-pdp-tivi` → `dmx-cart`.
 
-## App Việc Nhanh (KINTRA) — luồng thật của dự án
+## App Việc Nhanh (HitoGo) — luồng thật của dự án
 
 - Giao diện ở `viecnhanh-prototype/src` (Next app riêng, import alias `@vn/…`). Workspace phục vụ cùng origin qua route mỏng `src/app/(viecnhanh)/…`
   (chỉ `export { default } from '@vn/app/…'`) — sửa giao diện ở `viecnhanh-prototype/src`, KHÔNG ở route mỏng. Thêm trang mới → thêm route mỏng tương ứng
-- `path` trong `flow.md` = route app + kịch bản dữ liệu: `?demo=<kịch bản>` (`guest` · `new` · `scanned` · `profile` · `sent` · `viewed` · `due` · `approved` · `accepted` · `rejected` · `expired` — `SCENARIOS` trong `viecnhanh-prototype/src/lib/store.ts`)
-  · `?sheet=` mở sẵn sheet (đăng nhập `zalo|line|phone` · JD `apply|anyway|path|sent`) · HR `?mode=approve|decline` · onboarding `?step=0..2` · Zalo OA `?scenario=…&to=…&rec=…`
+- `path` trong `flow.md` = route app + kịch bản dữ liệu: `?demo=<kịch bản>` (`guest` · `new` · `scanned` · `profile` · `sent` · `viewed` · `due` · `approved` · `offer` · `accepted` · `rejected` · `expired` — `SCENARIOS` trong `viecnhanh-prototype/src/lib/store.ts`)
+  · `?sheet=` mở sẵn sheet (đăng nhập `zalo|line|phone` · JD `apply|path`) · HR `?mode=decline` · trạng thái màn `?state=loading|empty|offline|error` · danh sách việc `?view=map` · onboarding `?step=0..2` · Zalo OA `?scenario=…&to=…&rec=…`
 - Trạng thái có sheet khai `focus: [sheet]` (sheet đang mở mang `data-id="sheet"`) — không khai thì ảnh Tổng quan mất sheet
 - Đổi giao diện app → `node modules/prototype/scripts/flow-shots.ts <luồng> --force` (route app không có file để băm)
 

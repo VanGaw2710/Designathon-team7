@@ -1,5 +1,5 @@
 ---
-# Việc Nhanh (KINTRA) — app ở viecnhanh-prototype/src/app, chạy cùng origin qua route group src/app/(viecnhanh). ?demo=<kịch bản> dựng sẵn dữ liệu (viecnhanh-prototype/src/lib/store.ts › SCENARIOS)
+# Việc Nhanh (HitoGo) — app ở viecnhanh-prototype/src/app, chạy cùng origin qua route group src/app/(viecnhanh). ?demo=<kịch bản> dựng sẵn dữ liệu (viecnhanh-prototype/src/lib/store.ts › SCENARIOS)
 title: Kênh Zalo OA
 group: Kênh thông báo
 source: viecnhanh-prototype/src/app
@@ -26,7 +26,7 @@ states:
     breakpoints: [1440, 375]
     desc: "Tin báo hết hạn kèm 3 việc thay thế."
   - id: goi-y-dat
-    title: "Gợi ý việc ≥ 85%"
+    title: "Gợi ý việc đạt phần lớn yêu cầu"
     path: "/zalo-oa?scenario=recommend&rec=pass"
     breakpoints: [1440, 375]
     desc: "Chỉ đẩy việc đủ ngưỡng, bấm là mở JD."

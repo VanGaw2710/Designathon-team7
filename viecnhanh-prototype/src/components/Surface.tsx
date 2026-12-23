@@ -1,9 +1,9 @@
 import type { ComponentPropsWithRef, ElementType } from "react";
 
-/* Khung nền KINTRA. Tài liệu: context/other/ds-kintra-nhan-trang-thai.md · CSS: globals.css › Surfaces */
+/* Khung nền HitoGo. Tài liệu: context/other/ds-kintra-nhan-trang-thai.md · CSS: globals.css › Surfaces */
 
 const LOOK = { raised: "card", outline: "card-flat", inset: "well", accent: "ink" };
-const PAD = { none: "", sm: "p-4", md: "p-5", lg: "p-6", xl: "p-8" };
+const PAD = { none: "", sm: "p-2.5", md: "p-3", lg: "p-3 lg:p-4", xl: "p-4 lg:p-5" };
 type Own<T extends ElementType> = {
   /** Thẻ HTML hoặc Link. Mặc định div. */
   as?: T;

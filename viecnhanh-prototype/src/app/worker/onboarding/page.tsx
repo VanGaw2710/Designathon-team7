@@ -1,21 +1,20 @@
 "use client";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useRef, useState } from "react";
-import { IconButton, Button, Icon, InlineNote, Picker, Toggle, toast, Chip, Radio, RadioGroup, Surface, Step, Stepper, stepAt } from "@vn/components/ui";
+import { IconButton, Button, Icon, InlineNote, Picker, Toggle, toast, Chip, Dialog, Radio, RadioGroup, Surface, Step, Stepper, stepAt } from "@vn/components/ui";
 import { Field, FileDrop, Input, NumberStepper } from "@vn/components/Field";
 import { Scanner } from "@vn/components/worker/Scanner";
-import { CERTS, CITIES, JLPT, PREFECTURES, SKILLS, START_OPTIONS, VISAS, type CertId, type CityId, type Job, type Profile, type SkillId, type VisaId } from "@vn/lib/data";
+import { CERTS, CITIES, JLPT, PREFECTURES, SKILLS, START_OPTIONS, VISAS, prefName, type CertId, type CityId, type Job, type Profile, type SkillId, type VisaId } from "@vn/lib/data";
 import { cityName, useLang, useT } from "@vn/lib/i18n";
-import { suggestImprovements, visaGate } from "@vn/lib/scoring";
+import { norm } from "@vn/lib/search";
+import { visaGate } from "@vn/lib/scoring";
 import { useApp, useJobs } from "@vn/lib/store";
 import { enter, useGSAP } from "@vn/lib/motion";
 
-// Draft lets JLPT and city start unanswered (mentor M3: no silent defaults).
-type Draft = Omit<Profile, "jlpt" | "city"> & { jlpt: number | null; city: CityId | "" };
-const EMPTY: Draft = { name: "", nationality: "VN", visa: "ssw1_mfg", cardExpiry: "", skills: {}, certs: [], jlpt: null, availableInDays: 30, city: "", relocate: true, province: "" };
-// Largest real rescore gain a certificate gives on current jobs, so "optional" is not read as "unimportant".
-const CERT_GAIN = (p: Profile, jobs: Job[]) => Math.max(0, ...jobs.flatMap((j) => suggestImprovements(p, j).filter((u) => u.id.startsWith("cert-")).map((u) => u.gain)));
-const toProfile = (d: Draft): Profile => ({ ...d, jlpt: d.jlpt ?? 0, city: (d.city || "nagoya") as CityId });
+// Draft lets JLPT start unanswered; workPrefs undefined = chưa trả lời, [] = ở đâu cũng được (mentor M3: no silent defaults).
+type Draft = Omit<Profile, "jlpt"> & { jlpt: number | null };
+const EMPTY: Draft = { name: "", nationality: "VN", visa: "ssw1_mfg", cardExpiry: "", skills: {}, certs: [], jlpt: null, availableInDays: 30, relocate: true, province: "" };
+const toProfile = (d: Draft): Profile => ({ ...d, jlpt: d.jlpt ?? 0 });
 
 export default function Page() {
   return <Suspense><Onboarding /></Suspense>;
@@ -46,8 +45,8 @@ function Onboarding() {
 
   const go = (n: number) => { dir.current = n > step ? 1 : -1; setStep(n); window.scrollTo({ top: 0 }); };
   const visaOk = !!p.visa && !!p.cardExpiry && !!p.name.trim();
-  const whereOk = !!p.city;
-  const certGain = CERT_GAIN(toProfile(p), jobs);
+  const whereOk = !!p.prefecture && !!p.workPrefs;
+  const homeCities = (Object.keys(CITIES) as CityId[]).filter((c) => CITIES[c].pref === p.prefecture);
   const skillCount = Object.keys(p.skills).length + (p.otherSkills?.trim() ? 1 : 0);
   const legalJobs = jobs.filter((j) => visaGate(toProfile(p), j).pass).length;
   // Concrete reason (e.g. 28h/week cap) instead of a generic "contact support".
@@ -55,17 +54,17 @@ function Onboarding() {
   const titles = [
     t("Tư cách lưu trú của bạn?", "在留資格は？", "What is your visa status?"),
     t("Bạn làm được việc gì?", "できる作業は？", "What factory skills do you have?"),
-    t("Bạn đi làm được từ ngày nào, ở thành phố nào?", "いつから・どこで働けますか？", "When can you start and where do you live?"),
+    t("Bạn đi làm được từ ngày nào, ở đâu?", "いつから・どこで働けますか？", "When can you start, and where?"),
   ];
   const subs = [
     t("Quét thẻ cư trú để AI chỉ gợi ý việc bạn được phép làm.", "在留カードを読み取り、就労可能な求人だけを表示します。", "Scan your residence card so AI only recommends jobs your visa allows."),
     t("Chọn kỹ năng, số năm kinh nghiệm và chứng chỉ bạn có.", "経験のある作業・年数・資格を選んでください。", "Pick your skills, years of experience, and any certificates."),
-    t("Để AI tính khoảng cách và chọn nhà máy cần người đúng lúc.", "通勤距離と募集タイミングから合う工場を選びます。", "So AI calculates commute distance and matches factories hiring on your timeline."),
+    t("Để tìm nhà máy cần người đúng lúc, đúng nơi.", "時期と場所の合う工場を探します。", "So we find plants hiring at the right time and place."),
   ];
 
   const finish = () => {
     setProfile(toProfile(p));
-    if (edit) toast(t("Đã lưu · AI đã chấm lại các việc", "保存しました · AIが再判定しました", "Saved · AI rescored matching jobs"), "stars-01");
+    if (edit) toast(t("Đã lưu, AI chấm lại các việc rồi", "保存しました。条件を照合し直しました", "Saved. Requirements rechecked"), "check-circle");
     router.push(edit ? "/worker/profile" : "/worker/analyzing");
   };
 
@@ -78,9 +77,9 @@ function Onboarding() {
 
   return (
     <div className="min-h-dvh flex flex-col mx-auto w-full max-w-[640px]">
-      <header className="sticky top-0 z-20 bg-[color-mix(in_oklab,var(--color-bg-canvas)_88%,transparent)] backdrop-blur-xl px-2 md:px-0">
-        <div className="h-14 flex items-center gap-2">
-          <IconButton icon={step ? "arrow-left" : "x-medium"} label={step ? t("Câu trước", "前へ", "Previous step") : t("Thoát", "閉じる", "Exit")} onClick={() => (step > 0 ? go(step - 1) : router.push(edit ? "/worker/profile" : "/worker"))} />
+      <header className="sticky top-0 z-20 bg-canvas px-2 md:px-0">
+        <div className="h-12 flex items-center gap-2">
+          <IconButton variant="secondary" icon={step ? "arrow-left" : "x-medium"} label={step ? t("Câu trước", "前へ", "Previous step") : t("Thoát", "閉じる", "Exit")} onClick={() => (step > 0 ? go(step - 1) : router.push(edit ? "/worker/profile" : "/worker/jobs"))} />
           <div className="flex-1 px-2">
             <Stepper variant="bar" label={t(`Câu ${step + 1} trên 3`, `ステップ ${step + 1} / 3`, `Step ${step + 1} of 3`)}>
               {[0, 1, 2].map((i) => <Step key={i} hideLabel state={stepAt(i, step)} label={t(`Câu ${i + 1}`, `ステップ ${i + 1}`, `Step ${i + 1}`)} />)}
@@ -90,14 +89,14 @@ function Onboarding() {
         </div>
       </header>
 
-      <div ref={stage} className="flex-1 px-5 md:px-0 pt-4 pb-36">
+      <div ref={stage} className="flex-1 px-3 md:px-0 pt-3 pb-32 overflow-x-clip">
         <div key={step} data-step>
           <p className="t-eyebrow mb-3">{t(`Câu ${step + 1}`, `質問 ${step + 1}`, `Step ${step + 1}`)}</p>
           <h1 className="t-h2">{titles[step]}</h1>
-          <p className="t-lg text-muted mt-2 mb-6">{subs[step]}</p>
+          <p className="t-lg text-muted mt-2 mb-4">{subs[step]}</p>
 
           {step === 0 && (
-            <div className="grid gap-5">
+            <div className="grid gap-3">
               {!edit && (
                 <Scanner
                   done={scanned}
@@ -110,9 +109,9 @@ function Onboarding() {
               )}
               {!edit && <p className="t-sm text-muted -mt-2">{t("Không bắt buộc lúc này. Bạn có thể chụp sau, khi ứng tuyển.", "今は必須ではありません。応募時に撮影することもできます。", "Optional right now. You can scan later when you apply.")}</p>}
               {!manual ? (
-                <button className="t-base underline underline-offset-4 justify-self-start" onClick={() => setManual(true)}>{t("Không có thẻ bên cạnh? Nhập tay", "カードが手元にない場合：手入力", "No card nearby? Enter manually")}</button>
+                <Button variant="secondary" className="justify-self-start" icon="edit-02" onClick={() => setManual(true)}>{t("Nhập tay", "手入力", "Enter manually")}</Button>
               ) : (
-                <Surface pad="md" className="grid gap-4">
+                <Surface pad="md" className="grid gap-3">
                   {scanned && <p className="t-sm font-semibold flex items-center gap-2"><Icon name="stars-01" solid size={16} />{t("AI đã điền từ thẻ. Bạn kiểm tra lại giúp nhé.", "AIがカードから読み取りました。内容をご確認ください。", "AI filled details from your card. Please review.")}</p>}
                   <Field label={t("Họ tên", "氏名", "Full name")}>
                     <Input autoComplete="name" value={p.name} onChange={(e) => set({ name: e.target.value })} placeholder="Nguyễn Văn A" />
@@ -124,24 +123,20 @@ function Onboarding() {
                   <Field label={t("Hạn thẻ cư trú", "在留期限", "Residence card expiry")}>
                     <Input type="date" className="tnum" value={p.cardExpiry} onChange={(e) => set({ cardExpiry: e.target.value })} />
                   </Field>
-                  <Field label={t("Đang sống ở tỉnh nào của Nhật?", "現在お住まいの都道府県", "Current prefecture in Japan")}>
-                    <Picker label={t("Tỉnh đang sống ở Nhật", "都道府県", "Prefecture in Japan")} searchable value={p.prefecture ?? ""} onChange={(v) => set({ prefecture: v })} placeholder={t("Chọn tỉnh (都道府県)…", "都道府県を選択…", "Select prefecture…")}
-                      options={PREFECTURES.map((x) => ({ value: x.id, label: x.id, sub: x.ja }))} />
-                  </Field>
                   <Field label={t("Đang làm ở công ty nào?", "現在の勤務先", "Current employer")} optional={t("không bắt buộc", "任意", "optional")} hint={t("Chỉ để không ghép bạn với người cùng công ty. Không ai thấy thông tin này.", "同じ会社の先輩と繋がらないようにするためのみに使用します。他者には非公開です。", "Only used so we don't pair you with peers at the same company. Never shown.")}>
                     <Input value={p.currentCompany ?? ""} onChange={(e) => set({ currentCompany: e.target.value || undefined })} placeholder={t("Ví dụ: Kariya Parts", "例：Kariya Parts", "e.g. Kariya Parts")} />
                   </Field>
                   {visaOk && (
                     <InlineNote icon={legalJobs ? "shield-tick" : "alert-triangle"} tone={legalJobs ? "neutral" : "warning"}>
                       {legalJobs ? (
-                        <><b>{t(`Visa cho phép làm ${legalJobs}/${jobs.length} việc đang tuyển.`, `この在留資格で${legalJobs}/${jobs.length}件に応募できます。`, `Your visa qualifies for ${legalJobs}/${jobs.length} open jobs.`)}</b> {t("Việc sai ngành visa sẽ được ẩn để bạn không mất công apply.", "就労不可の求人は非表示になるため安心です。", "Roles outside your visa category stay hidden.")}</>
+                        <><b>{t(`Visa cho phép làm ${legalJobs}/${jobs.length} việc đang tuyển.`, `この在留資格で${legalJobs}/${jobs.length}件に応募できます。`, `Your visa qualifies for ${legalJobs}/${jobs.length} open jobs.`)}</b> {t("Việc chưa hợp visa có nhãn riêng và xếp cuối.", "在留資格に合わない求人は印を付けて最後に表示します。", "Jobs that don't match are labelled and listed last.")}</>
                       ) : (
                         <>
                           <b>{t("Visa này chưa làm được các việc toàn thời gian đang tuyển.", "この在留資格では掲載中の正社員求人に就労できません。", "This visa does not permit the full-time jobs currently listed.")}</b>
                           <span className="block mt-1">{gateWhy}</span>
                           <span className="block mt-1">
                             {p.visa === "student"
-                              ? t("KINTRA sẽ báo bạn qua Zalo khi có việc làm thêm dưới 28 giờ/tuần.", "週28時間以内のアルバイト求人が出たらZaloでお知らせします。", "KINTRA will message you on Zalo when under-28h/week part-time roles open.")
+                              ? t("HitoGo sẽ báo bạn qua Zalo khi có việc làm thêm dưới 28 giờ/tuần.", "週28時間以内のアルバイト求人が出たらZaloでお知らせします。", "HitoGo will message you on Zalo when under-28h/week part-time roles open.")
                               : t("Nhân viên tiếng Việt có thể hướng dẫn bạn đổi sang Kỹ năng đặc định (thi kỹ năng + tiếng Nhật).", "特定技能への切り替え（技能・日本語試験）についてスタッフが案内できます。", "Our staff can guide you on switching to SSW (skills + Japanese exam).")}
                           </span>
                           <span className="mt-3 flex flex-wrap gap-2">
@@ -199,9 +194,7 @@ function Onboarding() {
               <fieldset>
                 <legend className="label mb-1">{t("Chứng chỉ · không bắt buộc", "資格 · 任意", "Certificates · optional")}</legend>
                 <p className="t-sm text-muted mb-3">
-                  {certGain > 0
-                    ? t(`Có chứng chỉ phù hợp, mức phù hợp tăng đến +${certGain}% ở một số việc.`, `資格があると一部の求人でマッチ度が最大+${certGain}%上がります。`, `Matching certificates boost your fit score by up to +${certGain}% on some jobs.`)
-                    : t("Chứng chỉ giúp nhà máy tin tay nghề của bạn hơn.", "資格があると工場側がスキルを評価しやすくなります。", "Certificates give factories stronger proof of your skills.")}
+                  {t("Chứng chỉ giúp nhà máy tin tay nghề của bạn hơn.", "資格があると工場側がスキルを評価しやすくなります。", "Certificates give factories stronger proof of your skills.")}
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {(Object.keys(CERTS) as CertId[]).map((c) => {
@@ -250,7 +243,7 @@ function Onboarding() {
                     const txt = startOptText(o.days, o.vi, o.sub);
                     return (
                       <Radio key={o.days} value={o.days}
-                        className="pressable text-left rounded-2xl border p-4 border-line aria-checked:border-line-strong aria-checked:ring-1 aria-checked:ring-[var(--color-border-neutral-solid)] aria-checked:bg-surface">
+                        className="option-card pressable">
                         <span className="t-sub block">{txt.label}</span>
                         <span className="t-sm text-muted">{txt.sub}</span>
                       </Radio>
@@ -258,11 +251,20 @@ function Onboarding() {
                   })}
                 </RadioGroup>
               </fieldset>
-              <Field label={t("Bạn đang sống ở · tỉnh Aichi (愛知県)", "お住まいの市区町村 · 愛知県", "Your city in Aichi Prefecture")}>
-                <Picker label={t("Thành phố ở Aichi", "愛知県の市区町村", "City in Aichi")} searchable placeholder={t("Chọn thành phố…", "市区町村を選択…", "Select city…")} value={p.city} onChange={(v) => set({ city: v })}
-                  options={(Object.keys(CITIES) as CityId[]).map((c) => ({ value: c, label: cityName(c, lang), sub: lang === "ja" ? CITIES[c].vi : `Aichi · ${CITIES[c].ja}` }))} />
-              </Field>
-              <Surface pad="sm" className="flex items-center justify-between gap-4">
+              <div className="grid gap-3">
+                <Field label={t("Bạn đang ở tỉnh nào?", "お住まいの都道府県", "Which prefecture do you live in?")}>
+                  <Picker label={t("Tỉnh đang ở", "お住まいの都道府県", "Home prefecture")} searchable placeholder={t("Chọn tỉnh", "都道府県を選択", "Pick a prefecture")} value={p.prefecture ?? ""} onChange={(v) => set({ prefecture: v, city: undefined })}
+                    options={PREFECTURES.map((x) => (lang === "ja" ? { value: x.id, label: x.ja, sub: x.id } : { value: x.id, label: x.id, sub: x.ja }))} />
+                </Field>
+                {homeCities.length > 0 && (
+                  <Field label={t("Thành phố", "市区町村", "City")} optional={t("không bắt buộc", "任意", "optional")} hint={t("Có thành phố thì HitoGo tính được quãng đường đi làm.", "通勤距離の計算に使います。", "Lets HitoGo work out your commute.")}>
+                    <Picker<CityId> label={t("Thành phố", "市区町村", "City")} searchable placeholder={t("Chọn thành phố", "市区町村を選択", "Pick a city")} value={p.city ?? ""} onChange={(v) => set({ city: v })}
+                      options={homeCities.map((c) => ({ value: c, label: cityName(c, lang), sub: lang === "ja" ? CITIES[c].vi : CITIES[c].ja }))} />
+                  </Field>
+                )}
+              </div>
+              <WorkAreas value={p.workPrefs} home={p.prefecture} jobs={jobs} onChange={(workPrefs) => set({ workPrefs })} />
+              <Surface pad="sm" className="flex items-center justify-between gap-3">
                 <div>
                   <p className="font-semibold">{t("Sẵn sàng ở ký túc xá nếu việc ở xa", "遠方の場合は社員寮に入居可能", "Open to factory dorms for farther jobs")}</p>
                   <p className="t-sm text-muted">{t("AI sẽ gợi ý cả việc xa hơn có chỗ ở.", "寮付きの遠方求人も提案に含めます。", "AI will include farther jobs that offer housing.")}</p>
@@ -274,12 +276,12 @@ function Onboarding() {
         </div>
       </div>
 
-      <div className="fixed bottom-0 inset-x-0 z-20 bg-[color-mix(in_oklab,var(--color-bg-canvas)_90%,transparent)] backdrop-blur-xl border-t border-hair">
-        <div className="mx-auto max-w-[640px] px-5 md:px-0 pt-3 safe-b">
+      <div className="dock">
+        <div className="mx-auto max-w-[640px]">
           {step === 0 && (
             <Button size="lg" block variant={visaOk && !legalJobs ? "outline" : "primary"} disabled={!visaOk} onClick={() => go(1)} iconRight="arrow-right">
               {!manual
-                ? t("Quét thẻ hoặc chọn nhập tay để tiếp tục", "読み取りまたは手入力で次へ", "Scan card or enter manually to continue")
+                ? t("Quét thẻ hoặc nhập tay", "読み取りまたは手入力で次へ", "Scan card or enter manually to continue")
                 : !p.name.trim()
                   ? t("Nhập họ tên để tiếp tục", "氏名を入力してください", "Enter your full name to continue")
                   : !p.cardExpiry
@@ -295,12 +297,38 @@ function Onboarding() {
             </Button>
           )}
           {step === 2 && (
-            <Button size="lg" block icon="stars-01" disabled={!whereOk} onClick={finish}>
-              {!whereOk ? t("Chọn thành phố bạn đang sống", "お住まいの市区町村を選択", "Select your current city") : edit ? t("Lưu hồ sơ", "保存する", "Save profile") : t("Để AI tìm việc cho tôi", "AIに求人を探してもらう", "Let AI find matching jobs")}
+            <Button size="lg" block disabled={!whereOk} onClick={finish}>
+              {!p.prefecture ? t("Chọn tỉnh bạn đang ở", "お住まいの都道府県を選択", "Pick your prefecture") : !p.workPrefs ? t("Chọn nơi muốn làm", "希望勤務地を選択", "Pick where to work") : edit ? t("Lưu hồ sơ", "保存する", "Save profile") : t("Tạo hồ sơ và tìm việc", "プロフィールを作成して求人を見る", "Create profile and find jobs")}
             </Button>
           )}
         </div>
       </div>
     </div>
+  );
+}
+
+/** Nơi muốn làm: chọn nhiều tỉnh, hoặc ở đâu cũng được. Chip hiện sẵn là tỉnh đang ở, tỉnh đang có việc và tỉnh đã chọn; đủ 47 tỉnh nằm trong bảng "Tỉnh khác". */
+function WorkAreas({ value, home, jobs, onChange }: { value?: string[]; home?: string; jobs: Job[]; onChange: (v: string[]) => void }) {
+  const t = useT();
+  const ja = useLang() === "ja";
+  const [open, setOpen] = useState(false);
+  const [q, setQ] = useState("");
+  const near = [...new Set([...(home ? [home] : []), ...jobs.map((j) => CITIES[j.city].pref), ...(value ?? [])])];
+  const flip = (id: string) => onChange(value?.includes(id) ? value.filter((x) => x !== id) : [...(value ?? []), id]);
+  const chip = (id: string) => <Chip key={id} selected={!!value?.includes(id)} icon={value?.includes(id) ? "check" : undefined} onClick={() => flip(id)}>{prefName(id, ja)}</Chip>;
+  const label = t("Bạn muốn làm ở đâu?", "希望の勤務地は？", "Where do you want to work?");
+  return (
+    <fieldset>
+      <legend className="label mb-3">{label}</legend>
+      <div className="flex flex-wrap gap-2">
+        <Chip selected={value?.length === 0} icon={value?.length === 0 ? "check" : undefined} onClick={() => onChange([])}>{t("Ở đâu cũng được", "どこでも可", "Anywhere")}</Chip>
+        {near.map(chip)}
+        <Chip icon="plus" aria-haspopup="dialog" onClick={() => setOpen(true)}>{t("Tỉnh khác", "他の都道府県", "Other prefectures")}</Chip>
+      </div>
+      <Dialog open={open} onClose={() => setOpen(false)} title={label} footer={<Button block size="lg" onClick={() => setOpen(false)}>{value?.length ? t(`Xong, đã chọn ${value.length} tỉnh`, `完了（${value.length}件選択）`, `Done, ${value.length} picked`) : t("Xong", "完了", "Done")}</Button>}>
+        <Input icon="search-md" className="mb-3" aria-label={t("Tìm tỉnh", "都道府県を検索", "Search prefectures")} placeholder={t("Tìm tỉnh", "都道府県を検索", "Search prefectures")} value={q} onChange={(e) => setQ(e.target.value)} />
+        <div className="flex flex-wrap gap-2">{PREFECTURES.filter((x) => norm(`${x.id} ${x.ja}`).includes(norm(q))).map((x) => chip(x.id))}</div>
+      </Dialog>
+    </fieldset>
   );
 }

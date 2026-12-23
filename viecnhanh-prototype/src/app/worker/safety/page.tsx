@@ -70,9 +70,9 @@ export default function Safety() {
   useEffect(() => { setFromStart(urlParam("from") === "start"); }, []);
 
   return (
-    <Screen className="max-w-[760px]">
+    <Screen className="max-w-[760px] lg:mx-auto">
       <TopBar back={fromStart ? "/worker/start" : "/worker/applications"} title={t("An toàn trước ngày 1", "入社前 安全教育", "Day-1 safety training")} sub={t("8 phút · tiếng Việt · bắt buộc", "8分 · 多言語 · 必須", "8 min · English · required")} />
-      <div className="px-5 lg:px-4 grid gap-6 pb-6">
+      <div className="px-3 lg:px-3 grid gap-4 pb-4">
         <Surface as="section" pad="md" data-reveal>
           <div className="flex items-center justify-between mb-2"><span className="font-semibold">{t("Tiến độ", "進捗", "Progress")}</span><span className="tnum font-semibold">{done ? 100 : progress}%</span></div>
           <Progress value={done ? 100 : progress} label={t("Tiến độ", "進捗", "Progress")} />
@@ -81,14 +81,14 @@ export default function Safety() {
 
         <section data-reveal aria-labelledby="signs-h">
           <h2 id="signs-h" className="t-h4">{t("1 · Biển báo Kanji", "1 · 工場の安全標識", "1 · Kanji warning signs")}</h2>
-          <p className="text-muted mb-4">{t(`Chạm vào thẻ để xem nghĩa. ${flipped.length}/${SIGNS.length} đã xem.`, `カードをタップして意味を確認 (${flipped.length}/${SIGNS.length} 確認済み)`, `Tap a card to see its meaning. ${flipped.length}/${SIGNS.length} viewed.`)}</p>
+          <p className="text-muted mb-3">{t(`Chạm vào thẻ để xem nghĩa. ${flipped.length}/${SIGNS.length} đã xem.`, `カードをタップして意味を確認 (${flipped.length}/${SIGNS.length} 確認済み)`, `Tap a card to see its meaning. ${flipped.length}/${SIGNS.length} viewed.`)}</p>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
             {SIGNS.map((x, i) => <SignCard key={x.kanji} sign={x} onFlip={() => setFlipped((f) => (f.includes(i) ? f : [...f, i]))} />)}
           </div>
         </section>
 
         <section data-reveal aria-labelledby="quiz-h">
-          <h2 id="quiz-h" className="t-h4 mb-4">{t("2 · Kiểm tra nhanh", "2 · 確認クイズ", "2 · Quick check")}</h2>
+          <h2 id="quiz-h" className="t-h4 mb-3">{t("2 · Kiểm tra nhanh", "2 · 確認クイズ", "2 · Quick check")}</h2>
           <ol className="grid gap-3">
             {QUIZ.map((x, i) => <Question key={x.q} n={i + 1} item={x} value={answers[i]} onPick={(v) => setAnswers((a) => a.map((y, k) => (k === i ? v : y)))} />)}
           </ol>
@@ -122,7 +122,7 @@ function SignCard({ sign, onFlip }: { sign: (typeof SIGNS)[number]; onFlip: () =
   const note = lang === "ja" ? sign.noteJa : lang === "en" ? sign.noteEn : sign.note;
   return (
     <button ref={ref} onClick={flip} aria-pressed={back} aria-label={back ? `${sign.kanji}: ${title}` : t(`Biển ${sign.kanji}, chạm để xem nghĩa`, `標識「${sign.kanji}」、タップして確認`, `${sign.kanji} sign, tap for meaning`)}
-      className={`aspect-[4/5] rounded-[20px] p-4 text-left flex flex-col justify-between [transform-style:preserve-3d] ${back ? "ink" : "card"}`} style={{ perspective: 800 }}>
+      className={`aspect-[4/5] rounded-xl p-3 text-left flex flex-col justify-between [transform-style:preserve-3d] ${back ? "ink" : "card"}`} style={{ perspective: 800 }}>
       {back ? (
         <>
           <span className="t-sm muted-ink">{sign.kanji}</span>
@@ -131,7 +131,7 @@ function SignCard({ sign, onFlip }: { sign: (typeof SIGNS)[number]; onFlip: () =
       ) : (
         <>
           <span className="flex items-center justify-between w-full"><Icon name="alert-triangle" className="text-faint" /><Icon name="refresh-ccw-01" size={16} className="text-faint" /></span>
-          <span><span className="block text-[clamp(20px,6vw,28px)] whitespace-nowrap leading-tight font-bold tracking-[-0.02em]" lang="ja">{sign.kanji}</span><span className="t-sm text-muted block mt-1" lang="ja">{sign.kana}</span></span>
+          <span><span className="block t-num whitespace-nowrap" lang="ja">{sign.kanji}</span><span className="t-sm text-muted block mt-1" lang="ja">{sign.kana}</span></span>
         </>
       )}
     </button>
@@ -160,7 +160,7 @@ function Question({ n, item, value, onPick }: { n: number; item: (typeof QUIZ)[n
           const right = i === item.ok;
           return (
             <Radio key={a} value={i}
-              className={`pressable text-left rounded-2xl border px-4 py-3 flex items-center gap-3 ${chosen && right ? "ink border-transparent" : chosen ? "border-dashed border-line-strong" : "border-line"}`}>
+              className={`pressable text-left rounded-2xl border px-3 py-3 flex items-center gap-3 ${chosen && right ? "ink border-transparent" : chosen ? "border-dashed border-line-strong" : "border-line"}`}>
               <span className={`grid size-5 place-items-center rounded-full border shrink-0 ${chosen ? "border-current" : "border-line"}`}>{chosen && <span className="size-2.5 rounded-full bg-current" />}</span>
               <span className="flex-1">{a}</span>
               {chosen && <Icon name={right ? "check-circle" : "x-circle"} solid />}
@@ -178,19 +178,19 @@ function Certificate({ onSave, saved }: { onSave: () => void; saved: boolean }) 
   const ref = useRef<HTMLDivElement>(null);
   useGSAP(() => { gsap.fromTo(ref.current, { y: 24, scale: 0.96, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, duration: 0.9, ease: "back.out(1.4)" }); }, { scope: ref });
   return (
-    <div ref={ref} className="ink rounded-[28px] p-6 text-center">
+    <div ref={ref} className="ink rounded-2xl p-4 text-center">
       <Icon name="award-01" size={40} solid className="mx-auto" />
       <p className="mt-3">
-        <span className="inline-flex items-center gap-1.5 font-mono text-[12px] tracking-[0.14em] px-2.5 py-1 rounded-full border border-current/25 uppercase">
+        <span className="inline-flex items-center gap-1.5 t-sm px-3 py-1 rounded-full border border-current">
           安全教育修了 · Verified
         </span>
       </p>
       <p className="t-h3 mt-2.5">{t("Hoàn thành an toàn", "安全教育 完了", "Safety training complete")}</p>
       <p className="muted-ink mt-1">{t("Nhà máy sẽ thấy trạng thái này trong hồ sơ của bạn.", "この完了ステータスが工場側の画面に表示されます。", "Factories will see this verified status on your application.")}</p>
       {saved ? (
-        <ButtonLink size="lg" tone="inverse" block className="mt-5" href="/worker/applications">{t("Về hồ sơ đã gửi", "応募履歴に戻る", "Back to applications")}</ButtonLink>
+        <ButtonLink size="lg" tone="inverse" block className="mt-3" href="/worker/applications">{t("Về hồ sơ đã gửi", "応募履歴に戻る", "Back to applications")}</ButtonLink>
       ) : (
-        <Button size="lg" block tone="inverse" className="mt-5" onClick={onSave}>{t("Gửi kết quả cho nhà máy", "完了ステータスを送信", "Send completion status")}</Button>
+        <Button size="lg" block tone="inverse" className="mt-3" onClick={onSave}>{t("Gửi kết quả cho nhà máy", "完了ステータスを送信", "Send completion status")}</Button>
       )}
     </div>
   );

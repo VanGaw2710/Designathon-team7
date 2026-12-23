@@ -4,8 +4,7 @@ import { useMemo, useRef, useState } from "react";
 import { Button, Icon, Surface, Badge } from "@vn/components/ui";
 import { JobSummaryCard } from "@vn/components/JobSummaryCard";
 import { AIThinking } from "@vn/components/worker/Blocks";
-import { OpportunityMap } from "@vn/components/worker/OpportunityMap";
-import { CERTS, JLPT, SKILLS, VISAS, type SkillId } from "@vn/lib/data";
+import { CERTS, JLPT, SKILLS, VISAS, prefName, type SkillId } from "@vn/lib/data";
 import { cityName, useLang, useT } from "@vn/lib/i18n";
 import { fitOf, scoreMatch } from "@vn/lib/scoring";
 import { useApp, useJobs, takeNext } from "@vn/lib/store";
@@ -36,20 +35,21 @@ export default function Analyzing() {
   const certs = profile.certs.map((c) => CERTS[c][lang]);
   const extra = [profile.otherSkills?.trim(), profile.otherCerts?.trim()].filter(Boolean).join(" · ");
 
+  const home = profile.city ? cityName(profile.city, lang) : prefName(profile.prefecture, lang === "ja");
   const steps = [
     { title: t("Đọc thẻ cư trú", "在留カードを読み取り中", "Reading residence card"), sub: `${VISAS[profile.visa][lang]}` },
     {
       title: t(`Kiểm tra visa với ${jobs.length} nhà máy`, `${jobs.length}社の工場と在留資格を照合`, `Checking visa against ${jobs.length} factories`),
-      sub: hidden.length ? t(`Ẩn ${hidden.length} việc visa không cho phép`, `在留資格に合わない${hidden.length}件を非表示`, `Hiding ${hidden.length} visa-ineligible jobs`) : t("Visa hợp lệ với tất cả việc", "すべての求人で在留資格が適合", "Eligible for all open jobs"),
+      sub: hidden.length ? t(`${hidden.length} việc chưa hợp visa, xếp cuối danh sách`, `在留資格に合わない${hidden.length}件は最後に表示`, `${hidden.length} visa mismatches, listed last`) : t("Visa hợp lệ với tất cả việc", "すべての求人で在留資格が適合", "Eligible for all open jobs"),
     },
     { title: t("So kỹ năng & chứng chỉ", "スキル・資格を照合", "Matching skills & certificates"), sub: skills.join(", ") },
     {
-      title: t("Tính đường đi & lương thực nhận", "通勤と手取り給与を計算", "Calculating commute & take-home pay"),
-      sub: t(`Từ ${cityName(profile.city, lang)}, đã trừ thuế và bảo hiểm; chi phí chỗ ở theo lựa chọn hồ sơ`, `${cityName(profile.city, lang)}から。税金・保険控除済み、寮費は希望設定に応じて計算`, `From ${cityName(profile.city, lang)}, after taxes & insurance; housing based on dorm preference`),
+      title: t("Tính đường đi & lương về tay", "通勤と手取り給与を計算", "Calculating commute & take-home pay"),
+      sub: t(`Từ ${home}, đã trừ thuế và bảo hiểm; chi phí chỗ ở theo lựa chọn hồ sơ`, `${home}から。税金・保険控除済み、寮費は希望設定に応じて計算`, `From ${home}, after taxes & insurance; housing based on dorm preference`),
     },
     {
       title: t("Xếp việc theo mức phù hợp", "マッチ度順に並べ替え", "Ranking jobs by fit"),
-      sub: t(`${great.length} việc rất phù hợp`, `「高い適合」の求人 ${great.length}件`, `${great.length} great ${great.length === 1 ? "match" : "matches"}`),
+      sub: t(`${great.length} việc đạt phần lớn yêu cầu`, `条件をほぼ満たす求人 ${great.length}件`, `${great.length} jobs you mostly qualify for`),
     },
   ];
 
@@ -62,29 +62,29 @@ export default function Analyzing() {
     { icon: "certificate" as const, k: t("Chứng chỉ", "資格", "Certificates"), v: certs.length ? certs.join(" · ") : t("Chưa có trong danh sách — có thể bổ sung sau", "リストに未登録（後で追加可）", "None selected — can add later"), ok: certs.length > 0 },
     { icon: "translate" as const, k: t("Tiếng Nhật", "日本語", "Japanese"), v: profile.jlpt === 0 ? t("Chưa có", "なし", "None") : JLPT[profile.jlpt], ok: profile.jlpt >= 2 },
     ...(extra ? [{ icon: "edit-02" as const, k: t("Bạn tự ghi thêm · HR sẽ xem, AI chưa tính điểm", "自由記入 · HRが確認（AI加点なし）", "Added notes · HR will see, not scored"), v: extra, ok: false }] : []),
-    { icon: "marker-pin-02" as const, k: t("Nơi ở", "居住地", "Location"), v: `${cityName(profile.city, lang)}, Aichi${profile.relocate ? t(" · ở được ký túc xá", " · 寮可", " · open to dorms") : ""}`, ok: true },
+    { icon: "marker-pin-02" as const, k: t("Nơi ở", "居住地", "Location"), v: `${home}${profile.relocate ? t(" · ở được ký túc xá", " · 寮可", " · open to dorms") : ""}`, ok: true },
   ];
 
   return (
-    <div className="min-h-dvh mx-auto w-full max-w-[640px] px-5 md:px-0 pt-10 pb-36">
+    <div className="min-h-dvh mx-auto w-full max-w-[640px] px-3 md:px-0 pt-5 pb-36">
       <p className="t-eyebrow mb-3 flex items-center gap-2 !text-brand"><Icon name="stars-01" solid size={16} />{t("AI đang dựng hồ sơ", "AIがプロフィール作成中", "AI building your profile")}</p>
-      <h1 className="t-h2 mb-6">
+      <h1 className="t-h2 mb-4">
         {done
-          ? (great.length ? t(`Có ${great.length} việc rất phù hợp với bạn`, `「高い適合」の求人が${great.length}件あります`, `${great.length} great ${great.length === 1 ? "match" : "matches"} found`) : t("AI đã kiểm tra hồ sơ của bạn", "プロフィールを確認しました", "AI finished checking your profile"))
+          ? (great.length ? t(`Bạn đạt phần lớn yêu cầu của ${great.length} việc`, `条件をほぼ満たす求人が${great.length}件あります`, `You mostly qualify for ${great.length} jobs`) : t("AI đã kiểm tra hồ sơ của bạn", "プロフィールを確認しました", "AI finished checking your profile"))
           : t("Chờ một chút, AI đang đọc hồ sơ…", "プロフィールを読み取り中…", "One moment, AI is reading your profile…")}
       </h1>
 
       <Surface pad="md" className={`${done ? "hidden" : ""}`}>
         <AIThinking steps={steps} onDone={() => setDone(true)} />
-        <div className="mt-4 pt-3 hair-t flex justify-end">
+        <div className="mt-3 pt-3 hair-t flex justify-end">
           <Button size="sm" variant="ghost" iconRight="arrow-right" onClick={() => setDone(true)}>{t("Xem kết quả ngay", "今すぐ結果を見る", "Skip to results")}</Button>
         </div>
       </Surface>
 
-      <div ref={result} className={done ? "grid grid-cols-1 gap-4" : "hidden"}>
+      <div ref={result} className={done ? "grid grid-cols-1 gap-3" : "hidden"}>
         <Surface as="section" pad="md" data-res aria-labelledby="ai-h">
           <h2 id="ai-h" className="t-sub mb-1">{t("AI hiểu về bạn như sau", "AIが読み取った内容", "What AI understood")}</h2>
-          <p className="t-sm text-muted mb-4">{t("Sai chỗ nào bạn có thể sửa lại sau trong mục Tôi.", "間違いがあればマイページからいつでも修正できます。", "You can fix anything later in the Me tab.")}</p>
+          <p className="t-sm text-muted mb-3">{t("Sai chỗ nào bạn có thể sửa lại sau trong mục Tôi.", "間違いがあればマイページからいつでも修正できます。", "You can fix anything later in the Me tab.")}</p>
           <ul className="grid gap-3">
             {facts.map((f) => (
               <li key={f.k} className="flex gap-3">
@@ -96,38 +96,35 @@ export default function Analyzing() {
         </Surface>
 
         <section data-res aria-labelledby="great-h">
-          <h2 id="great-h" className="t-h4 mb-3 flex items-center gap-2">{t("Rất phù hợp", "高い適合", "Great fit")} <Badge tone="brand" size="md" className="tnum">{great.length}</Badge></h2>
-          <ul className="grid grid-cols-1 gap-2">{great.map((r) => <li key={r.j.id}><JobSummaryCard variant="compact" job={r.j} dorm={profile.relocate} fit={r.fit} /></li>)}</ul>
+          <h2 id="great-h" className="t-h4 mb-3 flex items-center gap-2">{t("Đạt phần lớn yêu cầu", "条件をほぼ満たす", "Meets most requirements")} <Badge tone="brand" className="tnum">{great.length}</Badge></h2>
+          <ul className="grid grid-cols-1 gap-2">{great.map((r) => <li key={r.j.id}><JobSummaryCard job={r.j} dorm={profile.relocate} /></li>)}</ul>
           {!great.length && (
             <p className="text-muted">
               {possible.length
-                ? t("Chưa có việc rất phù hợp. Xem các việc có thể phù hợp bên dưới.", "「高い適合」求人はありません。下の「適合の可能性」をご覧ください。", "No great matches yet. Check the possible matches below.")
-                : t("Chưa có việc rất phù hợp. Xem tất cả việc để biết lý do và kiểm tra lại hồ sơ.", "「高い適合」求人はありません。すべての求人で理由を確認してください。", "No great matches yet. View all jobs to see why and update your profile.")}
+                ? t("Chưa có việc nào đạt phần lớn yêu cầu. Xem các việc chỉ thiếu vài mục bên dưới.", "条件をほぼ満たす求人はまだありません。下の一部不足の求人をご覧ください。", "None yet. Check the jobs with a few gaps below.")
+                : t("Chưa có việc nào đạt phần lớn yêu cầu. Mở từng việc để xem thiếu gì và kiểm tra lại hồ sơ.", "条件をほぼ満たす求人はまだありません。各求人で不足条件を確認してください。", "None yet. Open a job to see what is missing and update your profile.")}
             </p>
           )}
         </section>
 
         {possible.length > 0 && (
           <section data-res aria-labelledby="pos-h">
-            <h2 id="pos-h" className="t-h4 mb-1 flex items-center gap-2">{t("Có thể phù hợp", "適合の可能性", "Possible fit")} <Badge size="md" className="tnum">{possible.length}</Badge></h2>
+            <h2 id="pos-h" className="t-h4 mb-1 flex items-center gap-2">{t("Còn thiếu vài yêu cầu", "一部不足", "Some gaps")} <Badge className="tnum">{possible.length}</Badge></h2>
             <p className="t-sm text-muted mb-3">{t("Mức gợi ý tổng hợp nhiều tiêu chí. Bạn vẫn có thể xem và quyết định ứng tuyển.", "複数条件での総合評価です。詳細を見て応募するか決められます。", "Combined across multiple criteria. You can still review and decide.")}</p>
-            <ul className="grid grid-cols-1 gap-2">{possible.map((r) => <li key={r.j.id}><JobSummaryCard variant="compact" job={r.j} dorm={profile.relocate} fit={r.fit} /></li>)}</ul>
+            <ul className="grid grid-cols-1 gap-2">{possible.map((r) => <li key={r.j.id}><JobSummaryCard job={r.j} dorm={profile.relocate} /></li>)}</ul>
           </section>
         )}
 
         {hidden.length > 0 && (
-          <p data-res className="t-sm text-muted flex gap-2 rounded-2xl border border-dashed border-line p-4">
-            <Icon name="lock-01" size={18} />
-            {t(`${hidden.length} việc đã ẩn vì visa của bạn không cho phép làm ngành đó.`, `現在の在留資格で就労できない${hidden.length}件を非表示にしました。`, `${hidden.length} ${hidden.length === 1 ? "job" : "jobs"} hidden because your visa does not cover that industry.`)}
+          <p data-res className="t-sm text-muted flex gap-2">
+            <Icon name="alert-triangle" size={16} className="mt-0.5" />
+            {t(`${hidden.length} việc chưa hợp visa của bạn, xếp cuối danh sách.`, `在留資格に合わない${hidden.length}件は一覧の最後に表示します。`, `${hidden.length} jobs don't match your visa and are listed last.`)}
           </p>
         )}
-
-        {/* N04 · Bản đồ cơ hội ở cuối màn, trước khi sang danh sách việc */}
-        {done && <div data-res><OpportunityMap /></div>}
       </div>
 
-      <div className="fixed bottom-0 inset-x-0 z-20 bg-[color-mix(in_oklab,var(--color-bg-canvas)_90%,transparent)] backdrop-blur-xl border-t border-hair">
-        <div className="mx-auto max-w-[640px] px-5 md:px-0 pt-3 safe-b">
+      <div className="fixed bottom-0 inset-x-0 z-20 bg-canvas border-t border-hair">
+        <div className="mx-auto max-w-[640px] px-3 md:px-0 pt-3 safe-b">
           <Button size="lg" block disabled={!done} onClick={() => router.push(takeNext("/worker/jobs"))} iconRight="arrow-right">
             {done ? t("Xem tất cả việc", "すべての求人を見る", "View all jobs") : t("Đang chấm điểm…", "照合中…", "Matching…")}
           </Button>

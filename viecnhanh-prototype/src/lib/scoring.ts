@@ -1,19 +1,20 @@
-import { CERTS, CITIES, JLPT_SHORT, RELATED, SKILLS, VISAS, distanceKm, type CertId, type Job, type Profile, type SkillId } from "./data";
+import { CERTS, CITIES, JLPT_SHORT, RELATED, SKILLS, VISAS, kmFromHome, type CertId, type Field, type Job, type Profile, type SkillId, type VisaId } from "./data";
 import { getLang, tNow, type WLang } from "./i18n";
 
-export type Weights = { skills: number; start: number; area: number; jp: number };
-export const DEFAULT_WEIGHTS: Weights = { skills: 40, start: 20, area: 20, jp: 20 };
+/** Điểm tối đa của từng mục: visa 50 + tay nghề 30 + tiếng Nhật 20 = 100. */
+export type Weights = { visa: number; skills: number; jp: number };
+export const DEFAULT_WEIGHTS: Weights = { visa: 50, skills: 30, jp: 20 };
 
 export type CriterionKey = keyof Weights;
-export type Criterion = { key: CriterionKey; score: number; weight: number; note: string };
+export type Criterion = { key: CriterionKey; /** 0..100 trong mục */ score: number; weight: number; /** điểm góp vào tổng */ points: number; note: string };
 
 export type Gate = { pass: true; note: string } | { pass: false; reason: string };
 
 export type Match = {
-  total: number; // 0..100, 0 when gate fails
+  total: number; // bằng đúng tổng points của các mục
   gate: Gate;
   criteria: Criterion[];
-  km: number;
+  km: number | null;
 };
 
 /** Lowercase for mid-sentence use, keeping acronyms (CNC, JIS). */
@@ -24,6 +25,10 @@ const clamp = (n: number, lo = 0, hi = 100) => Math.max(lo, Math.min(hi, n));
 const skillName = (s: SkillId, lang: WLang) => (lang === "ja" ? SKILLS[s].ja : lang === "en" ? SKILLS[s].en : SKILLS[s].vi);
 const certName = (c: CertId, lang: WLang) => (lang === "ja" ? CERTS[c].ja : lang === "en" ? CERTS[c].en : CERTS[c].vi);
 const visaName = (id: keyof typeof VISAS, lang: WLang) => (lang === "ja" ? VISAS[id].ja : lang === "en" ? VISAS[id].en : VISAS[id].vi);
+
+/** Visa làm được ngành này: cùng luật với visaGate bên dưới. Dùng ở chi tiết việc và bản xem trước của HR. */
+export const visasFor = (field: Field) =>
+  (Object.keys(VISAS) as VisaId[]).filter((id) => { const v = VISAS[id]; return !v.block && !v.weeklyHourCap && (v.fields === "any" || v.fields.includes(field)); });
 
 export function visaGate(p: Profile, job: Job, startDate = Date.now()): Gate {
   const lang = getLang();
@@ -129,38 +134,6 @@ function skillScore(p: Profile, job: Job) {
   return { v, note };
 }
 
-function startScore(p: Profile, job: Job) {
-  const a = p.availableInDays, w = job.startWithinDays;
-  const v = a <= w ? 100 - (w ? (a / w) * 20 : 0) : Math.max(20, 80 - (a - w) * 1.5);
-  return {
-    v: Math.round(v),
-    note:
-      a === 0
-        ? tNow("Bắt đầu được ngay", "すぐ開始可能", "Available immediately")
-        : tNow(
-            `Bắt đầu sau ${a} ngày${a > w ? ` (nhà máy cần trong ${w} ngày)` : ""}`,
-            `${a}日後に開始可能${a > w ? `（工場希望は${w}日以内）` : ""}`,
-            `Available in ${a} days${a > w ? ` (plant needs within ${w} days)` : ""}`,
-          ),
-  };
-}
-
-function areaScore(p: Profile, job: Job) {
-  const lang = getLang();
-  const km = distanceKm(p.city, job.city);
-  let v = clamp(100 - Math.max(0, km - 4) * 2.2, 10);
-  let note =
-    km <= 1
-      ? tNow(`Cùng ${CITIES[job.city].vi}`, `同じ${CITIES[job.city].ja}`, `Same city (${CITIES[job.city].vi})`)
-      : tNow(`Cách nơi ở ${km} km`, `自宅から約${km}km`, `${km} km from home`);
-  if (job.dorm !== null && p.relocate && v < 65) {
-    v = 65;
-    note += tNow(" · có ký túc xá", " · 寮あり", " · dorm available");
-  }
-  void lang;
-  return { v: Math.round(v), note, km };
-}
-
 function jpScore(p: Profile, job: Job) {
   const d = p.jlpt - job.jlptMin;
   const v = d >= 0 ? clamp(60 + d * 20) : Math.max(0, 60 + d * 30);
@@ -176,16 +149,14 @@ function jpScore(p: Profile, job: Job) {
 
 export function scoreMatch(p: Profile, job: Job, w: Weights = DEFAULT_WEIGHTS, now = Date.now()): Match {
   const gate = visaGate(p, job, now);
-  const s = skillScore(p, job), st = startScore(p, job), a = areaScore(p, job), j = jpScore(p, job);
-  const criteria: Criterion[] = [
-    { key: "skills", score: s.v, weight: w.skills, note: s.note },
-    { key: "start", score: st.v, weight: w.start, note: st.note },
-    { key: "area", score: a.v, weight: w.area, note: a.note },
-    { key: "jp", score: j.v, weight: w.jp, note: j.note },
+  const sk = skillScore(p, job), j = jpScore(p, job);
+  const row = (key: CriterionKey, score: number, note: string): Criterion => ({ key, score, weight: w[key], points: Math.round((score * w[key]) / 100), note });
+  const criteria = [
+    row("visa", gate.pass ? 100 : 0, gate.pass ? gate.note : gate.reason),
+    row("skills", sk.v, sk.note),
+    row("jp", j.v, j.note),
   ];
-  const sumW = criteria.reduce((t, c) => t + c.weight, 0) || 1;
-  const total = gate.pass ? Math.round(criteria.reduce((t, c) => t + c.score * c.weight, 0) / sumW) : 0;
-  return { total, gate, criteria, km: a.km };
+  return { total: criteria.reduce((t, c) => t + c.points, 0), gate, criteria, km: kmFromHome(p, job) };
 }
 
 export type Suggestion = {
@@ -232,20 +203,6 @@ export function suggestImprovements(p: Profile, job: Job, w: Weights = DEFAULT_W
       detail: tNow("Nếu bạn đã có chứng chỉ JLPT/JFT", "すでにJLPT/JFTに合格している場合", "If you've passed JLPT / JFT"),
       apply: (q) => ({ ...q, jlpt: q.jlpt + 1 }),
     });
-  if (p.availableInDays > job.startWithinDays || p.availableInDays > 14)
-    out.push({
-      id: "start",
-      label: tNow("Bắt đầu sớm hơn (2 tuần)", "開始日を早める（2週間後）", "Start sooner (within 2 weeks)"),
-      detail: tNow("Nếu công ty cũ đồng ý cho nghỉ sớm", "現在の職場が早期退職に同意できる場合", "If your current employer permits early release"),
-      apply: (q) => ({ ...q, availableInDays: Math.min(q.availableInDays, 14) }),
-    });
-  if (!p.relocate && job.dorm !== null)
-    out.push({
-      id: "relocate",
-      label: tNow("Sẵn sàng ở ký túc xá", "入寮可能に変更", "Open to living in dorm"),
-      detail: tNow(`Ký túc xá ¥${job.dorm.toLocaleString("vi-VN")}/tháng`, `寮費 月¥${job.dorm.toLocaleString("ja-JP")}`, `Dorm ¥${job.dorm.toLocaleString("en-US")}/mo`),
-      apply: (q) => ({ ...q, relocate: true }),
-    });
   // Required skill + its cert unlock together (e.g. forklift): bundle them so the gain is honest.
   if (job.certs.length && job.required.some((s) => p.skills[s] === undefined)) {
     const skills = job.required.filter((s) => p.skills[s] === undefined);
@@ -257,7 +214,7 @@ export function suggestImprovements(p: Profile, job: Job, w: Weights = DEFAULT_W
         `${certs.map((c) => CERTS[c].ja).join("・")}と${skills.map((s) => SKILLS[s].ja).join("・")}の経験あり`,
         `Have ${certs.map((c) => lc(certName(c, lang))).join(", ")} & ${skills.map((s) => lc(skillName(s, lang))).join(", ")} experience`,
       ),
-      detail: tNow("Thêm cả kinh nghiệm và chứng chỉ", "経験と資格をまとめて追加", "Add both experience and certificate"),
+      detail: tNow("Thêm cả kinh nghiệm và chứng chỉ", "経験と資格をまとめて追加。", "Add both experience and certificate"),
       apply: (q) => ({ ...q, certs: [...new Set([...q.certs, ...certs])], skills: { ...q.skills, ...Object.fromEntries(skills.map((s) => [s, 1])) } }),
     });
   }
@@ -269,39 +226,54 @@ export function suggestImprovements(p: Profile, job: Job, w: Weights = DEFAULT_W
 }
 
 export type Fit = "great" | "possible" | "not";
-/** Fit level in words (workers never see raw %). great ≥ threshold, possible ≥ threshold − 20. */
+/** Mức đạt yêu cầu bằng chữ, dùng để xếp thứ tự và gom nhóm; trên thẻ thì hiện từng tiêu chí (Criteria.tsx). Từ 80, 60 đến 79, dưới 60 hoặc sai visa. */
 export const fitOf = (m: Match, threshold: number): Fit =>
   !m.gate.pass ? "not" : m.total >= threshold ? "great" : m.total >= threshold - 20 ? "possible" : "not";
-export const FIT_VI: Record<Fit, string> = { great: "Rất phù hợp", possible: "Có thể phù hợp", not: "Chưa phù hợp" };
-export const FIT_EN: Record<Fit, string> = { great: "Great fit", possible: "Possible fit", not: "Not a fit yet" };
-export const FIT_JA: Record<Fit, string> = { great: "高い適合", possible: "適合の可能性", not: "現時点で不適合" };
+export const FIT_VI: Record<Fit, string> = { great: "Đạt phần lớn yêu cầu", possible: "Còn thiếu vài yêu cầu", not: "Chưa đạt yêu cầu" };
+export const FIT_EN: Record<Fit, string> = { great: "Meets most requirements", possible: "Some gaps", not: "Not there yet" };
+export const FIT_JA: Record<Fit, string> = { great: "条件をほぼ満たす", possible: "一部不足", not: "条件に不足" };
 export const fitLabel = (fit: Fit, lang: WLang) => (lang === "ja" ? FIT_JA : lang === "en" ? FIT_EN : FIT_VI)[fit];
 
-export type Chip = { ok: boolean; vi: string; en: string; ja: string };
+/** Bán kính coi là gần chỗ ở. */
+export const NEAR_KM = 20;
+/** Việc có nằm trong nơi người lao động muốn làm không. Không chọn tỉnh nào = ở đâu cũng được. */
+export const inWorkArea = (p: Profile, job: Job) => !p.workPrefs?.length || p.workPrefs.includes(CITIES[job.city].pref);
+
+export type Chip = { key: string; ok: boolean; vi: string; en: string; ja: string };
 /** ✓ / ✗ chips explaining a match at a glance. */
 export function matchChips(p: Profile, job: Job, m: Match): Chip[] {
   const out: Chip[] = [];
+  const food = job.field === "food";
   out.push(m.gate.pass
-    ? { ok: true, vi: job.field === "food" ? "Visa thực phẩm" : "Visa sản xuất", en: "Visa OK", ja: "在留資格OK" }
-    : { ok: false, vi: "Sai ngành visa", en: "Visa mismatch", ja: "在留資格不一致" });
+    ? { key: "visa", ok: true, vi: food ? "Đúng visa thực phẩm" : "Đúng visa sản xuất", en: "Visa OK", ja: "在留資格OK" }
+    : { key: "visa", ok: false, vi: "Visa chưa hợp", en: "Visa mismatch", ja: "在留資格が不適合" });
   for (const s of job.required) {
     const y = p.skills[s];
+    const n = y === 0 ? "<1" : y;
     out.push(y !== undefined
-      ? { ok: true, vi: `${y === 0 ? "<1" : y} năm ${SKILLS[s].vi}`, en: `${y === 0 ? "<1" : y} yr ${SKILLS[s].en}`, ja: `${SKILLS[s].ja} ${y === 0 ? "<1" : y}年` }
-      : { ok: false, vi: SKILLS[s].vi, en: SKILLS[s].en, ja: SKILLS[s].ja });
+      ? { key: s, ok: true, vi: `${SKILLS[s].vi} ${n} năm`, en: `${SKILLS[s].en} ${n} yr`, ja: `${SKILLS[s].ja} ${n}年` }
+      : { key: s, ok: false, vi: `Chưa làm ${lc(SKILLS[s].vi)}`, en: `No ${lc(SKILLS[s].en)} yet`, ja: `${SKILLS[s].ja}の経験なし` });
   }
-  for (const c of job.certs) {
-    const ok = p.certs.includes(c);
-    out.push({ ok, vi: CERTS[c].vi, en: CERTS[c].en, ja: CERTS[c].ja });
-  }
-  const jp = p.jlpt >= job.jlptMin;
-  out.push({ ok: jp, vi: `Tiếng Nhật ${JLPT_SHORT[p.jlpt]}`, en: `JLPT ${JLPT_SHORT[p.jlpt]}`, ja: `日本語 ${JLPT_SHORT[p.jlpt]}` });
-  const area = m.criteria.find((x) => x.key === "area")!;
-  out.push(m.km <= 1
-    ? { ok: true, vi: "Cùng thành phố", en: "Same city", ja: "同じ市内" }
-    : { ok: area.score >= 60, vi: `Cách ${m.km} km`, en: `${m.km} km`, ja: `${m.km}km` });
+  for (const c of job.certs)
+    out.push(p.certs.includes(c)
+      ? { key: c, ok: true, vi: `Có ${lc(CERTS[c].vi)}`, en: CERTS[c].en, ja: `${CERTS[c].ja}あり` }
+      : { key: c, ok: false, vi: `Thiếu ${lc(CERTS[c].vi)}`, en: `Needs ${CERTS[c].en}`, ja: `${CERTS[c].ja}が必要` });
+  const need = JLPT_SHORT[job.jlptMin], own = JLPT_SHORT[p.jlpt];
+  out.push(job.jlptMin === 0
+    ? { key: "jp", ok: true, vi: "Không cần tiếng Nhật", en: "No Japanese needed", ja: "日本語不問" }
+    : p.jlpt >= job.jlptMin
+      ? { key: "jp", ok: true, vi: p.jlpt === job.jlptMin ? `Tiếng Nhật ${own}` : `Tiếng Nhật ${own} (cần ${need})`, en: `JLPT ${own}`, ja: p.jlpt === job.jlptMin ? `日本語${own}` : `日本語${own}（${need}以上）` }
+      : { key: "jp", ok: false, vi: p.jlpt === 0 ? `Cần tiếng Nhật ${need}` : `Cần ${need}, đang có ${own}`, en: `Needs ${need}`, ja: `日本語${need}が必要` });
+  if (m.km !== null)
+    out.push(m.km <= 1
+      ? { key: "km", ok: true, vi: "Cùng thành phố", en: "Same city", ja: "同じ市内" }
+      : m.km <= NEAR_KM
+        ? { key: "km", ok: true, vi: `Cách ${m.km} km`, en: `${m.km} km away`, ja: `自宅から${m.km}km` }
+        : job.dorm !== null && p.relocate
+          ? { key: "km", ok: true, vi: `Cách ${m.km} km, có ký túc xá`, en: `${m.km} km, dorm`, ja: `${m.km}km・寮あり` }
+          : { key: "km", ok: false, vi: `Xa ${m.km} km`, en: `${m.km} km away`, ja: `${m.km}kmと遠い` });
   const st = p.availableInDays <= job.startWithinDays;
-  out.push({ ok: st, vi: st ? "Kịp ngày bắt đầu" : "Bắt đầu trễ", en: st ? "Start date OK" : "Late start", ja: st ? "開始日OK" : "開始が遅い" });
+  out.push({ key: "start", ok: st, vi: st ? "Kịp ngày bắt đầu" : "Đi làm trễ hơn hạn", en: st ? "Start date OK" : "Late start", ja: st ? "開始日OK" : "開始が遅い" });
   return out;
 }
 
@@ -317,8 +289,8 @@ export function matchGuidance(p: Profile, job: Job, m: Match): string {
         `Check again: ${unmet.map((c) => c[lang]).join("; ")}. You can still apply for HR review.`,
       )
     : tNow(
-        "Bạn đạt các tiêu chí đang hiển thị. Mức gợi ý còn xét kinh nghiệm, thời điểm và khoảng cách. Bạn vẫn có thể ứng tuyển.",
-        "表示された条件を満たしています。適合度は経験年数・開始時期・通勤距離も考慮されます。このまま応募できます。",
-        "You meet the visible requirements. Overall fit also weighs experience years, timing, and distance. You can still apply.",
+        "Bạn đạt hết các tiêu chí của việc này. Bạn có thể ứng tuyển.",
+        "この求人の条件をすべて満たしています。このまま応募できます。",
+        "You meet every requirement for this job. You can apply.",
       );
 }

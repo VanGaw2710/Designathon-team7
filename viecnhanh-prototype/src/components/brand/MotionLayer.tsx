@@ -2,16 +2,17 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { gsap, resolveViewTransition, withViewTransition } from "@vn/lib/motion";
+import { MARK, MARK_VIEWBOX } from "./mark";
 
 /**
- * KINTRA motion layer. One component, wired by event delegation and observers, so no screen layout has to change:
- * route View Transitions, K curtain (landing → app), 3D pass tilt + glare, magnetic buttons, LED number roll,
- * staggered scroll reveal, K confetti on a sent application, spotlight hover. Everything is off for reduced motion.
+ * HitoGo motion layer. One component, wired by event delegation and observers, so no screen layout has to change:
+ * route View Transitions, blue curtain (landing → app), 3D pass tilt + glare, magnetic buttons, LED number roll,
+ * staggered scroll reveal, brand confetti on a sent application, spotlight hover. Everything is off for reduced motion.
  */
 const quiet = () =>
   document.documentElement.dataset.motion === "off" || matchMedia("(prefers-reduced-motion: reduce)").matches;
 const fine = () => matchMedia("(pointer: fine)").matches;
-const BLUES = ["var(--color-brand-mark-1)", "var(--color-brand-mark-3)", "var(--color-brand-mark-2)", "var(--color-brand-mark-4)"];
+const BRAND_COLORS = ["var(--color-brand-mark-1)", "var(--color-brand-mark-3)", "var(--color-brand-mark-2)", "var(--color-brand-mark-4)"];
 
 export function MotionLayer() {
   const router = useRouter();
@@ -20,13 +21,13 @@ export function MotionLayer() {
   // Finish any pending View Transition when the new route has rendered.
   useEffect(() => { resolveViewTransition(); }, [path]);
 
-  // Login → app: the K stairs open onto the app the first time the worker gets past the login screen.
+  // Login → app: the blue stairs open onto the app the first time the worker gets past the login screen.
   const prev = useRef(path);
   // Layout effect: cover the new screen before it paints, so the app never flashes before the stairs.
   useLayoutEffect(() => {
     const from = prev.current;
     prev.current = path;
-    if (from === "/worker" && path.startsWith("/worker/") && !quiet()) enterApp();
+    if (from === "/worker/login" && path.startsWith("/worker/") && !quiet()) enterApp();
   }, [path]);
 
   // Route transitions: K curtain from the landing into an app, View Transition morph inside the app.
@@ -35,6 +36,8 @@ export function MotionLayer() {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = (e.target as Element).closest?.("a[href]") as HTMLAnchorElement | null;
       if (!a || a.target || a.hasAttribute("download")) return;
+      // Thẻ việc ở màn rộng mở khung xem trước bên phải, không chuyển trang: để thẻ tự xử lý cú bấm
+      if (a.hasAttribute("data-preview") && matchMedia("(min-width: 1024px)").matches) return;
       const url = new URL(a.href, location.href);
       if (url.origin !== location.origin || url.hash || url.pathname === location.pathname) return;
       if (quiet()) return;
@@ -171,14 +174,14 @@ function rollLed(el: HTMLElement) {
   setTimeout(() => { if (clone.isConnected) { clone.remove(); el.style.visibility = ""; } }, 1500);
 }
 
-/** Small burst of brand-blue squares (the Step K blocks) from the success check. */
+/** Small burst of blue and red brand squares from the success check. */
 function confetti(from: HTMLElement) {
   const r = from.getBoundingClientRect();
   const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
   for (let i = 0; i < 26; i++) {
     const s = document.createElement("span");
     const size = 6 + Math.random() * 8;
-    Object.assign(s.style, { position: "fixed", left: `${cx}px`, top: `${cy}px`, width: `${size}px`, height: `${size}px`, background: BLUES[i % BLUES.length], borderRadius: "2px", zIndex: "var(--z-confetti)", pointerEvents: "none" });
+    Object.assign(s.style, { position: "fixed", left: `${cx}px`, top: `${cy}px`, width: `${size}px`, height: `${size}px`, background: BRAND_COLORS[i % BRAND_COLORS.length], borderRadius: "2px", zIndex: "var(--z-confetti)", pointerEvents: "none" });
     document.body.appendChild(s);
     const angle = Math.random() * Math.PI * 2, dist = 70 + Math.random() * 120;
     gsap.timeline({ onComplete: () => s.remove() })
@@ -187,7 +190,7 @@ function confetti(from: HTMLElement) {
   }
 }
 
-/** Landing → app: a blue curtain rises in Step K stairs, the route changes underneath, then it lifts away. */
+/** Landing → app: a blue curtain rises in stairs, the route changes underneath, then it lifts away. */
 function curtain(go: () => void) {
   const host = document.createElement("div");
   host.setAttribute("aria-hidden", "true");
@@ -207,7 +210,7 @@ function curtain(go: () => void) {
   setTimeout(() => host.remove(), 2500); // never leave the curtain up
 }
 
-/** Login → app entrance: blue stairs cover the screen with the white Step K, the K builds, then the stairs lift. */
+/** Login → app entrance: blue stairs cover the screen with the white 人GO mark, the mark builds, then the stairs lift. */
 function enterApp() {
   const host = document.createElement("div");
   host.setAttribute("aria-hidden", "true");
@@ -223,7 +226,7 @@ function enterApp() {
   host.appendChild(grid);
   const mark = document.createElement("div");
   Object.assign(mark.style, { position: "absolute", inset: "0", display: "grid", placeItems: "center" });
-  mark.innerHTML = '<svg width="96" height="96" viewBox="0 0 256 256"><g transform="translate(-6 0)" style="fill:var(--color-content-on-accent)"><path data-k d="M48 32h44v192H48z"/><path data-k d="M112 152h44l64 72h-44z"/><path data-s d="M92 152v-40h40v40z"/><path data-s d="M132 112V72h40v40z"/><path data-s d="M172 72V32h40v40z"/></g></svg>';
+  mark.innerHTML = `<svg width="112" height="112" viewBox="${MARK_VIEWBOX}" style="fill:var(--color-content-on-accent)"><path data-k d="${MARK.hito}"/><path data-s d="${MARK.g}"/><path data-s d="${MARK.ring}"/><path data-s d="${MARK.helmet}"/><path data-s d="${MARK.handle}"/></svg>`;
   host.appendChild(mark);
   document.body.appendChild(host);
   const steps = mark.querySelectorAll("[data-s]");

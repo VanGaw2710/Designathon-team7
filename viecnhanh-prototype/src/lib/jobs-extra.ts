@@ -1,4 +1,4 @@
-// 40 việc bổ sung cho danh sách demo (công ty và số liệu là giả lập, phân bổ khắp Aichi).
+// Việc bổ sung cho danh sách demo (công ty và số liệu là giả lập): Aichi và 4 tỉnh khác.
 import type { CertId, CityId, Field, Job, SkillId } from "./data";
 
 type Row = [
@@ -24,6 +24,12 @@ const ROWS: Row[] = [
   ["kasugai-mill", "Kasugai Machining", "春日井マシニング", "Vận hành trung tâm gia công", "Machining center operator", "マシニングセンタ", "kasugai", 1480, "rotating", 24, 19000, ["cnc_mill"], ["qc"], [], 1, 30, 22, ["Phụ cấp ca đêm", "Xe đưa đón từ ga"]],
   ["toyota-mill", "Toyota Die Craft", "豊田ダイクラフト", "Phay CNC khuôn dập", "Press die CNC milling", "プレス金型加工", "toyota", 1540, "day", 18, 21000, ["cnc_mill"], ["cnc_lathe"], [], 2, 45, 6, ["Thưởng tay nghề hàng quý"], { isNewPlant: true }],
   ["handa-mill", "Handa Marine Parts", "半田マリンパーツ", "Phay CNC chi tiết tàu", "Marine parts CNC milling", "船舶部品フライス", "handa", 1430, "day", 14, 16000, ["cnc_mill"], [], [], 1, 30, 9, ["Nghỉ thứ 7 & CN"]],
+
+  // Ngoài Aichi
+  ["suzuka-turn", "Suzuka Drive Parts", "鈴鹿ドライブパーツ", "Tiện CNC trục truyền động", "Drive shaft CNC lathe", "ドライブシャフトCNC旋盤", "suzuka", 1430, "day", 18, 17000, ["cnc_lathe"], ["qc"], [], 1, 30, 14, ["Chỉ ca ngày"]],
+  ["hamamatsu-turn", "Hamamatsu Engine Works", "浜松エンジン工業", "Tiện CNC chi tiết động cơ", "Engine parts CNC lathe", "エンジン部品CNC旋盤", "hamamatsu", 1450, "rotating", 20, 18000, ["cnc_lathe"], [], [], 2, 30, 16, ["Phụ cấp ca đêm"]],
+  ["kakamigahara-assy", "Kakamigahara Aero", "各務原エアロ", "Lắp ráp chi tiết thân máy bay", "Airframe parts assembly", "機体部品組立", "kakamigahara", 1440, "day", 14, 16000, ["assembly"], ["qc"], [], 1, 45, 12, ["Môi trường sạch, điều hoà"]],
+  ["ota-weld", "Ota Body Craft", "太田ボディクラフト", "Hàn khung thân xe", "Car body welding", "車体溶接", "ota", 1500, "rotating", 24, 15000, ["welding"], [], ["weld_jis"], 1, 30, 22, ["Phụ cấp chứng chỉ JIS"]],
 
   // Hàn
   ["toyota-weld", "Toyota Frame Works", "豊田フレーム", "Hàn khung xe bằng robot", "Robot frame welding", "ロボット溶接", "toyota", 1450, "rotating", 25, 20000, ["welding"], [], ["weld_jis"], 1, 30, 35, ["Phụ cấp chứng chỉ JIS"], { isNewPlant: true }],
@@ -64,6 +70,20 @@ const ROWS: Row[] = [
   ["ichinomiya-food", "Ichinomiya Bakery", "一宮ベーカリー", "Dây chuyền bánh mì", "Bakery line", "パン製造", "ichinomiya", 1260, "night", 8, 13000, ["packing"], [], [], 1, 14, 18, ["Ký túc xá rẻ"], { field: "food" }],
   ["handa-food", "Handa Vinegar Works", "半田醸造", "Đóng chai giấm & nước sốt", "Vinegar & sauce bottling", "酢・ソース充填", "handa", 1270, "day", 10, 14000, ["packing"], [], [], 1, 21, 12, ["Chỉ ca ngày"], { field: "food", verified: false }],
   ["anjo-food", "Anjo Fresh Foods", "安城フレッシュフーズ", "Sơ chế rau củ", "Vegetable prep line", "野菜加工", "anjo", 1240, "day", 5, 13000, ["packing"], [], [], 1, 7, 15, [], { field: "food", verified: false }],
+
+  // 6 nghề thêm ở QC 2026-12-24. Để cuối danh sách: tiền chuyên cần và nhãn xác minh tính theo thứ tự dòng
+  ["toyota-press", "Toyota Stamping", "豊田プレス", "Vận hành máy dập thân xe", "Body panel press operator", "車体プレスオペレーター", "toyota", 1470, "rotating", 24, 19000, ["press"], ["qc"], [], 1, 30, 28, ["Phụ cấp ca đêm 25%"]],
+  ["kariya-press", "Kariya Metal Form", "刈谷メタルフォーム", "Dập chi tiết thép nhỏ", "Small steel parts press", "小物プレス加工", "kariya", 1390, "day", 14, 17000, ["press"], [], [], 1, 21, 12, ["Chỉ ca ngày"]],
+  ["okazaki-grind", "Okazaki Tool Grind", "岡崎研削工業", "Mài phẳng chi tiết khuôn", "Surface grinding", "平面研削", "okazaki", 1480, "day", 16, 18000, ["grinding"], ["cnc_mill"], [], 2, 30, 8, ["Đào tạo tay nghề 3 tháng"]],
+  ["hamamatsu-grind", "Hamamatsu Polish", "浜松ポリッシュ", "Đánh bóng chi tiết động cơ", "Engine parts polishing", "エンジン部品研磨", "hamamatsu", 1400, "day", 18, 16000, ["grinding"], [], [], 1, 21, 10, ["Đồ bảo hộ cấp miễn phí"]],
+  ["anjo-maint", "Anjo Plant Service", "安城プラントサービス", "Bảo trì băng chuyền", "Conveyor maintenance", "コンベア保全", "anjo", 1560, "rotating", 20, 18000, ["maintenance"], ["wiring"], [], 2, 30, 6, ["Phụ cấp tay nghề"]],
+  ["komaki-maint", "Komaki Robotics Care", "小牧ロボティクスケア", "Bảo trì robot công nghiệp", "Industrial robot maintenance", "産業用ロボット保全", "komaki", 1620, "day", 15, 20000, ["maintenance"], [], [], 3, 45, 5, ["Đào tạo robot tại hãng"]],
+  ["nagoya-wire", "Nagoya Control Panel", "名古屋制御盤", "Đấu dây tủ điện", "Control panel wiring", "制御盤配線", "nagoya", 1460, "day", 12, 21000, ["wiring"], ["assembly"], [], 2, 30, 9, ["Ngồi làm, không nâng nặng"]],
+  ["suzuka-harness", "Suzuka Harness", "鈴鹿ハーネス", "Lắp bó dây điện ô tô", "Car wire harness", "ワイヤーハーネス組立", "suzuka", 1360, "day", 10, 15000, ["wiring"], ["assembly"], [], 1, 14, 24, ["Việc nhẹ"]],
+  ["nagoya-bento", "Nagoya Bento Kitchen", "名古屋弁当キッチン", "Chia cơm hộp trên dây chuyền", "Bento line", "弁当盛付", "nagoya", 1270, "night", 8, 15000, ["food_proc"], ["packing"], [], 1, 7, 30, ["Ăn ca miễn phí"], { field: "food" }],
+  ["toyohashi-fish", "Toyohashi Seafood", "豊橋水産加工", "Phân loại và cắt cá phi lê", "Fish fillet processing", "水産加工", "toyohashi", 1290, "day", 10, 14000, ["food_proc"], [], [], 1, 14, 16, ["Chỉ ca ngày"], { field: "food" }],
+  ["ichinomiya-sew", "Ichinomiya Apparel", "一宮アパレル", "May đồng phục bảo hộ", "Workwear sewing", "作業服縫製", "ichinomiya", 1310, "day", 8, 14000, ["sewing"], ["qc"], [], 1, 21, 14, ["Nghỉ thứ 7 & CN"]],
+  ["toyokawa-sew", "Toyokawa Seat Cover", "豊川シートカバー", "May áo ghế ô tô", "Car seat cover sewing", "シートカバー縫製", "toyokawa", 1350, "day", 14, 15000, ["sewing"], [], [], 1, 21, 18, ["Có người Việt hướng dẫn"]],
 ];
 
 export const EXTRA_JOBS: Job[] = ROWS.map(([id, company, companyJa, title, titleEn, titleJa, city, hourly, shift, otHours, dorm, required, nice, certs, jlptMin, startWithinDays, headcount, perks, extra = {}], i) => ({

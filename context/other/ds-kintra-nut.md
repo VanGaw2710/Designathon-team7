@@ -2,10 +2,12 @@
 title: Bộ nút KINTRA — bước 2 Design System
 type: Note
 ban_goc: viết tay
-dong_bo: 2026-12-22
+dong_bo: 2026-12-24
 ---
 
 # Bộ nút KINTRA — bước 2
+
+> **2026-12-24: giao diện theo HitoGo Design System v1.0.** Chỗ nào khác với `ds-hitogo-v1.md` thì theo file đó.
 
 > Code: `viecnhanh-prototype/src/components/Button.tsx` · CSS: `app/globals.css` › Button · màu: `styles/kintra-tokens.css`.
 > Token nền: `ds-kintra-token.md`. Lộ trình: `ds-kintra-tong-hop.md`.
@@ -23,7 +25,7 @@ dong_bo: 2026-12-22
 
 | `variant` | Độ nổi | Dùng cho |
 |---|---|---|
-| `primary` | Cao nhất | Việc chính. 1 màn 1 nút |
+| `primary` | Cao nhất, xanh đậm, không dùng đỏ | Việc chính. 1 màn 1 nút |
 | `secondary` | Vừa | Việc phụ đi cùng việc chính |
 | `outline` | Nhẹ, có viền | Lựa chọn ngang hàng |
 | `ghost` | Nhẹ nhất | Bỏ qua, Để sau, Quay lại |
@@ -40,10 +42,10 @@ Tên cũ đã đổi: `tertiary` thành `outline`, `flat` thành `ghost`, `dange
 
 | `size` | Người lao động | HR | Icon |
 |---|---|---|---|
-| `lg` | 56 | 48 | 20 |
-| `md` | 48 | 40 | 20 |
-| `sm` | 40 | 32 | 16 |
-| `xs` | 32 | 24 | 14 |
+| `lg` | 40 | 40 | 18 |
+| `md` | 36 | 36 | 16 |
+| `sm` | 32 | 32 | 16 |
+| `xs` | 28 | 28 | 14 |
 
 - `IconButton` có `md`, `sm`, `xs`; icon 20, riêng `xs` là 16
 - `block`: trải hết bề ngang. Chữ dài thì xuống dòng và nút cao lên

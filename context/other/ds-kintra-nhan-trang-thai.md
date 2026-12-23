@@ -2,10 +2,12 @@
 title: Khung nền, nhãn, ảnh đại diện và trạng thái KINTRA — bước 6 Design System
 type: Note
 ban_goc: viết tay
-dong_bo: 2026-12-22
+dong_bo: 2026-12-24
 ---
 
 # Khung nền, nhãn, ảnh đại diện và trạng thái KINTRA — bước 6
+
+> **2026-12-24: giao diện theo HitoGo Design System v1.0.** Chỗ nào khác với `ds-hitogo-v1.md` thì theo file đó.
 
 > Code: `viecnhanh-prototype/src/components/{Surface,Badge,Avatar}.tsx` · bảng trạng thái: `lib/status.ts` · CSS: `app/globals.css` › Surfaces, Badge, Avatar.
 > Lộ trình: `ds-kintra-tong-hop.md`.
@@ -41,11 +43,14 @@ Chỉ để đọc. Bấm được thì dùng `Chip`.
 - Chữ dài quá khung thì rút gọn bằng dấu ba chấm
 - Có sẵn: `ApplicationBadge`, `PostStatusBadge`, `VerifyBadge`
 
-## 3. FitIndicator
+## 3. Tiêu chí (`components/Criteria.tsx`)
 
-- `full`: có 3 vạch, dùng khi mức phù hợp là tin chính. Cỡ md, lg
-- `compact`: dùng trong bảng và danh sách
-- Chữ lấy từ `fitLabel()`. Người lao động không thấy số %, HR thấy
+Thay cho `FitIndicator` và `MatchLabel`, đã bỏ 2026-12-24.
+
+- `CriteriaTags`: nhãn nhỏ trên thẻ việc. Trong danh sách HR dùng `missingOnly` để chỉ nêu mục thiếu
+- `CriteriaRows`: từng dòng ở chi tiết việc, khung xem trước, trang ứng viên
+- `MetCount`: "Đạt 5/6 tiêu chí"
+- Dữ liệu từ `matchChips()` trong `lib/scoring.ts`. Người lao động không thấy số điểm
 
 ## 4. Avatar
 

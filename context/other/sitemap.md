@@ -29,8 +29,8 @@ flowchart TD
 
   WK --> W0["/worker<br/>Đăng nhập Zalo · LINE · SĐT"]
   WK --> WOB["/worker/onboarding<br/>Hồ sơ 3 câu"]
-  WK --> WAN["/worker/analyzing<br/>AI chấm + Bản đồ cơ hội"]
-  WK --> WJ["/worker/jobs<br/>Việc làm (menu)"]
+  WK --> WAN["/worker/analyzing<br/>AI chấm"]
+  WK --> WJ["/worker/jobs<br/>Trang chủ và danh sách việc (menu)"]
   WJ --> WJD["/worker/jobs/:id<br/>Chi tiết việc"]
   WJD --> WIM["/worker/improve<br/>Bổ sung · AI chấm lại"]
   WK --> WAP["/worker/applications<br/>Hồ sơ đã gửi (menu)"]
@@ -62,13 +62,14 @@ flowchart TD
 
 | Trang | Route | Cần đăng nhập |
 |---|---|---|
-| Đăng nhập | `/worker` · sheet `zalo` · `line` · `phone` | Không |
+| Đăng nhập | `/worker/login` · sheet `zalo` · `line` · `phone` | Không |
 | Hồ sơ 3 câu | `/worker/onboarding` · `?step=0..2` · `?edit=1` | Có |
-| AI chấm + Bản đồ cơ hội | `/worker/analyzing` | Có |
-| **Việc làm** | `/worker/jobs` · Bản đồ cơ hội thu gọn ở đầu | Không (khách xem được) |
-| Chi tiết việc | `/worker/jobs/:id` · sheet `path` · `apply` · `sent` · `anyway` | Xem: không · Ứng tuyển: có |
+| AI chấm | `/worker/analyzing` | Có |
+| **Trang chủ** | `/worker/jobs` (`/worker` tự chuyển về đây) | Không (khách xem được) |
+| **Danh sách việc** | `/worker/jobs?list=1` · `q` · `f` · `skill` · `pref` · `jlpt` · `pay` · `ot` · `sort` · `view=map` | Không (khách xem được) |
+| Chi tiết việc | `/worker/jobs/:id` · sheet `path` · `apply` · `done` · `anyway` | Xem: không · Ứng tuyển: có |
 | Bổ sung · chấm lại | `/worker/improve?job=:id` | Có |
-| **Hồ sơ đã gửi** | `/worker/applications` | Có |
+| **Hồ sơ đã gửi** | `/worker/applications` · `?app=:id` | Có |
 | Chuẩn bị ngày 1 | `/worker/start?app=:id` | Có · đã được duyệt |
 | Học an toàn | `/worker/safety` · `?from=start` | Có · đã nhận việc |
 | Ví ứng lương | `/worker/wallet` | Có · mở khi có ca đã xác nhận |

@@ -1543,7 +1543,9 @@ const ATTR_SKIP = /^(class|style|src|srcset|sizes|xmlns|viewbox|d|points|fill|st
     true
   );
 
-  document.addEventListener(
+  // [WS] 2026-12-24 — nghe ở window (trước document): app có bộ bắt click riêng ở document đăng ký trước engine
+  // (MotionLayer của HitoGo) thì chọn thẻ là link sẽ bị chuyển trang.
+  window.addEventListener(
     "click",
     (e) => {
       // Tắt thì KHÔNG preventDefault — Alt + click phải rơi xuống trang như thường.

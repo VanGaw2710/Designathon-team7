@@ -1,5 +1,5 @@
 ---
-# Việc Nhanh (KINTRA) — app ở viecnhanh-prototype/src/app, chạy cùng origin qua route group src/app/(viecnhanh). ?demo=<kịch bản> dựng sẵn dữ liệu (viecnhanh-prototype/src/lib/store.ts › SCENARIOS). Màn dựng 2026-12-21 theo docs/brainstorm/2026-12-20 + docs/prd L1–L8
+# Việc Nhanh (HitoGo) — app ở viecnhanh-prototype/src/app, chạy cùng origin qua route group src/app/(viecnhanh). ?demo=<kịch bản> dựng sẵn dữ liệu (viecnhanh-prototype/src/lib/store.ts › SCENARIOS). Màn dựng 2026-12-21 theo docs/brainstorm/2026-12-20 + docs/prd L1–L8
 title: HR đăng tin & quản lý tin
 group: HR nhà máy
 source: viecnhanh-prototype/src/app
@@ -51,12 +51,12 @@ states:
     title: "Đăng tin AI · xem trước như người lao động"
     path: "/hr/jobs/new?step=preview&sample=clean"
     breakpoints: [1440]
-    desc: "Bản VI / EN / JA, lương thực nhận ước tính."
+    desc: "Bản VI / EN / JA, lương về tay ước tính."
   - id: cho-duyet
     title: "Đăng tin AI · chờ duyệt"
     path: "/hr/jobs/new?step=review"
     breakpoints: [1440]
-    desc: "KINTRA kiểm gì, bao lâu (mô phỏng)."
+    desc: "HitoGo kiểm gì, bao lâu (mô phỏng)."
   - id: sua-tin
     title: "Sửa tin đang tuyển"
     path: "/hr/jobs/mikawa-cnc/edit"

@@ -7,7 +7,7 @@ dong_bo: 2026-12-23
 
 # Hiện trạng UI KINTRA và kế hoạch chỉnh
 
-> Đo trên bản đang chạy ngày 23/12/2026 (commit `8330889`): 157 lượt màn ở 2 khổ, điện thoại 375×812 và máy tính 1440×900. Đã đối chiếu với 1 lượt research độc lập của Codex. Chưa sửa dòng UI nào.
+> Đo trên bản đang chạy ngày 23/12/2026 (commit `8330889`): 157 lượt màn ở 2 khổ, điện thoại 375×812 và máy tính 1440×900. Đã đối chiếu với 1 lượt research độc lập của Codex. Cùng ngày đã sửa xong 10 lỗi mục 3.1. Số đo ở các mục còn lại là của bản trước khi sửa.
 > Đường dẫn code tính từ `viecnhanh-prototype/src/`. Tài liệu đi cùng: `ds-chuan-bi.md` (chuẩn bị Design System 7 tầng) · `research-hiring-codex.md` · `research-bien-the-codex.md`.
 
 ## 1. Tóm tắt
@@ -15,7 +15,7 @@ dong_bo: 2026-12-23
 - **Bối cảnh.** KINTRA có 26 màn gốc, tính cả trạng thái là 92, dựng từ 87 component. Bộ component vừa gom xong ngày 22/12 nhưng chưa theo 7 tầng.
 - **Vấn đề.** Màn chật dù nhiều khoảng trắng: trên điện thoại, chữ thường mất 22% bề ngang (82 trên 375px) cho lề của các khung lồng nhau. Lương giờ, ca làm và visa nằm sâu 2 đến 4 màn cuộn. 30% state (trạng thái của component: đang tải, lỗi, khoá…) còn thiếu hoặc làm dở.
 - **Câu hỏi.** Dựng Design System (DS) mới thì các lỗi này có tự hết không?
-- **Trả lời.** Không hết. DS xử lý được khoảng cách, bo góc, chữ, chuyển động và state. Hai nhóm phải làm trước DS: 10 lỗi hiện sai nội dung hoặc vỡ bố cục, và các trường dữ liệu mà tin tuyển dụng đang thiếu.
+- **Trả lời.** Không hết. DS xử lý được khoảng cách, bo góc, chữ, chuyển động và state. Hai nhóm phải làm trước DS: 10 lỗi hiện sai nội dung hoặc vỡ bố cục (đã sửa 23/12/2026), và các trường dữ liệu mà tin tuyển dụng đang thiếu.
 
 ## 2. UI đang có
 
@@ -31,22 +31,24 @@ dong_bo: 2026-12-23
 
 ## 3. Lỗi tồn đọng
 
-### 3.1. Sai nội dung và vỡ bố cục: 10 lỗi, sửa được ngay
+### 3.1. Sai nội dung và vỡ bố cục: 10 lỗi, đã sửa 23/12/2026
+
+> Đã kiểm lại 139 lượt màn ở 375 và 1440px, đủ ngôn ngữ từng khu. Ảnh và số dòng code dưới đây là của bản trước khi sửa.
 
 ![Ba lỗi nội dung chụp từ bản chạy](/assets/db65f6f46fa44812-1264.webp)
 
-| Lỗi | Người dùng thấy gì | Chỗ sửa |
-|---|---|---|
-| **1. Visa ghi cứng** | 6 tin ngành thực phẩm ghi cần visa ngành chế tạo, trong khi cùng trang báo visa đó không được làm | `app/worker/jobs/[id]/page.tsx:205` |
-| **2. Hợp đồng thành thử việc** | HR nhập thời hạn hợp đồng, Worker đọc thành "Thử việc 3 tháng" | `app/worker/jobs/[id]/page.tsx:173` · `components/JobSummaryCard.tsx:209` |
-| **3. Một thẻ hai trạng thái** | Nhãn "Đã nhận việc" nằm trên câu "Bạn được mời phỏng vấn" | `components/worker/Applications.tsx:149-172` |
-| **4. Số liệu của tin mẫu** | Công ty chưa đăng tin vẫn thấy 8 ứng viên và "159/300 placed" | `app/hr/page.tsx:26-28` |
-| **5. Đầu trang HR cố định** | Luôn ghi "Hiring for CNC lathe operator", kể cả khi đang xem tin khác | `app/hr/layout.tsx:23` |
-| **6. Giới hạn tuổi** | Sự kiện Zalo ghi 18–35 và 18–40 tuổi. Luật Nhật về nguyên tắc cấm giới hạn tuổi khi tuyển [1] | `lib/zalo-oa.ts:175` · `:181` |
-| **7. Ngày đã qua** | Sự kiện 18/11, 21/11, 29/11 vẫn mời đăng ký | `lib/zalo-oa.ts:174` · `:180` |
-| **8. Giấy tờ luôn "đã quét"** | Màn ngày đầu ghi cứng "Đã quét khi tạo hồ sơ", không kiểm lại dữ liệu | `app/worker/start/page.tsx:97` |
-| **9. Nhãn ngày vỡ** | Trên thẻ sự kiện, icon lịch đè lên trên, chữ tràn khỏi nhãn trắng | `app/zalo-oa/page.tsx:1162` |
-| **10. Chat lệch cột** | Trên máy tính, ô nhập lệch sang phải 576px so với câu trả lời | `app/worker/ask/page.tsx:85` |
+| Lỗi | Người dùng thấy gì | Chỗ sửa | Nay |
+|---|---|---|---|
+| **1. Visa ghi cứng** | 6 tin ngành thực phẩm ghi cần visa ngành chế tạo, trong khi cùng trang báo visa đó không được làm | `app/worker/jobs/[id]/page.tsx:205` | Visa lấy theo ngành của tin, cùng luật với phần chấm |
+| **2. Hợp đồng thành thử việc** | HR nhập thời hạn hợp đồng, Worker đọc thành "Thử việc 3 tháng" | `app/worker/jobs/[id]/page.tsx:173` · `components/JobSummaryCard.tsx:209` | "Hợp đồng 3 tháng" trên thẻ, "Có thời hạn 3 tháng" ở chi tiết |
+| **3. Một thẻ hai trạng thái** | Nhãn "Đã nhận việc" nằm trên câu "Bạn được mời phỏng vấn" | `components/worker/Applications.tsx:149-172` | Việc đã nhận thành nhóm riêng "Việc đã nhận", ẩn lịch phỏng vấn |
+| **4. Số liệu của tin mẫu** | Công ty chưa đăng tin vẫn thấy 8 ứng viên và "159/300 placed" | `app/hr/page.tsx:26-28` | Chưa có tin thì mời đăng tin đầu tiên. Số minh hoạ chỉ hiện ở tin mẫu |
+| **5. Đầu trang HR cố định** | Luôn ghi "Hiring for CNC lathe operator", kể cả khi đang xem tin khác | `app/hr/layout.tsx:23` | Ghi tên và trạng thái của tin đang mở. Trang không gắn với tin nào thì để trống |
+| **6. Giới hạn tuổi** | Sự kiện Zalo ghi 18–35 và 18–40 tuổi. Luật Nhật về nguyên tắc cấm giới hạn tuổi khi tuyển [1] | `lib/zalo-oa.ts:175` · `:181` | Bỏ giới hạn tuổi, chỉ còn ai tham gia được |
+| **7. Ngày đã qua** | Sự kiện 18/11, 21/11, 29/11 vẫn mời đăng ký | `lib/zalo-oa.ts:174` · `:180` | Ngày tính từ hôm nay nên luôn ở phía trước |
+| **8. Giấy tờ luôn "đã quét"** | Màn ngày đầu ghi cứng "Đã quét khi tạo hồ sơ", không kiểm lại dữ liệu | `app/worker/start/page.tsx:97` | Theo đúng việc đã quét hay chưa |
+| **9. Nhãn ngày vỡ** | Trên thẻ sự kiện, icon lịch đè lên trên, chữ tràn khỏi nhãn trắng | `app/zalo-oa/page.tsx:1162` | Icon và ngày nằm chung 1 dòng trong nhãn |
+| **10. Chat lệch cột** | Trên máy tính, ô nhập lệch sang phải 576px so với câu trả lời | `app/worker/ask/page.tsx:85` | Ô nhập thẳng cột câu trả lời ở mọi khổ |
 
 ### 3.2. Màn bị chật vì khung lồng khung
 
@@ -203,7 +205,7 @@ Codex và Claude research cùng một đề bài, không đọc bài của nhau.
 
 | Bước | Làm gì | Xong khi |
 |---|---|---|
-| **1. Sửa 10 lỗi mục 3.1** | Không chờ DS | Chạy lại đủ các tin và trạng thái hồ sơ, không còn câu nào mâu thuẫn |
+| **1. Sửa 10 lỗi mục 3.1** (xong 23/12/2026) | Không chờ DS | Chạy lại đủ các tin và trạng thái hồ sơ, không còn câu nào mâu thuẫn |
 | **2. Bổ sung dữ liệu** | Tin: giờ ca, nghỉ, ngày nghỉ, mô tả, loại hợp đồng, bảo hiểm, hút thuốc, địa chỉ, ngày đăng. Hồ sơ: tách phỏng vấn, đề nghị tuyển, đã nhận. Dùng chung 1 luật kiểm điều kiện ứng tuyển | HR nhập 1 tin, Worker đọc đủ 6 mục luật yêu cầu |
 | **3. Dựng DS 7 tầng** | 5 đợt, xem `ds-chuan-bi.md` | Mỗi component đủ state, qua kiểm bàn phím và tương phản |
 | **4. Áp DS vào màn** | Danh sách việc, chi tiết việc, gửi hồ sơ, hồ sơ đã gửi, Tổng quan HR, chi tiết ứng viên, form tin, rồi các màn còn lại | Đạt bảng số đo bên dưới |

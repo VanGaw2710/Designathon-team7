@@ -12,66 +12,66 @@ import { profileOf, simNow, urlParam, useApp } from "@vn/lib/store";
 const yen = (n: number) => `¥${Math.round(n).toLocaleString("ja-JP")}`;
 
 const T = {
-  en: {
-    title: "Plan & billing",
-    sub: "What you pay KINTRA, and what you save compared with a dispatch agency.",
-    current: "Current plan",
-    plan: { basic: "Basic", fast: "Fast Hire" } as Record<HrPlan, string>,
-    renews: (d: string) => `Renews ${d} (simulated)`,
-    noRenew: "No monthly fee — you only pay when someone is hired.",
-    change: "Change plan",
-    compare: "Compare plans",
-    illustrative: "Illustrative prices — final pricing not decided yet.",
-    feeBoth: "The placement fee per hire applies on both plans. Fast Hire's monthly fee is added on top — it does not replace the placement fee.",
+  vi: {
+    title: "Gói và thanh toán",
+    sub: "Phí trả cho HitoGo và khoản tiết kiệm so với công ty phái cử.",
+    current: "Gói đang dùng",
+    plan: { basic: "Cơ bản", fast: "Tuyển nhanh" } as Record<HrPlan, string>,
+    renews: (d: string) => `Gia hạn ${d} (mô phỏng)`,
+    noRenew: "Không có phí tháng. Chỉ trả khi tuyển được người.",
+    change: "Đổi gói",
+    compare: "So sánh gói",
+    illustrative: "Giá minh hoạ, chưa chốt giá chính thức.",
+    feeBoth: "Cả hai gói đều có phí giới thiệu cho mỗi người tuyển được. Phí tháng của Tuyển nhanh tính thêm, không thay phí giới thiệu.",
     rows: [
-      ["Post jobs (AI-assisted)", true, true],
-      ["AI ranking by fit level", true, true],
-      ["Applicants visa-checked before you see them", true, true],
-      ["24-hour decision rule with reminders", true, true],
-      ["Sponsored placement (within the same fit level)", false, true],
-      ["Invite matching workers via Zalo", false, true],
-      ["“Urgent” label", false, true],
-      ["Gift 3 months of KINTRA Plus to hires", false, true],
+      ["Đăng tin có AI hỗ trợ", true, true],
+      ["AI xếp ứng viên theo số yêu cầu đạt", true, true],
+      ["Kiểm tra tư cách lưu trú từng hồ sơ", true, true],
+      ["Trả lời trong 24 giờ, có nhắc hạn", true, true],
+      ["Tin tài trợ (trong cùng mức đạt yêu cầu)", false, true],
+      ["Mời người phù hợp qua Zalo", false, true],
+      ["Nhãn “Tuyển gấp”", false, true],
+      ["Tặng người được tuyển 3 tháng HitoGo Plus", false, true],
     ] as [string, boolean, boolean][],
-    monthly: "Monthly fee",
-    perHire: "Placement fee per hire",
+    monthly: "Phí tháng",
+    perHire: "Phí giới thiệu mỗi người",
     zero: "¥0",
-    choose: (p: string) => `Switch to ${p}`,
-    using: "Current",
-    confirmTitle: (p: string) => `Switch to ${p}?`,
+    choose: (p: string) => `Đổi sang ${p}`,
+    using: "Đang dùng",
+    confirmTitle: (p: string) => `Đổi sang gói ${p}?`,
     terms: (p: HrPlan) =>
       p === "fast"
-        ? ["¥49,800 per month (illustrative), billed monthly", "Renews automatically on the 1st of each month", "Cancel anytime in this page; it stays active until the end of the paid month", "Placement fees per hire still apply"]
-        : ["No monthly fee", "Boosts (Sponsored, Zalo invites, Urgent, Plus gift) turn off at the end of the paid month", "Placement fees per hire still apply"],
-    payment: "Payment (simulated)",
-    paymentNote: "Invoice to the registered company address. No card is entered in this demo.",
-    cancel: "Cancel",
-    confirm: "Confirm change",
-    switched: (p: string) => `Plan changed to ${p}`,
-    fees: "Placement fees",
-    feesSub: "One line per worker hired through KINTRA. Names and job only — no personal documents.",
-    th: { name: "Worker", job: "Job", date: "Start date", fee: "Fee (illustrative)", inv: "Invoice" },
-    invStatus: { due: "To be invoiced", sent: "Invoiced" },
-    noHires: "No hires yet. You pay nothing until someone accepts a job.",
-    invoices: "Monthly invoices (simulated)",
-    thInv: { month: "Month", plan: "Monthly fee", fees: "Placement fees", total: "Total" },
-    savings: "Savings vs. dispatch agency (estimate)",
-    savingsNone: "Appears once someone is hired.",
-    howCalc: "How it's calculated",
+        ? ["¥49,800 mỗi tháng (minh hoạ), thu theo tháng", "Tự gia hạn ngày 1 hằng tháng", "Huỷ lúc nào cũng được, gói chạy tới hết tháng đã trả", "Vẫn tính phí giới thiệu mỗi người tuyển được"]
+        : ["Không có phí tháng", "Đẩy tin (tài trợ, mời Zalo, tuyển gấp, tặng Plus) dừng khi hết tháng đã trả", "Vẫn tính phí giới thiệu mỗi người tuyển được"],
+    payment: "Thanh toán (mô phỏng)",
+    paymentNote: "Gửi hoá đơn về địa chỉ công ty. Bản demo không nhập thẻ.",
+    cancel: "Huỷ",
+    confirm: "Xác nhận đổi gói",
+    switched: (p: string) => `Đã đổi sang gói ${p}`,
+    fees: "Phí giới thiệu",
+    feesSub: "Mỗi người tuyển qua HitoGo là một dòng. Chỉ hiện tên và việc, không hiện giấy tờ cá nhân.",
+    th: { name: "Người được tuyển", job: "Việc", date: "Ngày vào làm", fee: "Phí (minh hoạ)", inv: "Hoá đơn" },
+    invStatus: { due: "Chờ xuất", sent: "Đã xuất" },
+    noHires: "Chưa tuyển được ai. Có người nhận việc mới tính phí.",
+    invoices: "Hoá đơn theo tháng (mô phỏng)",
+    thInv: { month: "Tháng", plan: "Phí tháng", fees: "Phí giới thiệu", total: "Tổng" },
+    savings: "Tiết kiệm so với công ty phái cử (ước tính)",
+    savingsNone: "Hiện khi đã tuyển được người.",
+    howCalc: "Cách tính",
     calc: (h: number, hourly: number, pct: number, fee: string) =>
-      `${h} hire(s) × ¥${hourly.toLocaleString("ja-JP")}/h × 8 h × 21 days × 3 months × ${pct}% agency markup (agencies add 25–35%; we use ${pct}%) − KINTRA fee ${fee}.`,
-    plus: "KINTRA Plus gifted",
-    plusLine: (n: number, d: string) => `${n} worker(s) received 3 months of Plus · until ${d}`,
-    plusNone: "None yet. Turn on “Gift Plus” in a post's boost settings (Fast Hire).",
-    zalo: "Zalo invites",
-    zaloLeft: (n: number, q: number) => `${n} of ${q} left this month (illustrative quota)`,
-    zaloBasic: "Available on Fast Hire.",
-    boost: "Boost a post",
-    posts: "Job posts",
+      `${h} người × lương giờ ¥${hourly.toLocaleString("en-US")} × 8 giờ × 21 ngày × 3 tháng × ${pct}% phí phái cử (thường 25 đến 35%, ở đây lấy ${pct}%) − phí HitoGo ${fee}.`,
+    plus: "HitoGo Plus đã tặng",
+    plusLine: (n: number, d: string) => `${n} người được tặng 3 tháng Plus, tới ${d}`,
+    plusNone: "Chưa có. Bật “Tặng Plus” trong phần đẩy tin (gói Tuyển nhanh).",
+    zalo: "Lời mời Zalo",
+    zaloLeft: (n: number, q: number) => `Tháng này còn ${n} / ${q} lời mời (hạn mức minh hoạ)`,
+    zaloBasic: "Có ở gói Tuyển nhanh.",
+    boost: "Đẩy tin",
+    posts: "Quản lý tin",
   },
   ja: {
     title: "プラン・請求",
-    sub: "KINTRAへのお支払いと、派遣会社と比べた削減額。",
+    sub: "HitoGoへのお支払いと、派遣会社と比べた削減額。",
     current: "現在のプラン",
     plan: { basic: "ベーシック", fast: "スピード採用" } as Record<HrPlan, string>,
     renews: (d: string) => `次回更新 ${d}（シミュレーション）`,
@@ -88,7 +88,7 @@ const T = {
       ["スポンサー表示（同じ適合度内のみ）", false, true],
       ["Zaloで適合者を招待", false, true],
       ["「急募」ラベル", false, true],
-      ["採用者へKINTRA Plus 3ヶ月プレゼント", false, true],
+      ["採用者へHitoGo Plus 3ヶ月プレゼント", false, true],
     ] as [string, boolean, boolean][],
     monthly: "月額",
     perHire: "採用1名あたり紹介手数料",
@@ -106,7 +106,7 @@ const T = {
     confirm: "変更を確定",
     switched: (p: string) => `${p}に変更しました`,
     fees: "紹介手数料",
-    feesSub: "KINTRA経由で採用された1名ごとに1行。氏名と求人のみ表示（個人書類は表示しません）。",
+    feesSub: "HitoGo経由で採用された1名ごとに1行。氏名と求人のみ表示（個人書類は表示しません）。",
     th: { name: "採用者", job: "求人", date: "入社日", fee: "手数料（例示）", inv: "請求" },
     invStatus: { due: "請求予定", sent: "請求済み" },
     noHires: "まだ採用者はいません。採用が決まるまで費用はかかりません。",
@@ -116,8 +116,8 @@ const T = {
     savingsNone: "採用が決まると表示されます。",
     howCalc: "計算方法",
     calc: (h: number, hourly: number, pct: number, fee: string) =>
-      `${h}名 × 時給¥${hourly.toLocaleString("ja-JP")} × 8時間 × 21日 × 3ヶ月 × 派遣マージン${pct}%（派遣は25〜35%上乗せ、ここでは${pct}%）− KINTRA手数料 ${fee}。`,
-    plus: "KINTRA Plus プレゼント",
+      `${h}名 × 時給¥${hourly.toLocaleString("ja-JP")} × 8時間 × 21日 × 3ヶ月 × 派遣マージン${pct}%（派遣は25〜35%上乗せ、ここでは${pct}%）− HitoGo手数料 ${fee}。`,
+    plus: "HitoGo Plus プレゼント",
     plusLine: (n: number, d: string) => `${n}名にPlus 3ヶ月を付与 · ${d}まで`,
     plusNone: "まだありません。求人のブースト設定で「Plusプレゼント」をオンにしてください（スピード採用）。",
     zalo: "Zalo招待",
@@ -142,7 +142,7 @@ export default function PlanPage() {
     if (b) setBoost(b);
   }, []);
 
-  const dfmt = (ms: number) => new Date(ms).toLocaleDateString(lang === "ja" ? "ja-JP" : "en-GB", { year: "numeric", month: "short", day: "numeric" });
+  const dfmt = (ms: number) => new Date(ms).toLocaleDateString(lang === "ja" ? "ja-JP" : "vi-VN", { year: "numeric", month: "short", day: "numeric" });
   const d = new Date(now);
   const renew = new Date(d.getFullYear(), d.getMonth() + 1, 1).getTime();
 
@@ -157,7 +157,7 @@ export default function PlanPage() {
   const gifted = hires.filter((r) => s.posts[r.a.jobId]?.boost?.giftPlus);
   const left = Math.max(0, PRICES.zaloQuota - s.zaloUsed);
   const fast = s.hrPlan === "fast";
-  const monthLabel = (offset: number) => new Date(d.getFullYear(), d.getMonth() - offset, 1).toLocaleDateString(lang === "ja" ? "ja-JP" : "en-GB", { year: "numeric", month: "long" });
+  const monthLabel = (offset: number) => new Date(d.getFullYear(), d.getMonth() - offset, 1).toLocaleDateString(lang === "ja" ? "ja-JP" : "vi-VN", { year: "numeric", month: "long" });
   const invoices = [
     { m: monthLabel(0), plan: fast ? PRICES.fastMonthly : 0, fees: feeTotal },
     { m: monthLabel(1), plan: 0, fees: 0 },
@@ -171,14 +171,14 @@ export default function PlanPage() {
   const firstOpen = Object.values(s.posts).find((p) => p.status === "open")?.jobId;
 
   return (
-    <div className="grid gap-6">
+    <div className="grid grid-cols-1 gap-4">
       <div>
         <h1 className="t-h2">{t.title}</h1>
         <p className="text-muted mt-1">{t.sub}</p>
       </div>
 
-      <Surface as="section" className="p-5 md:p-6 flex flex-wrap items-center gap-4">
-        <span className="grid size-12 place-items-center rounded-2xl bg-subtle"><Icon name={fast ? "rocket" : "briefcase"} /></span>
+      <Surface as="section" className="p-3 md:p-4 flex flex-wrap items-center gap-3">
+        <span className="grid size-10 place-items-center rounded-2xl bg-subtle"><Icon name={fast ? "rocket" : "briefcase"} /></span>
         <div className="flex-1 min-w-48">
           <p className="t-sm text-muted">{t.current}</p>
           <p className="t-h4">{t.plan[s.hrPlan]}</p>
@@ -189,22 +189,22 @@ export default function PlanPage() {
       </Surface>
 
       {change && (
-        <Surface as="section" className="p-5 md:p-6 ring-2 ring-[var(--color-border-accent-solid)]" aria-live="polite">
+        <Surface as="section" className="p-3 md:p-4 ring-2 ring-[var(--color-border-accent-solid)]" aria-live="polite">
           <h2 className="t-h4">{t.confirmTitle(t.plan[change])}</h2>
           <ul className="mt-3 grid gap-2">{t.terms(change).map((x) => <li key={x} className="flex gap-2"><Icon name="check" size={18} className="shrink-0" />{x}</li>)}</ul>
-          <Surface variant="inset" pad="sm" className="mt-4 rounded-2xl">
+          <Surface variant="inset" pad="sm" className="mt-3 rounded-2xl">
             <p className="font-semibold flex items-center gap-2"><Icon name="receipt" size={18} />{t.payment}</p>
             <p className="t-sm text-muted mt-1">{t.paymentNote}</p>
           </Surface>
           <p className="t-sm text-muted mt-3">{t.illustrative}</p>
-          <div className="mt-4 flex gap-2"><Button variant="secondary" onClick={() => setChange(null)}>{t.cancel}</Button><Button icon="check" onClick={confirmChange}>{t.confirm}</Button></div>
+          <div className="mt-3 flex gap-2"><Button variant="secondary" onClick={() => setChange(null)}>{t.cancel}</Button><Button icon="check" onClick={confirmChange}>{t.confirm}</Button></div>
         </Surface>
       )}
 
-      <Surface as="section" className="p-5 md:p-6">
+      <Surface as="section" className="p-3 md:p-4">
         <h2 className="t-h4">{t.compare}</h2>
         <p className="t-sm text-muted mt-1">{t.illustrative}</p>
-        <div className="overflow-x-auto mt-4">
+        <div className="overflow-x-auto mt-3">
           <table className="w-full t-sm">
             <thead>
               <tr className="hair-b text-left">
@@ -218,7 +218,7 @@ export default function PlanPage() {
               {t.rows.map(([label, b, f]) => (
                 <tr key={label} className="hair-b">
                   <td className="py-2 pr-4">{label}</td>
-                  {[b, f].map((v, i) => <td key={i} className="py-2 px-3">{v ? <Icon name="check" size={18} label="✓" /> : <span className="text-faint">—</span>}</td>)}
+                  {[b, f].map((v, i) => <td key={i} className="py-2 px-3">{v ? <Icon name="check" size={18} label={lang === "ja" ? "あり" : "Có"} /> : <span className="text-muted">{lang === "ja" ? "なし" : "Không"}</span>}</td>)}
                 </tr>
               ))}
               <tr className="hair-b"><td className="py-2 pr-4 font-medium">{t.monthly}</td><td className="py-2 px-3 tnum">{t.zero}</td><td className="py-2 px-3 tnum">{yen(PRICES.fastMonthly)}</td></tr>
@@ -226,14 +226,14 @@ export default function PlanPage() {
             </tbody>
           </table>
         </div>
-        <div className="mt-4"><InlineNote icon="info-circle">{t.feeBoth}</InlineNote></div>
-        <div className="mt-4 flex gap-2">
+        <div className="mt-3"><InlineNote icon="info-circle">{t.feeBoth}</InlineNote></div>
+        <div className="mt-3 flex gap-2">
           {(["basic", "fast"] as HrPlan[]).filter((p) => p !== s.hrPlan).map((p) => <Button key={p} variant={p === "fast" ? "primary" : "secondary"} onClick={() => setChange(p)}>{t.choose(t.plan[p])}</Button>)}
         </div>
       </Surface>
 
-      <div className="grid md:grid-cols-2 gap-6">
-        <Surface as="section" className="p-5 md:p-6">
+      <div className="grid md:grid-cols-2 gap-4">
+        <Surface as="section" className="p-3 md:p-4">
           <h2 className="t-h4">{t.savings}</h2>
           {hires.length ? (
             <>
@@ -245,7 +245,7 @@ export default function PlanPage() {
             </>
           ) : <p className="text-muted mt-2">{t.savingsNone}</p>}
         </Surface>
-        <Surface as="section" className="p-5 md:p-6 grid gap-4">
+        <Surface as="section" className="p-3 md:p-4 grid gap-3">
           <div>
             <h2 className="t-h4">{t.plus}</h2>
             <p className="text-muted mt-1">{gifted.length ? t.plusLine(gifted.length, dfmt(now + 90 * 864e5)) : t.plusNone}</p>
@@ -257,21 +257,21 @@ export default function PlanPage() {
         </Surface>
       </div>
 
-      <Surface as="section" className="p-5 md:p-6">
+      <Surface as="section" className="p-3 md:p-4">
         <h2 className="t-h4">{t.fees}</h2>
         <p className="t-sm text-muted mt-1">{t.feesSub}</p>
-        <DataTable size="sm" className="mt-4" caption={t.fees} rows={hires} rowKey={(r) => r.a.id} empty={<p className="text-muted">{t.noHires}</p>} columns={[
+        <DataTable size="sm" className="mt-3" caption={t.fees} rows={hires} rowKey={(r) => r.a.id} empty={<p className="text-muted">{t.noHires}</p>} columns={[
           { key: "name", header: t.th.name, rowHeader: true, cell: (r) => r.name },
-          { key: "job", header: t.th.job, wrap: true, cell: (r) => (lang === "ja" ? r.job!.titleJa : r.job!.titleEn) },
+          { key: "job", header: t.th.job, wrap: true, cell: (r) => (lang === "ja" ? r.job!.titleJa : r.job!.title) },
           { key: "date", header: t.th.date, className: "tnum", cell: (r) => r.a.startDate ?? "—" },
           { key: "fee", header: t.th.fee, className: "tnum", cell: () => yen(PRICES.referralFee) },
           { key: "inv", header: t.th.inv, cell: () => <Badge>{t.invStatus.due}</Badge> },
         ]} />
       </Surface>
 
-      <Surface as="section" className="p-5 md:p-6">
+      <Surface as="section" className="p-3 md:p-4">
         <h2 className="t-h4">{t.invoices}</h2>
-        <DataTable size="sm" className="mt-4" caption={t.invoices} rows={invoices} rowKey={(v) => v.m} columns={[
+        <DataTable size="sm" className="mt-3" caption={t.invoices} rows={invoices} rowKey={(v) => v.m} columns={[
           { key: "month", header: t.thInv.month, rowHeader: true, cell: (v) => v.m },
           { key: "plan", header: t.thInv.plan, className: "tnum", cell: (v) => yen(v.plan) },
           { key: "fees", header: t.thInv.fees, className: "tnum", cell: (v) => yen(v.fees) },

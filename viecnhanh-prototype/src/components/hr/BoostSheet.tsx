@@ -14,39 +14,39 @@ import { simNow, useApp } from "@vn/lib/store";
 const SCALE = 12;
 
 const T = {
-  en: {
-    title: "Boost this post",
-    notOpen: (st: string) => `Only open posts can be boosted. This post is ${st.toLowerCase()} — reopen it in Job posts first.`,
-    locked: "Boosting is part of the Fast Hire plan. Your Basic plan still includes posting, AI ranking, visa-checked applicants and the 24h rule.",
-    seePlans: "Compare plans",
-    sponsored: "Sponsored",
-    sponsoredRules: ["Moves to the top only within the same fit level — never above better-fit jobs.", "Always shows a “Sponsored” label to workers.", "Never shown to workers whose residence status can't do this job."],
-    period: "Sponsored for",
-    days: (d: number) => `${d} days`,
-    zalo: "Invite via Zalo",
-    zaloRules: ["Great fit for this post", "Residence status allows this job", "Hasn't applied to this post yet"],
-    recipients: (n: number) => `≈ ${n} workers will receive it (estimate)`,
-    already: (n: number) => `${n} already invited for this post won't get it again.`,
-    quota: (n: number, q: number) => `${n} of ${q} invites left this month`,
-    noQuota: "No invites left this month. The count resets on the 1st (simulated).",
-    preview: "Message preview",
-    urgent: "Urgent hiring label",
-    urgentNote: "Adds an “Urgent” label. It does not change the order by fit level.",
-    gift: "Gift 3 months of KINTRA Plus to hires",
-    giftNotes: ["Each worker hired through this post gets 3 months of Plus (study & exam prep).", "Workers only learn about it after they accept the job.", "The job post itself never mentions the gift."],
-    review: "Review changes",
-    confirmTitle: "Confirm boost",
-    summary: "Summary",
-    on: "On",
-    off: "Off",
-    until: (d: string) => `until ${d}`,
-    included: "Included in Fast Hire",
-    priceNote: (y: string) => `Fast Hire ${y}/month · illustrative price. Placement fees per hire still apply.`,
-    simulated: "Simulated — no real payment or message is sent in this demo.",
-    back: "Back",
-    confirm: "Confirm",
-    done: "Boost settings saved",
-    open: "Open the post",
+  vi: {
+    title: "Đẩy tin này",
+    notOpen: (st: string) => `Chỉ đẩy được tin đang tuyển. Tin này đang ở trạng thái “${st}”, mở lại trong Tin tuyển dụng trước.`,
+    locked: "Đẩy tin thuộc gói Tuyển nhanh. Gói Cơ bản vẫn có đăng tin, AI xếp ứng viên, kiểm tra tư cách lưu trú và hạn 24 giờ.",
+    seePlans: "So sánh gói",
+    sponsored: "Tin tài trợ",
+    sponsoredRules: ["Chỉ lên đầu trong nhóm đạt yêu cầu như nhau, không vượt việc hợp hơn.", "Người lao động luôn thấy nhãn “Tài trợ”.", "Không đẩy tới người có tư cách lưu trú chưa hợp."],
+    period: "Thời gian tài trợ",
+    days: (d: number) => `${d} ngày`,
+    zalo: "Mời qua Zalo",
+    zaloRules: ["Đạt phần lớn yêu cầu của tin này", "Tư cách lưu trú làm được việc này", "Chưa nộp hồ sơ vào tin này"],
+    recipients: (n: number) => `Khoảng ${n} người nhận được (ước tính)`,
+    already: (n: number) => `${n} người đã mời sẽ không nhận lại.`,
+    quota: (n: number, q: number) => `Tháng này còn ${n} / ${q} lời mời`,
+    noQuota: "Đã dùng hết lời mời tháng này. Ngày 1 tính lại (mô phỏng).",
+    preview: "Xem trước tin nhắn",
+    urgent: "Nhãn tuyển gấp",
+    urgentNote: "Thêm nhãn “Tuyển gấp”. Thứ tự theo số yêu cầu đạt giữ nguyên.",
+    gift: "Tặng người được tuyển 3 tháng HitoGo Plus",
+    giftNotes: ["Mỗi người tuyển qua tin này được 3 tháng Plus (học và ôn thi).", "Người lao động chỉ biết sau khi đã nhận việc.", "Tin tuyển dụng không nhắc tới quà."],
+    review: "Xem lại thay đổi",
+    confirmTitle: "Xác nhận đẩy tin",
+    summary: "Tóm tắt",
+    on: "Bật",
+    off: "Tắt",
+    until: (d: string) => `tới ${d}`,
+    included: "Có sẵn trong gói Tuyển nhanh",
+    priceNote: (y: string) => `Tuyển nhanh ${y}/tháng, giá minh hoạ. Vẫn tính phí giới thiệu mỗi người tuyển được.`,
+    simulated: "Mô phỏng, bản demo không thu tiền và không gửi tin nhắn.",
+    back: "Quay lại",
+    confirm: "Xác nhận",
+    done: "Đã lưu cài đặt đẩy tin",
+    open: "Mở tin",
   },
   ja: {
     title: "求人をブースト",
@@ -66,7 +66,7 @@ const T = {
     preview: "招待メッセージのプレビュー",
     urgent: "急募ラベル",
     urgentNote: "「急募」ラベルを付けます。適合度による並び順は変わりません。",
-    gift: "採用者にKINTRA Plus 3ヶ月をプレゼント",
+    gift: "採用者にHitoGo Plus 3ヶ月をプレゼント",
     giftNotes: ["この求人で採用された人にPlus（学習・試験対策）3ヶ月分を付与。", "求職者が知るのは採用を承諾した後のみ。", "求人票にはプレゼントを一切表示しません。"],
     review: "変更内容を確認",
     confirmTitle: "ブースト内容の確認",
@@ -84,7 +84,7 @@ const T = {
   },
 };
 
-const yenFmt = (n: number) => `¥${n.toLocaleString("ja-JP")}`;
+const yenFmt = (n: number) => `¥${n.toLocaleString("en-US")}`;
 
 export function BoostSheet({ open, onClose, jobId }: { open: boolean; onClose: () => void; jobId: string }) {
   const s = useApp();
@@ -121,8 +121,8 @@ export function BoostSheet({ open, onClose, jobId }: { open: boolean; onClose: (
   const send = Math.min(reach, left);
 
   if (!job) return null;
-  const name = lang === "ja" ? job.titleJa : job.titleEn;
-  const untilStr = new Date(now + days * 864e5).toLocaleDateString(lang === "ja" ? "ja-JP" : "en-GB", { day: "2-digit", month: "short" });
+  const name = lang === "ja" ? job.titleJa : job.title;
+  const untilStr = new Date(now + days * 864e5).toLocaleDateString(lang === "ja" ? "ja-JP" : "vi-VN", { day: "2-digit", month: "short" });
 
   const save = () => {
     if (!post) s.setPostStatus(jobId, "open");
@@ -145,7 +145,7 @@ export function BoostSheet({ open, onClose, jobId }: { open: boolean; onClose: (
       title={step === "edit" ? t.title : t.confirmTitle}
       footer={
         blocked ? (
-          <ButtonLink size="lg" variant="secondary" block href="/hr/jobs" onClick={onClose}>{lang === "ja" ? "求人管理へ" : "Go to Job posts"}</ButtonLink>
+          <ButtonLink size="lg" variant="secondary" block href="/hr/jobs" onClick={onClose}>{lang === "ja" ? "求人管理へ" : "Về danh sách tin"}</ButtonLink>
         ) : !fast ? (
           <ButtonLink size="lg" block href="/hr/plan?change=fast" onClick={onClose}>{t.seePlans}</ButtonLink>
         ) : step === "edit" ? (
@@ -155,7 +155,7 @@ export function BoostSheet({ open, onClose, jobId }: { open: boolean; onClose: (
         )
       }
     >
-      <Surface variant="inset" pad="sm" className="rounded-2xl mb-4">
+      <Surface variant="inset" pad="sm" className="rounded-2xl mb-3">
         <p className="t-sm text-muted">{job.companyJa} · {job.company}</p>
         <p className="font-semibold">{name}</p>
         <PostStatusBadge status={status} className="mt-2" />
@@ -164,7 +164,7 @@ export function BoostSheet({ open, onClose, jobId }: { open: boolean; onClose: (
       {blocked ? (
         <InlineNote icon="lock-01" tone="warning">{t.notOpen(POST[status][lang])}</InlineNote>
       ) : step === "confirm" ? (
-        <div className="grid gap-4">
+        <div className="grid gap-3">
           <section>
             <h3 className="t-eyebrow mb-2">{t.summary}</h3>
             <ul>
@@ -178,13 +178,13 @@ export function BoostSheet({ open, onClose, jobId }: { open: boolean; onClose: (
           <p className="t-sm text-muted">{t.simulated}</p>
         </div>
       ) : (
-        <div className="grid gap-4">
+        <div className="grid gap-3">
           {!fast && <InlineNote icon="lock-01" tone="warning">{t.locked}</InlineNote>}
-          <fieldset disabled={!fast} className={`grid gap-4 ${fast ? "" : "opacity-50"}`}>
+          <fieldset disabled={!fast} className={`grid gap-3 ${fast ? "" : "opacity-50"}`}>
             <Surface as="section" pad="sm">
               <div className="flex items-center justify-between gap-3"><h3 className="font-semibold flex items-center gap-2"><Icon name="trend-up-01" size={18} />{t.sponsored}</h3><Toggle checked={sponsored} onChange={setSponsored} label={t.sponsored} /></div>
               <ul className="mt-3 grid gap-2 t-sm text-muted">{t.sponsoredRules.map((r) => <li key={r} className="flex gap-2"><Icon name="check" size={16} className="text-fg shrink-0" />{r}</li>)}</ul>
-              {sponsored && <div className="mt-3"><Segmented size="sm" label={t.period} value={days} onChange={(v) => setDays(v)} options={[7, 14, 30].map((d) => ({ value: d as 7 | 14 | 30, label: t.days(d) }))} /></div>}
+              {sponsored && <div className="mt-3"><Segmented label={t.period} value={days} onChange={(v) => setDays(v)} options={[7, 14, 30].map((d) => ({ value: d as 7 | 14 | 30, label: t.days(d) }))} /></div>}
             </Surface>
 
             <Surface as="section" pad="sm">
@@ -196,7 +196,7 @@ export function BoostSheet({ open, onClose, jobId }: { open: boolean; onClose: (
               {zalo && (
                 <div className="mt-3 rounded-2xl bg-subtle p-3 t-sm">
                   <p className="t-eyebrow mb-1">{t.preview}</p>
-                  <p><b>KINTRA</b>: Việc mới hợp tay nghề của bạn — {job.title} tại {job.company}. Lương giờ ¥{job.hourly.toLocaleString("ja-JP")}. Xem chi tiết và mức phù hợp trong app.</p>
+                  <p><b>HitoGo</b>: Việc mới hợp tay nghề của bạn, {job.title} tại {job.company}. Lương giờ ¥{job.hourly.toLocaleString("en-US")}. Xem chi tiết và mức phù hợp trong app.</p>
                   <Link href={`/worker/jobs/${job.id}`} className="underline underline-offset-2 mt-1 inline-block" target="_blank">{t.open}</Link>
                 </div>
               )}

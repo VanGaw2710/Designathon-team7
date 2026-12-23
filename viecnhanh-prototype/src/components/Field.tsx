@@ -4,7 +4,7 @@ import { gsap, useGSAP } from "@vn/lib/motion";
 import { Button, IconButton, type ButtonProps } from "./Button";
 import { Icon, type IconBase } from "./Icon";
 
-/* Bộ ô nhập liệu KINTRA. Tài liệu: context/other/ds-kintra-o-nhap.md · CSS: globals.css › Inputs · màu: styles/kintra-tokens.css
+/* Bộ ô nhập liệu HitoGo. Tài liệu: context/other/ds-kintra-o-nhap.md · CSS: globals.css › Inputs · màu: styles/kintra-tokens.css
    Field lo nhãn, gợi ý, lỗi và nối chúng với ô bên trong. Ô (Input, Select…) tự lấy id và mô tả từ Field, màn không phải gắn tay. */
 
 type FieldInfo = { id?: string; labelId: string; describedBy?: string; invalid?: boolean; required?: boolean; group?: boolean };
@@ -174,7 +174,7 @@ function fileInput({ accept, onPick }: FileInput, ref: RefObject<HTMLInputElemen
 }
 
 /** Nút chọn file. */
-export function FilePicker({ accept, onPick, variant = "outline", icon = "image-plus", ...rest }: Omit<ButtonProps, "onClick"> & FileInput) {
+export function FilePicker({ accept, onPick, variant = "secondary", icon = "image-plus", ...rest }: Omit<ButtonProps, "onClick"> & FileInput) {
   const ref = useRef<HTMLInputElement>(null);
   const input = fileInput({ accept, onPick }, ref);
   return <><Button {...rest} variant={variant} icon={icon} onClick={() => ref.current?.click()} />{input}</>;

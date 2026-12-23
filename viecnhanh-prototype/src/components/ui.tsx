@@ -2,11 +2,12 @@
 import { useRef, type ReactNode } from "react";
 import { Badge } from "./Badge";
 import { gsap, useGSAP } from "@vn/lib/motion";
+import { MARK, MARK_VIEWBOX } from "./brand/mark";
 
 export { Icon } from "./Icon";
 export { Dialog } from "./Dialog";
 export { Avatar } from "./Avatar";
-export { ApplicationBadge, Badge, FitIndicator, PostStatusBadge, VerifyBadge } from "./Badge";
+export { ApplicationBadge, Badge, PostStatusBadge, VerifyBadge } from "./Badge";
 export { Surface } from "./Surface";
 export { EmptyState, InlineNote, Toaster, toast } from "./Feedback";
 export { Meter, Progress, Step, Stepper, stepAt } from "./Progress";
@@ -69,30 +70,28 @@ export function ScoreRing({ value, size = 64, stroke = 6, label, muted, children
   );
 }
 
-/** KINTRA "Step K": stem + rising squares (skills climb step by step). Steps carry data-step for the preloader. */
-export function KintraMark({ size = 28, mono, className = "" }: { size?: number; mono?: string; className?: string }) {
-  const c1 = mono ?? "var(--color-brand-mark-1)", c2 = mono ?? "var(--color-brand-mark-2)", c3 = mono ?? "var(--color-brand-mark-3)";
+/** Logo HitoGo (人GO): chữ 人 trên, G và O đội mũ bảo hộ dưới. data-k / data-step để màn mở đầu dựng từng nét. */
+export function HitogoMark({ size = 28, mono, className = "" }: { size?: number; mono?: string; className?: string }) {
+  const c1 = mono ?? "var(--color-brand-mark-1)", c2 = mono ?? "var(--color-brand-mark-2)";
   return (
-    <svg width={size} height={size} viewBox="0 0 256 256" className={className} aria-hidden>
-      <g transform="translate(-6 0)">
-        <path data-k="stem" style={{ fill: c1 }} d="M48 32h44v192H48z" />
-        <path data-k="leg" style={{ fill: c1 }} d="M112 152h44l64 72h-44z" />
-        <path data-step="1" style={{ fill: c2 }} d="M92 152v-40h40v40z" />
-        <path data-step="2" style={{ fill: c3 }} d="M132 112V72h40v40z" />
-        <path data-step="3" style={{ fill: c2 }} d="M172 72V32h40v40z" />
-      </g>
+    <svg width={size} height={size} viewBox={MARK_VIEWBOX} className={className} aria-hidden>
+      <path data-k="stem" style={{ fill: c1 }} d={MARK.hito} />
+      <path data-step="1" style={{ fill: c1 }} d={MARK.g} />
+      <path data-step="2" style={{ fill: c2 }} d={MARK.ring} />
+      <path data-step="3" style={{ fill: c2 }} d={MARK.helmet} />
+      <path data-k="leg" style={{ fill: c1 }} d={MARK.handle} />
     </svg>
   );
 }
 
 export function Logo({ className = "", compact, inverse }: { className?: string; compact?: boolean; inverse?: boolean }) {
   return (
-    <span className={`inline-flex items-center gap-2 ${className}`}>
-      <KintraMark size={30} mono={inverse ? "var(--color-content-on-accent)" : undefined} />
+    <span className={`inline-flex min-h-10 items-center gap-2 ${className}`}>
+      <HitogoMark size={34} mono={inverse ? "var(--color-content-on-accent)" : undefined} />
       {!compact && (
         <span className="leading-none">
-          <span className="block font-extrabold tracking-[0.14em] text-[17px]">KINTRA</span>
-          <span className={`block text-[12px] font-medium tracking-[0.02em] mt-0.5 ${inverse ? "opacity-70" : "text-faint"}`}>by ViệcNhanh</span>
+          <span className="block font-extrabold tracking-[-0.02em] text-[18px]">HitoGo</span>
+          <span className={`block text-[13px] font-medium tracking-[0.02em] mt-0.5 ${inverse ? "" : "text-muted"}`}>by ViệcNhanh</span>
         </span>
       )}
     </span>
@@ -104,7 +103,7 @@ export function MatchChips({ chips, lang = "vi", max }: { chips: { ok: boolean; 
   return (
     <ul className="flex flex-wrap gap-1.5" aria-label={lang === "vi" ? "Tiêu chí phù hợp" : lang === "ja" ? "適合条件" : "Match criteria"}>
       {list.map((c) => (
-        <Badge as="li" key={c.vi} size="md" tone={c.ok ? "brand" : "dashed"} icon={c.ok ? "check" : "x-medium"} className={c.ok ? "" : "text-muted"}>
+        <Badge as="li" key={c.vi} tone={c.ok ? "brand" : "dashed"} icon={c.ok ? "check" : "x-medium"} className={c.ok ? "" : "text-muted"}>
           <span className="sr-only">{c.ok ? (lang === "vi" ? "Đạt: " : lang === "ja" ? "可: " : "Met: ") : lang === "vi" ? "Thiếu: " : lang === "ja" ? "不足: " : "Missing: "}</span>{c[lang]}
         </Badge>
       ))}

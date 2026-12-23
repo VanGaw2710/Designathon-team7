@@ -1,5 +1,5 @@
 "use client";
-// N17 · Gói KINTRA Plus (PRD L4 §6 N17, report §4.1 W3). Plus bán HỌC + GIẤY TỜ, không bán việc giới thiệu việc làm:
+// N17 · Gói HitoGo Plus (PRD L4 §6 N17, report §4.1 W3). Plus bán HỌC + GIẤY TỜ, không bán việc giới thiệu việc làm:
 // tìm việc / ứng tuyển luôn miễn phí (LC-02), Plus không làm hồ sơ được ưu tiên. Giá + thanh toán là minh hoạ / mô phỏng (LC-12).
 // URL: ?demo=profile (chưa dùng) · ?demo=plus-trial · ?demo=plus-gifted · ?state=expired · ?sheet=open (mở sẵn bảng mua).
 import Link from "next/link";
@@ -55,15 +55,15 @@ export default function PlusPage() {
   ];
 
   return (
-    <Screen className="max-w-[760px] lg:pt-4">
-      <TopBar back="/worker/profile" title="KINTRA Plus" />
-      <div className="px-5 lg:px-4 pb-28 lg:pb-10 grid gap-4">
+    <Screen className="max-w-[760px] lg:mx-auto lg:pt-3">
+      <TopBar back="/worker/profile" title="HitoGo Plus" />
+      <div className="px-3 lg:px-0 pb-28 lg:pb-10 grid gap-3">
         <Surface as="section" pad="lg" data-reveal data-id="plus-status">
           <Badge tone="solid" className="mb-3">Plus</Badge>
           <h1 className="t-h3">{t("Gói học và giấy tờ cho người đi làm ở Nhật", "日本で働く人のための学習・書類サポート", "Learning and paperwork help for working in Japan")}</h1>
           <p className="text-muted mt-2">{t("Plus giúp bạn học thêm chứng chỉ và lo giấy tờ. Plus không làm hồ sơ được ưu tiên hay xếp cao hơn khi ứng tuyển.", "Plusは資格学習と書類手続きを助けます。応募時にプロフィールが優先・上位表示されることはありません。", "Plus helps you earn certificates and handle paperwork. It never prioritises or ranks your applications higher.")}</p>
 
-          <div className="mt-5 rounded-2xl bg-subtle p-4" aria-live="polite">
+          <div className="mt-3 rounded-2xl bg-subtle p-3" aria-live="polite">
             {st === "none" && <p><b>{t("Bạn chưa dùng Plus.", "Plusは未利用です。", "You're not on Plus.")}</b> {t("Dùng thử miễn phí 1 tháng.", "1ヶ月無料でお試しできます。", "Try it free for 1 month.")}</p>}
             {st === "trial" && <p><b>{justBought ? t("Đã bật dùng thử (mô phỏng).", "無料体験を開始しました（シミュレーション）。", "Trial started (simulated).") : t("Đang dùng thử.", "無料体験中。", "On a free trial.")}</b> {t(`Còn ${daysLeft} ngày, tới ${dateStr(plus.until)}.`, `残り${daysLeft}日（${dateStr(plus.until)}まで）。`, `${daysLeft} days left, until ${dateStr(plus.until)}.`)}</p>}
             {st === "gifted" && <p><b>{t(`Được ${plus.by} tặng.`, `${plus.by}からのプレゼント。`, `Gifted by ${plus.by}.`)}</b> {t(`Dùng tới ${dateStr(plus.until)}. Bạn không phải trả gì.`, `${dateStr(plus.until)}まで無料で利用できます。`, `Yours until ${dateStr(plus.until)}, nothing to pay.`)}</p>}
@@ -85,9 +85,9 @@ export default function PlusPage() {
           <table className="w-full t-sm">
             <thead><tr className="text-left text-muted"><th className="py-2 font-medium" /><th className="py-2 font-medium w-20 text-center">{t("Miễn phí", "無料", "Free")}</th><th className="py-2 font-medium w-20 text-center">Plus</th></tr></thead>
             <tbody>
-              <tr className="hair-b"><td className="py-2 font-semibold">{t("Tìm việc và ứng tuyển luôn miễn phí", "求人検索と応募はずっと無料", "Finding and applying for jobs is always free")}</td><td className="text-center"><Icon name="check" label="✓" /></td><td className="text-center"><Icon name="check" label="✓" /></td></tr>
-              {free.map((f) => <tr key={f} className="hair-b"><td className="py-2">{f}</td><td className="text-center"><Icon name="check" label="✓" /></td><td className="text-center"><Icon name="check" label="✓" /></td></tr>)}
-              {perks.map((p) => <tr key={p.n} className="hair-b last:border-0"><td className="py-2">{p.n}</td><td className="text-center text-faint">—</td><td className="text-center"><Icon name="check" label="✓" /></td></tr>)}
+              <tr className="hair-b"><td className="py-2 font-semibold">{t("Tìm việc và ứng tuyển luôn miễn phí", "求人検索と応募はずっと無料", "Finding and applying for jobs is always free")}</td><td className="text-center"><Icon name="check" label="✓" className="mx-auto" /></td><td className="text-center"><Icon name="check" label="✓" className="mx-auto" /></td></tr>
+              {free.map((f) => <tr key={f} className="hair-b"><td className="py-2">{f}</td><td className="text-center"><Icon name="check" label="✓" className="mx-auto" /></td><td className="text-center"><Icon name="check" label="✓" className="mx-auto" /></td></tr>)}
+              {perks.map((p) => <tr key={p.n} className="hair-b last:border-0"><td className="py-2">{p.n}</td><td className="text-center text-faint">—</td><td className="text-center"><Icon name="check" label="✓" className="mx-auto" /></td></tr>)}
             </tbody>
           </table>
         </Surface>
@@ -96,8 +96,8 @@ export default function PlusPage() {
       </div>
 
       {(st === "none" || st === "expired") && (
-        <div className="fixed lg:sticky bottom-0 inset-x-0 z-20 bg-[color-mix(in_oklab,var(--color-bg-canvas)_90%,transparent)] backdrop-blur-xl border-t border-hair lg:border-0">
-          <div className="px-5 lg:px-4 pt-3 pb-3 safe-b">
+        <div className="fixed lg:sticky bottom-0 inset-x-0 z-20 bg-canvas border-t border-hair lg:border-0">
+          <div className="px-3 lg:px-0 pt-3 pb-3 safe-b">
             <Button size="lg" block onClick={() => setSheet(true)}>{st === "expired" ? t("Gia hạn Plus", "Plusを更新", "Renew Plus") : t("Dùng thử 1 tháng", "1ヶ月無料で試す", "Try 1 month free")}</Button>
           </div>
         </div>
@@ -111,9 +111,9 @@ export default function PlusPage() {
             [t("Chu kỳ", "請求周期", "Billing cycle"), st === "expired" ? t("Hằng tháng", "毎月", "Monthly") : t("Miễn phí 30 ngày đầu, sau đó hằng tháng", "最初の30日無料、以降毎月", "First 30 days free, then monthly")],
             [t("Tự gia hạn", "自動更新", "Auto-renew"), t("Không. Hết hạn thì tự dừng, không tự trừ tiền", "なし。期限で自動終了し、自動課金はしません", "No. It stops on its own, no automatic charge")],
             [t("Huỷ", "解約", "Cancel"), t("Huỷ bất cứ lúc nào ở mục Tôi → Gói Plus", "マイページ → Plusでいつでも解約可", "Any time from Me → Plus")],
-          ].map(([k, v]) => <div key={k} className="flex justify-between gap-4 hair-b pb-2"><dt className="text-muted">{k}</dt><dd className="text-right font-medium">{v}</dd></div>)}
+          ].map(([k, v]) => <div key={k} className="flex justify-between gap-3 hair-b pb-2"><dt className="text-muted">{k}</dt><dd className="text-right font-medium">{v}</dd></div>)}
         </dl>
-        <div className="mt-4"><InlineNote icon="lock-01">{t("Thanh toán mô phỏng: bản demo không hỏi số thẻ và không trừ tiền thật.", "決済はシミュレーションです。カード番号の入力や実際の請求はありません。", "Simulated payment: the demo never asks for a card number or charges you.")}</InlineNote></div>
+        <div className="mt-3"><InlineNote icon="lock-01">{t("Thanh toán mô phỏng: bản demo không hỏi số thẻ và không trừ tiền thật.", "決済はシミュレーションです。カード番号の入力や実際の請求はありません。", "Simulated payment: the demo never asks for a card number or charges you.")}</InlineNote></div>
         <p className="t-sm text-muted mt-3">{t("Tìm việc và ứng tuyển vẫn miễn phí dù bạn có Plus hay không.", "Plusの有無にかかわらず、求人検索と応募は無料です。", "Finding and applying for jobs stays free with or without Plus.")}</p>
       </Dialog>
       <p className="sr-only"><Link href="/worker/learn">learn</Link></p>

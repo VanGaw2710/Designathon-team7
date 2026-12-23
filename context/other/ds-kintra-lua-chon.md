@@ -2,10 +2,12 @@
 title: Lựa chọn và menu KINTRA — bước 5 Design System
 type: Note
 ban_goc: viết tay
-dong_bo: 2026-12-22
+dong_bo: 2026-12-24
 ---
 
 # Lựa chọn và menu KINTRA — bước 5
+
+> **2026-12-24: giao diện theo HitoGo Design System v1.0.** Chỗ nào khác với `ds-hitogo-v1.md` thì theo file đó.
 
 > Code: `viecnhanh-prototype/src/components/Choice.tsx` · `components/Menu.tsx` · CSS: `app/globals.css` › Lựa chọn, Menu.
 > Lộ trình: `ds-kintra-tong-hop.md`.
@@ -40,11 +42,10 @@ dong_bo: 2026-12-22
 
 | `size` | Cao | Dùng cho |
 |---|---|---|
-| `xs` | 28 | Hàng lọc cuộn ngang |
-| `sm` (mặc định) | 40 ở người lao động, 32 ở HR | Mọi chỗ còn lại |
-| `md` | 48 ở người lao động, 40 ở HR | Cần nổi hơn |
+| `sm` (mặc định) | 28, vùng bấm 40 | Mọi chỗ |
+| `md` | 28, vùng bấm 40 | Giữ tên cũ, cùng cỡ với `sm` |
 
-Chữ dài thì thêm `wrap` để xuống dòng.
+Hàng chip xuống dòng thì cách nhau từ 12 để vùng bấm không đè nhau. Chữ dài thì thêm `wrap` để xuống dòng.
 
 ## 4. Luật dùng
 

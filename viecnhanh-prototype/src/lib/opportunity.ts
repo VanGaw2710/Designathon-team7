@@ -1,5 +1,5 @@
 // Bản đồ cơ hội (N04, PRD L1-R09): đếm việc theo mức trên toàn bộ tin đúng visa, rồi thử từng thay đổi hồ sơ
-// (thêm chứng chỉ · lên 1 bậc tiếng Nhật · đồng ý ở ký túc xá) trên bản sao để biết mở thêm bao nhiêu việc Rất phù hợp.
+// (thêm chứng chỉ · lên 1 bậc tiếng Nhật · đồng ý ở ký túc xá) trên bản sao để biết mở thêm bao nhiêu việc Tương thích cao.
 // Không gợi ý đổi visa (N04.5). Người lao động chỉ thấy số việc và mức bằng chữ, không thấy điểm % (LC-10).
 import { CERTS, JLPT_SHORT, type CertId, type Job, type Profile } from "./data";
 import { fitOf, scoreMatch, type Fit, type Weights } from "./scoring";
@@ -24,9 +24,9 @@ export type Opportunity = {
   vi: string;
   en: string;
   ja: string;
-  gain: number; // số việc Rất phù hợp mở thêm
+  gain: number; // số việc Tương thích cao mở thêm
   weeks?: number; // thời gian học ước tính
-  examples: Job[]; // vài việc cụ thể sẽ lên Rất phù hợp
+  examples: Job[]; // vài việc cụ thể sẽ lên Tương thích cao
 };
 
 function greatIds(p: Profile, w: Weights, threshold: number, jobs: Job[]) {
@@ -56,7 +56,7 @@ export function opportunities(p: Profile, w: Weights, threshold: number, jobs: J
     .slice(0, max);
 }
 
-/** Số việc Rất phù hợp mở thêm nếu có chứng chỉ / mức tiếng Nhật này (N16.2). */
+/** Số việc Tương thích cao mở thêm nếu có chứng chỉ / mức tiếng Nhật này (N16.2). */
 export function unlockFor(p: Profile, id: LearnId, w: Weights, threshold: number, jobs: Job[]) {
   const base = greatIds(p, w, threshold, jobs);
   const q: Profile = id === "jlpt" ? { ...p, jlpt: Math.min(4, p.jlpt + 1) } : { ...p, certs: p.certs.includes(id) ? p.certs : [...p.certs, id] };

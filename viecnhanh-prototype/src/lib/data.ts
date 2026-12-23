@@ -1,5 +1,5 @@
 // Demo data. All factories, people and amounts are fictional (ZEN Kaiz rule: no real company names).
-// Place names are real Aichi municipalities.
+// Place names are real municipalities; `pref` is the prefecture id (see PREFECTURES).
 import { EXTRA_JOBS } from "./jobs-extra";
 
 export type VisaId =
@@ -80,7 +80,13 @@ export type SkillId =
   | "qc"
   | "molding"
   | "painting"
-  | "packing";
+  | "packing"
+  | "press"
+  | "grinding"
+  | "maintenance"
+  | "wiring"
+  | "food_proc"
+  | "sewing";
 
 export const SKILLS: Record<SkillId, { vi: string; ja: string; en: string }> = {
   cnc_lathe: { vi: "Tiện CNC", ja: "CNC旋盤", en: "CNC lathe" },
@@ -92,6 +98,12 @@ export const SKILLS: Record<SkillId, { vi: string; ja: string; en: string }> = {
   molding: { vi: "Ép nhựa", ja: "成形", en: "Injection molding" },
   painting: { vi: "Sơn", ja: "塗装", en: "Painting" },
   packing: { vi: "Đóng gói", ja: "梱包", en: "Packing" },
+  press: { vi: "Dập kim loại", ja: "プレス", en: "Metal press" },
+  grinding: { vi: "Mài, đánh bóng", ja: "研磨", en: "Grinding" },
+  maintenance: { vi: "Bảo trì máy", ja: "設備保全", en: "Maintenance" },
+  wiring: { vi: "Đấu dây điện", ja: "電気配線", en: "Electrical wiring" },
+  food_proc: { vi: "Chế biến thực phẩm", ja: "食品加工", en: "Food processing" },
+  sewing: { vi: "May công nghiệp", ja: "縫製", en: "Industrial sewing" },
 };
 
 // Partial credit between related skills (0..1).
@@ -112,25 +124,30 @@ export const CERTS: Record<CertId, { vi: string; ja: string; en: string }> = {
   tamakake: { vi: "Móc cẩu (Tamakake)", ja: "玉掛け", en: "Slinging (Tamakake)" },
 };
 
-export type CityId = "nagoya" | "toyota" | "kariya" | "anjo" | "okazaki" | "toyohashi" | "chiryu" | "komaki" | "ichinomiya" | "kasugai" | "toyokawa" | "handa" | "nishio" | "inazawa" | "tokai" | "obu";
+export type CityId = "nagoya" | "toyota" | "kariya" | "anjo" | "okazaki" | "toyohashi" | "chiryu" | "komaki" | "ichinomiya" | "kasugai" | "toyokawa" | "handa" | "nishio" | "inazawa" | "tokai" | "obu"
+  | "suzuka" | "hamamatsu" | "kakamigahara" | "ota";
 
-export const CITIES: Record<CityId, { vi: string; ja: string; lat: number; lng: number }> = {
-  nagoya: { vi: "Nagoya", ja: "名古屋市", lat: 35.181, lng: 136.906 },
-  toyota: { vi: "Toyota-shi", ja: "豊田市", lat: 35.083, lng: 137.156 },
-  kariya: { vi: "Kariya-shi", ja: "刈谷市", lat: 34.989, lng: 137.002 },
-  anjo: { vi: "Anjo-shi", ja: "安城市", lat: 34.959, lng: 137.08 },
-  okazaki: { vi: "Okazaki-shi", ja: "岡崎市", lat: 34.954, lng: 137.174 },
-  toyohashi: { vi: "Toyohashi-shi", ja: "豊橋市", lat: 34.769, lng: 137.391 },
-  chiryu: { vi: "Chiryu-shi", ja: "知立市", lat: 35.0, lng: 137.05 },
-  komaki: { vi: "Komaki-shi", ja: "小牧市", lat: 35.291, lng: 136.912 },
-  ichinomiya: { vi: "Ichinomiya-shi", ja: "一宮市", lat: 35.304, lng: 136.803 },
-  kasugai: { vi: "Kasugai-shi", ja: "春日井市", lat: 35.247, lng: 136.972 },
-  toyokawa: { vi: "Toyokawa-shi", ja: "豊川市", lat: 34.826, lng: 137.376 },
-  handa: { vi: "Handa-shi", ja: "半田市", lat: 34.892, lng: 136.938 },
-  nishio: { vi: "Nishio-shi", ja: "西尾市", lat: 34.862, lng: 137.062 },
-  inazawa: { vi: "Inazawa-shi", ja: "稲沢市", lat: 35.248, lng: 136.78 },
-  tokai: { vi: "Tokai-shi", ja: "東海市", lat: 35.023, lng: 136.902 },
-  obu: { vi: "Obu-shi", ja: "大府市", lat: 35.012, lng: 136.963 },
+export const CITIES: Record<CityId, { vi: string; ja: string; lat: number; lng: number; pref: string }> = {
+  nagoya: { vi: "Nagoya", ja: "名古屋市", lat: 35.181, lng: 136.906, pref: "Aichi" },
+  toyota: { vi: "Toyota-shi", ja: "豊田市", lat: 35.083, lng: 137.156, pref: "Aichi" },
+  kariya: { vi: "Kariya-shi", ja: "刈谷市", lat: 34.989, lng: 137.002, pref: "Aichi" },
+  anjo: { vi: "Anjo-shi", ja: "安城市", lat: 34.959, lng: 137.08, pref: "Aichi" },
+  okazaki: { vi: "Okazaki-shi", ja: "岡崎市", lat: 34.954, lng: 137.174, pref: "Aichi" },
+  toyohashi: { vi: "Toyohashi-shi", ja: "豊橋市", lat: 34.769, lng: 137.391, pref: "Aichi" },
+  chiryu: { vi: "Chiryu-shi", ja: "知立市", lat: 35.0, lng: 137.05, pref: "Aichi" },
+  komaki: { vi: "Komaki-shi", ja: "小牧市", lat: 35.291, lng: 136.912, pref: "Aichi" },
+  ichinomiya: { vi: "Ichinomiya-shi", ja: "一宮市", lat: 35.304, lng: 136.803, pref: "Aichi" },
+  kasugai: { vi: "Kasugai-shi", ja: "春日井市", lat: 35.247, lng: 136.972, pref: "Aichi" },
+  toyokawa: { vi: "Toyokawa-shi", ja: "豊川市", lat: 34.826, lng: 137.376, pref: "Aichi" },
+  handa: { vi: "Handa-shi", ja: "半田市", lat: 34.892, lng: 136.938, pref: "Aichi" },
+  nishio: { vi: "Nishio-shi", ja: "西尾市", lat: 34.862, lng: 137.062, pref: "Aichi" },
+  inazawa: { vi: "Inazawa-shi", ja: "稲沢市", lat: 35.248, lng: 136.78, pref: "Aichi" },
+  tokai: { vi: "Tokai-shi", ja: "東海市", lat: 35.023, lng: 136.902, pref: "Aichi" },
+  obu: { vi: "Obu-shi", ja: "大府市", lat: 35.012, lng: 136.963, pref: "Aichi" },
+  suzuka: { vi: "Suzuka-shi", ja: "鈴鹿市", lat: 34.882, lng: 136.584, pref: "Mie" },
+  hamamatsu: { vi: "Hamamatsu-shi", ja: "浜松市", lat: 34.711, lng: 137.726, pref: "Shizuoka" },
+  kakamigahara: { vi: "Kakamigahara-shi", ja: "各務原市", lat: 35.399, lng: 136.848, pref: "Gifu" },
+  ota: { vi: "Ota-shi", ja: "太田市", lat: 36.291, lng: 139.375, pref: "Gunma" },
 };
 
 export function distanceKm(a: CityId, b: CityId) {
@@ -160,8 +177,9 @@ export type Profile = {
   certs: CertId[];
   jlpt: number; // 0..4
   availableInDays: number;
-  city: CityId;
+  city?: CityId; // chỉ có khi biết đúng thành phố; form đăng ký chỉ hỏi tỉnh
   relocate: boolean; // ok to move if dorm provided
+  workPrefs?: string[]; // tỉnh muốn làm, bỏ trống = ở đâu cũng được
   otherSkills?: string; // free text ("Khác")
   otherCerts?: string;
   province: string; // hometown province in Vietnam, used to match a hometown senpai
@@ -192,9 +210,9 @@ export type Job = {
   jlptMin: number;
   startWithinDays: number;
   headcount: number;
-  contractMonths?: number; // trial contract length, if any
+  contractMonths?: number; // fixed-term contract length in months, if any
   renewable?: boolean;
-  verified: boolean; // company checked by KINTRA
+  verified: boolean; // company checked by HitoGo
   isNewPlant?: boolean;
   perks: string[];
   questions?: Question[]; // extra questions set up by the employer
@@ -389,6 +407,7 @@ export const DEMO_PROFILE: Profile = {
   jlpt: 2,
   availableInDays: 30,
   city: "chiryu",
+  prefecture: "Aichi",
   relocate: true,
   province: "Nghệ An",
   currentCompany: "Kariya Parts",
@@ -404,7 +423,6 @@ export const GUEST_PROFILE: Profile = {
   certs: [],
   jlpt: 0,
   availableInDays: 0,
-  city: "nagoya",
   relocate: true,
   province: "",
 };
@@ -417,6 +435,8 @@ export type SeedCandidate = {
   hoursAgo: number;
   status: "sent" | "viewed" | "approved" | "rejected";
   safetyDone?: boolean;
+  /** Lời nhắn của ứng viên: bản gốc tiếng Việt và bản dịch mẫu. */
+  note?: { vi: string; ja: string };
 };
 
 const P = (p: Partial<Profile> & Pick<Profile, "name">): Profile => ({
@@ -434,11 +454,11 @@ const P = (p: Partial<Profile> & Pick<Profile, "name">): Profile => ({
 });
 
 export const SEED_CANDIDATES: SeedCandidate[] = [
-  { id: "c1", jobId: KEY_JOB_ID, hoursAgo: 1.2, status: "sent", profile: P({ name: "Trần Văn Hùng", skills: { cnc_lathe: 5, qc: 2 }, certs: ["lathe_3"], jlpt: 3, availableInDays: 14, city: "toyota" }) },
-  { id: "c2", jobId: KEY_JOB_ID, hoursAgo: 20.6, status: "viewed", profile: P({ name: "Lê Thị Mai", skills: { cnc_lathe: 2, qc: 3 }, jlpt: 2, availableInDays: 0, city: "okazaki" }) },
-  { id: "c3", jobId: KEY_JOB_ID, hoursAgo: 22.8, status: "sent", profile: P({ name: "Phạm Quốc Bảo", skills: { cnc_lathe: 4 }, jlpt: 1, availableInDays: 30, city: "kariya" }) },
+  { id: "c1", note: { vi: "Tôi đứng máy tiện CNC 5 năm, tự gá dao và đo kiểm được.", ja: "CNC旋盤の経験が5年あり、工具の段取りと測定ができます。" }, jobId: KEY_JOB_ID, hoursAgo: 1.2, status: "sent", profile: P({ name: "Trần Văn Hùng", skills: { cnc_lathe: 5, qc: 2 }, certs: ["lathe_3"], jlpt: 3, availableInDays: 14, city: "toyota" }) },
+  { id: "c2", note: { vi: "Tôi đi làm được ngay, ưu tiên ca ngày.", ja: "すぐに働けます。日勤を希望します。" }, jobId: KEY_JOB_ID, hoursAgo: 20.6, status: "viewed", profile: P({ name: "Lê Thị Mai", skills: { cnc_lathe: 2, qc: 3 }, jlpt: 2, availableInDays: 0, city: "okazaki" }) },
+  { id: "c3", note: { vi: "Tôi tiện CNC 4 năm, đang học thêm tiếng Nhật.", ja: "CNC旋盤を4年担当しました。日本語も勉強中です。" }, jobId: KEY_JOB_ID, hoursAgo: 22.8, status: "sent", profile: P({ name: "Phạm Quốc Bảo", skills: { cnc_lathe: 4 }, jlpt: 1, availableInDays: 30, city: "kariya" }) },
   { id: "c4", jobId: KEY_JOB_ID, hoursAgo: 6, status: "sent", profile: P({ name: "Rizky Pratama", nationality: "ID", skills: { cnc_mill: 3, cnc_lathe: 1 }, jlpt: 2, availableInDays: 14, city: "anjo" }) },
-  { id: "c5", jobId: KEY_JOB_ID, hoursAgo: 11, status: "viewed", profile: P({ name: "Đỗ Minh Khang", visa: "resident", skills: { cnc_lathe: 6, qc: 4 }, certs: ["lathe_3", "tamakake"], jlpt: 3, availableInDays: 0, city: "kariya" }) },
+  { id: "c5", note: { vi: "Tôi có chứng chỉ tiện và móc cẩu, làm ca đêm được.", ja: "旋盤と玉掛けの資格があり、夜勤も可能です。" }, jobId: KEY_JOB_ID, hoursAgo: 11, status: "viewed", profile: P({ name: "Đỗ Minh Khang", visa: "resident", skills: { cnc_lathe: 6, qc: 4 }, certs: ["lathe_3", "tamakake"], jlpt: 3, availableInDays: 0, city: "kariya" }) },
   { id: "c6", jobId: KEY_JOB_ID, hoursAgo: 30, status: "approved", safetyDone: true, profile: P({ name: "Vũ Thanh Tùng", skills: { cnc_lathe: 3, assembly: 2 }, jlpt: 2, availableInDays: 14, city: "chiryu" }) },
   { id: "c7", jobId: KEY_JOB_ID, hoursAgo: 27, status: "sent", profile: P({ name: "Maria Santos", nationality: "PH", skills: { assembly: 3, qc: 2 }, jlpt: 2, availableInDays: 14, city: "komaki" }) },
   { id: "c8", jobId: KEY_JOB_ID, hoursAgo: 15, status: "rejected", profile: P({ name: "Hoàng Văn Nam", skills: { packing: 2 }, jlpt: 1, availableInDays: 60, city: "nagoya" }) },
@@ -483,3 +503,7 @@ export const PREFECTURES: { id: string; ja: string }[] = [
   ["Tokushima", "徳島県"], ["Kagawa", "香川県"], ["Ehime", "愛媛県"], ["Kochi", "高知県"], ["Fukuoka", "福岡県"], ["Saga", "佐賀県"], ["Nagasaki", "長崎県"],
   ["Kumamoto", "熊本県"], ["Oita", "大分県"], ["Miyazaki", "宮崎県"], ["Kagoshima", "鹿児島県"], ["Okinawa", "沖縄県"],
 ].map(([id, ja]) => ({ id, ja }));
+
+export const prefName = (id: string | undefined, ja: boolean) => (ja ? PREFECTURES.find((p) => p.id === id)?.ja : id) ?? "";
+/** Khoảng cách từ chỗ ở tới nơi làm. null khi hồ sơ chỉ ghi tỉnh. */
+export const kmFromHome = (p: Profile, job: Job) => (p.city ? distanceKm(p.city, job.city) : null);

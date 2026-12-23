@@ -1,6 +1,6 @@
-/* KINTRA — hợp đồng token (bước 1 build Design System, 2026-12-22). Tài liệu: context/other/ds-kintra-token.md
+/* HitoGo — hợp đồng token (bước 1 build Design System, 2026-12-22). Tài liệu: context/other/ds-kintra-token.md
    3 lớp, chỉ đọc xuống 1 chiều:
-     1 RAW        giá trị gốc. Dải blue / sky / neutral ở zen-tokens.css (--color-viecnhanh-*), phần riêng của brand ở đây
+     1 RAW        giá trị gốc. Dải xanh / đỏ 12 bậc ở đây (--color-hitogo-*), dải neutral ở zen-tokens.css (--color-viecnhanh-neutral-*)
      2 SEMANTIC   tên theo vai trò (--color-bg-* · --color-content-* · --color-border-* · --z-* · --ease-*). Component và màn chỉ dùng lớp này
      3 COMPONENT  --c-* (màu) và --<tên>-h / -px (cỡ), nối từ lớp 2
    Chỉ có giao diện sáng. Độ thoáng và cỡ chữ đi theo vai, gắn bằng <UiScope> (components/UiScope.tsx). */
@@ -9,62 +9,150 @@
   color-scheme: light;
 
   /* ---------- 1 · RAW riêng của brand ---------- */
-  --color-kintra-blue-mid: #2f43d2;   /* bậc giữa của dấu K */
-  --color-kintra-blue-bright: #2b33c9; /* đầu sáng của nền thẻ việc */
-  --color-kintra-blue-deep: #121882;  /* đầu tối của nền thẻ việc */
-  --color-kintra-ice: #dce3fc;        /* chữ phụ trên nền xanh đậm */
-  --color-kintra-periwinkle: #9fb1ff; /* mảnh confetti sáng */
+  /* Màu key đứng ở bậc 9. Bậc có ghi "spec" lấy nguyên từ HitoGo Design System v1.0, các bậc còn lại dựng theo OKLCH */
+  --color-hitogo-blue-1: #f7fbfd;
+  --color-hitogo-blue-2: #ebf4f9; /* spec sky.50 */
+  --color-hitogo-blue-3: #dcebf4; /* spec sky.100 */
+  --color-hitogo-blue-4: #c4dfef;
+  --color-hitogo-blue-5: #aad1e8;
+  --color-hitogo-blue-6: #8fc0dc; /* spec sky.400 */
+  --color-hitogo-blue-7: #56a1d9;
+  --color-hitogo-blue-8: #2f7fd0; /* spec: viền focus */
+  --color-hitogo-blue-9: #19457a; /* màu key, spec navy.800 */
+  --color-hitogo-blue-10: #123560; /* spec navy.900 */
+  --color-hitogo-blue-11: #0c284a;
+  --color-hitogo-blue-12: #061932;
+  --color-hitogo-red-1: #fefbfa;
+  --color-hitogo-red-2: #fff3f1;
+  --color-hitogo-red-3: #ffe6e3;
+  --color-hitogo-red-4: #ffd4cf;
+  --color-hitogo-red-5: #ffbcb4;
+  --color-hitogo-red-6: #fe9c91;
+  --color-hitogo-red-7: #f57b6f;
+  --color-hitogo-red-8: #e95b51;
+  --color-hitogo-red-9: #d63a2b; /* màu key, spec red.600 */
+  --color-hitogo-red-10: #be2f21; /* spec red.700 */
+  --color-hitogo-red-11: #9e261b;
+  --color-hitogo-red-12: #54140e;
+  --color-hitogo-mark-red: #d94539;   /* đỏ trong logo gốc, chỉ dùng cho logo */
+  /* Màu phụ, mã lấy từ spec */
+  --color-hitogo-ink: #111;
+  --color-hitogo-slate-700: #43546a;
+  --color-hitogo-slate-500: #56677d;
+  --color-hitogo-slate-300: #8fa3b5;  /* viền ô nhập */
+  --color-hitogo-slate-250: #d5dee5;  /* nền nút tắt */
+  --color-hitogo-slate-200: #e1eaf0;
+  --color-hitogo-yellow-100: #fff3c6;
+  --color-hitogo-yellow-400: #fccf31;
+  --color-hitogo-green-100: #e3f3e9;
+  --color-hitogo-green-700: #1a7a41;
+  --color-hitogo-green-800: #12693a;
+  --color-hitogo-crimson: #a5122a;
+  --color-hitogo-crimson-100: #fbe7e5;
   --color-partner-line: #06c755;      /* màu của LINE, chỉ dùng cho dấu LINE */
 
   /* ---------- 2 · SEMANTIC ---------- */
   /* Nền trang */
-  --color-bg-canvas: var(--color-viecnhanh-neutral-1);
-  --color-bg-surface-alt: var(--color-viecnhanh-blue-1);
+  --color-bg-canvas: #fff;
+  --color-bg-highlight: var(--color-hitogo-yellow-100); /* spec bg.highlight: lương, lời mời */
+  --color-bg-accent-pop: var(--color-hitogo-yellow-400); /* spec accent: đĩa mũi tên, nút Hoàn tác */
+  --color-bg-destructive: var(--color-hitogo-red-9); /* QC 2026-12-24: đỏ thương hiệu thay crimson; chỉ cho Đăng xuất */
+  --color-bg-data-secondary: var(--color-hitogo-blue-6); /* spec sky.400: phần thứ 2 của thanh tỷ lệ */
+  --color-bg-scrim: rgb(16 36 59 / .55);
 
-  /* Vai CTA: 1 màn 1 nút nổi trội */
-  --color-bg-accent-solid: var(--color-viecnhanh-blue-9);
-  --color-bg-accent-solid-hover: var(--color-viecnhanh-blue-10);
-  --color-bg-accent-solid-pressed: var(--color-viecnhanh-blue-11);
+  /* Mức tương thích (QC màu 2026-12-24): nền nhạt, vì nhãn lặp ở mọi thẻ. Khá = trung tính, vàng chỉ còn cho tiền và hạn */
+  --color-match-high: var(--color-hitogo-green-100);
+  --color-match-high-fg: var(--color-hitogo-green-800);
+  --color-match-mid: var(--color-hitogo-blue-3);
+  --color-match-mid-fg: var(--color-hitogo-ink);
+  --color-match-low: var(--color-hitogo-crimson-100); /* D1, user chốt 2026-12-24: tách khỏi đỏ của nút chính */
+  --color-match-low-fg: var(--color-hitogo-crimson);
+  --color-bg-surface-alt: var(--color-hitogo-blue-1);
+
+  /* Vai CTA: nút chính màu xanh đậm (user chốt 2026-12-24: nút chính không dùng đỏ dù đỏ là màu brand) */
+  --color-bg-cta-solid: var(--color-hitogo-blue-9);
+  --color-bg-cta-solid-hover: var(--color-hitogo-blue-10);
+  --color-bg-cta-solid-pressed: var(--color-hitogo-blue-11);
+  /* Vai BÁO TIN: chấm và số trên chuông. Chỗ duy nhất trong giao diện còn dùng đỏ brand, ngoài logo */
+  --color-bg-notify: var(--color-hitogo-red-9);
+
+  /* Vai NỀN BRAND: khối xanh đậm, nhãn đặc, chữ và icon brand */
+  --color-bg-accent-solid: var(--color-hitogo-blue-9);
+  --color-bg-accent-solid-hover: var(--color-hitogo-blue-10);
+  --color-bg-accent-solid-pressed: var(--color-hitogo-blue-11);
   --color-content-on-accent: #fff;
-  --color-content-on-accent-muted: var(--color-kintra-ice);
+  --color-content-on-accent-muted: var(--color-hitogo-blue-4);
 
   /* Vai ĐANG CHỌN: chip, segmented, checkbox, toggle, mục menu */
-  --color-bg-active-accent-solid: var(--color-viecnhanh-blue-9);
-  --color-bg-active-accent-subtle: var(--color-viecnhanh-blue-2);
-  --color-border-active-accent-solid: var(--color-viecnhanh-blue-9);
-  --color-border-active-accent-subtle: var(--color-viecnhanh-blue-4);
+  --color-bg-active-accent-solid: var(--color-hitogo-blue-9);
+  --color-bg-active-accent-subtle: var(--color-hitogo-blue-2);
+  --color-border-active-accent-solid: var(--color-hitogo-blue-9);
+  --color-border-active-accent-subtle: var(--color-hitogo-blue-4);
 
   /* Vai NHẤN DỮ LIỆU: biểu đồ, thanh tiến độ, mốc thời gian */
-  --color-bg-data-current: var(--color-viecnhanh-blue-9);
-  --color-bg-data-past: color-mix(in oklab, var(--color-viecnhanh-sky-9) 60%, transparent);
-  --color-bg-data-track: color-mix(in oklab, var(--color-viecnhanh-sky-9) 40%, transparent);
+  --color-bg-data-current: var(--color-hitogo-blue-9);
+  --color-bg-data-past: color-mix(in oklab, var(--color-hitogo-blue-8) 60%, transparent);
+  --color-bg-data-track: color-mix(in oklab, var(--color-hitogo-blue-8) 40%, transparent);
 
-  /* Vai CẢNH BÁO: dùng --color-*-warning-* / --color-*-negative-* của ZEN, không dùng màu brand */
+  /* Vai TRẠNG THÁI: đúng, cảnh báo, lỗi. Lỗi dùng đỏ mận để không lẫn với nút chính */
+  --color-bg-positive-solid: var(--color-hitogo-green-700);
+  --color-bg-positive-subtle: var(--color-hitogo-green-100);
+  --color-content-positive-base: var(--color-hitogo-green-800);
+  --color-content-positive-strongest: var(--color-hitogo-green-800);
+  --color-bg-warning-solid: var(--color-hitogo-yellow-400);
+  --color-bg-warning-subtle: var(--color-hitogo-yellow-100);
+  --color-content-warning-base: var(--color-hitogo-ink);
+  --color-content-warning-strongest: var(--color-hitogo-ink);
+  --color-bg-negative-subtle: var(--color-hitogo-crimson-100);
+  --color-bg-negative-subtle-hover: var(--color-hitogo-red-4);
+  --color-border-negative-subtle: var(--color-hitogo-red-5);
+  --color-border-negative-solid-hover: var(--color-hitogo-crimson);
+  --color-content-negative-base: var(--color-hitogo-crimson);
+  --color-content-negative-strongest: var(--color-hitogo-crimson);
+
+  /* Chữ, viền, nền trung tính: xám ánh xanh */
+  --color-content-neutral-strongest: var(--color-hitogo-ink);
+  --color-content-neutral-base: var(--color-hitogo-slate-700);
+  --color-content-neutral-light: var(--color-hitogo-slate-500);
+  --color-content-placeholder: var(--color-hitogo-slate-500);
+  --color-content-disabled: var(--color-hitogo-slate-700);
+  --color-border-neutral-pale: var(--color-hitogo-slate-200);
+  --color-border-neutral-subtle: var(--color-hitogo-slate-200);
+  --color-border-neutral-subtle-hover: var(--color-hitogo-slate-300);
+  --color-bg-neutral-solid: var(--color-hitogo-ink);
+  --color-bg-neutral-pale: var(--color-hitogo-blue-1);
+  --color-bg-neutral-subtle: var(--color-hitogo-blue-2);
+  --color-bg-neutral-subtle-hover: var(--color-hitogo-blue-3);
+  --color-bg-neutral-subtle-pressed: var(--color-hitogo-blue-4);
+  --color-bg-neutral-flat-hover: var(--color-hitogo-blue-2);
+  --color-bg-neutral-flat-pressed: var(--color-hitogo-blue-3);
+  --color-bg-neutral-ghost-hover: var(--color-hitogo-blue-2);
+  --color-bg-fill-disabled-neutral-solid: var(--color-hitogo-slate-250);
 
   /* Nền nhạt, viền, chữ màu brand */
-  --color-bg-accent-subtle: var(--color-viecnhanh-blue-2);
-  --color-bg-accent-subtle-hover: var(--color-viecnhanh-blue-3);
-  --color-bg-accent-subtle-pressed: var(--color-viecnhanh-blue-4);
-  --color-bg-accent-flat-hover: var(--color-viecnhanh-blue-2);
-  --color-bg-accent-ghost-hover: var(--color-viecnhanh-blue-2);
-  --color-border-accent-solid: var(--color-viecnhanh-blue-9);
-  --color-border-accent-subtle: var(--color-viecnhanh-blue-4);
-  --color-content-accent-strongest: var(--color-viecnhanh-blue-12);
-  --color-content-accent-base: var(--color-viecnhanh-blue-9);
-  --color-content-accent-light: var(--color-viecnhanh-sky-9);
-  --color-focus-accent-solid: var(--color-viecnhanh-sky-9);
-  --brand-2: var(--color-viecnhanh-sky-9);
-  --brand-soft: var(--color-viecnhanh-blue-2);
+  --color-bg-accent-subtle: var(--color-hitogo-blue-3);
+  --color-bg-accent-subtle-hover: var(--color-hitogo-blue-4);
+  --color-bg-accent-subtle-pressed: var(--color-hitogo-blue-5);
+  --color-bg-accent-flat-hover: var(--color-hitogo-blue-2);
+  --color-bg-accent-ghost-hover: var(--color-hitogo-blue-2);
+  --color-border-accent-solid: var(--color-hitogo-blue-9);
+  --color-border-accent-subtle: var(--color-hitogo-blue-4);
+  --color-content-accent-strongest: var(--color-hitogo-blue-12);
+  --color-content-accent-base: var(--color-hitogo-blue-9);
+  --color-content-accent-light: var(--color-hitogo-slate-500); /* mục menu chưa chọn */
+  --color-focus-accent-solid: var(--color-hitogo-blue-8);
+  --brand-2: var(--color-hitogo-blue-8);
+  --brand-soft: var(--color-hitogo-blue-3);
 
-  /* Dấu K và màn mở đầu: màu brand cố định, scope Zalo không đổi được */
-  --color-brand-mark-1: var(--color-viecnhanh-blue-9);
-  --color-brand-mark-2: var(--color-viecnhanh-sky-9);
-  --color-brand-mark-3: var(--color-kintra-blue-mid);
-  --color-brand-mark-4: var(--color-kintra-periwinkle);
-  --color-bg-brand-curtain: var(--color-viecnhanh-blue-9);
+  /* Logo và màn mở đầu: màu brand cố định, scope Zalo không đổi được */
+  --color-brand-mark-1: var(--color-hitogo-blue-9);
+  --color-brand-mark-2: var(--color-hitogo-mark-red);
+  --color-brand-mark-3: var(--color-hitogo-blue-7); /* 3 và 4 chỉ dùng cho confetti */
+  --color-brand-mark-4: var(--color-hitogo-red-5);
+  --color-bg-brand-curtain: var(--color-hitogo-blue-9);
 
   /* Viền focus */
-  --focus-ring-w: 2px;
+  --focus-ring-w: 2px; /* QC 2026-12-24: 3px quá dày */
   --focus-ring-offset: 2px;
   --focus-ring-color: var(--color-focus-accent-solid);
 
@@ -77,20 +165,31 @@
 
   /* Nhịp chuyển động có tên (thời lượng: --motion-*) */
   --ease-morph: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-sheet: cubic-bezier(.2, .8, .2, 1);
+  --motion-press: 120ms;
+  --motion-state: 150ms;
+  --motion-sheet: 240ms;
+  --motion-pane: 280ms;
 
-  /* ---------- 3 · COMPONENT riêng của KINTRA ---------- */
-  --c-pass-bg: linear-gradient(150deg, var(--color-kintra-blue-bright) 0%, var(--color-viecnhanh-blue-9) 55%, var(--color-kintra-blue-deep) 100%);
-  --c-pass-shadow: 0 12px 28px -14px color-mix(in srgb, var(--color-viecnhanh-blue-9) 55%, transparent);
+  /* ---------- 3 · COMPONENT riêng của HitoGo ---------- */
+  --c-pass-bg: var(--color-hitogo-blue-9); /* màu phẳng: spec cấm gradient trang trí */
+  --c-pass-shadow: 0 12px 28px -14px color-mix(in srgb, var(--color-hitogo-blue-9) 55%, transparent);
   --c-pass-fg: var(--color-content-on-accent);
   --c-pass-fg-muted: var(--color-content-on-accent-muted);
-  /* Nút (primary: lấy từ [data-emphasis=brand] của ZEN) */
+  /* Nút. Primary đè [data-emphasis=brand] của ZEN để lấy vai CTA */
+  --c-button-primary-bg: var(--color-bg-cta-solid);
+  --c-button-primary-bg-hover: var(--color-bg-cta-solid-hover);
+  --c-button-primary-bg-pressed: var(--color-bg-cta-solid-pressed);
   --c-button-secondary-bg: var(--color-bg-neutral-subtle);
   --c-button-secondary-bg-hover: var(--color-bg-neutral-subtle-hover);
   --c-button-secondary-bg-pressed: var(--color-bg-neutral-subtle-pressed);
-  --c-button-outline-bg: var(--c-button-tertiary-bg);
-  --c-button-outline-bg-hover: var(--c-button-tertiary-bg-hover);
-  --c-button-outline-bg-pressed: var(--c-button-tertiary-bg-pressed);
-  --c-button-outline-border: var(--c-button-tertiary-border);
+  --c-button-outline-bg: var(--color-bg-surface);
+  --c-button-outline-bg-hover: var(--color-bg-neutral-subtle);
+  --c-button-outline-bg-pressed: var(--color-bg-neutral-subtle-hover);
+  --c-button-outline-border: var(--color-border-accent-solid); /* QC màu 2026-12-24: đỏ chỉ còn ở nút chính đặc */
+  --c-button-outline-fg: var(--color-content-accent-base);
+  --c-button-destructive-bg: var(--color-bg-destructive);
+  --c-button-destructive-bg-pressed: color-mix(in oklab, var(--color-bg-destructive) 88%, var(--color-hitogo-ink));
   --c-button-ghost-bg-hover: var(--color-bg-neutral-flat-hover);
   --c-button-ghost-bg-pressed: var(--color-bg-neutral-flat-pressed);
   --c-button-danger-bg-hover: var(--color-bg-negative-subtle);
@@ -101,8 +200,11 @@
   --c-button-inverse-soft-bg: color-mix(in srgb, var(--color-content-on-accent) 16%, transparent);
   --c-button-inverse-soft-bg-hover: color-mix(in srgb, var(--color-content-on-accent) 24%, transparent);
   --c-button-inverse-soft-bg-pressed: color-mix(in srgb, var(--color-content-on-accent) 30%, transparent);
-  /* Ô nhập liệu. Nền và viền tĩnh lấy --c-input-* của ZEN */
-  --c-field-border-hover: var(--color-border-neutral-subtle-hover);
+  /* Ô nhập liệu: nền trắng, viền xám xanh (nền trang trắng nên phải có viền mới thấy ô) */
+  --c-input-bg: var(--color-bg-surface);
+  --c-input-bg-focused: var(--color-bg-surface);
+  --c-input-border: var(--color-hitogo-slate-300);
+  --c-field-border-hover: var(--color-hitogo-slate-500);
   --c-field-border-focus: var(--color-border-accent-solid);
   --c-field-ring: var(--color-bg-accent-subtle-hover);
   --c-field-border-invalid: var(--color-border-negative-solid-hover);
@@ -128,3 +230,44 @@
   --color-focus-accent-solid: var(--color-zalo-blue-10);
   --focus-ring-color: var(--color-zalo-blue-12);
 }
+
+/* ---------- Cỡ, bo góc, bóng theo HitoGo Design System v1.0 (2026-12-24) ----------
+   Khai lại trên cả các scope của ZEN, vì ZEN gán lại cùng tên biến trong từng scope đó. */
+:root, [data-type], [data-density], [data-radius], [data-emphasis] {
+  /* Đè lại 1 họ chữ: zen-tokens.css gọi --font-bevn, app không nạp nên cả app rơi về font hệ thống */
+  --font-sans: var(--font-jakarta), var(--font-noto-jp), "Hiragino Sans", "Yu Gothic UI", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-sans);
+  /* Cỡ chữ (2026-12-24, bản dày): 26 · 20 · 18 · 16 · 15 · 14 · 13 · 12. Ô nhập giữ 16 để iPhone không tự phóng to */
+  --text-hero: 26px;
+  --text-heading-1: 20px;         --text-heading-1--line-height: 1.3;   --text-heading-1--letter-spacing: -.02em;
+  --text-heading-2: 18px;         --text-heading-2--line-height: 1.3;   --text-heading-2--letter-spacing: -.02em;
+  --text-heading-3: 18px;         --text-heading-3--line-height: 1.3;   --text-heading-3--letter-spacing: -.02em;
+  --text-heading-4: 16px;         --text-heading-4--line-height: 1.3;   --text-heading-4--letter-spacing: -.01em;
+  --text-section: 20px; /* QC 2026-12-24: tiêu đề nhóm ở trang chủ, từ 1024px (đợt 2: 24 xuống 20) */
+  --text-subheading: 15px;        --text-subheading--line-height: 1.3;  --text-subheading--letter-spacing: -.01em;
+  --text-body-extra: 15px;        --text-body-extra--line-height: 1.5;  --text-body-extra--letter-spacing: 0;
+  --text-body-base: 14px;         --text-body-base--line-height: 1.5;   --text-body-base--letter-spacing: 0;
+  --text-body-small: 12px;        --text-body-small--line-height: 1.45;  --text-body-small--letter-spacing: 0;
+  --text-button-l: 14px; --text-button-m: 14px; --text-button-m--line-height: 1.4; --text-button-m--letter-spacing: 0;
+  --text-button-s: 13px; --text-button-xs: 12px;
+  --text-badge-s: 12px;
+
+  /* Cỡ nhìn thấy. Thứ gì thấp hơn --hit thì CSS nới vùng bấm vô hình cho đủ (globals.css › Vùng bấm) */
+  --hit: 40px;
+  --button-lg-h: 40px; --button-md-h: 36px; --button-sm-h: 32px; --button-xs-h: 28px;
+  --chip-sm-h: 28px; --chip-md-h: 28px; --chip-sm-px: 10px;
+  --segmented-md-h: 28px;
+  --input-lg-h: 40px; --input-md-h: 40px;
+  --badge-xs-h: 22px; --badge-sm-h: 22px;
+  /* Lề trang */
+  --page-x: 12px;
+
+  --radius-xs: 6px; --radius-sm: 8px; --radius-md: 8px; --radius-lg: 10px; --radius-xl: 10px; --radius-2xl: 12px; --radius-3xl: 14px;
+  --radius-input-lg: 10px; --radius-input-md: 10px;
+  --radius-action-md: 999px;
+
+  --shadow-container: 0 0 0 1px var(--color-hitogo-slate-200), 0 2px 8px rgb(25 69 122 / .05);
+  --shadow-nav: 0 0 0 1px var(--color-hitogo-slate-200), 0 8px 28px rgb(25 69 122 / .2);
+}
+/* Hai vai cùng thân chữ 14 (2026-12-24). Màn rộng lề 24 */
+@media (min-width: 1024px) { :root, [data-type], [data-density] { --page-x: 24px; } }

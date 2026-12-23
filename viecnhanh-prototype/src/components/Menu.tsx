@@ -3,7 +3,7 @@ import Link from "next/link";
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { Icon, type IconBase } from "./Icon";
 
-/* Menu thả xuống KINTRA. Tài liệu: context/other/ds-kintra-lua-chon.md · CSS: globals.css › Menu */
+/* Menu thả xuống HitoGo. Tài liệu: context/other/ds-kintra-lua-chon.md · CSS: globals.css › Menu */
 
 const CloseContext = createContext<(restore?: boolean) => void>(() => {});
 

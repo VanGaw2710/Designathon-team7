@@ -57,6 +57,11 @@ items:
     href: context/other/ui-components.md
     type: Note
     date: 2026-12-21
+  - id: ds-hitogo-v1
+    title: HitoGo Design System v1.0 — luật dùng, component, nghiệm thu
+    href: context/other/ds-hitogo-v1.md
+    type: Note
+    date: 2026-12-24
   - id: ds-kintra-tong-hop
     title: Tổng hợp audit — nền build Design System KINTRA
     href: context/other/ds-kintra-tong-hop.md
@@ -142,6 +147,16 @@ items:
     href: context/other/research-bien-the-codex.md
     type: Research
     date: 2026-12-23
+  - id: research-chuan-ui-tim-viec
+    title: Chuẩn UI cho app tìm việc (Codex và Claude)
+    href: context/other/research-chuan-ui-tim-viec.md
+    type: Research
+    date: 2026-12-24
+  - id: research-ui-viec-lam-vn-nhat
+    title: UI trang việc làm Việt Nam và Nhật (Codex và Claude)
+    href: context/other/research-ui-viec-lam-vn-nhat.md
+    type: Research
+    date: 2026-12-24
 ---
 
 Danh sách tài liệu nằm ở frontmatter `items` — phần thân file này không hiển thị trên UI.

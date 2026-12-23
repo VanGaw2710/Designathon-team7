@@ -62,9 +62,11 @@ export function takeHome(job: Job, usesDorm: boolean) {
   return { earnings, deductions, gross, net, bonus: job.attendanceBonus, housingNote };
 }
 
-/** Tiếng Việt ngăn hàng nghìn bằng dấu chấm; tiếng Nhật, tiếng Anh bằng dấu phẩy. */
-export const fmt = (n: number, lang = getLang()) => Math.round(n).toLocaleString(lang === "vi" ? "vi-VN" : "en-US");
-export const yen = (n: number, lang = getLang()) => `¥${fmt(n, lang)}`;
+/** Tiền yên luôn viết ¥214,000 ở mọi thứ tiếng, giống bảng lương Nhật. */
+export const fmt = (n: number) => Math.round(n).toLocaleString("en-US");
+export const yen = (n: number) => `¥${fmt(n)}`;
+/** Dạng ngắn cho ghim bản đồ: ¥214k. */
+export const yenK = (n: number) => `¥${Math.round(n / 1000)}k`;
 export const vnd = (n: number) => {
   const v = (n * JPY_TO_VND) / 1e6;
   const lang = getLang();

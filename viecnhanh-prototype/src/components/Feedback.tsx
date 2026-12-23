@@ -2,12 +2,11 @@
 import { useEffect, useRef, useState, type ElementType, type ReactNode } from "react";
 import { create } from "zustand";
 import { useT } from "@vn/lib/i18n";
-import { gsap, useGSAP } from "@vn/lib/motion";
 import { IconButton } from "./Button";
 import { Icon, type IconBase } from "./Icon";
 import { Surface } from "./Surface";
 
-/* Bộ phản hồi KINTRA. Tài liệu: context/other/ds-kintra-phan-hoi-tien-do.md · CSS: globals.css › Feedback */
+/* Bộ phản hồi HitoGo. Tài liệu: context/other/ds-kintra-phan-hoi-tien-do.md · CSS: globals.css › Feedback */
 
 // ---- Ghi chú trong trang -----------------------------------------------------
 const NOTE_ICON = { neutral: "info-circle", solid: "info-circle", positive: "check-verified", warning: "alert-triangle", negative: "alert-circle" } as const;
@@ -61,32 +60,33 @@ export function EmptyState({ title, icon, children, action, variant = "card", as
 }
 
 // ---- Toast -------------------------------------------------------------------
-type Toast = { id: number; text: string; icon: IconBase };
+type Toast = { id: number; text: string; icon: IconBase; undo?: () => void };
+/** Có Hoàn tác: 6 giây. Chỉ báo tin: 3 giây (spec Toast). */
+export const UNDO_MS = 6000;
+const INFO_MS = 3000;
 const useToasts = create<{ list: Toast[]; push: (t: Omit<Toast, "id">) => void; drop: (id: number) => void }>((set) => ({
   list: [],
   push: (t) => set((s) => ({ list: [...s.list.slice(-2), { ...t, id: Date.now() + Math.random() }] })),
   drop: (id) => set((s) => ({ list: s.list.filter((x) => x.id !== id) })),
 }));
-/** Báo việc vừa xong. Lỗi hoặc việc cần xử lý thì dùng InlineNote, vì toast tự mất. */
-export const toast = (text: string, icon: IconBase = "check-circle") => useToasts.getState().push({ text, icon });
+/** Báo việc vừa xong. Truyền `undo` thì có nút Hoàn tác trong 6 giây. Lỗi hoặc việc cần xử lý thì dùng InlineNote, vì toast tự mất. */
+export const toast = (text: string, icon: IconBase = "check-circle", undo?: () => void) => useToasts.getState().push({ text, icon, undo });
 
 function ToastItem({ t: item }: { t: Toast }) {
   const t = useT();
-  const ref = useRef<HTMLDivElement>(null);
   const drop = useToasts((s) => s.drop);
   const [held, setHeld] = useState(false);
-  useGSAP(() => { gsap.from(ref.current, { y: -24, scale: 0.94, duration: 0.6, ease: "back.out(1.6)" }); });
   useEffect(() => {
     if (held) return;
-    // Thời gian đọc theo độ dài chữ, không theo tốc độ chuyển động
-    const id = setTimeout(() => drop(item.id), Math.max(5000, item.text.length * 90));
+    const id = setTimeout(() => drop(item.id), item.undo ? UNDO_MS : INFO_MS);
     return () => clearTimeout(id);
   }, [drop, item, held]);
   return (
-    <div ref={ref} className="toast ink" onPointerEnter={() => setHeld(true)} onPointerLeave={() => setHeld(false)} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>
-      <Icon name={item.icon} solid />
-      <span className="t-base font-medium">{item.text}</span>
-      <IconButton size="xs" tone="inverse" icon="x-medium" label={t("Đóng thông báo", "通知を閉じる", "Dismiss")} onClick={() => drop(item.id)} />
+    <div className="toast ink" onPointerEnter={() => setHeld(true)} onPointerLeave={() => setHeld(false)} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>
+      <Icon name={item.icon} />
+      <span className="flex-1 min-w-0 t-label">{item.text}</span>
+      {item.undo && <button type="button" className="toast-undo pressable" onClick={() => { item.undo?.(); drop(item.id); }}>{t("Hoàn tác", "元に戻す", "Undo")}</button>}
+      <IconButton tone="inverse" icon="x-medium" label={t("Đóng thông báo", "通知を閉じる", "Dismiss")} onClick={() => drop(item.id)} />
     </div>
   );
 }

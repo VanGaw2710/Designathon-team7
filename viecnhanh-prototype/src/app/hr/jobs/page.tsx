@@ -43,7 +43,7 @@ export default function HRJobs() {
   const shown = rows.filter((r) => filter === "all" || r.post.status === filter);
   const count = (f: Filter) => (f === "all" ? rows.length : rows.filter((r) => r.post.status === f).length);
   const co = s.company;
-  const plantOf = (city: keyof typeof CITIES) => co?.plants.find((p) => p.city === city)?.name ?? (lang === "ja" ? "本社工場" : "Main plant");
+  const plantOf = (city: keyof typeof CITIES) => co?.plants.find((p) => p.city === city)?.name ?? (lang === "ja" ? "本社工場" : "Nhà máy chính");
 
   const duplicate = (id: string) => {
     const src = findJob(id, s.customJobs);
@@ -61,17 +61,17 @@ export default function HRJobs() {
 
   return (
     <div ref={root}>
-      <div className="flex flex-wrap items-end justify-between gap-4 mb-6" data-reveal>
+      <div className="flex flex-wrap items-end justify-between gap-3 mb-4" data-reveal>
         <div>
           <p className="t-eyebrow mb-2">{co?.nameJa ?? ""}</p>
           <h1 className="t-h2">{t.title}</h1>
-          <p className="text-muted mt-1 max-w-[640px]">{t.sub}</p>
+          <p className="text-muted mt-1">{t.sub}</p>
         </div>
         <ButtonLink icon="magic-wand-01" href="/hr/jobs/new">{t.newPost}</ButtonLink>
       </div>
 
       {co && co.status !== "verified" && (
-        <div className="mb-5" data-reveal>
+        <div className="mb-3" data-reveal>
           <InlineNote icon={co.status === "pending" ? "hourglass" : "alert-triangle"} tone={co.status === "pending" ? "neutral" : "warning"}>
             {co.status === "pending" ? t.pendingCo : <>{t.needsCo} <Link href="/hr/signup?view=status" className="font-semibold underline underline-offset-2">{t.fixCo}</Link></>}
           </InlineNote>
@@ -82,14 +82,14 @@ export default function HRJobs() {
         <EmptyState as="section" titleAs="h2" icon="briefcase" title={t.emptyTitle} action={<ButtonLink size="lg" icon="magic-wand-01" href="/hr/jobs/new">{t.emptyCta}</ButtonLink>}>{t.emptyBody}</EmptyState>
       ) : (
         <>
-          <FilterGroup className="mb-4" data-reveal label={t.filter} value={filter} onChange={setFilter} options={FILTERS.map((f) => ({ value: f, label: f === "all" ? t.all : POST[f][lang], count: count(f) }))} />
+          <FilterGroup className="mb-3" data-reveal label={t.filter} value={filter} onChange={setFilter} options={FILTERS.map((f) => ({ value: f, label: f === "all" ? t.all : POST[f][lang], count: count(f) }))} />
 
           <div data-reveal>
-            <DataTable top caption={lang === "ja" ? "求人一覧" : "Job posts"} rows={shown} rowKey={(r) => r.post.jobId} empty={<EmptyState variant="plain" live title={t.noMatch} />} columns={[
+            <DataTable top caption={lang === "ja" ? "求人一覧" : "Danh sách tin"} rows={shown} rowKey={(r) => r.post.jobId} empty={<EmptyState variant="plain" live title={t.noMatch} />} columns={[
               { key: "job", header: t.th.job, rowHeader: true, wrap: true, className: "min-w-[240px]", cell: ({ job }) => <>
-                <Link href={`/hr/jobs/${job.id}`} className="font-semibold hover:underline underline-offset-4" lang="ja">{job.titleJa}</Link>
-                <span className="block t-sm text-muted">{job.titleEn}</span>
-                <span className="block t-sm text-muted mt-1 flex items-center gap-1"><Icon name="marker-pin-02" size={14} />{plantOf(job.city)} · {CITIES[job.city][lang === "ja" ? "ja" : "vi"]}</span>
+                <Link href={`/hr/jobs/${job.id}`} className="link-hit font-semibold hover:underline underline-offset-4" lang="ja">{job.titleJa}</Link>
+                <span className="block t-sm text-muted" lang="vi">{job.title}</span>
+                <span className="block t-sm text-muted mt-1 flex items-center gap-1"><Icon name="marker-pin-02" size={14} />{plantOf(job.city)} · {CITIES[job.city][lang]}</span>
               </> },
               { key: "status", header: t.th.status, cell: ({ post }) => <PostStatusBadge status={post.status} /> },
               { key: "hired", header: t.th.hired, className: "tnum", cell: ({ st }) => <><b>{st.hired}</b><span className="text-muted"> / {st.headcount}{t.hiredUnit}</span></> },
@@ -100,13 +100,13 @@ export default function HRJobs() {
               </> },
               { key: "boost", header: t.th.boost, from: "lg", wrap: true, cell: ({ post }) => <BoostBadges boost={post.boost} lang={lang} now={now} /> },
               { key: "actions", header: t.th.actions, align: "right", cell: ({ post, job }) => (
-                <div className="flex flex-wrap justify-end gap-1.5 min-w-[260px]">
+                <div className="flex flex-wrap items-center justify-end gap-1 min-w-[260px]">
                   <ButtonLink size="xs" variant="secondary" icon="users" href={`/hr/jobs/${job.id}`}>{t.view}</ButtonLink>
-                  <ButtonLink size="xs" variant="outline" icon="edit-02" href={`/hr/jobs/${job.id}/edit`}>{t.edit}</ButtonLink>
-                  <Button size="xs" variant="outline" onClick={() => duplicate(job.id)}>{t.clone}</Button>
-                  {(post.status === "open" || post.status === "paused") && <Button size="xs" variant="outline" onClick={() => togglePause(job.id, post.status)}>{post.status === "paused" ? t.resume : t.pause}</Button>}
-                  {post.status !== "closed" && <Button size="xs" variant="outline" onClick={() => setClosing(job.id)}>{t.close}</Button>}
-                  <Button size="xs" icon="zap" disabled={post.status !== "open"} title={post.status === "open" ? undefined : t.boostOnlyOpen} onClick={() => setBoosting(job.id)}>{t.boost}</Button>
+                  <ButtonLink size="xs" variant="ghost" href={`/hr/jobs/${job.id}/edit`}>{t.edit}</ButtonLink>
+                  <Button size="xs" variant="ghost" onClick={() => duplicate(job.id)}>{t.clone}</Button>
+                  {(post.status === "open" || post.status === "paused") && <Button size="xs" variant="ghost" onClick={() => togglePause(job.id, post.status)}>{post.status === "paused" ? t.resume : t.pause}</Button>}
+                  {post.status !== "closed" && <Button size="xs" variant="ghost" onClick={() => setClosing(job.id)}>{t.close}</Button>}
+                  {post.status === "open" && <Button size="xs" variant="ghost" onClick={() => setBoosting(job.id)}>{t.boost}</Button>}
                 </div>
               ) },
             ]} />

@@ -6,6 +6,7 @@ import { DEMO_PROFILE, GUEST_PROFILE, KEY_JOB_ID, SEED_CANDIDATES, type Profile 
 import { DEFAULT_WEIGHTS, scoreMatch, type Weights } from "./scoring";
 import { DEMO_COMPANY, REVIEW_MS, SEED_COMPANY_JOBS, findJob, postStatusOf, publicJobs, seedPosts, seedShifts, type Boost, type Company, type HrPlan, type PlusState, type Post, type PostStatus, type Shift } from "./hr-state";
 import type { Job } from "./data";
+import { appState } from "./status";
 
 /** Khung giờ phỏng vấn mẫu: 2 ngày làm việc kế tiếp, để bản demo mở ngày nào cũng không mời vào ngày đã qua. */
 const workday = (n: number) => {
@@ -32,6 +33,8 @@ export type Application = {
   flagged?: boolean; // applied below "Rất phù hợp"
   answers?: Record<string, string>; // employer extra questions
   interview?: { slot: string; mode: "onsite" | "online" };
+  offerAt?: number; // nhà máy gửi lời mời nhận việc lúc nào (sau phỏng vấn)
+  declined?: boolean; // người lao động từ chối lời mời nhận việc
   accepted?: boolean; // worker formally accepted the offer → senpai profiles unlock
 };
 
@@ -42,7 +45,7 @@ export type Config = {
   weights: Weights;
   speed: number; // simulated seconds per real second
   motion: "normal" | "slow" | "off";
-  hrLang: "en" | "ja";
+  hrLang: "ja" | "vi";
   workerLang: "vi" | "ja" | "en"; // worker app: Vietnamese (default), English, or Japanese for demos
   showDemo: boolean;
   ewaDown: boolean; // demo: wage-advance partner outage (M4 "when one party fails")
@@ -55,7 +58,7 @@ export const DEFAULT_CONFIG: Config = {
   weights: DEFAULT_WEIGHTS,
   speed: 1,
   motion: "normal",
-  hrLang: "en",
+  hrLang: "ja",
   workerLang: "vi",
   showDemo: true,
   ewaDown: false,
@@ -64,7 +67,7 @@ export const DEFAULT_CONFIG: Config = {
 type Auth = { method: "zalo" | "line" | "phone"; name: string };
 type Withdrawal = { id: string; amount: number; fee: number; at: number };
 
-type State = {
+export type State = {
   config: Config;
   clock: { real: number; sim: number };
   auth: Auth | null;
@@ -83,7 +86,7 @@ type State = {
   hrPlan: HrPlan; // H07
   zaloUsed: number; // lượt mời Zalo đã dùng trong tháng (H08)
   plus: PlusState; // gói Plus của người lao động (N17)
-  shifts: Record<string, Shift[]>; // ca qua KINTRA, key = candidateId (H09 → N14)
+  shifts: Record<string, Shift[]>; // ca qua HitoGo, key = candidateId (H09 → N14)
   day1: Record<string, boolean>; // checklist Chuẩn bị ngày 1 (W2), key = bước
 };
 
@@ -101,7 +104,11 @@ type Actions = {
   completeSafety: () => void;
   withdraw: (amount: number, fee: number) => void;
   decideMany: (appIds: string[], interview: Application["interview"]) => void;
+  sendOffer: (appId: string) => void;
   acceptOffer: (appId: string) => void;
+  declineOffer: (appId: string) => void;
+  /** Hoàn tác: trả các hồ sơ này về đúng như trong `before`, hồ sơ chưa có lúc đó thì gỡ đi. */
+  restoreApps: (ids: string[], before: Application[]) => void;
   toggleSave: (jobId: string) => void;
   reset: () => void;
   setCompany: (c: Company | null) => void;
@@ -194,8 +201,14 @@ export const useApp = create<State & Actions>()(
         set((s) => ({ withdrawals: [{ id: `w${Date.now()}`, amount, fee, at: simNow(s.clock, s.config.speed) }, ...s.withdrawals] })),
       decideMany: (appIds, interview) => appIds.forEach((id) => get().decide(id, "approved", { interview })),
       toggleSave: (jobId) => set((s) => ({ saved: s.saved.includes(jobId) ? s.saved.filter((x) => x !== jobId) : [...s.saved, jobId] })),
+      sendOffer: (appId) =>
+        set((s) => ({ apps: s.apps.map((a) => (a.id === appId && a.status === "approved" && !a.offerAt ? { ...a, offerAt: simNow(s.clock, s.config.speed), startDate: a.startDate ?? START_DATE } : a)) })),
       acceptOffer: (appId) =>
-        set((s) => ({ apps: s.apps.map((a) => (a.id === appId && a.status === "approved" ? { ...a, accepted: true } : a)) })),
+        set((s) => ({ apps: s.apps.map((a) => (a.id === appId && appState(a, a.status, simNow(s.clock, s.config.speed)) === "offer" ? { ...a, accepted: true } : a)) })),
+      declineOffer: (appId) =>
+        set((s) => ({ apps: s.apps.map((a) => (a.id === appId && a.offerAt && !a.accepted ? { ...a, declined: true } : a)) })),
+      restoreApps: (ids, before) =>
+        set((s) => ({ apps: s.apps.flatMap((a) => (ids.includes(a.id) ? before.filter((b) => b.id === a.id) : [a])) })),
       reset: () => set({ ...initial(), config: get().config }),
       setCompany: (company) => set({ company }),
       saveJob: (job, status) =>
@@ -228,6 +241,9 @@ export const useApp = create<State & Actions>()(
       merge: (persisted, current) => {
         const p = (persisted ?? {}) as Partial<State>;
         const merged = { ...current, ...p, config: { ...DEFAULT_CONFIG, ...p.config } };
+        // Bản lưu trước 2026-12-24: trọng số 4 mục, HR tiếng Anh
+        if (!("visa" in merged.config.weights)) merged.config.weights = DEFAULT_WEIGHTS;
+        if (merged.config.hrLang !== "vi") merged.config.hrLang = "ja";
         // Bản lưu cũ (trước 2026-12-21) chưa có các trường màn mới → lấy mặc định
         for (const k of ["company", "customJobs", "posts", "hrPlan", "zaloUsed", "plus", "shifts", "day1"] as const) if (!(k in p)) (merged as Record<string, unknown>)[k] = current[k];
         // ?demo=<kịch bản> trên URL (Flow viewer mở từng trạng thái) → dựng lại dữ liệu đúng kịch bản, giữ ngôn ngữ / giao diện đã chọn.
@@ -253,6 +269,7 @@ export const SCENARIOS = {
   viewed: "HR đang xem hồ sơ",
   due: "Sắp hết hạn 24h (còn < 4h)",
   approved: "HR duyệt · mời phỏng vấn",
+  offer: "Nhà máy muốn nhận · còn ~46h để trả lời",
   accepted: "Đã nhận việc",
   rejected: "HR từ chối",
   expired: "Quá 24h HR chưa trả lời",
@@ -290,7 +307,7 @@ function scenario(id: ScenarioId, config: Config): State {
     id: `a-me-${patch.jobId ?? KEY_JOB_ID}-demo`, jobId: KEY_JOB_ID, candidateId: "me", appliedAt: h(1), status: "sent", ...patch,
   });
   if (id === "shift-ok" || id === "plus-gifted") {
-    const app = mine({ appliedAt: h(30), status: "approved", viewedAt: h(29), decidedAt: h(28), interview: { slot: INTERVIEW_SLOTS[0], mode: "onsite" }, startDate: START_DATE, accepted: true });
+    const app = mine({ appliedAt: h(30), status: "approved", viewedAt: h(29), decidedAt: h(28), interview: { slot: INTERVIEW_SLOTS[0], mode: "onsite" }, offerAt: h(26), startDate: START_DATE, accepted: true });
     return {
       ...withProfile, apps: [app, ...base.apps], safetyDone: true,
       shifts: { ...base.shifts, me: base.shifts.me.map((x, i) => ({ ...x, confirmed: i < 2 })) },
@@ -303,7 +320,11 @@ function scenario(id: ScenarioId, config: Config): State {
     viewed: [mine({ appliedAt: h(3), status: "viewed", viewedAt: h(2) })],
     due: [mine({ appliedAt: h(config.deadlineH - 2), status: "viewed", viewedAt: h(config.deadlineH - 4) })],
     approved: [mine({ appliedAt: h(6), status: "approved", viewedAt: h(5), decidedAt: h(4), interview: { slot: INTERVIEW_SLOTS[0], mode: "onsite" } })],
-    accepted: [mine({ appliedAt: h(30), status: "approved", viewedAt: h(29), decidedAt: h(28), interview: { slot: INTERVIEW_SLOTS[0], mode: "onsite" }, startDate: START_DATE, accepted: true })],
+    offer: [
+      mine({ jobId: "okazaki-nc", appliedAt: h(52), status: "approved", viewedAt: h(51), decidedAt: h(50), interview: { slot: INTERVIEW_SLOTS[0], mode: "onsite" }, offerAt: h(2), startDate: START_DATE }),
+      mine({ appliedAt: h(3), status: "viewed", viewedAt: h(2) }),
+    ],
+    accepted: [mine({ appliedAt: h(30), status: "approved", viewedAt: h(29), decidedAt: h(28), interview: { slot: INTERVIEW_SLOTS[0], mode: "onsite" }, offerAt: h(26), startDate: START_DATE, accepted: true })],
     rejected: [mine({ jobId: "kariya-mill", appliedAt: h(8), status: "rejected", flagged: true, viewedAt: h(7), decidedAt: h(6), rejectReason: "skills" })],
     expired: [mine({ appliedAt: h(config.deadlineH + 1), status: "sent" })],
   };
@@ -369,7 +390,7 @@ const NEXT_KEY = "kintra-next";
 /** Remember where to return after login (e.g. the job the guest wanted to apply to). */
 export function loginThenReturn(path: string) {
   try { sessionStorage.setItem(NEXT_KEY, path); } catch {}
-  return "/worker";
+  return "/worker/login";
 }
 export function takeNext(fallback: string) {
   try { const n = sessionStorage.getItem(NEXT_KEY); sessionStorage.removeItem(NEXT_KEY); if (n && n.startsWith("/worker/")) return n; } catch {}

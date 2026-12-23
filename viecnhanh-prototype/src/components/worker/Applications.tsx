@@ -1,29 +1,133 @@
 "use client";
-import { flushSync } from "react-dom";
-import Link from "next/link";
-import { ButtonLink, Button, Icon, toast, Surface, ApplicationBadge, Step, Stepper } from "@vn/components/ui";
-import { JobSummaryCard } from "@vn/components/JobSummaryCard";
-import { StatusSteps } from "@vn/components/worker/Blocks";
+import { ButtonLink, Button, Icon, Surface, ApplicationBadge, Step, Stepper, stepAt, toast } from "@vn/components/ui";
+import { JobPhoto, JobSummaryCard, JobTitle, jobPlace } from "@vn/components/JobSummaryCard";
+import { PayCard } from "@vn/components/worker/Blocks";
+import { CriteriaRows, criteriaOf } from "@vn/components/Criteria";
+import { JobOverview } from "@vn/components/worker/JobOverview";
 import { findJob } from "@vn/lib/hr-state";
 import { REJECT_REASONS } from "@vn/lib/labels";
-import { appState } from "@vn/lib/status";
-import { cityName, jobTitle, useLang, useT } from "@vn/lib/i18n";
-import { withViewTransition } from "@vn/lib/motion";
+import { appState, type AppState } from "@vn/lib/status";
+import { jobTitle, useLang, useT } from "@vn/lib/i18n";
 import { fitOf, scoreMatch, suggestImprovements } from "@vn/lib/scoring";
 import { deadlineOf, displayStatus, fmtLeft, fmtSlot, useApp, useJobs, useNow, type Application } from "@vn/lib/store";
 import { senpaiFor } from "@vn/lib/senpai";
+import { OFFER_MS } from "@vn/lib/status";
 import { earliestStart, fmtDate } from "@vn/lib/start";
 
-/** The worker's own applications, split by what needs action first: interview → waiting → closed. */
+/** Hồ sơ của chính người dùng, chia theo việc cần làm trước: lời mời nhận việc, phỏng vấn, việc đã nhận, đang chờ, kết quả khác. */
 export function useMyApps() {
   const s = useApp();
   const now = useNow(1000);
-  const mine = s.apps.filter((a) => a.candidateId === "me").sort((a, b) => b.appliedAt - a.appliedAt);
-  const invites = mine.filter((a) => displayStatus(a, s, now) === "approved");
-  const open = mine.filter((a) => ["sent", "viewed"].includes(displayStatus(a, s, now)));
-  const closed = mine.filter((a) => ["rejected", "expired"].includes(displayStatus(a, s, now)));
-  const accepted = invites.filter((a) => a.accepted);
-  return { now, mine, invites, open, closed, accepted };
+  const mine = s.apps.filter((a) => a.candidateId === "me").sort((a, b) => b.appliedAt - a.appliedAt).map((a) => ({ a, st: appState(a, displayStatus(a, s, now), now) }));
+  const pick = (...st: AppState[]) => mine.filter((x) => st.includes(x.st)).map((x) => x.a);
+  return { now, mine: mine.map((x) => x.a), offers: pick("offer"), invites: pick("approved"), accepted: pick("hired"), open: pick("sent", "viewed"), closed: pick("rejected", "expired", "declined", "lapsed") };
+}
+
+/** Thanh tiến độ: mỗi hồ sơ là 1 phần, chú thích có chữ và số nên không phải đoán theo màu. */
+export function ProgressSummary() {
+  const t = useT();
+  const { mine, offers, invites, accepted, open, closed } = useMyApps();
+  const parts = [
+    { n: open.length, cls: "bg-[var(--color-bg-data-secondary)]", label: t("Chờ HR trả lời", "HRの返信待ち", "Waiting for HR") },
+    { n: invites.length, cls: "bg-pop", label: t("Mời phỏng vấn", "面接の案内", "Interview invites") },
+    { n: offers.length, cls: "bg-solid", label: t("Mời nhận việc", "内定", "Job offers") },
+    { n: accepted.length, cls: "bg-[var(--color-hitogo-green-700)]", label: t("Đã nhận việc", "入社承諾済み", "Accepted") },
+    { n: closed.length, cls: "bg-[var(--color-bg-data-track)]", label: t("Đã đóng", "終了", "Closed") },
+  ].filter((x) => x.n);
+  return (
+    <div className="grid gap-3">
+      <p><b className="t-num">{mine.length}</b> <span className="text-muted">{t("hồ sơ đã gửi", "件に応募済み", "applications sent")}</span></p>
+      <div className="flex h-3.5 gap-[3px]" aria-hidden>{parts.map((x) => <span key={x.label} className={`rounded-full ${x.cls}`} style={{ flexGrow: x.n, flexBasis: 0 }} />)}</div>
+      <ul className="flex flex-wrap gap-x-4 gap-y-1 t-sm text-muted">{parts.map((x) => <li key={x.label} className="flex items-center gap-2"><span className={`size-2.5 rounded-full ${x.cls}`} aria-hidden />{x.label}: <b className="tnum">{x.n}</b></li>)}</ul>
+    </div>
+  );
+}
+
+/** Lịch phỏng vấn của 1 hồ sơ: giờ, cách gặp, việc cần mang. Dùng ở "Hồ sơ đã gửi" và "Lịch phỏng vấn". */
+export function InterviewCard({ a, primary, inline }: { a: Application; primary?: boolean; /** Chi tiết việc nằm ngay bên dưới: bỏ link sang trang chi tiết. */ inline?: boolean }) {
+  const t = useT();
+  const lang = useLang();
+  const custom = useApp((s) => s.customJobs);
+  const job = findJob(a.jobId, custom)!;
+  const iv = a.interview;
+  const onsite = iv?.mode === "onsite";
+  const map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${job.companyJa} ${jobPlace(job, "ja")}`)}`;
+  return (
+    <Surface as="article" pad="lg" className="grid gap-3" data-id="interview-card">
+      {iv ? <p className="t-h3 first-letter:uppercase">{fmtSlot(iv.slot, lang)}</p> : <p className="t-sub">{t("Nhà máy sẽ báo giờ hẹn", "日時は工場から連絡します", "The plant will send you a time")}</p>}
+      <div><JobTitle job={job} /><p className="t-sm text-muted mt-1">{job.company}</p></div>
+      {iv && (
+        <ul className="grid gap-2 text-muted">
+          <li className="flex gap-2.5"><Icon name={onsite ? "marker-pin-02" : "phone-call"} className="mt-0.5" /><span>{onsite ? t(`Gặp tại nhà máy, ${jobPlace(job, lang)}. Cổng vào ghi trong tin nhắn Zalo.`, `工場で対面、${jobPlace(job, lang)}。正門の場所はZaloでご案内します。`, `On site, ${jobPlace(job, lang)}. Gate details are on Zalo.`) : t("Gọi video qua Zalo. HR gọi bạn đúng giờ.", "Zaloビデオ通話。時間になったらHRから発信します。", "Zalo video call. HR calls you on time.")}</span></li>
+          <li className="flex gap-2.5"><Icon name="passport" className="mt-0.5" /><span>{t("Mang thẻ cư trú bản gốc", "在留カードの原本をお持ちください", "Bring your original residence card")}</span></li>
+        </ul>
+      )}
+      <div className="grid gap-2">
+        {iv && <Button variant={primary ? "primary" : "secondary"} size={primary ? "lg" : "md"} block icon={primary ? undefined : "calendar"} iconRight={primary ? "calendar" : undefined} onClick={() => toast(t("Đã thêm vào lịch, nhắc trước 1 giờ", "カレンダーに追加しました。1時間前に通知します", "Added to calendar with a 1-hour reminder"), "calendar-check")}>{t("Thêm vào lịch", "カレンダーに追加", "Add to calendar")}</Button>}
+        <div className="flex flex-wrap gap-2 *:flex-1">
+          {onsite && <ButtonLink variant="secondary" icon="navigation" href={map} target="_blank" rel="noreferrer">{t("Chỉ đường", "道順", "Directions")}</ButtonLink>}
+          {!inline && <ButtonLink variant="secondary" href={`/worker/jobs/${job.id}`}>{t("Xem lại việc", "求人を見直す", "Review job")}</ButtonLink>}
+        </div>
+      </div>
+    </Surface>
+  );
+}
+
+/** 1 dòng ở danh sách bên trái: việc gì, đang ở bước nào, còn bao lâu. Bấm thì đổi phần bên phải, không rời trang. */
+export function AppRow({ a, now, selected, onSelect }: { a: Application; now: number; selected: boolean; onSelect: () => void }) {
+  const t = useT();
+  const lang = useLang();
+  const s = useApp();
+  const job = findJob(a.jobId, s.customJobs)!;
+  const st = appState(a, displayStatus(a, s, now), now);
+  const hint = st === "sent" || st === "viewed" ? <>{t("HR trả lời trong", "HRの返信まで", "HR replies within")} <b className="tnum">{fmtLeft(deadlineOf(a, s) - now)}</b></>
+    : st === "offer" ? <>{t("Trả lời trong", "回答期限まで", "Reply within")} <b className="tnum">{fmtLeft(a.offerAt! + OFFER_MS - now)}</b></>
+    : st === "approved" && a.interview ? <span className="inline-block first-letter:uppercase">{fmtSlot(a.interview.slot, lang)}</span>
+    : <>{t("Nộp ngày", "応募日", "Applied")} {fmtDate(new Date(a.appliedAt))}</>;
+  return (
+    <button type="button" onClick={onSelect} aria-current={selected || undefined} className={`card pressable grid w-full grid-cols-[56px_minmax(0,1fr)] gap-2.5 p-2.5 text-left ${selected ? "card-on" : ""}`} data-id="app-row">
+      <JobPhoto job={job} small className="size-14" />
+      <span className="grid min-w-0 justify-items-start gap-1">
+        <span className="font-bold leading-[1.3]">{jobTitle(job, lang)}</span>
+        <span className="t-sm text-muted">{lang === "ja" ? job.companyJa : job.company}</span>
+        <ApplicationBadge role="worker" state={st} />
+        <span className="t-sm text-muted">{hint}</span>
+      </span>
+    </button>
+  );
+}
+
+/** 4 bước từ lúc nộp tới lúc nhận việc. Hồ sơ đã đóng thì không vẽ. */
+export function AppProgress({ a, now }: { a: Application; now: number }) {
+  const t = useT();
+  const s = useApp();
+  const at = { sent: 0, viewed: 1, approved: 2, offer: 3, hired: 4 }[appState(a, displayStatus(a, s, now), now) as string];
+  if (at === undefined) return null;
+  const labels = [t("Đã gửi", "応募済み", "Applied"), t("HR đang xem", "HR確認中", "Reviewing"), t("Phỏng vấn", "面接", "Interview"), t("Nhận việc", "内定", "Offer")];
+  return (
+    <Surface pad="lg"><Stepper variant="bar" label={t("Tiến trình hồ sơ", "応募の進捗", "Application progress")}>{labels.map((l, i) => <Step key={l} state={stepAt(i, at)} label={l} />)}</Stepper></Surface>
+  );
+}
+
+/** Chi tiết việc dưới phần tiến độ, xem tại chỗ (QC 2026-12-24). */
+export function AppJobDetail({ a, now }: { a: Application; now: number }) {
+  const t = useT();
+  const s = useApp();
+  const job = findJob(a.jobId, s.customJobs)!;
+  const p = s.profile!;
+  const m = scoreMatch(p, job, s.config.weights);
+  const crit = criteriaOf(job, p, m);
+  return (
+    <>
+      <Surface as="section" pad="lg">
+        <JobPhoto job={job} className="mb-3 aspect-[4/1] w-full object-[50%_25%]" />
+        <h3 className="t-sub mb-3">{t(`Bạn đạt ${crit.met}/${crit.total} tiêu chí`, `条件 ${crit.met}/${crit.total} を満たしています`, `You meet ${crit.met} of ${crit.total} requirements`)}</h3>
+        <CriteriaRows job={job} p={p} m={m} />
+      </Surface>
+      <PayCard key={job.id} job={job} relocate={p.relocate} />
+      <JobOverview job={job} km={m.km === null ? null : Math.round(m.km)} start={fmtDate(earliestStart(p, now + 864e5).date)} />
+    </>
+  );
 }
 
 export function AppCard({ a, now }: { a: Application; now: number }) {
@@ -31,146 +135,54 @@ export function AppCard({ a, now }: { a: Application; now: number }) {
   const t = useT();
   const s = useApp();
   const job = findJob(a.jobId, s.customJobs)!;
-  const st = displayStatus(a, s, now);
+  const st = appState(a, displayStatus(a, s, now), now);
   const deadline = deadlineOf(a, s);
-  const left = deadline - now;
-  const [hours, minutes, seconds] = fmtLeft(left).split(":");
-  const urgent = left < s.config.reminderH * 36e5;
-  const units = lang === "ja" ? ["時間", "分", "秒"] : lang === "en" ? ["hrs", "min", "sec"] : ["giờ", "phút", "giây"];
-  const dateLocale = lang === "vi" ? "vi-VN" : lang === "ja" ? "ja-JP" : "en-GB";
-
   return (
-    <article className={`rounded-[24px] p-5 md:p-6 ${st === "approved" ? "ink" : "card"}`}>
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0 flex-1 basis-48">
-          <p className={`t-sm ${st === "approved" ? "muted-ink" : "text-muted"}`}>{job.company} · {cityName(job.city, lang)}</p>
-          <h2 className="t-sub">{jobTitle(job, lang)}</h2>
-        </div>
-        <div className="flex shrink-0 flex-col items-end gap-1">
-          <ApplicationBadge role="worker" size="md" state={appState(a, st)} />
-          <Link href={`/worker/jobs/${job.id}`} data-id="app-detail" className="pressable t-sm font-semibold underline underline-offset-2 py-1">{t("Xem chi tiết", "詳細を見る", "View details")}</Link>
-        </div>
+    <Surface as="article" pad="lg" className="grid gap-3">
+      <div className="grid gap-2 justify-items-start">
+        <ApplicationBadge role="worker" state={st} />
+        <JobTitle job={job} />
+        <p className="t-sm text-muted">{job.company}, {jobPlace(job, lang)}</p>
       </div>
-
       {(st === "sent" || st === "viewed") && (
         <>
-          <div className="mt-5"><StatusSteps status={st} /></div>
-          <Surface variant="inset" pad="sm" className="mt-5">
-            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
-              <div>
-                <p className="t-sm text-muted">{st === "viewed" ? t("HR đang xem hồ sơ · phản hồi trước", "HR確認中 · 返信期限", "HR reviewing · replies by") : t("HR phản hồi trước", "HR返信期限", "HR replies by")}</p>
-                <time dateTime={new Date(deadline).toISOString()} className="mt-1 block font-semibold tnum">{new Date(deadline).toLocaleString(dateLocale, { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" })}</time>
-              </div>
-              <div>
-                <p className={`t-sm mb-1 ${urgent ? "text-brand font-semibold" : "text-muted"}`}>{urgent ? t("Sắp tới hạn phản hồi", "もうすぐ期限", "Deadline soon") : t("Thời gian còn lại", "残り時間", "Time remaining")}</p>
-                <div role="timer" aria-live="off" aria-label={t(`Còn ${hours} giờ ${minutes} phút ${seconds} giây`, `残り ${hours}時間${minutes}分${seconds}秒`, `${hours}h ${minutes}m ${seconds}s remaining`)} className="flex items-start gap-2">
-                  {[hours, minutes, seconds].map((digits, i) => (
-                    <span key={i} aria-hidden="true" className="flex items-start gap-2">
-                      {i > 0 && <span className="mono t-h3 text-muted">:</span>}
-                      <span className="grid text-center"><span className="mono tnum t-h3 inline-block min-w-[2ch]">{digits}</span><span className="t-sm text-muted">{units[i]}</span></span>
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-            <p className="t-sm text-muted mt-4 pt-3 hair-t">
-              {t(`Nếu HR chưa trả lời trong ${s.config.deadlineH} giờ, bạn được gợi ý ngay 3 việc khác.`, `${s.config.deadlineH}時間以内にHRから返信がない場合、すぐに他の求人を3件ご紹介します。`)}{" "}
-              <Link href="/worker/jobs" className="font-semibold underline underline-offset-2">{t("Xem 3 việc khác", "他の求人を3件見る")}</Link>
-            </p>
-          </Surface>
+          <p>{t("HR trả lời trong", "HRの返信まで", "HR replies within")} <b className="tnum" role="timer">{fmtLeft(deadline - now)}</b></p>
+          <p className="t-sm text-muted">{t("Quá hạn thì HitoGo gợi ý 3 việc khác.", "期限を過ぎた場合は他の求人を3件ご紹介します。", "If they miss it, HitoGo suggests 3 other jobs.")}</p>
         </>
       )}
-
-      {st === "approved" && <Approved a={a} />}
+      {st === "hired" && <Hired a={a} />}
       {st === "rejected" && (
         <>
-          <Surface variant="inset" pad="sm" className="mt-3">
-            <p className="t-sm text-muted">{t("Lý do từ nhà máy", "工場からの理由", "Feedback from plant")}</p>
-            <p className="font-medium">{REJECT_REASONS.find((r) => r.id === a.rejectReason)?.[lang] ?? t("Nhà máy chưa chọn hồ sơ lần này.", "今回は見送りとなりました。", "The employer went with another candidate this time.")}</p>
-          </Surface>
+          <div><p className="t-sm text-muted">{t("Lý do từ nhà máy", "工場からの理由", "Reason from the plant")}</p><p className="font-medium">{REJECT_REASONS.find((r) => r.id === a.rejectReason)?.[lang] ?? t("Nhà máy chưa chọn hồ sơ lần này.", "今回は見送りとなりました。", "The plant chose someone else this time.")}</p></div>
           <UpSkill jobId={a.jobId} />
-          <Alternatives exclude={a.jobId} title={t("Việc khác hợp với bạn", "あなたに合う他の求人", "Other jobs that fit you")} />
         </>
       )}
-      {st === "expired" && (
-        <>
-          <p className="mt-3">
-            {t(
-              `HR không trả lời trong ${s.config.deadlineH} giờ nên hồ sơ đã tự đóng. Bạn không mất gì và có thể ứng tuyển việc khác ngay.`,
-              `${s.config.deadlineH}時間以内にHRから返信がなかったため、応募は自動終了しました。他の求人にすぐ応募できます。`,
-              `HR didn't reply within ${s.config.deadlineH} hours so this application auto-closed. You can apply to other jobs right away.`,
-            )}
-          </p>
-          <Alternatives exclude={a.jobId} title={t("3 việc gợi ý thay thế", "おすすめの代替求人3件", "3 suggested alternatives")} />
-        </>
-      )}
-    </article>
+      {st === "expired" && <p>{t(`HR không trả lời trong ${s.config.deadlineH} giờ nên hồ sơ tự đóng. Bạn nộp việc khác được ngay.`, `${s.config.deadlineH}時間以内に返信がなかったため自動終了しました。他の求人にすぐ応募できます。`, `HR didn't reply within ${s.config.deadlineH} hours, so this closed. You can apply elsewhere now.`)}</p>}
+      {st === "lapsed" && <p>{t("Lời mời nhận việc đã quá 48 giờ. Nhà máy đã chuyển sang người khác.", "内定の回答期限（48時間）を過ぎたため、終了しました。", "The 48-hour offer window has passed.")}</p>}
+      {(st === "rejected" || st === "expired" || st === "lapsed") && <Alternatives exclude={a.jobId} title={t("Việc khác hợp với bạn", "あなたに合う他の求人", "Other jobs that fit you")} />}
+    </Surface>
   );
 }
 
-function Approved({ a }: { a: Application }) {
-  const lang = useLang();
+/** Đã nhận việc: các bước còn lại tới ngày đầu. */
+function Hired({ a }: { a: Application }) {
   const t = useT();
   const safety = useApp((s) => s.safetyDone);
   const profile = useApp((s) => s.profile);
-  const acceptOffer = useApp((s) => s.acceptOffer);
   const senpai = profile ? senpaiFor(profile, a.jobId) : null;
-  const custom = useApp((s) => s.customJobs);
-  const job = findJob(a.jobId, custom)!;
   const start = profile ? fmtDate(earliestStart(profile, a.decidedAt ?? a.appliedAt).date) : null;
-  const iv = a.interview;
-  // Order matches reality: invite → interview → (if hired) safety before day 1 → wallet after first shift.
   const steps = [
-    { done: true, t: t("Nhà máy mời bạn phỏng vấn", "工場から面接の招待", "Employer invited you to interview"), d: t("Hồ sơ đã qua vòng lọc", "書類選考を通過しました", "Passed initial screening") },
-    { done: false, t: iv ? t(`Phỏng vấn ${fmtSlot(iv.slot, lang)}`, `面接 ${fmtSlot(iv.slot, lang)}`, `Interview ${fmtSlot(iv.slot, lang)}`) : t("Phỏng vấn", "面接", "Interview"), d: t("Kết quả báo trong app và qua Zalo OA", "結果はアプリとZalo OAでお知らせします", "Result sent in-app and via Zalo OA") },
-    { done: safety, t: t("Nếu đạt: học an toàn trước ngày 1", "合格後：初出勤前に安全教育", "If hired: safety training before day 1"), d: safety ? t("Đã hoàn thành", "修了済み", "Completed") : t("8 phút · có thể học trước", "8分 · 事前受講も可能", "8 min · can complete early"), href: "/worker/safety" },
-    ...(start ? [{ done: false, t: t(`Bắt đầu đi làm · ${start} (dự kiến)`, `入社予定 · ${start}`, `Start work · ${start} (est.)`), d: t("Tính từ ngày HR duyệt và thủ tục lưu trú", "HR承認と在留手続きの日数から算出", "Based on HR approval & visa paperwork") }] : []),
-    ...(job.contractMonths ? [{ done: false, t: t(`Tháng ${job.contractMonths}: đánh giá gia hạn`, `${job.contractMonths}か月目：更新評価`, `Month ${job.contractMonths}: renewal review`), d: t("Nếu không gia hạn, KINTRA xếp việc tiếp trong 24h", "更新されない場合、KINTRAが24時間以内に次の仕事を紹介", "If not renewed, KINTRA matches your next role within 24h") }] : []),
+    { done: true, t: t("Đã nhận việc", "入社を承諾", "Accepted the job"), d: senpai ? t(`${senpai.name} sẽ đón bạn ngày đầu`, `初日は先輩の${senpai.name}さんが迎えます`, `${senpai.name} meets you on day one`) : t("Nhà máy đã nhận được", "工場に通知済み", "The plant has been told") },
+    { done: safety, t: t("Học an toàn, 8 phút", "安全教育（8分）", "Safety lesson, 8 minutes"), d: safety ? t("Đã xong", "修了済み", "Done") : t("Bắt buộc trước ca đầu", "初回勤務の前に必須", "Required before your first shift"), href: "/worker/safety" },
+    ...(start ? [{ done: false, t: t(`Đi làm từ ${start}, dự kiến`, `${start}から勤務（予定）`, `Start on ${start}, estimated`), d: t("Tính từ ngày duyệt và thủ tục visa", "承認日と在留手続きから算出", "Based on approval and visa steps") }] : []),
   ];
   return (
-    <div className="mt-5">
-      <p className="t-h3">{t("Bạn được mời phỏng vấn", "面接に招待されました", "Interview invitation")}</p>
-      {iv && (
-        <div data-on-surface className="mt-4 rounded-2xl bg-[var(--color-bg-inverse-solid)] text-[var(--color-content-neutral-strongest)] p-4 grid gap-3">
-          <div className="flex gap-3"><Icon name="calendar-check" /><span><span className="t-sm text-muted block">{t("Lịch phỏng vấn", "面接日時", "Interview time")}</span><b>{fmtSlot(iv.slot, lang)}</b></span></div>
-          <div className="flex gap-3"><Icon name={iv.mode === "onsite" ? "marker-pin-02" : "phone-call"} /><span><span className="t-sm text-muted block">{iv.mode === "onsite" ? t("Tại nhà máy", "工場で対面", "On-site at plant") : t("Online", "オンライン", "Online")}</span><b>{iv.mode === "onsite" ? t(`${job.company} · ${cityName(job.city, lang)} (xem cổng vào trong tin nhắn Zalo OA). Mang thẻ cư trú.`, `${job.company} · ${cityName(job.city, lang)}（正門案内はZalo OA参照）。在留カード持参。`, `${job.company} · ${cityName(job.city, lang)} (gate info in Zalo OA message). Bring residence card.`) : t("Gọi video qua Zalo, HR sẽ gọi đúng giờ.", "Zaloビデオ通話。時間通りにHRから発信します。", "Zalo video call — HR will call at the scheduled time.")}</b></span></div>
-          <Button size="sm" variant="secondary" icon="calendar" onClick={() => toast(t("Đã thêm vào lịch và nhắc trước 1 giờ qua Zalo OA", "カレンダーに追加し、1時間前にZalo OAで通知します", "Added to calendar with a 1h reminder via Zalo OA"), "calendar-check")}>{t("Thêm vào lịch", "カレンダーに追加", "Add to calendar")}</Button>
-        </div>
-      )}
-      <Stepper className="mt-4" label={t("Các bước tiếp theo", "今後の流れ", "Next steps")}>
+    <>
+      <Stepper label={t("Các bước tiếp theo", "今後の流れ", "Next steps")}>
         {steps.map((x, i) => <Step key={x.t} state={x.done ? "done" : i === steps.findIndex((y) => !y.done) ? "current" : "todo"} label={x.t} note={x.d} href={x.href} />)}
       </Stepper>
-      {a.accepted ? (
-        <div className="mt-4 rounded-2xl bg-[var(--color-bg-inverse-solid)] text-[var(--color-content-neutral-strongest)] p-4 flex gap-3" role="status">
-          <Icon name="users-check" />
-          <span><b className="block">{t("Đã nhận việc", "内定を承諾しました", "Offer accepted")}</b><span className="t-sm text-muted">{senpai ? t(`Zalo OA đã mở hồ sơ hai bên. Senpai ${senpai.name} sẽ đón bạn ngày đầu.`, `Zalo OAで双方のプロフィールが公開されました。初日は先輩の${senpai.name}さんが迎えます。`, `Profiles unlocked on Zalo OA. Senpai ${senpai.name} will welcome you on day one.`) : t("Zalo OA sẽ gửi hướng dẫn ngày đầu đi làm.", "初出勤の案内はZalo OAでお送りします。", "Day-one instructions will arrive on Zalo OA.")}</span></span>
-        </div>
-      ) : null}
-      {/* W2 · Chuẩn bị ngày 1 — lối vào từ hồ sơ được duyệt / đã nhận việc */}
-      <ButtonLink size="lg" variant="secondary" tone="inverse" block className="mt-2" icon="rocket" href={`/worker/start?app=${a.id}`} data-id="btn-day1">{t("Chuẩn bị ngày 1", "初日の準備", "Prepare for day 1")}
-      </ButtonLink>
-      {a.accepted ? null : (
-        <div className="mt-4 grid gap-2">
-          <Button
-            size="lg"
-            block
-            tone="inverse"
-            icon="check-circle"
-            onClick={() => {
-              withViewTransition(() => {
-                flushSync(() => {
-                  acceptOffer(a.id);
-                });
-              });
-              toast(senpai ? t(`Đã nhận việc · Zalo OA đã mở hồ sơ hai bên với ${senpai.name}`, `内定承諾 · ${senpai.name}さんとZalo OAで連携しました`, `Offer accepted · profiles unlocked with ${senpai.name} on Zalo OA`) : t("Đã nhận việc", "内定を承諾しました", "Offer accepted"), "users-check");
-            }}
-          >
-            {t("Nhận việc", "内定を承諾", "Accept offer")}
-          </Button>
-          <p className="t-sm muted-ink">{t("Khi bạn nhận việc, tên bạn mới được mở cho Senpai ở nhà máy để hỗ trợ ngày đầu.", "内定を承諾した後にのみ、工場の先輩にあなたの名前が公開されます。", "Your name is only revealed to the plant Senpai after you accept the offer.")}</p>
-        </div>
-      )}
-    </div>
+      <ButtonLink size="lg" block href={`/worker/start?app=${a.id}`} data-id="btn-day1">{t("Chuẩn bị ngày đầu", "初日の準備", "Prepare for day one")}</ButtonLink>
+    </>
   );
 }
 
@@ -185,12 +197,12 @@ function Alternatives({ exclude, title }: { exclude: string; title: string }) {
     .sort((a, b) => b.m.total - a.m.total)
     .slice(0, 3);
   return (
-    <div className="mt-4">
-      <p className="t-sm font-semibold mb-2">{title}</p>
+    <div>
+      <p className="t-label mb-2">{title}</p>
       <ul className="grid grid-cols-1 gap-2">
-        {alts.map(({ j, m }) => <li key={j.id}><JobSummaryCard variant="compact" nested job={j} dorm={p.relocate} fit={fitOf(m, s.config.threshold)} /></li>)}
+        {alts.map(({ j }) => <li key={j.id}><JobSummaryCard nested job={j} dorm={p.relocate} /></li>)}
       </ul>
-      {alts.length === 0 && <Button variant="secondary" onClick={() => location.assign("/worker/jobs")}>{t("Xem tất cả việc", "すべての求人を見る", "Browse all jobs")}</Button>}
+      {alts.length === 0 && <ButtonLink variant="secondary" href="/worker/jobs">{t("Xem tất cả việc", "すべての求人を見る", "Browse all jobs")}</ButtonLink>}
     </div>
   );
 }
@@ -204,10 +216,10 @@ function UpSkill({ jobId }: { jobId: string }) {
   const ups = suggestImprovements(s.profile!, job, s.config.weights).slice(0, 2);
   if (!ups.length) return null;
   return (
-    <div className="mt-4">
-      <p className="t-sm font-semibold mb-2">{t("Gợi ý nâng tay nghề cho lần sau", "次回に向けたスキル提案", "Suggestions for next time")}</p>
+    <div>
+      <p className="t-label mb-2">{t("Gợi ý nâng tay nghề cho lần sau", "次回に向けたスキル提案", "Suggestions for next time")}</p>
       <ul className="grid gap-2">{ups.map((u) => <li key={u.id} className="flex gap-3 rounded-2xl bg-brand-soft p-3"><Icon name="trend-up-01" className="text-brand mt-0.5" /><span><b className="block">{u.label}</b><span className="t-sm text-muted">{u.detail}</span></span></li>)}</ul>
-      <ButtonLink size="sm" variant="secondary" className="mt-2" href={`/worker/improve?job=${jobId}`}>{t("Cập nhật hồ sơ", "プロフィールを更新", "Update profile")}</ButtonLink>
+      <ButtonLink variant="outline" className="mt-3" href={`/worker/improve?job=${jobId}`}>{t("Cập nhật hồ sơ", "プロフィールを更新", "Update profile")}</ButtonLink>
     </div>
   );
 }

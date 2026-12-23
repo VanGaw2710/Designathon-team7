@@ -10,11 +10,11 @@ const HUB_COPY = {
   vi: {
     openAppAria: "Mở app người lao động",
     langAria: "Ngôn ngữ",
-    eyebrow: "Prototype · Milestone 2 · Aichi, Japan",
+    eyebrow: "Prototype · Milestone 2 · Japan",
     hero1: "Việc đúng tay nghề.",
     hero2Pre: "HR trả lời trong",
     hero2Num: "24 giờ.",
-    heroDesc: "KINTRA nối lao động Việt đang ở Aichi với nhà máy cần người. AI đọc thẻ cư trú, đánh giá mức phù hợp với từng việc và cho thấy lương thực nhận trước khi apply. Nhà máy nhận hồ sơ đã kiểm tra visa, xếp theo điểm.",
+    heroDesc: "HitoGo nối lao động Việt đang ở Nhật với nhà máy cần người. AI đọc thẻ cư trú, đánh giá mức phù hợp với từng việc và cho thấy lương về tay trước khi nộp. Nhà máy nhận hồ sơ đã kiểm tra visa, xếp theo điểm.",
     stats: [
       { k: "~60.000", v: "lao động Việt ở Aichi, nhóm lớn nhất (24%)" },
       { k: "~2 tháng", v: "không có lương khi đổi việc, phải vay bạn hoặc quẹt thẻ" },
@@ -23,17 +23,17 @@ const HUB_COPY = {
     entrySectionAria: "Trải nghiệm app người lao động",
     entryEyebrow: "Vai 1 · Web app mobile",
     entryTitle: "Người lao động",
-    entryDesc: "Tuấn Anh, 26 tuổi, thợ tiện CNC, Kỹ năng đặc định 1. Đăng nhập, trả lời 3 câu, xem việc hợp và apply.",
+    entryDesc: "Tuấn Anh, 26 tuổi, thợ tiện CNC, Kỹ năng đặc định 1. Đăng nhập, trả lời 3 câu, xem việc hợp và nộp hồ sơ.",
     entryCta: "Mở app người lao động",
     flowTitle: "User flow",
-    flowHint: "Mở hai vai ở hai tab cạnh nhau: worker apply thì HR thấy ngay, HR duyệt thì worker nhận thông báo.",
+    flowHint: "Mở hai vai ở hai tab cạnh nhau: người lao động nộp hồ sơ thì HR thấy ngay, HR duyệt thì người lao động nhận thông báo.",
     flow: ["Đăng nhập Zalo / SĐT", "Onboarding 3 câu", "AI dựng profile", "Mức phù hợp + chip ✓ ✗", "Ứng tuyển · câu hỏi thêm", "HR quyết định ≤ 24h", "Phỏng vấn · lý do · 3 việc khác"],
     pillarsTitle: "Mỗi tính năng trả lời một phát hiện",
     pillars: [
       { n: "01", t: "Đăng ký bằng tin nhắn, có cấu trúc", d: "Zalo, LINE hoặc số điện thoại. 3 câu hỏi thay cho form dài, đủ trường HR Nhật cần trước ngày 1.", f: "Finding 3" },
       { n: "02", t: "Visa kiểm tra trước, không để HR lọc tay", d: "Quét thẻ cư trú, sai ngành thì loại ngay. Người lao động chỉ thấy việc hợp pháp với mình.", f: "Finding 2" },
       { n: "03", t: "AI chấm điểm có lý do", d: "Mức phù hợp bằng chữ (Rất phù hợp · Có thể phù hợp · Chưa phù hợp) kèm chip ✓ ✗. Thiếu gì thì gợi ý nâng tay nghề cho đúng việc đó.", f: "Finding 1" },
-      { n: "04", t: "Lương thực nhận một con số", d: "Đã trừ bảo hiểm, thuế, ký túc xá. So sánh việc bằng tiền thật về tay, kèm quy đổi VNĐ.", f: "Interview" },
+      { n: "04", t: "Lương về tay một con số", d: "Đã trừ bảo hiểm, thuế, ký túc xá. So sánh việc bằng tiền thật về tay, kèm quy đổi VNĐ.", f: "Interview" },
       { n: "05", t: "Học an toàn trước ngày 1", d: "Biển báo Kanji, quy tắc máy tiện, 5S bằng tiếng Việt. Đáp ứng Điều 59 Luật An toàn Lao động.", f: "Finding 4" },
       { n: "06", t: "Ứng lương đã làm, không phải khoản vay", d: "Chỉ trên ca đã xác nhận, tối đa 50%, phí cố định. Lấp khoảng trống ~2 tháng khi đổi việc.", f: "Finding 5" },
     ],
@@ -44,11 +44,11 @@ const HUB_COPY = {
   en: {
     openAppAria: "Open worker app",
     langAria: "Language",
-    eyebrow: "Prototype · Milestone 2 · Aichi, Japan",
+    eyebrow: "Prototype · Milestone 2 · Japan",
     hero1: "Jobs matched to your skills.",
     hero2Pre: "HR replies in",
     hero2Num: "24 hours.",
-    heroDesc: "KINTRA connects Vietnamese factory workers in Aichi with plants hiring now. AI reads your residence card, explains how well each role fits, and shows real take-home pay before you apply. HR receives visa-verified applicants ranked by fit.",
+    heroDesc: "HitoGo connects Vietnamese factory workers in Japan with plants hiring now. AI reads your residence card, explains how well each role fits, and shows real take-home pay before you apply. HR receives visa-verified applicants ranked by fit.",
     stats: [
       { k: "~60,000", v: "Vietnamese workers in Aichi — the largest group (24%)" },
       { k: "~2 months", v: "without a paycheck when switching jobs, forcing informal loans" },
@@ -78,11 +78,11 @@ const HUB_COPY = {
   ja: {
     openAppAria: "求職者アプリを開く",
     langAria: "言語",
-    eyebrow: "Prototype · Milestone 2 · Aichi, Japan",
+    eyebrow: "Prototype · Milestone 2 · Japan",
     hero1: "スキルに合う工場へ。",
     hero2Pre: "HRから返答",
     hero2Num: "24時間以内。",
-    heroDesc: "KINTRAは愛知県のベトナム人技能人材と採用中の工場をつなぎます。AIが在留カードを読み取り、求人ごとの適合理由と手取り見込み額を応募前に提示。工場側には在留資格確認済みの候補者がスコア順で届きます。",
+    heroDesc: "HitoGoは日本で働くベトナム人技能人材と採用中の工場をつなぎます。AIが在留カードを読み取り、求人ごとの適合理由と手取り見込み額を応募前に提示。工場側には在留資格確認済みの候補者がスコア順で届きます。",
     stats: [
       { k: "約60,000人", v: "愛知県内のベトナム人労働者（外国人労働者の24%で最多）" },
       { k: "約2ヶ月", v: "転職時の無給期間。借入やカード分割に頼る原因に" },
@@ -142,9 +142,9 @@ export default function Home() {
         <Link href="/worker/jobs" className="pressable rounded-xl" aria-label={c.openAppAria}><Logo /></Link>
         <div className="flex items-center gap-4">
           <span className="t-eyebrow hidden md:block">Team 7 · Konoha Village · Designathon 2026</span>
-          <div className="w-[172px]">
+          <div className="w-[176px] sm:w-[240px]">
             <Segmented
-              size="sm"
+             
               label={c.langAria}
               value={lang}
               onChange={(v) => setConfig({ workerLang: v as WLang })}
@@ -172,7 +172,7 @@ export default function Home() {
 
         <section className="grid gap-4 md:gap-6 pb-14" aria-label={c.entrySectionAria}>
           <Entry
-            href="/worker"
+            href="/worker/jobs"
             eyebrow={c.entryEyebrow}
             title={c.entryTitle}
             desc={c.entryDesc}
@@ -189,7 +189,7 @@ export default function Home() {
           <ol className="flex flex-wrap gap-2">
             {c.flow.map((s, i) => (
               <li key={s} className="flow-step flex items-center gap-2">
-                <Badge tone="outline" size="md"><span className="mono text-faint">{String(i + 1).padStart(2, "0")}</span>{s}</Badge>
+                <Badge tone="outline"><span className="mono text-faint">{String(i + 1).padStart(2, "0")}</span>{s}</Badge>
                 {i < c.flow.length - 1 && <Icon name="arrow-narrow-right" size={16} className="text-faint" />}
               </li>
             ))}
@@ -234,7 +234,7 @@ function Stat({ k, v }: { k: string; v: string }) {
 
 function Entry({ href, eyebrow, title, desc, cta, icon, dark }: { href: string; eyebrow: string; title: string; desc: string; cta: string; icon: "phone" | "monitor-01"; dark?: boolean }) {
   return (
-    <Link href={href} className={`entry group relative overflow-hidden rounded-[32px] p-7 md:p-10 min-h-[320px] flex flex-col justify-between pressable focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus-accent-solid)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-bg-canvas)] ${dark ? "ink" : "card"}`}>
+    <Link href={href} className={`entry group relative overflow-hidden rounded-3xl p-7 md:p-10 min-h-[320px] flex flex-col justify-between pressable focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus-accent-solid)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-bg-canvas)] ${dark ? "ink" : "card"}`}>
       <div className="flex items-start justify-between">
         <span className={`t-eyebrow ${dark ? "!text-[color:var(--color-content-on-dark-overlay-base)]" : ""}`}>{eyebrow}</span>
         <span className={`grid size-12 place-items-center rounded-full transition-transform duration-[var(--motion-slow)] [transition-timing-function:var(--ease-spring)] group-hover:rotate-[-45deg] ${dark ? "bg-[var(--color-bg-inverse-solid)] text-[var(--color-content-neutral-strongest)]" : "ink"}`}>

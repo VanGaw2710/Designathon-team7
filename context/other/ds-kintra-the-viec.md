@@ -2,23 +2,18 @@
 title: Thẻ việc KINTRA — bước 8 Design System
 type: Note
 ban_goc: viết tay
-dong_bo: 2026-12-22
+dong_bo: 2026-12-24
 ---
 
 # Thẻ việc KINTRA — bước 8
 
+> **2026-12-24: giao diện theo HitoGo Design System v1.0.** Chỗ nào khác với `ds-hitogo-v1.md` thì theo file đó.
+
 > Code: `viecnhanh-prototype/src/components/JobSummaryCard.tsx`. Lộ trình: `ds-kintra-tong-hop.md`.
 
-## 1. Ba hình thức, một nguồn dữ liệu
+## 1. Một dáng thẻ, mọi nơi dùng chung
 
-| `variant` | Dùng khi | Đang dùng ở |
-|---|---|---|
-| row (mặc định) | Duyệt danh sách | Danh sách việc, việc tương tự, HR xem trước |
-| compact | So nhanh vài việc | Kết quả AI chấm, gợi ý việc thay thế |
-| featured | Việc phù hợp nhất, mỗi màn 1 thẻ | Đầu danh sách việc |
-
-- Tên việc, lương thực nhận, nhãn điều kiện và chú thích chỗ ở được tính ở `useJobSummary`. Sửa 1 chỗ là đổi ở mọi thẻ dùng thông tin đó
-- `nested` cho compact nằm trong thẻ khác
+Đổi 2026-12-24: bỏ 3 hình thức row, compact, featured. Từ trên xuống: ảnh 72, tên việc và tên Nhật, nút lưu · về tay mỗi tháng và lương giờ · công ty · nơi làm, ga, phút đi bộ · ca, tăng ca, ngày nghỉ · ký túc xá, hợp đồng · tiêu chí đạt và thiếu · ngày đăng, hạn nộp.
 
 ## 2. Prop chính
 
@@ -26,21 +21,23 @@ dong_bo: 2026-12-22
 |---|---|---|
 | `job` | Tin tuyển dụng | Lấy từ nguồn nào cũng được |
 | `dorm` | Có ở ký túc xá không | Quyết định số thực nhận |
-| `fit` | Mức phù hợp | Bỏ trống khi khách chưa có hồ sơ |
+| `selected`, `onSelect` | Đang mở ở khung xem trước | Từ 1024px |
+| `nested` | Nằm trong thẻ khác | Không đổ bóng |
 | `readOnly` | Bản xem trước của HR | Không link, không nút lưu |
 
 ## 3. Luật
 
-- Nhãn Tài trợ, Tuyển gấp do thẻ tự đọc, chỉ hiện khi tin đang mở. Màn gọi thẻ không phải tự truyền
+- Nhãn Tài trợ, Tuyển gấp do thẻ tự đọc, chỉ hiện khi tin đang mở
 - Tặng Plus không hiện trên thẻ (LC-09, luật không dùng quà để lôi kéo ứng tuyển)
-- Khách không thấy mức phù hợp và khoảng cách
-- Người lao động chỉ thấy chữ mức phù hợp, không thấy %
-- Link phủ cả thẻ. Nút lưu và nút ngày bắt đầu bấm riêng được
+- Khách không thấy tiêu chí và khoảng cách
+- Không dùng nhãn chung như "Tương thích cao", không hiện %
+- Link phủ cả thẻ. Nút lưu bấm riêng được
 - Tin nháp chưa nhập lương hiện "—", không hiện số 0
+- Ga, giờ ca, ngày đăng của tin demo là số minh hoạ (`lib/job-facts.ts`). Tin HR tự tạo thì không bịa
 
 ## 4. Xem trước của HR
 
-- Phần "Trong danh sách việc" là đúng thẻ `row`, đúng cỡ chữ và ngôn ngữ của người lao động
+- Phần "Trong danh sách việc" là đúng thẻ này, đúng cỡ chữ và ngôn ngữ của người lao động
 - Phần "Trong chi tiết việc" vẫn là bản tóm tắt riêng của HR, chưa phải màn chi tiết thật
 
 ## 5. Đã thu hồi
@@ -53,7 +50,7 @@ dong_bo: 2026-12-22
 | Trạng thái tin | Danh sách việc | Mở bằng link |
 |---|---|---|
 | Nháp, chờ duyệt | Không hiện | Báo không tìm thấy |
-| Đang tuyển | Hiện, chấm mức phù hợp như mọi tin | Gửi hồ sơ được |
+| Đang tuyển | Hiện, so tiêu chí như mọi tin | Gửi hồ sơ được |
 | Tạm dừng, đã đóng | Không hiện | Xem được, không gửi được |
 
 - Người lao động đọc tin qua `useJobs()` (`lib/store.ts`), không đọc thẳng `JOBS`. Áp cho danh sách, việc tương tự, AI chấm, bản đồ cơ hội, chatbot, gợi ý thay thế, học và onboarding

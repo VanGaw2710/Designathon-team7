@@ -7,7 +7,7 @@ import { Dialog } from "./Dialog";
 import { Input, useField } from "./Field";
 import { Icon, type IconBase } from "./Icon";
 
-/* Bộ lựa chọn KINTRA. Tài liệu: context/other/ds-kintra-lua-chon.md · CSS: globals.css › Lựa chọn
+/* Bộ lựa chọn HitoGo. Tài liệu: context/other/ds-kintra-lua-chon.md · CSS: globals.css › Lựa chọn
    Chọn 1: RadioGroup + Radio (thẻ), Segmented (2-4 mục ngắn), FilterGroup (lọc danh sách), Picker (danh sách dài).
    Chọn nhiều: Chip có `selected`. Bật / tắt: Toggle. */
 
@@ -67,8 +67,8 @@ export function Radio<T>({ value, ...rest }: Omit<ComponentProps<"button">, "val
   return <button {...rest} type="button" role="radio" aria-checked={g?.value === value} aria-disabled={g?.locked || undefined} onClick={() => { if (!g?.locked) g?.onChange(value as never); }} />;
 }
 
-/** Thanh chọn 2-4 mục ngắn, có nền trượt. */
-export function Segmented<T extends string | number>({ options, value, onChange, label, size = "md" }: { options: { value: T; label: ReactNode }[]; value: T; onChange: (v: T) => void; label: string; size?: "md" | "sm" }) {
+/** Thanh đổi giữa 2 cách xem, có nền trượt. */
+export function Segmented<T extends string | number>({ options, value, onChange, label }: { options: { value: T; label: ReactNode }[]; value: T; onChange: (v: T) => void; label: string }) {
   const thumbRef = useRef<HTMLSpanElement>(null);
   const [thumb, setThumb] = useState<{ left: number; width: number } | null>(null);
   useLayoutEffect(() => {
@@ -82,24 +82,21 @@ export function Segmented<T extends string | number>({ options, value, onChange,
     return () => observer.disconnect();
   }, [value, options.length]);
   return (
-    <RadioGroup label={label} value={value} onChange={onChange} className={`seg ${size === "sm" ? "seg-sm" : ""}`}>
+    <RadioGroup label={label} value={value} onChange={onChange} className="seg">
       <span ref={thumbRef} className="seg-thumb" hidden={!thumb} style={thumb ?? undefined} />
       {options.map((o) => <Radio key={String(o.value)} value={o.value}>{o.label}</Radio>)}
     </RadioGroup>
   );
 }
 
-export type ChipSize = "xs" | "sm" | "md";
-const chipClass = (size: ChipSize, extra = "") => `chip pressable ${size === "sm" ? "" : `chip-${size}`} ${extra}`;
-
 /** Lọc danh sách theo 1 điều kiện. `count` hiện trong ngoặc sau nhãn, `badge` là số cần chú ý. */
-export function FilterGroup<T extends string | number>({ options, value, onChange, label, size = "sm", className = "", ...rest }: {
-  options: { value: T; label: ReactNode; count?: number; badge?: number }[]; value: T; onChange: (v: T) => void; label: string; size?: ChipSize; className?: string; "data-id"?: string; "data-reveal"?: boolean;
+export function FilterGroup<T extends string | number>({ options, value, onChange, label, className = "", ...rest }: {
+  options: { value: T; label: ReactNode; count?: number; badge?: number }[]; value: T; onChange: (v: T) => void; label: string; className?: string; "data-id"?: string; "data-reveal"?: boolean;
 }) {
   return (
-    <RadioGroup label={label} value={value} onChange={onChange} className={`flex flex-wrap items-center gap-2 ${className}`} {...rest}>
+    <RadioGroup label={label} value={value} onChange={onChange} className={`flex flex-wrap items-center gap-x-2 gap-y-3 py-1.5 ${className}`} {...rest}>
       {options.map((o) => (
-        <Radio key={String(o.value)} value={o.value} className={chipClass(size)}>
+        <Radio key={String(o.value)} value={o.value} className="chip pressable">
           <span>{o.label}{o.count !== undefined && ` (${o.count})`}</span>{!!o.badge && <Badge tone="solid" className="tnum">{o.badge}</Badge>}
         </Radio>
       ))}
@@ -109,10 +106,10 @@ export function FilterGroup<T extends string | number>({ options, value, onChang
 
 // ---- Chip -------------------------------------------------------------------
 /** Có `selected` = chip chọn nhiều (bấm lại để bỏ). Không có = chip hành động, bấm là chạy. `wrap` cho chữ dài xuống dòng. */
-export function Chip({ selected, size = "sm", icon, wrap, className = "", children, ...rest }: Omit<ComponentProps<"button">, "type"> & { selected?: boolean; size?: ChipSize; icon?: IconBase; wrap?: boolean }) {
+export function Chip({ selected, icon, wrap, className = "", children, ...rest }: Omit<ComponentProps<"button">, "type"> & { selected?: boolean; icon?: IconBase; wrap?: boolean }) {
   return (
-    <button {...rest} type="button" aria-pressed={selected} className={chipClass(size, `${wrap ? "chip-wrap" : ""} ${className}`)}>
-      {icon && <Icon name={icon} size={size === "xs" ? 14 : 16} />}{children}
+    <button {...rest} type="button" aria-pressed={selected} className={`chip pressable ${wrap ? "chip-wrap" : ""} ${className}`}>
+      {icon && <Icon name={icon} size={16} />}{children}
     </button>
   );
 }
@@ -171,7 +168,7 @@ function OptionList<T extends string | number | undefined>({ label, value, optio
           );
         })}
       </ul>
-      {searchable && <p role="status" className={shown.length ? "sr-only" : "px-4 py-6 text-center text-muted"}>{shown.length ? (q ? t(`${shown.length} kết quả`, `${shown.length}件`, `${shown.length} results`) : "") : t(`Không tìm thấy “${q}”`, `「${q}」が見つかりません`, `No results for “${q}”`)}</p>}
+      {searchable && <p role="status" className={shown.length ? "sr-only" : "px-3 py-4 text-center text-muted"}>{shown.length ? (q ? t(`${shown.length} kết quả`, `${shown.length}件`, `${shown.length} results`) : "") : t(`Không tìm thấy “${q}”`, `「${q}」が見つかりません`, `No results for “${q}”`)}</p>}
     </>
   );
 }
@@ -188,7 +185,7 @@ export function Picker<T extends string>({ id, label, value, options, onChange, 
     <>
       <button id={id ?? f?.id} type="button" aria-haspopup="dialog" aria-expanded={open} aria-label={f ? undefined : `${label}: ${cur?.label ?? ph}`} aria-labelledby={f ? `${f.labelId} ${valueId}` : undefined} aria-describedby={f?.describedBy} aria-invalid={f?.invalid || undefined} onClick={() => setOpen(true)}
         className="input pressable flex items-center gap-3 text-left !pr-4 min-w-0 [contain:inline-size]">
-        <span id={valueId} className="flex-1 min-w-0 truncate">{cur ? <>{cur.label}{cur.sub && <span className="text-muted t-base"> · {cur.sub}</span>}</> : <span className="text-faint">{ph}</span>}</span>
+        <span id={valueId} className="flex-1 min-w-0">{cur ? <>{cur.label}{cur.sub && <span className="text-muted t-base"> · {cur.sub}</span>}</> : <span className="text-faint">{ph}</span>}</span>
         <Icon name="chevron-down" className="text-muted" />
       </button>
       <Dialog open={open} onClose={() => setOpen(false)} title={label}>
@@ -205,8 +202,8 @@ export function FilterPicker<T extends string | number>({ label, value, options,
   const current = options.find((o) => o.value === value);
   return (
     <>
-      <Chip size="xs" className="shrink-0" selected={!!current} aria-haspopup="dialog" aria-expanded={open} aria-label={current ? `${label}: ${current.label}` : label} onClick={() => setOpen(true)}>
-        {current?.label ?? label}<Icon name="chevron-down" size={14} />
+      <Chip className="shrink-0" selected={!!current} aria-haspopup="dialog" aria-expanded={open} aria-label={current ? `${label}: ${current.label}` : label} onClick={() => setOpen(true)}>
+        {current?.label ?? label}<Icon name="chevron-down" size={16} />
       </Chip>
       <Dialog open={open} onClose={() => setOpen(false)} title={label}>
         <OptionList<T | undefined> label={label} value={value} options={[{ value: undefined, label: t("Tất cả", "すべて", "All") }, ...options]} onPick={(v) => { onChange(v === value ? undefined : v); setOpen(false); }} />

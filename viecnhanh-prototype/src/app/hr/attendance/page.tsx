@@ -10,32 +10,32 @@ import { findJob } from "@vn/lib/hr-state";
 import { profileOf, urlParam, useApp } from "@vn/lib/store";
 
 const T = {
-  en: {
-    title: "Confirm shifts",
-    sub: "Workers hired through KINTRA",
-    why: "Confirm worked shifts so workers can access only the wages they have already earned. KINTRA does not lend money; any amount drawn is deducted from the regular payday.",
-    date: "Shift date",
-    th: { worker: "Worker", job: "Job", shift: "Shift", hours: "Hours", status: "Status" },
-    pending: "Awaiting confirmation",
-    confirmed: "Confirmed",
-    confirm: "Confirm",
-    undo: "Undo",
-    confirmAll: (n: number) => `Confirm all (${n})`,
-    upload: "Import time-clock file",
-    uploadNote: "Simulation · no file is read",
-    imported: "Time-clock file matched (simulated)",
-    done: (n: number) => `${n} shift${n > 1 ? "s" : ""} confirmed · workers' wallets updated`,
-    empty: "No KINTRA workers on shift this day.",
-    hrs: (h: number) => `${h} h`,
-    night: "Night",
-    day: "Day",
-    total: (c: number, n: number) => `${c} of ${n} confirmed`,
-    sample: "Sample data",
+  vi: {
+    title: "Xác nhận ca làm",
+    sub: "Người lao động tuyển qua HitoGo",
+    why: "Xác nhận ca đã làm để người lao động nhận trước đúng phần lương đã làm. HitoGo không cho vay, khoản nhận trước trừ vào kỳ lương.",
+    date: "Ngày làm",
+    th: { worker: "Người lao động", job: "Việc", shift: "Ca", hours: "Số giờ", status: "Trạng thái" },
+    pending: "Chờ xác nhận",
+    confirmed: "Đã xác nhận",
+    confirm: "Xác nhận",
+    undo: "Bỏ xác nhận",
+    confirmAll: (n: number) => `Xác nhận tất cả (${n})`,
+    upload: "Nhập file chấm công",
+    uploadNote: "Mô phỏng, không đọc file thật",
+    imported: "Đã khớp file chấm công (mô phỏng)",
+    done: (n: number) => `Đã xác nhận ${n} ca. Ví của người lao động đã cập nhật`,
+    empty: "Ngày này không có ai làm ca.",
+    hrs: (h: number) => `${h} giờ`,
+    night: "Ca đêm",
+    day: "Ca ngày",
+    total: (c: number, n: number) => `Đã xác nhận ${c} / ${n}`,
+    sample: "Dữ liệu mẫu",
   },
   ja: {
     title: "シフト確認",
-    sub: "KINTRA経由で採用したスタッフ",
-    why: "勤務済みシフトを確認すると、スタッフは働いた分の給与だけを先に受け取れます。KINTRAは貸付を行いません。受け取った分は通常の給与日に控除されます。",
+    sub: "HitoGo経由で採用したスタッフ",
+    why: "勤務済みシフトを確認すると、スタッフは働いた分の給与だけを先に受け取れます。HitoGoは貸付を行いません。受け取った分は通常の給与日に控除されます。",
     date: "勤務日",
     th: { worker: "スタッフ", job: "求人", shift: "シフト", hours: "時間", status: "状態" },
     pending: "確認待ち",
@@ -47,7 +47,7 @@ const T = {
     uploadNote: "シミュレーション · ファイルは読み込みません",
     imported: "勤怠データと照合しました（シミュレーション）",
     done: (n: number) => `${n}件のシフトを確認 · スタッフのウォレットを更新しました`,
-    empty: "この日にシフトのあるKINTRAスタッフはいません。",
+    empty: "この日にシフトのあるHitoGoスタッフはいません。",
     hrs: (h: number) => `${h}時間`,
     night: "夜勤",
     day: "日勤",
@@ -82,12 +82,12 @@ export default function Attendance() {
     return [{ id, sh, name: p?.name ?? id, nat: p?.nationality, job }];
   });
   const pending = rows.filter((r) => !r.sh.confirmed);
-  const fmtDay = (d: string) => new Date(`${d}T00:00:00`).toLocaleDateString(lang === "ja" ? "ja-JP" : "en-GB", { weekday: "short", day: "2-digit", month: "2-digit" });
+  const fmtDay = (d: string) => new Date(`${d}T00:00:00`).toLocaleDateString(lang === "ja" ? "ja-JP" : "vi-VN", { weekday: "short", day: "2-digit", month: "2-digit" });
   const isNight = (start: string) => +start.slice(0, 2) >= 18;
 
   return (
-    <div className="grid gap-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
+    <div className="grid grid-cols-1 gap-4">
+      <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="t-h2">{t.title}</h1>
           <p className="text-muted mt-1">{t.sub} · {t.sample}</p>
@@ -104,16 +104,16 @@ export default function Attendance() {
 
       <InlineNote icon="shield-tick">{t.why}</InlineNote>
 
-      <FilterGroup size="md" data-id="att-dates" label={t.date} value={date} onChange={setDate} options={dates.map((d) => ({ value: d, label: fmtDay(d), badge: ids.reduce((c, id) => c + (s.shifts[id].some((x) => x.date === d && !x.confirmed) ? 1 : 0), 0) }))} />
+      <FilterGroup data-id="att-dates" label={t.date} value={date} onChange={setDate} options={dates.map((d) => ({ value: d, label: fmtDay(d), badge: ids.reduce((c, id) => c + (s.shifts[id].some((x) => x.date === d && !x.confirmed) ? 1 : 0), 0) }))} />
 
-      <Surface as="section" className="overflow-hidden" data-id="att-table">
-        <div className="px-5 py-3 hair-b flex justify-between t-sm text-muted">
+      <Surface as="section" className="min-w-0 overflow-hidden" data-id="att-table">
+        <div className="px-3 py-3 hair-b flex justify-between t-sm text-muted">
           <span>{fmtDay(date)}</span>
           <span>{t.total(rows.length - pending.length, rows.length)}</span>
         </div>
         <DataTable flat caption={`${t.title} · ${fmtDay(date)}`} rows={rows} rowKey={(r) => r.id} rowId={(r) => `att-row-${r.id}`} empty={<EmptyState variant="plain" live title={t.empty} />} columns={[
           { key: "worker", header: t.th.worker, rowHeader: true, cell: (r) => <span className="flex items-center gap-3"><Avatar name={r.name} size="xs" /><span><b className="block">{r.name}</b>{r.nat && <span className="t-sm text-muted">{hrT(lang).nationality[r.nat]}</span>}</span></span> },
-          { key: "job", header: t.th.job, wrap: true, className: "t-sm", cell: (r) => (r.job ? (lang === "ja" ? r.job.titleJa : r.job.titleEn) : "—") },
+          { key: "job", header: t.th.job, wrap: true, className: "t-sm", cell: (r) => (r.job ? (lang === "ja" ? r.job.titleJa : r.job.title) : "—") },
           { key: "shift", header: t.th.shift, className: "t-sm tnum", cell: (r) => `${isNight(r.sh.start) ? t.night : t.day} · ${r.sh.start}–${r.sh.end}` },
           { key: "hours", header: t.th.hours, className: "tnum", cell: (r) => t.hrs(hoursOf(r.sh.start, r.sh.end)) },
           { key: "status", header: t.th.status, cell: (r) => <Badge tone={r.sh.confirmed ? "outline" : "solid"} icon={r.sh.confirmed ? "check" : undefined}>{r.sh.confirmed ? t.confirmed : t.pending}</Badge> },
@@ -122,7 +122,7 @@ export default function Attendance() {
             : <Button size="sm" onClick={() => { s.confirmShift(r.id, date); toast(t.done(1), "check-verified"); }} data-id={`btn-confirm-${r.id}`}>{t.confirm}</Button>) },
         ]} />
       </Surface>
-      <p className="t-sm text-muted"><Link href="/hr" className="underline underline-offset-4">{lang === "ja" ? "ダッシュボードへ" : "Back to overview"}</Link></p>
+      <p className="t-sm text-muted"><Link href="/hr" className="link-hit underline underline-offset-4">{lang === "ja" ? "候補者一覧へ" : "Về danh sách ứng viên"}</Link></p>
     </div>
   );
 }

@@ -1,12 +1,12 @@
 "use client";
 import { useRef, useState } from "react";
 import { gsap, useGSAP } from "@vn/lib/motion";
-import { KintraMark } from "../ui";
+import { HitogoMark } from "../ui";
 
 const KEY = "kintra-intro";
 
 /**
- * First visit per session: the Step K builds itself (stem → steps climb → leg), an LED counter runs to 100,
+ * First visit per session: the 人GO mark builds itself (人 → G → O → handle), an LED counter runs to 100,
  * then the blue curtain splits open. ≤1.6s, skippable. Skipped entirely for reduced motion, hidden tabs and
  * repeat visits (the boot script in layout.tsx sets html[data-intro="seen"] before paint, so no flash).
  */
@@ -45,14 +45,14 @@ export function Preloader() {
 
   if (gone) return null;
   return (
-    <div ref={root} className="kintra-intro fixed inset-0 z-(--z-intro)" role="status" aria-label="Đang mở KINTRA">
+    <div ref={root} className="kintra-intro fixed inset-0 z-(--z-intro)" role="status" aria-label="Đang mở HitoGo">
       <div data-half="top" className="absolute inset-x-0 top-0 h-1/2 bg-[var(--color-bg-brand-curtain)]" />
       <div data-half="bottom" className="absolute inset-x-0 bottom-0 h-1/2 bg-[var(--color-bg-brand-curtain)]" />
       <div data-inner className="absolute inset-0 grid place-items-center text-white">
         <div className="grid justify-items-center gap-5">
-          <KintraMark size={112} mono="var(--color-content-on-accent)" />
-          <p data-word className="overflow-hidden text-[34px] font-extrabold tracking-[0.22em] leading-none flex" aria-hidden>
-            {"KINTRA".split("").map((c, i) => <span key={i} className="inline-block">{c}</span>)}
+          <HitogoMark size={112} mono="var(--color-content-on-accent)" />
+          <p data-word className="overflow-hidden text-[34px] font-extrabold tracking-[-0.02em] leading-none flex" aria-hidden>
+            {"HitoGo".split("").map((c, i) => <span key={i} className="inline-block">{c}</span>)}
           </p>
           <p className="t-sm tracking-[0.08em] opacity-80">Your skills. Your next move.</p>
         </div>

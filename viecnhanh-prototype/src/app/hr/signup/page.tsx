@@ -15,59 +15,59 @@ type Lookup = "idle" | "found" | "notfound";
 const VERIFY_MS = 2 * 60e3; // mô phỏng: xác minh xong sau 2 phút giờ demo
 
 const T = {
-  en: {
-    title: "Create your KINTRA for Business account",
-    sub: "Free to register. You only pay per hire. Verification takes about 1 business day.",
-    steps: ["Company", "Plants", "Contact"],
-    corp: "Corporate number (法人番号, 13 digits)",
-    corpHint: "Find it on the National Tax Agency site. We fill in the name and address for you.",
-    lookup: "Look up",
-    corpErr: "Corporate number must be exactly 13 digits.",
-    found: "Found in the corporate registry",
-    notFound: "No company found for this number. Enter the details by hand — our team will check them.",
-    nameJa: "Company name (Japanese)",
-    nameEn: "Company name (English)",
-    address: "Head office address",
-    next: "Continue",
-    back: "Back",
-    plantsTitle: "Where will workers work?",
-    plantsSub: "Each plant becomes a work location on your job posts.",
-    plantName: "Plant name",
-    city: "City",
-    field: "Industry",
-    dorm: "Dorm (yen / month, empty = none)",
-    addPlant: "Add another plant",
-    remove: "Remove",
-    mfg: "Manufacturing",
-    food: "Food processing",
-    contactTitle: "Who should workers' applications go to?",
-    cName: "Name",
-    cRole: "Role",
-    cEmail: "Work email",
-    cPhone: "Phone",
-    cLang: "Language for notifications",
-    required: "Required",
-    emailErr: "Enter a valid work email.",
-    consent: "I agree to the KINTRA Business terms and confirm we will reply to every application within 24 hours.",
-    consentErr: "Please agree to the terms to continue.",
-    submit: "Submit for verification",
-    waitTitle: "Thanks — we are verifying your company",
-    waitBody: "Usually within 1 business day. Meanwhile you can prepare job posts as drafts; they go live after verification.",
-    waitCta: "Prepare a job post",
-    statusTitle: "Company information",
-    verifiedBody: "Your company is verified. Job posts go live after a short content check.",
-    needsBody: "Our team needs one more thing before we can verify you:",
-    needsAddress: "The head office address does not match the registry. Please upload a registry certificate (登記簿謄本) or correct the address.",
-    fix: "Update and resubmit",
-    toJobs: "Go to job posts",
-    demo: "Demo — data is illustrative, no real check is made.",
-    tryNo: "Try",
-    submitted: "Submitted for verification",
-    have: "Already registered?",
-    signIn: "Go to dashboard",
+  vi: {
+    title: "Đăng ký HitoGo for Business",
+    sub: "Đăng ký miễn phí, chỉ trả khi tuyển được người. Xác minh khoảng 1 ngày làm việc.",
+    steps: ["Công ty", "Nhà máy", "Người phụ trách"],
+    corp: "Mã số pháp nhân (法人番号, 13 số)",
+    corpHint: "Tra trên trang của Cục Thuế Nhật. Tên và địa chỉ công ty tự điền.",
+    lookup: "Tra cứu",
+    corpErr: "Mã số pháp nhân phải đủ 13 chữ số.",
+    found: "Đã tìm thấy trong sổ đăng ký pháp nhân",
+    notFound: "Không tìm thấy công ty. Bạn nhập tay, HitoGo sẽ kiểm tra lại.",
+    nameJa: "Tên công ty (tiếng Nhật)",
+    nameEn: "Tên công ty (chữ Latin)",
+    address: "Địa chỉ trụ sở",
+    next: "Tiếp tục",
+    back: "Quay lại",
+    plantsTitle: "Người lao động làm ở đâu?",
+    plantsSub: "Mỗi nhà máy là một nơi làm việc trong tin tuyển dụng.",
+    plantName: "Tên nhà máy",
+    city: "Thành phố",
+    field: "Ngành",
+    dorm: "Ký túc xá (yên / tháng, để trống nếu không có)",
+    addPlant: "Thêm nhà máy",
+    remove: "Xoá",
+    mfg: "Sản xuất",
+    food: "Chế biến thực phẩm",
+    contactTitle: "Ai nhận thông báo hồ sơ?",
+    cName: "Họ tên",
+    cRole: "Chức vụ",
+    cEmail: "Email công việc",
+    cPhone: "Điện thoại",
+    cLang: "Ngôn ngữ thông báo",
+    required: "Bắt buộc nhập",
+    emailErr: "Email chưa đúng, kiểm tra lại giúp.",
+    consent: "Tôi đồng ý điều khoản HitoGo for Business và sẽ trả lời mọi hồ sơ trong 24 giờ.",
+    consentErr: "Cần đồng ý điều khoản để tiếp tục.",
+    submit: "Gửi xác minh",
+    waitTitle: "Đã nhận đăng ký, đang xác minh công ty",
+    waitBody: "Thường xong trong 1 ngày làm việc. Trong lúc chờ, bạn soạn nháp tin tuyển dụng được.",
+    waitCta: "Soạn tin tuyển dụng",
+    statusTitle: "Thông tin công ty",
+    verifiedBody: "Công ty đã xác minh. Tin hiện sau khi kiểm tra nội dung.",
+    needsBody: "Cần thêm một mục để xác minh xong:",
+    needsAddress: "Địa chỉ trụ sở không khớp sổ đăng ký. Tải bản sao đăng ký pháp nhân (登記簿謄本) hoặc sửa địa chỉ.",
+    fix: "Sửa và gửi lại",
+    toJobs: "Tới danh sách tin",
+    demo: "Bản demo, dữ liệu minh hoạ, không tra cứu thật.",
+    tryNo: "Ví dụ",
+    submitted: "Đã gửi xác minh",
+    have: "Đã đăng ký?",
+    signIn: "Tới danh sách ứng viên",
   },
   ja: {
-    title: "KINTRA for Business 登録",
+    title: "HitoGo for Business 登録",
     sub: "登録は無料。費用は採用1名ごとに発生します。審査は通常1営業日です。",
     steps: ["会社情報", "勤務地", "担当者"],
     corp: "法人番号（13桁）",
@@ -181,14 +181,14 @@ export default function HRSignup() {
   };
 
   const shell = (body: React.ReactNode) => (
-    <div className="min-h-dvh grid place-items-start md:place-items-center px-4 py-8">
+    <div className="min-h-dvh grid place-items-start md:place-items-center px-3 py-8">
       <div className="w-full max-w-[640px] mx-auto">
-        <div className="flex items-center justify-between gap-3 mb-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <Link href="/hr" className="flex items-center gap-2"><Logo /><span className="t-sm text-muted">for Business</span></Link>
-          <Segmented value={lang} onChange={(v) => s.setConfig({ hrLang: v as "en" | "ja" })} label={t.cLang} options={[{ value: "ja", label: "日本語" }, { value: "en", label: "English" }]} />
+          <Segmented value={lang} onChange={(v) => s.setConfig({ hrLang: v as "ja" | "vi" })} label={t.cLang} options={[{ value: "ja", label: "日本語" }, { value: "vi", label: "Tiếng Việt" }]} />
         </div>
         {body}
-        <p className="t-sm text-faint text-center mt-6">{t.demo}</p>
+        <p className="t-sm text-muted text-center mt-4">{t.demo}</p>
       </div>
     </div>
   );
@@ -200,13 +200,13 @@ export default function HRSignup() {
       return shell(
         <Surface as="section" pad="lg" className="grid gap-3 text-center">
           <Icon name="building-02" size={28} className="mx-auto" />
-          <p>{lang === "ja" ? "会社情報がまだ登録されていません。" : "No company registered yet."}</p>
+          <p>{lang === "ja" ? "会社情報がまだ登録されていません。" : "Chưa đăng ký công ty nào."}</p>
           <Button onClick={() => setView("form")}>{t.title}</Button>
         </Surface>,
       );
     }
     return shell(
-      <Surface as="section" pad="lg" className="grid gap-4" data-id="hr-company-status">
+      <Surface as="section" pad="lg" className="grid gap-3" data-id="hr-company-status">
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="t-eyebrow mb-1">{t.statusTitle}</p>
@@ -221,7 +221,7 @@ export default function HRSignup() {
         <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 t-sm">
           <dt className="text-muted">{t.corp}</dt><dd className="tnum">{c.corpNo}</dd>
           <dt className="text-muted">{t.address}</dt><dd lang="ja">{c.address}</dd>
-          <dt className="text-muted">{t.steps[1]}</dt><dd>{c.plants.map((p) => `${p.name} · ${CITIES[p.city][lang === "ja" ? "ja" : "vi"]}`).join(" / ")}</dd>
+          <dt className="text-muted">{t.steps[1]}</dt><dd>{c.plants.map((p) => `${p.name} · ${CITIES[p.city][lang]}`).join(" / ")}</dd>
           <dt className="text-muted">{t.steps[2]}</dt><dd>{c.contact.name} · {c.contact.email}</dd>
         </dl>
         <div className="flex flex-wrap gap-2">
@@ -235,7 +235,7 @@ export default function HRSignup() {
   /* ---------- Đã gửi (H01.12) ---------- */
   if (step === "wait") {
     return shell(
-      <Surface as="section" pad="xl" className="grid gap-4 text-center place-items-center" data-id="hr-signup-wait">
+      <Surface as="section" pad="xl" className="grid gap-3 text-center place-items-center" data-id="hr-signup-wait">
         <span className="grid size-14 place-items-center rounded-full bg-subtle"><Icon name="hourglass" size={26} /></span>
         <h1 className="t-h3">{t.waitTitle}</h1>
         <p className="text-muted">{t.waitBody}</p>
@@ -249,20 +249,20 @@ export default function HRSignup() {
   }
 
   return shell(
-    <Surface as="section" className="p-6 md:p-8 grid gap-6" data-id="hr-signup">
+    <Surface as="section" className="p-4 md:p-5 grid gap-4" data-id="hr-signup">
       <div>
         <h1 className="t-h3">{t.title}</h1>
         <p className="text-muted mt-1">{t.sub}</p>
-        <p className="t-sm text-muted mt-1">{lang === "ja" ? "* は必須項目です。" : "* marks a required field."}</p>
-        <Stepper variant="bar" className="mt-5" label={lang === "ja" ? "進捗" : "Progress"}>
+        <p className="t-sm text-muted mt-1">{lang === "ja" ? "* は必須項目です。" : "* là mục bắt buộc."}</p>
+        <Stepper variant="bar" className="mt-3" label={lang === "ja" ? "進捗" : "Tiến độ"}>
           {t.steps.map((label, i) => <Step key={label} state={stepAt(i, typeof step === "number" ? step - 1 : 0)} label={`${i + 1}. ${label}`} />)}
         </Stepper>
       </div>
 
       {step === 1 && (
-        <div className="grid gap-4">
+        <div className="grid gap-3">
           <Field label={t.corp} required error={check && !corpOk && t.corpErr}
-            hint={<>{t.corpHint} {t.tryNo}: <button type="button" className="underline tnum" onClick={() => { setCorp("1180001012345"); runLookup("1180001012345"); }}>1180001012345</button></>}>
+            hint={<>{t.corpHint} {t.tryNo}: <button type="button" className="link-hit underline tnum" onClick={() => { setCorp("1180001012345"); runLookup("1180001012345"); }}>1180001012345</button></>}>
             <div className="flex gap-2">
               <DigitInput maxLength={13} value={corp} placeholder="1180001012345" onValue={(v) => { setCorp(v); setLookup("idle"); }} onKeyDown={(e) => e.key === "Enter" && !e.nativeEvent.isComposing && runLookup(corp)} />
               <Button variant="secondary" icon="search-md" onClick={() => runLookup(corp)}>{t.lookup}</Button>
@@ -278,14 +278,14 @@ export default function HRSignup() {
             </div>
           )}
           <div className="flex flex-wrap justify-between gap-2">
-            <ButtonLink variant="outline" href="/hr">{t.have} {t.signIn}</ButtonLink>
+            <ButtonLink variant="secondary" href="/hr">{t.have} {t.signIn}</ButtonLink>
             <Button iconRight="arrow-right" onClick={() => (lookup === "idle" ? runLookup(corp) : go(step1Ok, 2))}>{t.next}</Button>
           </div>
         </div>
       )}
 
       {step === 2 && (
-        <div className="grid gap-4">
+        <div className="grid gap-3">
           <div><h2 className="font-semibold">{t.plantsTitle}</h2><p className="t-sm text-muted">{t.plantsSub}</p></div>
           {plants.map((p, i) => {
             const set = (patch: Partial<Plant>) => setPlants(plants.map((x, j) => (j === i ? { ...x, ...patch } : x)));
@@ -296,7 +296,7 @@ export default function HRSignup() {
                 <div className="grid md:grid-cols-2 gap-3">
                   <Field label={t.city}>
                     <Select value={p.city} onChange={(e) => set({ city: e.target.value as CityId })}>
-                      {(Object.keys(CITIES) as CityId[]).map((c) => <option key={c} value={c}>{CITIES[c][lang === "ja" ? "ja" : "vi"]}</option>)}
+                      {(Object.keys(CITIES) as CityId[]).map((c) => <option key={c} value={c}>{CITIES[c][lang]}</option>)}
                     </Select>
                   </Field>
                   <Field label={t.field}>
@@ -309,16 +309,16 @@ export default function HRSignup() {
               </Surface>
             );
           })}
-          <Button variant="outline" icon="plus" onClick={() => setPlants([...plants, blankPlant(plants.length + 1)])}>{t.addPlant}</Button>
+          <Button variant="secondary" icon="plus" onClick={() => setPlants([...plants, blankPlant(plants.length + 1)])}>{t.addPlant}</Button>
           <div className="flex flex-wrap justify-between gap-2">
-            <Button variant="outline" icon="arrow-left" onClick={() => setStep(1)}>{t.back}</Button>
+            <Button variant="secondary" icon="arrow-left" onClick={() => setStep(1)}>{t.back}</Button>
             <Button iconRight="arrow-right" onClick={() => go(step2Ok, 3)}>{t.next}</Button>
           </div>
         </div>
       )}
 
       {step === 3 && (
-        <div className="grid gap-4">
+        <div className="grid gap-3">
           <h2 className="font-semibold">{t.contactTitle}</h2>
           <div className="grid md:grid-cols-2 gap-3">
             <Field label={t.cName} required error={check && !contact.name.trim() && t.required}><Input value={contact.name} onChange={(e) => setContact({ ...contact, name: e.target.value })} /></Field>
@@ -326,10 +326,10 @@ export default function HRSignup() {
             <Field label={t.cEmail} required error={check && !emailOk && t.emailErr}><Input type="email" value={contact.email} onChange={(e) => setContact({ ...contact, email: e.target.value })} /></Field>
             <Field label={t.cPhone} required error={check && !contact.phone.trim() && t.required}><Input type="tel" className="tnum" value={contact.phone} onChange={(e) => setContact({ ...contact, phone: e.target.value })} /></Field>
           </div>
-          <Field group label={t.cLang}><Segmented value={lang} onChange={(v) => s.setConfig({ hrLang: v as "en" | "ja" })} label={t.cLang} options={[{ value: "ja", label: "日本語" }, { value: "en", label: "English" }]} /></Field>
+          <Field group label={t.cLang}><Segmented value={lang} onChange={(v) => s.setConfig({ hrLang: v as "ja" | "vi" })} label={t.cLang} options={[{ value: "ja", label: "日本語" }, { value: "vi", label: "Tiếng Việt" }]} /></Field>
           <Checkbox label={t.consent} checked={agree} onChange={setAgree} error={check && !agree && t.consentErr} />
           <div className="flex flex-wrap justify-between gap-2">
-            <Button variant="outline" icon="arrow-left" onClick={() => setStep(2)}>{t.back}</Button>
+            <Button variant="secondary" icon="arrow-left" onClick={() => setStep(2)}>{t.back}</Button>
             <Button icon="send-01" onClick={submit}>{t.submit}</Button>
           </div>
         </div>

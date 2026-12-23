@@ -1,5 +1,5 @@
 ---
-# Việc Nhanh (KINTRA) — app ở viecnhanh-prototype/src/app, chạy cùng origin qua route group src/app/(viecnhanh). ?demo=<kịch bản> dựng sẵn dữ liệu (viecnhanh-prototype/src/lib/store.ts › SCENARIOS). Màn dựng 2026-12-21 theo docs/brainstorm/2026-12-20 + docs/prd L1–L8
+# Việc Nhanh (HitoGo) — app ở viecnhanh-prototype/src/app, chạy cùng origin qua route group src/app/(viecnhanh). ?demo=<kịch bản> dựng sẵn dữ liệu (viecnhanh-prototype/src/lib/store.ts › SCENARIOS). Màn dựng 2026-12-21 theo docs/brainstorm/2026-12-20 + docs/prd L1–L8
 title: HR đăng ký công ty
 group: HR nhà máy
 source: viecnhanh-prototype/src/app
@@ -45,14 +45,14 @@ states:
     title: "Đã gửi · đang xác minh"
     path: "/hr/signup?step=wait"
     breakpoints: [1440]
-    desc: "KINTRA kiểm gì, bao lâu (mô phỏng). Trong lúc chờ được soạn tin nháp."
+    desc: "HitoGo kiểm gì, bao lâu (mô phỏng). Trong lúc chờ được soạn tin nháp."
     branch: "HR làm gì trong lúc chờ"
   - id: trang-thai-cho
     title: "Trạng thái công ty · đang xác minh"
     path: "/hr/signup?view=status&demo=hr-pending"
     breakpoints: [1440]
     desc: "Mục Công ty trên menu HR."
-    branch: "KINTRA trả kết quả gì"
+    branch: "HitoGo trả kết quả gì"
   - id: can-bo-sung
     title: "Trạng thái công ty · cần bổ sung"
     path: "/hr/signup?view=status&demo=hr-needs-info"
@@ -62,12 +62,12 @@ states:
     title: "Trạng thái công ty · đã xác minh"
     path: "/hr/signup?view=status"
     breakpoints: [1440]
-    desc: "Nhãn KINTRA đã xác minh, lối đăng tin đầu tiên."
+    desc: "Nhãn HitoGo đã xác minh, lối đăng tin đầu tiên."
 ---
 
 ## Luồng này là gì
 
-HR nhà máy tự tạo tài khoản doanh nghiệp: số pháp nhân → nhà máy → người liên hệ → chờ KINTRA xác minh.
+HR nhà máy tự tạo tài khoản doanh nghiệp: số pháp nhân → nhà máy → người liên hệ → chờ HitoGo xác minh.
 
 ## Mục tiêu
 
@@ -90,7 +90,7 @@ PRD L5 (H01). Bảng tra số pháp nhân, thời gian xác minh và phí là d�
 - lien-he-du → cho-xac-minh · Gửi đăng ký
 - cho-xac-minh → 08-hr-dang-tin/nguon · Soạn tin nháp
 - cho-xac-minh → trang-thai-cho · Xem trạng thái
-- trang-thai-cho → can-bo-sung · KINTRA yêu cầu bổ sung
+- trang-thai-cho → can-bo-sung · HitoGo yêu cầu bổ sung
 - trang-thai-cho → da-xac-minh · Xác minh xong
 - can-bo-sung → so-phap-nhan · Sửa thông tin
 - da-xac-minh → 08-hr-dang-tin/nguon · Đăng tin đầu tiên

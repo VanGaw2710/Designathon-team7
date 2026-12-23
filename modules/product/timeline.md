@@ -1,5 +1,5 @@
 ---
-# THẬT (2026-12-21) — tiến độ màn Việc Nhanh (KINTRA), gom theo luồng ở modules/prototype/flows/. Thay dữ liệu mẫu mua hàng của template.
+# THẬT (2026-12-21) — tiến độ màn Việc Nhanh (HitoGo), gom theo luồng ở modules/prototype/flows/. Thay dữ liệu mẫu mua hàng của template.
 # month: YYYY-MM · status: todo · doing · review · done · link: khi xong (/flow/…, /proto/… hoặc URL) · docs: id trong library.md
 items:
   - month: 2026-11
@@ -19,11 +19,11 @@ items:
     status: done
     link: /flow/02-tim-ung-tuyen/danh-sach
   - month: 2026-11
-    screen: Chi tiết việc ≥ 85% · ứng tuyển
+    screen: Chi tiết việc · tương thích cao, nộp hồ sơ
     status: done
     link: /flow/02-tim-ung-tuyen/jd-phu-hop
   - month: 2026-11
-    screen: Chi tiết việc < 85% · bổ sung hồ sơ
+    screen: Chi tiết việc · khá tương thích, bổ sung hồ sơ
     status: done
     link: /flow/02-tim-ung-tuyen/jd-chua-du
   - month: 2026-11
@@ -31,7 +31,7 @@ items:
     status: done
     link: /flow/03-theo-doi-ket-qua/cho-hr
   - month: 2026-11
-    screen: HR danh sách ứng viên xếp theo %
+    screen: HR danh sách ứng viên
     status: done
     link: /flow/05-hr-duyet/danh-sach
   - month: 2026-11
@@ -87,9 +87,25 @@ items:
     status: done
     link: /flow/11-nang-ho-so-plus/hoc-chua-plus
   - month: 2026-12
-    screen: N17 Gói KINTRA Plus
+    screen: N17 Gói HitoGo Plus
     status: done
     link: /flow/11-nang-ho-so-plus/plus-chua-dung
+  - month: 2026-12
+    screen: Bản đồ việc
+    status: review
+    link: /flow/02-tim-ung-tuyen/ban-do
+  - month: 2026-12
+    screen: Xem lại trước khi nộp nhiều việc
+    status: review
+    link: /flow/02-tim-ung-tuyen/xem-lai
+  - month: 2026-12
+    screen: Lời mời nhận việc
+    status: review
+    link: /flow/03-theo-doi-ket-qua/loi-moi-nhan-viec
+  - month: 2026-12
+    screen: Lịch phỏng vấn
+    status: review
+    link: /flow/03-theo-doi-ket-qua/lich-phong-van
 ---
 
 Danh sách mục nằm ở frontmatter `items` — phần thân file này không hiển thị trên UI.

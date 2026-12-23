@@ -2,10 +2,12 @@
 title: Bảng dữ liệu KINTRA — bước 9 Design System
 type: Note
 ban_goc: viết tay
-dong_bo: 2026-12-22
+dong_bo: 2026-12-24
 ---
 
 # Bảng dữ liệu KINTRA — bước 9
+
+> **2026-12-24: giao diện theo HitoGo Design System v1.0.** Chỗ nào khác với `ds-hitogo-v1.md` thì theo file đó.
 
 > Code: `viecnhanh-prototype/src/components/DataTable.tsx` · `components/hr/CandidateTable.tsx` · CSS: `app/globals.css` › Table.
 > Lộ trình: `ds-kintra-tong-hop.md`.
@@ -15,10 +17,10 @@ dong_bo: 2026-12-22
 | Component | Vai trò | Đang dùng ở |
 |---|---|---|
 | `DataTable` | Khung bảng chung | Tin tuyển dụng, xác nhận ca, phí tuyển, hoá đơn |
-| `CandidateTable` | Danh sách ứng viên | Tổng quan HR, hồ sơ theo tin |
-| `ExcludedCandidates` | Người bị loại vì visa | Hai màn trên |
+| `CandidateList` | Danh sách ứng viên | Trang Ứng viên, hồ sơ theo tin |
+| `CandidatePanel` | Chi tiết 1 ứng viên | Bảng bên phải từ 1200px, trang ứng viên |
 
-- `useCandidates(jobId)` lấy và xếp hạng hồ sơ của 1 tin, dùng chung cho hai màn
+- `useCandidates(jobIds)` lấy và xếp hạng hồ sơ của các tin, dùng chung cho hai màn
 
 ## 2. Khai báo cột
 
@@ -45,6 +47,5 @@ dong_bo: 2026-12-22
 ## 5. Còn lại
 
 - Bảng so sánh gói (HR và Plus) là bảng đối chiếu, giữ viết tay
-- Bảng ứng viên vừa khít ở 1440px, ở 1280px phải cuộn ngang khoảng 107px
 - Bảng Tin tuyển dụng ở màn hẹp vẫn cuộn ngang, chưa có dạng thẻ
 - Chưa có sắp xếp theo cột và phân trang, vì chưa màn nào cần

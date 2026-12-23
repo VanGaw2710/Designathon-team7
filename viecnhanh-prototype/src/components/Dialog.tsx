@@ -8,7 +8,7 @@ import { ToastLive } from "./Feedback";
 import { FieldContext } from "./Field";
 import { useUiScope } from "./UiScope";
 
-/* Bảng bật lên KINTRA. Tài liệu: context/other/ds-kintra-dialog.md · CSS: globals.css › Dialog */
+/* Bảng bật lên HitoGo. Tài liệu: context/other/ds-kintra-dialog.md · CSS: globals.css › Dialog */
 
 // Khoá cuộn đếm theo số bảng đang mở: 2 bảng chồng nhau thì bảng cuối đóng mới mở lại.
 let locks = 0;
@@ -111,16 +111,16 @@ export function Dialog({ open, onClose, title, variant = "sheet", footer, busy, 
       const el = dialog.current;
       if (!mounted || !el) return;
       const wide = window.matchMedia("(min-width: 744px)").matches;
-      const [from, to] = variant === "drawer" ? [{ xPercent: 104 }, { xPercent: 0, duration: 0.7 }] : wide ? [{ y: 24, scale: 0.96 }, { y: 0, scale: 1, duration: 0.6 }] : [{ yPercent: 100 }, { yPercent: 0, duration: 0.7 }];
+      const [from, to] = variant === "drawer" ? [{ xPercent: 104 }, { xPercent: 0 }] : wide ? [{ y: 24, autoAlpha: 0 }, { y: 0, autoAlpha: 1 }] : [{ yPercent: 104 }, { yPercent: 0 }];
       if (open) {
         el.dataset.state = "open";
-        gsap.fromTo(scrim.current, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4, ease: "power2.out" });
-        gsap.fromTo(panel.current, from, { ease: "expo.out", ...to });
+        gsap.fromTo(scrim.current, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.24, ease: "power2.out" });
+        gsap.fromTo(panel.current, from, { ease: "power3.out", duration: 0.24, ...to });
       } else {
         el.dataset.state = "closing";
-        const out = variant === "sheet" && wide ? { y: 16, autoAlpha: 0, scale: 0.98 } : from;
-        gsap.to(scrim.current, { autoAlpha: 0, duration: 0.25, ease: "power2.in" });
-        gsap.to(panel.current, { ...out, duration: 0.32, ease: "power2.in", onComplete: () => setMounted(false) });
+        const out = from;
+        gsap.to(scrim.current, { autoAlpha: 0, duration: 0.2, ease: "power2.in" });
+        gsap.to(panel.current, { ...out, duration: 0.2, ease: "power2.in", onComplete: () => setMounted(false) });
       }
     },
     { dependencies: [open, mounted], revertOnUpdate: true },

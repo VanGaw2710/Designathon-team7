@@ -26,9 +26,9 @@ export function PlusSheet({ open, onClose, reason = "learn" }: { open: boolean; 
           <Button size="lg" variant="ghost" onClick={onClose}>{t("Để sau", "あとで", "Not now")}</Button>
         </div>
       }>
-      <div className="grid gap-4">
+      <div className="grid gap-3">
         <div className="flex gap-3 items-start">
-          <span className="grid size-11 shrink-0 place-items-center rounded-full bg-subtle"><Icon name={feat.icon as "graduation-hat"} size={22} /></span>
+          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-subtle"><Icon name={feat.icon as "graduation-hat"} size={22} /></span>
           <p>{feat.what}</p>
         </div>
         <p className="t-sm text-muted">{t(`${yen(PRICES.plusMonthly)}/tháng · giá minh hoạ · dùng thử 1 tháng`, `月${yen(PRICES.plusMonthly)}・価格は例示・1ヶ月無料体験`, `${yen(PRICES.plusMonthly)}/month · illustrative price · 1-month trial`)}</p>

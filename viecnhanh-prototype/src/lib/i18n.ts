@@ -1,4 +1,5 @@
 "use client";
+import { usePathname } from "next/navigation";
 import { useUiScope } from "@vn/components/UiScope";
 import { CITIES, type CityId } from "./data";
 import { useApp } from "./store";
@@ -6,10 +7,11 @@ import { useApp } from "./store";
 /** Worker app language: Vietnamese (default), English, or Japanese (for demos & judges). */
 export type WLang = "vi" | "ja" | "en";
 
-/** Ngôn ngữ của vùng đang đứng: component dùng chung nằm trong màn HR thì theo tiếng của HR, không theo người lao động. */
+/** Ngôn ngữ của vùng đang đứng: component dùng chung nằm trong màn HR thì theo tiếng của HR, không theo người lao động. Toast nằm ngoài vùng nên xét theo đường dẫn. */
 export const useLang = (): WLang => {
-  const worker = useApp((s) => s.config.workerLang ?? "vi");
-  return (useUiScope().lang as WLang | undefined) ?? worker;
+  const hr = usePathname()?.startsWith("/hr");
+  const byPath = useApp((s) => (hr ? s.config.hrLang : (s.config.workerLang ?? "vi")));
+  return (useUiScope().lang as WLang | undefined) ?? byPath;
 };
 export const getLang = (): WLang => useApp.getState().config.workerLang ?? "vi";
 
@@ -44,7 +46,7 @@ const EN_DICT: Record<string, string> = {
   "Đăng nhập Zalo · 3 câu hỏi · miễn phí": "Zalo sign-in · 3 questions · free",
   "Đăng nhập": "Sign in",
   "Lọc nhanh": "Quick filters",
-  "Rất phù hợp": "Great fit",
+  "Đạt phần lớn yêu cầu": "Meets most requirements",
   "Có ký túc xá": "Dorm available",
   "Ca ngày": "Day shift",
   "Gần tôi": "Near me",
@@ -82,7 +84,7 @@ const EN_DICT: Record<string, string> = {
   "/tháng": "/mo",
   "Đã xác minh": "Verified",
   "Đang xác minh": "Verifying",
-  "KINTRA đã xác minh": "Verified by KINTRA",
+  "HitoGo đã xác minh": "Verified by HitoGo",
   "Đang tuyển": "Hiring",
   "Không hợp visa": "Visa mismatch",
   "thực nhận mỗi tháng · ước tính": "est. monthly take-home",
@@ -125,7 +127,7 @@ const EN_DICT: Record<string, string> = {
   "Xem lộ trình pháp lý đến ngày đi làm": "View legal timeline to day one",
   "Bắt đầu sớm nhất · xem lộ trình": "Earliest start · view timeline",
   "Hợp đồng": "Contract",
-  "Nếu không gia hạn, KINTRA xếp việc tiếp trong 24h.": "If not renewed, KINTRA matches your next job within 24h.",
+  "Nếu không gia hạn, HitoGo xếp việc tiếp trong 24h.": "If not renewed, HitoGo matches your next job within 24h.",
   "Ca làm": "Shift",
   "Tăng ca": "Overtime",
   "Ký túc xá": "Dormitory",
@@ -155,7 +157,7 @@ const EN_DICT: Record<string, string> = {
   "Xác minh theo tầng": "Tiered verification",
   "Xem việc không cần giấy tờ · Ứng tuyển cần thẻ cư trú": "Browse without documents · Residence card needed to apply",
   "Nhà máy chỉ được nhận người có tư cách lưu trú đúng ngành. Chụp 1 lần, dùng cho mọi đơn.": "Plants can only hire workers with eligible residence status. Scan once, reuse for all applications.",
-  "Bạn chưa ở mức Rất phù hợp.": "You're not at Great fit yet.",
+  "Bạn chưa đạt đủ yêu cầu.": "You don't meet every requirement yet.",
   "Hồ sơ vẫn được gửi, HR sẽ thấy nhãn “ứng tuyển khi chưa đủ tiêu chí”.": "Your application will still be sent, tagged “applied below criteria” for HR.",
   "Đã chọn sẵn câu trả lời gợi ý. Hãy kiểm tra và đổi nếu chưa đúng với bạn.": "Suggested answers are preselected. Review and change any that don't match you.",
   "Thẻ cư trú đã kiểm tra": "Residence card checked",
@@ -174,7 +176,7 @@ const EN_DICT: Record<string, string> = {
   "Ngày đầu đi làm": "First day at work",
   "Học an toàn bằng tiếng Việt trước ca đầu tiên. Mang thẻ cư trú.": "Complete safety training in Vietnamese before your first shift. Bring your residence card.",
   "Công ty gửi giấy tờ": "Company sends documents",
-  "Công ty mới gửi hợp đồng và giấy tờ cần cho đơn. KINTRA nhắc công ty nếu chậm.": "The new employer sends your contract and immigration forms. KINTRA follows up if delayed.",
+  "Công ty mới gửi hợp đồng và giấy tờ cần cho đơn. HitoGo nhắc công ty nếu chậm.": "The new employer sends your contract and immigration forms. HitoGo follows up if delayed.",
   "Nộp đơn chuyển đổi tư cách lưu trú": "File Change of Status",
   "Nộp tại Cục Xuất nhập cảnh Nagoya. Bắt buộc theo luật khi người có Kỹ năng đặc định đổi công ty.": "Filed at Nagoya Immigration Bureau. Legally required when SSW holders switch employers.",
   "Cục Xuất nhập cảnh xét đơn": "Immigration review",
@@ -183,7 +185,7 @@ const EN_DICT: Record<string, string> = {
   "Thẻ mới ghi công ty mới. Từ đây bạn được phép đi làm chỗ mới.": "Your new card lists the new employer. Once received, you can start working there.",
 
   // Calendar / Zalo
-  "Nhắc lịch KINTRA": "KINTRA reminder",
+  "Nhắc lịch HitoGo": "HitoGo reminder",
 };
 
 function translateEn(vi: string): string {
@@ -195,9 +197,7 @@ function translateEn(vi: string): string {
   if ((m = vi.match(/^(\d+) người$/))) return `${m[1]} openings`;
   if ((m = vi.match(/^(\d+) người Việt$/))) return `${m[1]} Vietnamese staff`;
   if ((m = vi.match(/^(\d+) người Việt đang làm ở đây$/))) return `${m[1]} Vietnamese workers here`;
-  if ((m = vi.match(/^Còn (\d+) bước để rất phù hợp$/))) return `${m[1]} step${m[1] === "1" ? "" : "s"} to Great fit`;
-  if ((m = vi.match(/^Thử việc (\d+) tháng( · có thể gia hạn)?$/)))
-    return `${m[1]}-month probation${m[2] ? " · renewable" : ""}`;
+  if ((m = vi.match(/^Còn (\d+) bước để đủ điều kiện$/))) return `${m[1]} step${m[1] === "1" ? "" : "s"} to qualify`;
   if ((m = vi.match(/^Bắt đầu (.+?) · dự kiến$/))) return `Starts ${m[1]} · est.`;
   if ((m = vi.match(/^(.+?) · dự kiến$/))) return `${m[1]} · est.`;
   if ((m = vi.match(/^Bắt đầu sớm nhất (.+?), dự kiến\. Xem lộ trình( pháp lý)?$/)))
@@ -221,7 +221,7 @@ function translateEn(vi: string): string {
   if ((m = vi.match(/^Nếu HR chưa trả lời trong (\d+) giờ, bạn được gợi ý ngay 3 việc khác\.( Kết quả báo trong app và qua Zalo OA\.)?$/)))
     return `If HR doesn't reply within ${m[1]} hours, we'll immediately suggest 3 other jobs.${m[2] ? " Updates arrive in-app and on Zalo OA." : ""}`;
   if ((m = vi.match(/^AI chấm lại: (.+?) → (.+)$/))) {
-    const mapFit = (s: string) => EN_DICT[s] ?? (s === "Có thể phù hợp" ? "Possible fit" : s === "Chưa phù hợp" ? "Not a fit yet" : s);
+    const mapFit = (s: string) => EN_DICT[s] ?? (s === "Còn thiếu vài yêu cầu" ? "Some gaps" : s === "Chưa đạt yêu cầu" ? "Not there yet" : s);
     return `AI rescored: ${mapFit(m[1])} → ${mapFit(m[2])}`;
   }
   if ((m = vi.match(/^(.+?), (.+?), thực nhận (.+?) mỗi tháng, bắt đầu sớm nhất (.+?), dự kiến$/)))

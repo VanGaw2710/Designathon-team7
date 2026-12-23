@@ -26,14 +26,14 @@ export default function Wallet() {
   const open = hasAccepted && confirmed > 0;
 
   if (!open && !preview) return (
-    <Screen>
+    <Screen className="max-w-[640px] lg:mx-auto">
       <TopBar title={t("Ví lương", "給与ウォレット", "Pay wallet")} />
-      <div className="px-5 lg:px-0 pb-24 lg:pb-10 max-w-[640px] grid gap-4">
+      <div className="px-3 lg:px-0 pb-24 lg:pb-10 max-w-[640px] grid gap-3">
         <Surface as="section" pad="lg" data-reveal>
-          <span className="grid size-14 place-items-center rounded-full bg-subtle mb-5"><Icon name="wallet-02" size={26} /></span>
+          <span className="grid size-14 place-items-center rounded-full bg-subtle mb-3"><Icon name="wallet-02" size={26} /></span>
           <h1 className="t-h3">{t("Ứng lương những ngày đã làm", "勤務済み給与の即時受け取り", "Access wages you already earned")}</h1>
           <p className="text-muted mt-2">{t("Đổi việc thường mất ~2 tháng mới có lương đầu tiên. Ví lương cho bạn nhận trước một phần tiền của các ca đã làm, thay vì vay bạn bè hay quẹt thẻ tín dụng.", "転職後の初回給与まで約2ヶ月かかります。このウォレットで勤務済みシフトの一部を先に受け取れ、借入やカード分割に頼らずに済みます。", "Switching jobs often means waiting ~2 months for the first paycheck. Draw part of your verified completed shifts early instead of borrowing or using credit.")}</p>
-          <ul className="mt-5 grid gap-3">
+          <ul className="mt-3 grid gap-3">
             <li className="flex gap-3"><Icon name="check" /><span>{t("Chỉ tính trên ca đã được nhà máy xác nhận", "工場が確認済みのシフト分のみ利用可能", "Only based on shifts confirmed by the factory")}</span></li>
             <li className="flex gap-3"><Icon name="check" /><span>{t("Tối đa 50%, phần còn lại để trả thuế và bảo hiểm", "上限50%、残りは税金・社会保険控除のため確保", "Up to 50%; the rest covers taxes and insurance")}</span></li>
             <li className="flex gap-3"><Icon name="check" /><span>{t(`Phí cố định ${yen(FEE)}/lần. Không lãi, không phải khoản vay`, `定額手数料 ${yen(FEE)}/回・利息なし・ローンではありません`, `Flat ${yen(FEE)} transfer fee. Zero interest, not a loan`)}</span></li>
@@ -81,22 +81,22 @@ function ActiveWallet({ isPreview, onExit }: { isPreview: boolean; onExit: () =>
   const pct = (n: number) => `${(n / earned) * 100}%`;
   const locale = lang === "ja" ? "ja-JP" : lang === "en" ? "en-US" : "vi-VN";
   return (
-    <Screen>
+    <Screen className="max-w-[640px] lg:mx-auto">
       <TopBar
         title={isPreview ? t("Ví lương mẫu", "サンプルウォレット", "Sample pay wallet") : t("Ví lương", "給与ウォレット", "Pay wallet")}
         sub={isPreview ? t(`${job.company} · dữ liệu mẫu`, `${job.company} · サンプルデータ`, `${job.company} · sample data`) : t(`${job.company} · kỳ lương tháng này`, `${job.company} · 今月の給与期間`, `${job.company} · this pay period`)}
       />
-      <div className="px-5 lg:px-0 pb-24 lg:pb-10 max-w-[640px] grid gap-4">
+      <div className="px-3 lg:px-0 pb-24 lg:pb-10 max-w-[640px] grid gap-3">
         {isPreview && <div data-reveal><InlineNote icon="info-circle">{t("Bạn đang xem ví mẫu. Ca làm, số dư và lệnh chuyển đều là mô phỏng.", "サンプル画面です。シフト・残高・振込はシミュレーションです。", "Viewing sample wallet. Shifts, balance, and transfers are simulated.")}</InlineNote></div>}
         {ewaDown && (
           <InlineNote tone="negative" live="assertive" action={<Button size="sm" variant="secondary" onClick={() => setConfig({ ewaDown: false })}>{t("Thử kết nối lại", "再接続を試す", "Retry connection")}</Button>}>
               <b>{t("Đối tác ứng lương đang tạm lỗi.", "決済パートナー側で一時的な障害が発生しています。", "Payout partner is temporarily unavailable.")}</b> {t("Lương tháng của bạn vẫn trả đủ, đúng ngày 25. Ngày công đã ghi nhận không mất. Thử lại sau.", "25日の通常給与は全額予定通り支払われ、勤務記録も失われません。後ほどお試しください。", "Your regular payday on the 25th is unaffected and worked hours are safe. Try again later.")}
             </InlineNote>
         )}
-        <section className="ink rounded-[28px] p-6" data-reveal>
+        <section className="ink rounded-2xl p-4" data-reveal>
           <p className="t-sm muted-ink">{t(`Lương đã làm tháng này · ${shifts.length} ca đã xác nhận`, `今月の確定済み給与 · ${shifts.length}シフト確認済み`, `Earned this month · ${shifts.length} confirmed shifts`)}</p>
-          <p className="text-[44px] leading-none font-semibold tracking-[-0.045em] mt-2"><Num value={earned} format={yen} /></p>
-          <div ref={bar} className="mt-6 flex h-3 gap-1 rounded-full overflow-hidden" aria-hidden>
+          <p className="t-hero mt-2"><Num value={earned} format={yen} /></p>
+          <div ref={bar} className="mt-4 flex h-3 gap-1 rounded-full overflow-hidden" aria-hidden>
             <span className="seg-fill ewa-seg-taken bg-[var(--color-bg-inverse-solid)] opacity-40" style={{ "--ewa-taken": pct(taken) } as React.CSSProperties} />
             <span className="seg-fill ewa-seg-avail bg-[var(--color-bg-inverse-solid)]" style={{ "--ewa-avail": pct(available) } as React.CSSProperties} />
             <span className="seg-fill flex-1 bg-[repeating-linear-gradient(135deg,var(--color-bg-inverse-subtle-pressed)_0_4px,transparent_4px_8px)] ring-1 ring-inset ring-[color:var(--color-border-overlay-subtle-pressed)] rounded-r-full" />
@@ -110,17 +110,17 @@ function ActiveWallet({ isPreview, onExit }: { isPreview: boolean; onExit: () =>
 
         <Surface as="section" pad="lg" data-reveal aria-labelledby="amt-h">
           <h2 id="amt-h" className="t-h4">{t("Bạn muốn nhận bao nhiêu?", "いくら受け取りますか？", "How much do you want to withdraw?")}</h2>
-          <p className="text-[36px] leading-none font-semibold tracking-[-0.04em] mt-4 tnum"><Num value={amt} format={yen} spring duration={0.35} /></p>
-          <input type="range" min={available >= 1000 ? 1000 : 0} max={available} step={1000} value={amt} onChange={(e) => setAmount(+e.target.value)} aria-label={t("Số tiền muốn ứng", "受取金額", "Withdrawal amount")} aria-valuetext={yen(amt)} className="w-full mt-4 accent-[var(--color-bg-neutral-solid)]" disabled={available < 1000} />
+          <p className="t-hero mt-3 tnum"><Num value={amt} format={yen} spring duration={0.35} /></p>
+          <input type="range" min={available >= 1000 ? 1000 : 0} max={available} step={1000} value={amt} onChange={(e) => setAmount(+e.target.value)} aria-label={t("Số tiền muốn ứng", "受取金額", "Withdrawal amount")} aria-valuetext={yen(amt)} className="w-full h-10 mt-3 accent-[var(--color-bg-neutral-solid)]" disabled={available < 1000} />
           <div className="flex flex-wrap gap-2 mt-3">
             {[5000, 10000, 20000].filter((v) => v <= available).map((v) => <Chip key={v} selected={amt === v} onClick={() => setAmount(v)}>{yen(v)}</Chip>)}
             {available > 0 && <Chip selected={amt === available} onClick={() => setAmount(available)}>{t("Tối đa", "上限", "Max")}</Chip>}
           </div>
-          <dl className="mt-5 grid gap-2 t-base">
+          <dl className="mt-3 grid gap-2 t-base">
             <div className="flex justify-between"><dt className="text-muted">{t("Phí chuyển cố định", "定額振込手数料", "Flat transfer fee")}</dt><dd className="tnum">{yen(FEE)}</dd></div>
             <div className="flex justify-between font-semibold"><dt>{t("Về tài khoản Yucho ••4821", "ゆうちょ口座 ••4821 へ", "To Yucho ••4821")}</dt><dd className="tnum"><Num value={Math.max(0, amt - FEE)} format={yen} spring duration={0.35} /></dd></div>
           </dl>
-          <Button size="lg" block className="mt-5" disabled={ewaDown || amt < 1000} onClick={() => setSheet("confirm")}>
+          <Button size="lg" block className="mt-3" disabled={ewaDown || amt < 1000} onClick={() => setSheet("confirm")}>
             {ewaDown ? t("Tạm dừng ứng lương · thử lại sau", "一時停止中 · 後ほどお試しください", "Payouts paused · try again later") : t(`Thử nhận ${yen(Math.max(0, amt - FEE))}`, `${yen(Math.max(0, amt - FEE))} の受取を試す`, `Preview receiving ${yen(Math.max(0, amt - FEE))}`)}
           </Button>
         </Surface>
@@ -139,7 +139,7 @@ function ActiveWallet({ isPreview, onExit }: { isPreview: boolean; onExit: () =>
           </ul>
           {withdrawals.length > 0 && (
             <>
-              <h3 className="t-sub mt-6 mb-3">{t("Lịch sử ứng", "受取履歴", "Withdrawal history")}</h3>
+              <h3 className="t-sub mt-4 mb-3">{t("Lịch sử ứng", "受取履歴", "Withdrawal history")}</h3>
               <ul className="grid gap-2">{withdrawals.map((w) => <li key={w.id} className="flex justify-between"><span>{new Date(w.at).toLocaleString(locale, { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</span><span className="tnum font-medium">−{yen(w.amount)}</span></li>)}</ul>
             </>
           )}
@@ -162,9 +162,9 @@ function ActiveWallet({ isPreview, onExit }: { isPreview: boolean; onExit: () =>
             <p className="t-sm text-muted">{t(`Ví dụ: tài khoản nhận ${yen(amt - FEE)}, kỳ lương sau trừ ${yen(amt)}. Bản demo không chuyển tiền.`, `例：口座に ${yen(amt - FEE)} が入金され、次回給与から ${yen(amt)} が差し引かれます（デモのため実振込なし）。`, `Example: ${yen(amt - FEE)} arrives now, ${yen(amt)} is deducted next payday. Demo does not move real funds.`)}</p>
           </dl>
         ) : (
-          <div className="text-center py-6">
-            <span className="mx-auto grid size-16 place-items-center rounded-full ink animate-[zen-pop_var(--motion-slow)_var(--ease-bounce)]"><Icon name="check" size={32} /></span>
-            <p className="t-h3 mt-4">{t("Đã thử ứng lương", "シミュレーション完了", "Payout previewed")}</p>
+          <div className="text-center py-4">
+            <span className="mx-auto grid size-14 place-items-center rounded-full ink animate-[zen-pop_var(--motion-slow)_var(--ease-bounce)]"><Icon name="check" size={32} /></span>
+            <p className="t-h3 mt-3">{t("Đã thử ứng lương", "シミュレーション完了", "Payout previewed")}</p>
             <p className="text-muted mt-1">{t("Ví mẫu đã cập nhật. Không có tiền được chuyển tới Yucho ••4821.", "サンプル残高を更新しました。ゆうちょ ••4821 への実送金はありません。", "Sample balance updated. No real money was sent to Yucho ••4821.")}</p>
           </div>
         )}

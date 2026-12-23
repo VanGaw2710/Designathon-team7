@@ -5,53 +5,52 @@ import { HIRE_PLAN, KEY_JOB_ID, type Job } from "@vn/lib/data";
 import type { Boost } from "@vn/lib/hr-state";
 import { deadlineOf, displayStatus, type Application } from "@vn/lib/store";
 
-type L = "en" | "ja";
+type L = "ja" | "vi";
 
 export const JT = {
-  en: {
-    title: "Job posts",
-    sub: "Every post is screened by visa before a worker sees it. Fees are only charged per hire.",
-    newPost: "New post with AI",
-    filter: "Filter by status",
-    all: "All",
-    th: { job: "Post", plant: "Plant · city", status: "Status", hired: "Hired / needed", apps: "Applications", boost: "Promotion", actions: "Actions" },
-    fresh: "new in 24h",
-    pending: "awaiting",
-    due: "due soon",
-    view: "Applicants",
-    edit: "Edit",
-    clone: "Duplicate",
-    pause: "Pause",
-    resume: "Resume",
-    close: "Close",
-    boost: "Promote",
-    boostOnlyOpen: "Only posts that are hiring can be promoted",
-    emptyTitle: "No job posts yet",
-    emptyBody: "Paste a job description or upload a 求人票. AI fills the form, checks visas and translates for workers.",
-    emptyCta: "Post your first job with AI",
-    pendingCo: "Your company is being verified. You can prepare drafts; posts go live after verification.",
-    needsCo: "KINTRA needs more company information before posts can go live.",
-    fixCo: "Update company info",
-    noMatch: "No posts with this status.",
-    closeTitle: "Close this post?",
-    closeBody: (n: number) => `${n} application${n > 1 ? "s are" : " is"} still waiting. Closing the post does not cancel the 24h promise — please reply to each one. Suggested reason: “Position filled”.`,
-    closeNone: "No applications are waiting. Workers will no longer see this post.",
-    closeReview: "Review waiting applicants",
-    closeConfirm: "Close post",
-    cancel: "Cancel",
-    cloned: "Duplicated as a draft",
-    paused: "Post paused. Waiting applications still need a reply within 24h.",
-    resumed: "Post is hiring again",
-    closed: "Post closed",
-    until: (d: string) => `until ${d}`,
-    sponsored: "Sponsored",
-    urgent: "Urgent",
-    gift: "Plus gift",
+  vi: {
+    title: "Tin tuyển dụng",
+    sub: "Chỉ trả phí khi tuyển được người.",
+    newPost: "Tạo tin bằng AI",
+    filter: "Lọc theo trạng thái",
+    all: "Tất cả",
+    th: { job: "Tin", plant: "Nhà máy, thành phố", status: "Trạng thái", hired: "Đã tuyển / cần", apps: "Hồ sơ", boost: "Đẩy tin", actions: "Thao tác" },
+    fresh: "mới trong 24h",
+    pending: "chờ trả lời",
+    due: "sắp hết hạn",
+    view: "Ứng viên",
+    edit: "Sửa",
+    clone: "Nhân bản",
+    pause: "Tạm dừng",
+    resume: "Mở lại",
+    close: "Đóng tin",
+    boost: "Đẩy tin",
+    emptyTitle: "Chưa có tin nào",
+    emptyBody: "Dán mô tả công việc hoặc tải 求人票 lên. AI điền form, kiểm tra visa và dịch cho người lao động.",
+    emptyCta: "Tạo tin đầu tiên bằng AI",
+    pendingCo: "Công ty đang được xác minh. Bạn soạn nháp được, tin hiện sau khi xác minh xong.",
+    needsCo: "Cần bổ sung thông tin công ty trước khi đăng tin.",
+    fixCo: "Cập nhật công ty",
+    noMatch: "Không có tin ở trạng thái này.",
+    closeTitle: "Đóng tin này?",
+    closeBody: (n: number) => `Còn ${n} hồ sơ chờ trả lời. Đóng tin rồi vẫn phải trả lời trong 24 giờ. Gợi ý lý do: “Đã đủ người”.`,
+    closeNone: "Không còn hồ sơ chờ. Người lao động sẽ không thấy tin này nữa.",
+    closeReview: "Xem hồ sơ đang chờ",
+    closeConfirm: "Đóng tin",
+    cancel: "Huỷ",
+    cloned: "Đã nhân bản thành bản nháp",
+    paused: "Đã tạm dừng. Hồ sơ đang chờ vẫn cần trả lời trong 24 giờ.",
+    resumed: "Tin đã tuyển lại",
+    closed: "Đã đóng tin",
+    until: (d: string) => `tới ${d}`,
+    sponsored: "Tài trợ",
+    urgent: "Tuyển gấp",
+    gift: "Tặng Plus",
     hiredUnit: "",
   },
   ja: {
     title: "求人管理",
-    sub: "すべての求人は在留資格で事前に絞り込まれます。費用は採用1名ごとに発生します。",
+    sub: "費用は採用1名ごとに発生します。",
     newPost: "AIで求人を作成",
     filter: "ステータスで絞り込み",
     all: "すべて",
@@ -66,7 +65,6 @@ export const JT = {
     resume: "再開",
     close: "終了",
     boost: "掲載を強化",
-    boostOnlyOpen: "募集中の求人のみ強化できます",
     emptyTitle: "まだ求人がありません",
     emptyBody: "求人内容を貼り付けるか求人票をアップロードすると、AIがフォーム入力・在留資格チェック・翻訳を行います。",
     emptyCta: "AIで最初の求人を作成",
@@ -92,7 +90,7 @@ export const JT = {
   },
 };
 
-export type PostStats = { hired: number; headcount: number; fresh: number; pending: number; due: number; waitingIds: string[] };
+export type PostStats = { hired: number; /** nhận việc qua app */ accepted: number; headcount: number; fresh: number; pending: number; due: number; waitingIds: string[] };
 type Clocked = Parameters<typeof deadlineOf>[1];
 
 /** Số liệu 1 tin: đã tuyển / cần tuyển, hồ sơ mới 24h, chờ quyết định, sắp tới hạn (H02.4, H02.5). */
@@ -104,6 +102,7 @@ export function postStats(job: Job, apps: Application[], s: Clocked & { config: 
   const base = job.id === KEY_JOB_ID ? HIRE_PLAN.filledByDay.reduce((x, y) => x + y, 0) : 0;
   return {
     hired: base + accepted,
+    accepted,
     headcount: job.headcount,
     fresh: mine.filter((a) => now - a.appliedAt < 864e5).length,
     pending: open.length,
@@ -114,10 +113,10 @@ export function postStats(job: Job, apps: Application[], s: Clocked & { config: 
 
 export function BoostBadges({ boost, lang, now }: { boost?: Boost; lang: L; now: number }) {
   const t = JT[lang];
-  if (!boost || (boost.until && boost.until < now)) return <span className="text-faint">—</span>;
+  if (!boost || (boost.until && boost.until < now)) return <span className="text-muted">{lang === "ja" ? "なし" : "Không có"}</span>;
   const items = [boost.sponsored && t.sponsored, boost.urgent && t.urgent, boost.giftPlus && t.gift].filter(Boolean) as string[];
-  if (!items.length) return <span className="text-faint">—</span>;
-  const until = boost.until ? new Date(boost.until).toLocaleDateString(lang === "ja" ? "ja-JP" : "en-GB", { month: "short", day: "numeric" }) : "";
+  if (!items.length) return <span className="text-muted">{lang === "ja" ? "なし" : "Không có"}</span>;
+  const until = boost.until ? new Date(boost.until).toLocaleDateString(lang === "ja" ? "ja-JP" : "vi-VN", { month: "short", day: "numeric" }) : "";
   return (
     <span className="flex flex-wrap items-center gap-1">
       {items.map((x) => <Badge key={x} tone="brand" icon="zap" className="whitespace-nowrap">{x}</Badge>)}

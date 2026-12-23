@@ -5,9 +5,9 @@ export const REJECT_REASONS: { id: string; vi: string; en: string; ja: string }[
   { id: "other", vi: "Lý do khác, HR sẽ nhắn bạn", en: "Other", ja: "その他" },
 ];
 
-export const CRITERIA_VI = { skills: "Kỹ năng & chứng chỉ", start: "Ngày bắt đầu", area: "Khu vực", jp: "Tiếng Nhật" } as const;
-export const CRITERIA_EN = { skills: "Skills & certs", start: "Start date", area: "Area", jp: "Japanese" } as const;
-export const CRITERIA_JA = { skills: "スキル・資格", start: "開始日", area: "勤務地", jp: "日本語" } as const;
+export const CRITERIA_VI = { visa: "Visa", skills: "Kỹ năng & chứng chỉ", jp: "Tiếng Nhật" } as const;
+export const CRITERIA_EN = { visa: "Visa", skills: "Skills & certs", jp: "Japanese" } as const;
+export const CRITERIA_JA = { visa: "在留資格", skills: "スキル・資格", jp: "日本語" } as const;
 
 export const SHIFT_VI = { day: "Ca ngày", rotating: "2 ca luân phiên", night: "Ca đêm" } as const;
 export const SHIFT_EN = { day: "Day shift", rotating: "2 rotating shifts", night: "Night shift" } as const;

@@ -9,13 +9,69 @@
     "nagoya-food": "/showcase/logos/nagoya-food.svg"
   },
   "covers": {
-    "mikawa-cnc": "/showcase/covers/mikawa-cnc.svg",
-    "okazaki-nc": "/showcase/covers/okazaki-nc.svg",
-    "kariya-mill": "/showcase/covers/kariya-mill.svg",
-    "okazaki-weld": "/showcase/covers/okazaki-weld.svg",
-    "anjo-forklift": "/showcase/covers/anjo-forklift.svg",
-    "toyohashi-mold": "/showcase/covers/toyohashi-mold.svg",
-    "nagoya-food": "/showcase/covers/nagoya-food.svg"
+    "mikawa-cnc": "/assets/1b137329fe2ed00e-1536.webp",
+    "okazaki-nc": "/assets/458966c98b2708f4-1536.webp",
+    "kariya-mill": "/assets/d7bec586e8e13815-1536.webp",
+    "okazaki-weld": "/assets/ac0a51b089750317-1536.webp",
+    "anjo-forklift": "/assets/f6ccd775d0a6bbee-1536.webp",
+    "toyohashi-mold": "/assets/399c2f3bd3973d32-1536.webp",
+    "nagoya-food": "/assets/089d290da5977516-1536.webp",
+    "anjo-assy": "/assets/e0896fecaa06641d-1536.webp",
+    "anjo-food": "/assets/cb206bec752182d0-1536.webp",
+    "chiryu-qc": "/assets/899f7ad03acd50e9-1536.webp",
+    "chiryu-turn": "/assets/1d210ce810aa3780-1536.webp",
+    "hamamatsu-turn": "/assets/21bcc04b203bfbca-1536.webp",
+    "ichinomiya-assy": "/assets/5dfdde597a60b9b8-1536.webp",
+    "ichinomiya-food": "/assets/f2c22f207993bda3-1536.webp",
+    "inazawa-paint": "/assets/b34bc74af6763b26-1536.webp",
+    "inazawa-weld": "/assets/6bb9848702f32501-1536.webp",
+    "kakamigahara-assy": "/assets/4926f441f3d933d7-1536.webp",
+    "kariya-pack": "/assets/52546e9435ddd060-1536.webp",
+    "kariya-turn": "/assets/9bf2818da5ff32de-1536.webp",
+    "kariya-weld": "/assets/edef137e75224137-1536.webp",
+    "kasugai-mill": "/assets/232a108d5e7c46a4-1536.webp",
+    "kasugai-qc": "/assets/5c919597963b4a06-1536.webp",
+    "komaki-assy": "/assets/0c4050c0261448e0-1536.webp",
+    "komaki-forklift": "/assets/d8cda433d2e1cf7f-1536.webp",
+    "komaki-mill": "/assets/9cedaad2c7050460-1536.webp",
+    "nagoya-food2": "/assets/e63e87a69e35ec59-1536.webp",
+    "nagoya-qc": "/assets/731481bc99276c0a-1536.webp",
+    "nishio-mold": "/assets/a79680007934134a-1536.webp",
+    "nishio-turn": "/assets/df61203c5df0685c-1536.webp",
+    "obu-pack": "/assets/7cdc40f34b7f488e-1536.webp",
+    "obu-turn": "/assets/c0023a65967104f2-1536.webp",
+    "okazaki-assy": "/assets/4a65490076a0c75b-1536.webp",
+    "okazaki-turn2": "/assets/1550d8a8efdc0e83-1536.webp",
+    "ota-weld": "/assets/ae630021f61e4c6a-1536.webp",
+    "tokai-forklift": "/assets/d7a4895a009a308f-1536.webp",
+    "tokai-weld": "/assets/24014136181c76e5-1536.webp",
+    "toyohashi-mold2": "/assets/66b4d8f54f203245-1536.webp",
+    "toyokawa-food": "/assets/d72c0871d8246f8d-1536.webp",
+    "toyokawa-turn": "/assets/b1edf1e5adb376c8-1536.webp",
+    "toyota-assy": "/assets/5339f2082f61d5fb-1536.webp",
+    "toyota-mill": "/assets/8829239db846f42b-1536.webp",
+    "toyota-paint": "/assets/14da434ab93b50d5-1536.webp",
+    "toyota-qc": "/assets/9cd7bbb3a07288fd-1536.webp",
+    "toyota-turn": "/assets/28453a7c411d5c0d-1536.webp",
+    "toyota-weld": "/assets/ce7cb317c80e5bfa-1536.webp",
+    "anjo-turn": "/assets/559552ba763e1898-1536.webp",
+    "handa-food": "/assets/7df905093919cc4f-1536.webp",
+    "handa-mill": "/assets/39f02acfdd797c4d-1536.webp",
+    "handa-mold": "/assets/17608b526c089a7a-1536.webp",
+    "kariya-assy": "/assets/efe95b152ae4de3f-1536.webp",
+    "suzuka-turn": "/assets/19b4eead979b4ff0-1536.webp",
+    "anjo-maint": "/assets/797bd887b1f982e3-1536.webp",
+    "hamamatsu-grind": "/assets/586f94ec9788bb92-1536.webp",
+    "ichinomiya-sew": "/assets/683fa94cdc2385c0-1536.webp",
+    "kariya-press": "/assets/d970115a28603a96-1536.webp",
+    "komaki-maint": "/assets/366aa523c922abc0-1536.webp",
+    "nagoya-bento": "/assets/475dc0452e03ced8-1536.webp",
+    "nagoya-wire": "/assets/e87e1a30b3b5c599-1536.webp",
+    "okazaki-grind": "/assets/2d11f6b556261180-1536.webp",
+    "suzuka-harness": "/assets/b79660810fbcb05c-1536.webp",
+    "toyohashi-fish": "/assets/0e5c5a58a49ef00f-1536.webp",
+    "toyokawa-sew": "/assets/424933725a36b4b6-1536.webp",
+    "toyota-press": "/assets/4a1329daa6733a0d-1536.webp"
   },
   "avatars": {
     "pe1": "/showcase/avatars/pe1.svg",
@@ -36,12 +92,25 @@
   },
   "gallery": {
     "mikawa-cnc": [
-      "/showcase/gallery/mikawa-1.svg",
-      "/showcase/gallery/mikawa-2.svg",
-      "/showcase/gallery/mikawa-3.svg"
+      "/assets/ae7d6801b443a89d-1536.webp",
+      "/assets/a5c499ff908f4011-1536.webp",
+      "/assets/4cd0cd776215f624-1536.webp"
     ]
   },
   "brand": {
-    "appIcon": "/showcase/brand/app-icon.svg"
+    "appIcon": "/showcase/brand/app-icon.svg",
+    "about": "/assets/d82cef8032ad245c-1536.webp",
+    "bannerAsk": "/assets/6a2549857169609a-1536.webp",
+    "skyline": "/assets/08a0725a9453c201-2400.webp",
+    "skylineMobile": "/assets/cf032b39fc52060d-1200.webp"
+  },
+  "hero": {
+    "hr": "/assets/06b4d6d2aa560bfa-1536.webp",
+    "worker": "/assets/87cb6a663f924f7f-1536.webp"
+  },
+  "news": {
+    "dorm": "/assets/f82510911515df9f-1536.webp",
+    "interview": "/assets/17943fc048acb6b2-1536.webp",
+    "payslip": "/assets/30e693b66b5465f0-1536.webp"
   }
 }

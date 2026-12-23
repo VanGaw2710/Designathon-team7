@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { IconButton, Avatar, Button, Icon, InlineNote, Logo, MatchChips, Segmented, Dialog, Toggle, toast, FilterGroup, Surface, Badge } from "@vn/components/ui";
+import { IconButton, Avatar, Button, Icon, InlineNote, HitogoMark, Logo, MatchChips, Segmented, Dialog, Toggle, toast, FilterGroup, Surface, Badge } from "@vn/components/ui";
 import {
   D, OA_WEB_URL, RECOMMEND_MIN, RECOMMEND_WEEKLY_CAP, STATUS_TONE, eventIcs, getOaLang, setOaLang, t,
   type GroupMember, type Lang, type OaEvent, type OaJob, type QuestionId, type Recommend, type StatusId, type StatusUpdate,
@@ -29,14 +29,14 @@ type WidgetActions = {
 };
 
 /** BR6 + AC5: Toast trước, rồi mở link ngoài ở tab mới. */
-function openWeb(message = t("Đang mở KINTRA…", "Opening KINTRA…")) {
+function openWeb(message = t("Đang mở HitoGo…", "Opening HitoGo…")) {
   toast(message, "arrow-up-right");
   setTimeout(() => window.open(OA_WEB_URL, "_blank", "noopener,noreferrer"), 450);
 }
 
 /** Đổi VI / EN. Khung chat dựng lại từ đầu khi đổi để không lẫn hai thứ tiếng. */
-function LangToggle({ lang, onChange, size }: { lang: Lang; onChange: (l: Lang) => void; size?: "sm" }) {
-  return <Segmented label={t("Ngôn ngữ", "Language")} size={size} value={lang} onChange={onChange} options={[{ value: "vi", label: "VI" }, { value: "en", label: "EN" }]} />;
+function LangToggle({ lang, onChange }: { lang: Lang; onChange: (l: Lang) => void }) {
+  return <Segmented label={t("Ngôn ngữ", "Language")} value={lang} onChange={onChange} options={[{ value: "vi", label: "VI" }, { value: "en", label: "EN" }]} />;
 }
 
 export default function ZaloOaPage() {
@@ -81,25 +81,25 @@ export default function ZaloOaPage() {
         <div className="flex items-center gap-2 h-11">
           <Link href="/hub" className="pressable rounded-xl px-1" aria-label={t("Trang giới thiệu", "Home")}><Logo compact /></Link>
           <p className="flex-1 min-w-0 truncate t-sm text-muted"><span className="font-semibold text-fg">Zalo OA</span> {t("(mô phỏng)", "(simulated)")}</p>
-          <span className="w-[92px]"><LangToggle lang={lang} onChange={setLang} size="sm" /></span>
+          <span className="w-[92px]"><LangToggle lang={lang} onChange={setLang} /></span>
           <IconButton size="sm" icon="sliders-02" label={t("Tuỳ chọn kịch bản", "Scenario options")} onClick={() => setSheet(true)} />
         </div>
-        <Segmented label={t("Kịch bản demo", "Demo scenario")} size="sm" options={SCENARIOS} value={scenario} onChange={pick} />
+        <Segmented label={t("Kịch bản demo", "Demo scenario")} options={SCENARIOS} value={scenario} onChange={pick} />
       </header>
 
       {/* ≥ 1024px: bảng điều khiển bên trái */}
       <section data-id="zalo-oa-panel" className="hidden lg:flex flex-col gap-8 flex-1 max-w-[560px] max-h-dvh overflow-y-auto no-scrollbar py-10">
         <div className="flex items-center justify-between gap-4">
           <Link href="/hub" className="pressable rounded-xl"><Logo /></Link>
-          <span className="w-[104px]"><LangToggle lang={lang} onChange={setLang} size="sm" /></span>
+          <span className="w-[104px]"><LangToggle lang={lang} onChange={setLang} /></span>
         </div>
         <div>
           <p className="t-eyebrow mb-4">{t("Cửa vào thứ 2 · Zalo OA (mô phỏng)", "Second entry point · Zalo OA (simulated)")}</p>
           <h1 className="t-h1">{t("Có hồ sơ mà không cần mở web", "A profile without opening the web")}</h1>
           <p className="t-lg text-muted mt-3">
             {t(
-              "Lần đầu, người lao động trả lời 3 câu bằng tin nhắn (không cần gửi ảnh) và nhận 3 tiêu chí cùng 3 công ty phù hợp. Lần sau, OA gửi trạng thái đơn và việc mới. Mọi nút “Xem chi tiết” mở website KINTRA.",
-              "On the first visit, workers answer 3 questions by message (no photo needed) and get their 3 criteria plus 3 matching companies. After that, the OA sends application updates and new jobs. Every “View details” button opens the KINTRA website.",
+              "Lần đầu, người lao động trả lời 3 câu bằng tin nhắn (không cần gửi ảnh) và nhận 3 tiêu chí cùng 3 công ty phù hợp. Lần sau, OA gửi trạng thái đơn và việc mới. Mọi nút “Xem chi tiết” mở website HitoGo.",
+              "On the first visit, workers answer 3 questions by message (no photo needed) and get their 3 criteria plus 3 matching companies. After that, the OA sends application updates and new jobs. Every “View details” button opens the HitoGo website.",
             )}
           </p>
         </div>
@@ -174,7 +174,7 @@ function Controls(props: {
         <Surface pad="md" className="grid gap-4">
           <p className="t-sub">{t("Sự kiện · tham quan nhà máy, hội chợ việc làm", "Events · factory visits, job fairs")}</p>
           <ol className="grid gap-2 t-base text-muted list-decimal pl-5">
-            <li>{t("OA gợi ý hoạt động gần bạn (職場見学, hội chợ) kèm địa điểm, nội dung, độ tuổi.", "The OA suggests nearby activities (職場見学, job fairs) with location, content and age range.")}</li>
+            <li>{t("OA gợi ý hoạt động gần bạn (職場見学, hội chợ) kèm địa điểm, nội dung và ai có thể tham gia.", "The OA suggests nearby activities (職場見学, job fairs) with location, content and who can join.")}</li>
             <li>{t("“Quan tâm” thêm vào lịch (tải file .ics, nhắc trước 1 ngày).", "“Interested” adds it to the calendar (.ics file, reminder 1 day before).")}</li>
             <li>{t("“Không quan tâm” ẩn thẻ thành một dòng nhỏ để tin cập nhật đơn không bị trôi.", "“Not interested” collapses the card into one line so application updates don’t get buried.")}</li>
           </ol>
@@ -234,11 +234,11 @@ function StatusBar() {
   );
 }
 
-/** Avatar OA KINTRA (không dùng logo Zalo — BR8). */
+/** Avatar OA HitoGo (không dùng logo Zalo — BR8). */
 function OaAvatar({ size = 40 }: { size?: number }) {
   return (
-    <span className="grid shrink-0 place-items-center rounded-full ink" style={{ width: size, height: size }} aria-hidden>
-      <svg width={size * 0.45} height={size * 0.45} viewBox="0 0 16 16" fill="none"><path d="M2.5 3.5 6 12.5 8 7.5 10 12.5 13.5 3.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+    <span className="grid shrink-0 place-items-center rounded-full bg-surface" style={{ width: size, height: size }} aria-hidden>
+      <HitogoMark size={size * 0.66} />
     </span>
   );
 }
@@ -254,7 +254,7 @@ function ChatHeader({ typing, onInfo }: { typing: boolean; onInfo?: () => void }
         <span className="rounded-full ring-2 ring-(--chat-header-fg)/30"><OaAvatar /></span>
         <span className="flex min-w-0 flex-col">
           <span className="flex items-center gap-1">
-            <span className="truncate t-lg font-bold">KINTRA</span>
+            <span className="truncate t-lg font-bold">HitoGo</span>
             <span className="inline-flex shrink-0 text-(--chat-verified)"><Icon name="check-verified" size={16} solid label={t("Official Account đã xác thực", "Verified Official Account")} /></span>
           </span>
           <span key={String(typing)} className="truncate t-sm text-(--chat-header-fg-muted) animate-[zen-fade-in_var(--motion-base)_var(--ease-standard)_both]" data-id="zalo-oa-header-subtitle">
@@ -516,10 +516,10 @@ function OaIntro() {
         <span className="rounded-full ring-4 ring-(--chat-bubble-in-bg)"><OaAvatar size={64} /></span>
         <div>
           <p className="flex items-center justify-center gap-1 t-sub">
-            KINTRA
+            HitoGo
             <span className="inline-flex text-(--chat-verified)"><Icon name="check-verified" size={18} solid label={t("Official Account đã xác thực", "Verified Official Account")} /></span>
           </p>
-          <p className="t-sm text-(--chat-meta)">{t("Official Account · Việc làm cho người Việt tại Aichi", "Official Account · Jobs for Vietnamese workers in Aichi")}</p>
+          <p className="t-sm text-(--chat-meta)">{t("Official Account · Việc làm cho người Việt tại Nhật", "Official Account · Jobs for Vietnamese workers in Japan")}</p>
         </div>
         <ul className="flex flex-wrap justify-center gap-1.5" aria-label={t("Cam kết", "Commitments")}>
           {[
@@ -527,11 +527,11 @@ function OaIntro() {
             { icon: "clock-fast-forward", t: t("Nhà máy trả lời trong 24h", "Factories reply within 24h") },
             { icon: "translate", t: t("Tiếng Việt 7h–22h", "Vietnamese support 7:00–22:00") },
           ].map((x) => (
-            <Badge as="li" key={x.t} size="md" icon={x.icon as "shield-tick"} className="bg-(--chat-canvas) text-fg">{x.t}</Badge>
+            <Badge as="li" key={x.t} icon={x.icon as "shield-tick"} className="bg-(--chat-canvas) text-fg">{x.t}</Badge>
           ))}
         </ul>
         <Button size="sm" variant={follow ? "secondary" : "primary"} icon={follow ? "check" : "plus"} className="mt-1 min-w-[140px]" aria-pressed={follow}
-          onClick={() => { setFollow((v) => !v); if (!follow) toast(t("Đã quan tâm KINTRA · bạn sẽ nhận báo việc mới tại đây", "Following KINTRA · new jobs will arrive here"), "bell-01"); }}>
+          onClick={() => { setFollow((v) => !v); if (!follow) toast(t("Đã quan tâm HitoGo · bạn sẽ nhận báo việc mới tại đây", "Following HitoGo · new jobs will arrive here"), "bell-01"); }}>
           <span key={String(follow)} className="animate-[zen-fade-in_var(--motion-base)_var(--ease-standard)_both]">{follow ? t("Đã quan tâm", "Following") : t("Quan tâm", "Follow")}</span>
         </Button>
       </div>
@@ -566,7 +566,7 @@ function WelcomeCard({ radius, onStart }: { radius: string; onStart?: () => void
       </ol>
       <div className="flex items-center gap-3 rounded-[var(--radius-base)] bg-(--chat-canvas) px-3 py-2.5">
         <Icon name="stars-01" size={18} solid className="text-brand shrink-0" />
-        <p className="t-sm">{t("Bạn nhận lại 3 tiêu chí và 3 công ty phù hợp, bấm “Xem chi tiết” để mở trên KINTRA.", "You get your 3 criteria and 3 matching companies; tap “View details” to open them on KINTRA.")}</p>
+        <p className="t-sm">{t("Bạn nhận lại 3 tiêu chí và 3 công ty phù hợp, bấm “Xem chi tiết” để mở trên HitoGo.", "You get your 3 criteria and 3 matching companies; tap “View details” to open them on HitoGo.")}</p>
       </div>
       <Button block className="t-lg" icon={onStart ? "rocket" : "check"} disabled={!onStart} onClick={onStart}>{onStart ? START() : t("Đã bắt đầu", "Started")}</Button>
     </article>
@@ -635,7 +635,7 @@ function AssessWidget({ answers, radius = "" }: { answers: Answers; radius?: str
 // ---- Widget: Cập nhật ứng tuyển (BR7) -------------------------------------------
 function StatusBadge({ s }: { s: StatusId }) {
   const tone = STATUS_TONE[s];
-  return <Badge size="md" tone={tone === "neutral" ? "brand" : tone}>{D().STATUS_LABEL[s]}</Badge>;
+  return <Badge tone={tone === "neutral" ? "brand" : tone}>{D().STATUS_LABEL[s]}</Badge>;
 }
 
 /** Khối tên việc: logo nhà máy · tên việc · nhà máy (+ dòng phụ) · lương tháng và lương giờ. */
@@ -737,10 +737,10 @@ function GroupChat({ data, onBack }: { data: Recommend; onBack: () => void }) {
       </header>
       <div className="flex items-center gap-2 px-4 py-2 bg-(--chat-surface) border-b border-hair t-sm">
         <Icon name="calendar-check" size={16} className="text-(--chat-link) shrink-0" />
-        <span className="truncate"><b>{t("Đã ghim:", "Pinned:")}</b> {t("Phỏng vấn online thứ Tư 18/11, 10:00", "Online interview Wed Nov 18, 10:00")}</span>
+        <span className="truncate"><b>{t("Đã ghim:", "Pinned:")}</b> {t("Phỏng vấn online", "Online interview")} {D().INTERVIEW_AT}</span>
       </div>
       <div className="flex-1 min-h-0 overflow-y-auto px-3 pb-3">
-        <div role="separator" className="flex justify-center py-3"><span className="rounded-full bg-(--chat-separator-bg) px-3 py-1 t-sm text-(--chat-separator-fg)">{t("Bạn đã tham gia nhóm qua KINTRA", "You joined via KINTRA")}</span></div>
+        <div role="separator" className="flex justify-center py-3"><span className="rounded-full bg-(--chat-separator-bg) px-3 py-1 t-sm text-(--chat-separator-fg)">{t("Bạn đã tham gia nhóm qua HitoGo", "You joined via HitoGo")}</span></div>
         {posts.map((p, i) => {
           const admin = D().GROUP_ADMINS[p.by];
           const head = posts[i - 1]?.by !== p.by;
@@ -873,15 +873,15 @@ function OaProfilePanel({ onBack }: { onBack: () => void }) {
   const [hidden, setHidden] = useState(false);
   const [more, setMore] = useState(false);
   return (
-    <aside data-id="zalo-oa-profile" aria-label={t("Hồ sơ KINTRA", "KINTRA profile")} className="flex flex-col flex-1 min-h-0 animate-[zen-slide-in-right_var(--motion-slow)_var(--ease-spring)_both]">
+    <aside data-id="zalo-oa-profile" aria-label={t("Hồ sơ HitoGo", "HitoGo profile")} className="flex flex-col flex-1 min-h-0 animate-[zen-slide-in-right_var(--motion-slow)_var(--ease-spring)_both]">
       <PanelHeader title={t("Thông tin", "Info")} onBack={onBack} />
       <div className="flex-1 min-h-0 overflow-y-auto bg-(--chat-canvas) grid content-start gap-2 pb-4">
         <PanelBlock>
           <div className="grid justify-items-center gap-2 px-4 pt-6 pb-4 text-center">
             <OaAvatar size={88} />
-            <h3 className="mt-1 flex items-center gap-1 t-h4">KINTRA<span className="inline-flex text-(--chat-verified)"><Icon name="check-verified" size={20} solid label={t("Đã xác thực", "Verified")} /></span></h3>
-            <Badge size="md" className="bg-(--chat-list-active) text-(--chat-link)">Official Account</Badge>
-            <p className="t-base text-(--chat-meta)">{t("Việc làm · Aichi · 12,4k người quan tâm", "Jobs · Aichi · 12.4k followers")}</p>
+            <h3 className="mt-1 flex items-center gap-1 t-h4">HitoGo<span className="inline-flex text-(--chat-verified)"><Icon name="check-verified" size={20} solid label={t("Đã xác thực", "Verified")} /></span></h3>
+            <Badge className="bg-(--chat-list-active) text-(--chat-link)">Official Account</Badge>
+            <p className="t-base text-(--chat-meta)">{t("Việc làm · Nhật Bản · 12,4k người quan tâm", "Jobs · Japan · 12.4k followers")}</p>
             <div className="mt-2 grid w-full grid-cols-2 gap-2">
               <Button variant={follow ? "secondary" : "primary"} icon={follow ? "check" : "plus"} onClick={() => setFollow((v) => !v)}>
                 <span key={String(follow)} className="animate-[zen-fade-in_var(--motion-base)_var(--ease-standard)_both]">{follow ? t("Đã quan tâm", "Following") : t("Quan tâm", "Follow")}</span>
@@ -900,8 +900,8 @@ function OaProfilePanel({ onBack }: { onBack: () => void }) {
             <p className="t-sub">{t("Giới thiệu", "About")}</p>
             <p key={String(more)} className={`t-base text-muted animate-[zen-fade-in_var(--motion-base)_var(--ease-standard)_both] ${more ? "" : "line-clamp-3"}`}>
               {t(
-                "KINTRA giúp người Việt ở Aichi tìm việc đúng visa, gần nơi ở. AI chấm mức phù hợp giữa hồ sơ và tin tuyển dụng, nhà máy cam kết trả lời trong 24 giờ. Miễn phí cho người lao động, không thu phí giới thiệu. Nhân viên nói tiếng Việt hỗ trợ 7h–22h mỗi ngày.",
-                "KINTRA helps Vietnamese workers in Aichi find jobs that match their visa, close to where they live. AI scores the fit between a profile and each job post, and factories commit to replying within 24 hours. Free for workers, with no placement fee. Vietnamese-speaking staff help from 7:00 to 22:00 every day.",
+                "HitoGo giúp người Việt ở Nhật tìm việc đúng visa, gần nơi ở. AI chấm mức phù hợp giữa hồ sơ và tin tuyển dụng, nhà máy cam kết trả lời trong 24 giờ. Miễn phí cho người lao động, không thu phí giới thiệu. Nhân viên nói tiếng Việt hỗ trợ 7h–22h mỗi ngày.",
+                "HitoGo helps Vietnamese workers in Japan find jobs that match their visa, close to where they live. AI scores the fit between a profile and each job post, and factories commit to replying within 24 hours. Free for workers, with no placement fee. Vietnamese-speaking staff help from 7:00 to 22:00 every day.",
               )}
             </p>
             <button type="button" onClick={() => setMore((v) => !v)} className="pressable justify-self-start t-base font-medium text-(--chat-link)">{more ? t("Thu gọn", "Show less") : t("Xem thêm", "Show more")}</button>
@@ -909,8 +909,8 @@ function OaProfilePanel({ onBack }: { onBack: () => void }) {
         </PanelBlock>
         <PanelBlock>
           <PanelRow icon="clock" label={t("Giờ hỗ trợ", "Support hours")} value="7:00–22:00" info />
-          <PanelRow icon="marker-pin-02" label={t("Khu vực", "Area")} value={t("Aichi, Nhật Bản", "Aichi, Japan")} info />
-          <PanelRow icon="globe-02" label={t("Website KINTRA", "KINTRA website")} onClick={() => openWeb()} />
+          <PanelRow icon="marker-pin-02" label={t("Khu vực", "Area")} value={t("Nhật Bản", "Japan")} info />
+          <PanelRow icon="globe-02" label={t("Website HitoGo", "HitoGo website")} onClick={() => openWeb()} />
         </PanelBlock>
         <PanelBlock>
           <PanelRow icon="image-plus" label={t("Ảnh, file, link", "Photos, files, links")} />
@@ -942,7 +942,7 @@ function GroupInfoPanel({ title, factory, onBack, onMembers, onLeave }: { title:
           <div className="grid justify-items-center gap-2 px-4 pt-6 pb-2 text-center">
             <span className="rounded-full overflow-hidden"><FactoryLogo name={factory} size={88} /></span>
             <h3 className="mt-1 t-h4">{title}</h3>
-            <Badge size="md" className="bg-(--chat-canvas) text-(--chat-link)">{t("Cộng đồng", "Community")}</Badge>
+            <Badge className="bg-(--chat-canvas) text-(--chat-link)">{t("Cộng đồng", "Community")}</Badge>
           </div>
           <div className="grid grid-cols-3 gap-1 px-4 pb-4">
             <RoundAction icon="search-md" label={t("Tìm tin nhắn", "Search messages")} />
@@ -1021,7 +1021,7 @@ const initials = (n: string) => { const p = n.trim().split(/\s+/); return (p.len
 function AddFriendIcon({ size = 22 }: { size?: number }) {
   return (
     <span className="relative inline-flex" style={{ width: size, height: size }} aria-hidden>
-      <Icon name="user" size={size} />
+      <Icon name="user" />
       <span className="absolute -top-0.5 -right-1 grid place-items-center rounded-full bg-[inherit]" style={{ width: size * 0.5, height: size * 0.5 }}>
         <Icon name="plus" size={Math.round(size * 0.5)} />
       </span>
@@ -1051,7 +1051,7 @@ function UserProfilePanel({ m, onBack }: { m: GroupMember; onBack: () => void })
       <div className="relative z-10 -mt-16 grid justify-items-center gap-2 px-6 pb-6 text-center">
         <span className="grid size-[120px] place-items-center rounded-full border-4 border-white bg-(--chat-header-bg) bg-(image:--chat-header-gradient) text-[44px] font-semibold text-white shadow-[var(--shadow-bottom-2)] animate-[zen-pop_var(--motion-slower)_var(--ease-bounce)]" aria-hidden>{initials(name)}</span>
         <h3 className="mt-2 flex items-center gap-2 t-h3">{m.me ? `${name} (${t("Bạn", "You")})` : name}</h3>
-        {m.admin && <Badge size="md" tone={m.admin === "lead" ? "warning" : "brand"}>{m.note}</Badge>}
+        {m.admin && <Badge tone={m.admin === "lead" ? "warning" : "brand"}>{m.note}</Badge>}
         {m.me ? (
           <p className="t-lg text-muted">{t("Đây là trang cá nhân của bạn trong cộng đồng.", "This is your profile in the community.")}</p>
         ) : (
@@ -1089,7 +1089,7 @@ function EventWidget({ data, radius = "", actions }: { data: OaEvent; radius?: s
     { icon: "calendar", v: `${data.date} · ${data.time}` },
     { icon: "marker-pin-02", v: `${data.place} · ${t(`cách bạn ${data.km} km`, `${data.km} km from you`)}` },
     { icon: "briefcase", v: data.scope },
-    { icon: "users", v: `${data.age} · ${data.who}` },
+    { icon: "users", v: data.who },
   ];
   return (
     <article data-id="zalo-oa-widget-event" className={`p-4 grid gap-3 overflow-hidden ${WIDGET} ${radius}`}>
@@ -1158,10 +1158,9 @@ function EventCover({ data }: { data: OaEvent }) {
           </g>
         )}
       </svg>
-      <Badge size="md" className="absolute left-3 top-3 bg-(--chat-surface) font-semibold text-fg tnum shadow-[var(--shadow-bottom-1)]">
-        <Icon name="calendar" size={14} className="text-(--chat-link)" />{data.badge}
-      </Badge>
-      <Badge size="md" className="absolute right-3 bottom-3 bg-(--chat-surface)/90 text-fg">{data.jp}</Badge>
+      {/* QC 2026-12-23: icon đi qua prop của Badge. Đặt trong phần chữ thì icon chiếm riêng 1 dòng, đẩy ngày rớt khỏi nhãn */}
+      <Badge icon="calendar" className="absolute left-3 top-3 bg-(--chat-surface) font-semibold text-fg tnum shadow-[var(--shadow-bottom-1)] [&>svg]:text-(--chat-link)">{data.badge}</Badge>
+      <Badge className="absolute right-3 bottom-3 bg-(--chat-surface)/90 text-fg">{data.jp}</Badge>
     </div>
   );
 }
@@ -1176,14 +1175,14 @@ function downloadIcs(e: OaEvent) {
 const greeting = (): NewMsg[] => [
   { kind: "oa-intro" },
   { kind: "day", text: t("Hôm nay", "Today") },
-  { kind: "text", from: "bot", text: t("Xin chào bạn! Mình là trợ lý tìm việc của KINTRA.", "Hi there! I’m the job assistant of KINTRA.") },
+  { kind: "text", from: "bot", text: t("Xin chào bạn! Mình là trợ lý tìm việc của HitoGo.", "Hi there! I’m the job assistant of HitoGo.") },
   { kind: "text", from: "bot", text: t("Mình giúp bạn tìm việc đúng visa, gần nơi ở, và báo kết quả ứng tuyển ngay trong Zalo.", "I help you find jobs that match your visa, close to home, and send your application results right here in Zalo.") },
   { kind: "welcome" },
 ];
 
 /** Câu hỏi nhanh trước khi bắt đầu — trả lời các lo lắng thường gặp. */
 const faq = (): Record<string, string[]> => ({
-  [t("Có mất phí không?", "Is it free?")]: [t("Hoàn toàn miễn phí cho người lao động. KINTRA không thu phí giới thiệu.", "It’s completely free for workers. KINTRA charges no placement fee.")],
+  [t("Có mất phí không?", "Is it free?")]: [t("Hoàn toàn miễn phí cho người lao động. HitoGo không thu phí giới thiệu.", "It’s completely free for workers. HitoGo charges no placement fee.")],
   [t("Cần chuẩn bị gì?", "What do I need?")]: [t("Không cần chuẩn bị gì. Bạn chỉ cần biết loại visa của mình (dòng 在留資格 trên thẻ cư trú). Các câu sau bấm chọn hoặc gõ là xong.", "Nothing special. You only need to know your visa type (the 在留資格 line on your residence card). For the other questions, just tap or type.")],
   [t("Hỏi người thật", "Talk to a person")]: [t("Nhân viên nói tiếng Việt trực 7h–22h mỗi ngày. Bạn cứ nhắn ở đây, mình chuyển cho bạn ấy nhé.", "Vietnamese-speaking staff are online 7:00–22:00 every day. Just message here and I’ll pass it on.")],
 });
@@ -1219,7 +1218,7 @@ function FirstRunChat() {
       later(1500, () => {
         push(
           { kind: "assess", answers: a },
-          { kind: "text", from: "bot", text: t("Hồ sơ đã lưu theo tài khoản Zalo của bạn. Mở KINTRA trên web sẽ không phải trả lời lại 3 câu.", "Your profile is saved to your Zalo account. On the KINTRA website you won’t need to answer the 3 questions again.") },
+          { kind: "text", from: "bot", text: t("Hồ sơ đã lưu theo tài khoản Zalo của bạn. Mở HitoGo trên web sẽ không phải trả lời lại 3 câu.", "Your profile is saved to your Zalo account. On the HitoGo website you won’t need to answer the 3 questions again.") },
         );
         setStage("done");
         setBusy(false);
@@ -1245,7 +1244,7 @@ function FirstRunChat() {
       if (viaChip || /bat dau|tim viec|start|begin/.test(norm(text))) return ask("q1");
       return bot([t("Bạn bấm “Bắt đầu tìm việc” hoặc gõ “bắt đầu” để mình hỏi 3 câu nhé.", "Tap “Start job search” or type “start” and I’ll ask you 3 questions.")]);
     }
-    if (stage === "done" || stage === "evaluating") return bot([t("Bấm “Xem chi tiết” ở công ty bạn quan tâm để mở trên KINTRA. Muốn trả lời lại thì chọn “Làm lại từ đầu”.", "Tap “View details” on a company to open it on KINTRA. To answer again, choose “Start over”.")]);
+    if (stage === "done" || stage === "evaluating") return bot([t("Bấm “Xem chi tiết” ở công ty bạn quan tâm để mở trên HitoGo. Muốn trả lời lại thì chọn “Làm lại từ đầu”.", "Tap “View details” on a company to open it on HitoGo. To answer again, choose “Start over”.")]);
 
     const q = stage;
     if (q === "q1" && text === UNSURE()) return bot([t("Không sao. Bạn xem dòng 在留資格 trên thẻ cư trú rồi gõ lại giúp mình, ví dụ “kỹ năng đặc định sản xuất” hoặc “thực tập sinh”.", "No problem. Check the 在留資格 line on your residence card and type it here, e.g. “specified skilled worker manufacturing” or “technical intern”.")]);
@@ -1337,7 +1336,7 @@ function EventChat() {
     { kind: "day", text: t("Hôm qua", "Yesterday") },
     { kind: "status", data: D().STATUS_UPDATES.interview },
     { kind: "day", text: t("Hôm nay", "Today") },
-    { kind: "text", from: "bot", text: t("Tuần này có 2 hoạt động gần bạn. Đi tham quan trước giúp bạn biết rõ chỗ làm, lương và ký túc xá trước khi nộp hồ sơ.", "There are 2 activities near you this week. Visiting first helps you see the workplace, pay and dormitory before you apply.") },
+    { kind: "text", from: "bot", text: t("Sắp tới có 2 hoạt động gần bạn. Đi tham quan trước giúp bạn biết rõ chỗ làm, lương và ký túc xá trước khi nộp hồ sơ.", "There are 2 activities coming up near you. Visiting first helps you see the workplace, pay and dormitory before you apply.") },
     ...D().EVENTS.map((e) => ({ kind: "event" as const, data: e })),
   ]);
   const [events, setEvents] = useState<Record<string, "yes" | "no">>({});

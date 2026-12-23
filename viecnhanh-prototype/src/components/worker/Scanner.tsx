@@ -35,8 +35,8 @@ export function Scanner({ onResult, done }: { onResult: (r: ScanResult) => void;
 
   return (
     <div ref={root}>
-      <div className="relative rounded-[24px] ink p-4 overflow-hidden">
-        <div className="relative mx-auto aspect-[1.586] max-w-[380px]">
+      <div className="relative rounded-2xl ink p-3 overflow-hidden">
+        <div className="relative mx-auto h-50 sm:h-auto sm:aspect-[1.586] max-w-[380px]">
           {photo ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={photo} alt={t("Ảnh thẻ bạn đã chọn", "選択したカード写真", "Selected residence card photo")} className="absolute inset-0 size-full object-cover rounded-xl" />
@@ -52,12 +52,12 @@ export function Scanner({ onResult, done }: { onResult: (r: ScanResult) => void;
             <span key={c} className={`corner absolute size-8 border-[var(--color-content-on-accent)] ${c}`} aria-hidden />
           ))}
           {phase === "done" && (
-            <Badge size="md" icon="check" className="absolute right-2 bottom-2 bg-[var(--color-bg-inverse-solid)] text-[var(--color-content-neutral-strongest)] animate-[zen-pop_var(--motion-slow)_var(--ease-bounce)]">
+            <Badge icon="check" className="absolute right-2 bottom-2 bg-[var(--color-bg-inverse-solid)] text-[var(--color-content-neutral-strongest)] animate-[zen-pop_var(--motion-slow)_var(--ease-bounce)]">
               {t("Đã đọc", "読取済み", "Scanned")}
             </Badge>
           )}
         </div>
-        <p className="text-center t-sm mt-4 muted-ink" aria-live="polite">
+        <p className="text-center t-sm mt-3 muted-ink" aria-live="polite">
           {phase === "idle" && t("Đặt mặt trước thẻ cư trú vào khung", "在留カードの表を枠に合わせてください", "Place front of residence card in frame")}
           {phase === "scan" && t("Đang đọc tên, tư cách lưu trú và hạn thẻ…", "氏名・在留資格・有効期限を読み取り中…", "Reading name, visa status & expiry…")}
           {phase === "done" && t("Đọc xong. Kiểm tra lại thông tin bên dưới.", "読み取り完了。下の情報をご確認ください。", "Scan complete. Review details below.")}
@@ -87,19 +87,18 @@ function SampleCard() {
   const t = useT();
   return (
     <div className="absolute inset-0 rounded-xl bg-[var(--color-bg-inverse-solid)] text-[var(--color-content-neutral-strongest)] p-[5%] overflow-hidden select-none" aria-label={t("Thẻ cư trú mẫu", "見本在留カード", "Sample residence card")}>
-      <div className="flex items-center justify-between">
-        <span className="font-semibold text-[clamp(10px,3.4vw,14px)]">在留カード · RESIDENCE CARD</span>
-        <span className="mono text-[clamp(8px,2.4vw,10px)] opacity-60">No. ●●●● ●●●● 47</span>
+      <div className="flex items-center justify-between gap-2">
+        <span className="t-sm font-semibold whitespace-nowrap">在留カード</span>
+        <span className="rounded-full bg-highlight px-3 py-1 t-sm">{t("Thẻ mẫu", "見本", "Sample")}</span>
       </div>
-      <div className="mt-[6%] grid grid-cols-[1fr_26%] gap-[4%] text-[clamp(9px,2.8vw,12px)] leading-tight">
-        <div className="space-y-[7%]">
-          <p className="relative"><span className="ocr-box invisible absolute -inset-x-1.5 -inset-y-1 rounded-md ring-2 ring-[var(--color-bg-neutral-solid)] bg-[color-mix(in_oklab,var(--color-bg-neutral-solid)_8%,transparent)]" aria-hidden /><span className="opacity-50 block text-[0.8em]">氏名 NAME</span><b>NGUYEN TUAN ANH</b></p>
-          <p className="relative"><span className="ocr-box invisible absolute -inset-x-1.5 -inset-y-1 rounded-md ring-2 ring-[var(--color-bg-neutral-solid)] bg-[color-mix(in_oklab,var(--color-bg-neutral-solid)_8%,transparent)]" aria-hidden /><span className="opacity-50 block text-[0.8em]">在留資格 STATUS</span><b>特定技能1号 (工業製品製造業)</b></p>
-          <p className="relative"><span className="ocr-box invisible absolute -inset-x-1.5 -inset-y-1 rounded-md ring-2 ring-[var(--color-bg-neutral-solid)] bg-[color-mix(in_oklab,var(--color-bg-neutral-solid)_8%,transparent)]" aria-hidden /><span className="opacity-50 block text-[0.8em]">在留期間 PERIOD · 満了日</span><b>2028年03月31日</b></p>
+      <div className="mt-2 grid grid-cols-[1fr_22%] gap-[4%] t-sm !leading-tight">
+        <div className="space-y-2">
+          <p className="relative"><span className="ocr-box invisible absolute -inset-x-1.5 -inset-y-1 rounded-md ring-2 ring-[var(--color-bg-neutral-solid)] bg-[color-mix(in_oklab,var(--color-bg-neutral-solid)_8%,transparent)]" aria-hidden /><span className="text-muted block">氏名 NAME</span><b>NGUYEN TUAN ANH</b></p>
+          <p className="relative"><span className="ocr-box invisible absolute -inset-x-1.5 -inset-y-1 rounded-md ring-2 ring-[var(--color-bg-neutral-solid)] bg-[color-mix(in_oklab,var(--color-bg-neutral-solid)_8%,transparent)]" aria-hidden /><span className="text-muted block">在留資格 STATUS</span><b>特定技能1号 (製造)</b></p>
+          <p className="relative"><span className="ocr-box invisible absolute -inset-x-1.5 -inset-y-1 rounded-md ring-2 ring-[var(--color-bg-neutral-solid)] bg-[color-mix(in_oklab,var(--color-bg-neutral-solid)_8%,transparent)]" aria-hidden /><span className="text-muted block">満了日 PERIOD</span><b>2028年03月31日</b></p>
         </div>
         <div className="rounded-lg bg-subtle grid place-items-center"><Icon name="user" size={28} className="opacity-40" /></div>
       </div>
-      <span className="absolute -right-[8%] bottom-[10%] rotate-[-18deg] mono font-bold tracking-[0.3em] text-[clamp(16px,6vw,26px)] opacity-[0.12]">SAMPLE · MẪU</span>
     </div>
   );
 }

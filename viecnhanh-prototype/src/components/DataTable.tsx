@@ -73,7 +73,7 @@ export function RowLink({ href, className = "", ...rest }: { href: string; class
 export function DataTable<R>({ caption, columns, rows, rowKey, size = "md", flat, top, rowTone, rowId, selection, empty, className = "" }: DataTableProps<R>) {
   const cls = (c: Column<R>) => [c.from && FROM[c.from], c.align === "right" && "text-right", !c.wrap && "whitespace-nowrap", c.className].filter(Boolean).join(" ") || undefined;
   const table = (
-    <div className="overflow-x-auto">
+    <div className="relative overflow-x-auto">
       <table className={`table table-${size} ${top ? "table-top" : ""}`}>
         <caption className="sr-only">{caption}</caption>
         <thead>

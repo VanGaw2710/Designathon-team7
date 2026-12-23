@@ -1,18 +1,19 @@
 "use client";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { ButtonLink, Avatar, Button, Icon, InlineNote, Segmented, toast, Surface, Badge, VerifyBadge, EmptyState } from "@vn/components/ui";
-import { Screen, TopBar } from "@vn/components/worker/Shell";
-import { AppCard, useMyApps } from "@vn/components/worker/Applications";
+import { ButtonLink, Avatar, Button, Icon, InlineNote, Segmented, toast, Surface, Badge, Meter, VerifyBadge, EmptyState } from "@vn/components/ui";
+import { Screen, SignOutSheet, TopBar } from "@vn/components/worker/Shell";
+import { ProgressSummary, useMyApps } from "@vn/components/worker/Applications";
+import { OpportunityMap } from "@vn/components/worker/OpportunityMap";
 import { PlusSheet, type PlusReason } from "@vn/components/worker/PlusSheet";
-import { CERTS, JLPT, SKILLS, VISAS, type SkillId } from "@vn/lib/data";
+import { CERTS, JLPT, SKILLS, VISAS, prefName, type SkillId } from "@vn/lib/data";
 import { cityName, useLang, useT, type WLang } from "@vn/lib/i18n";
+import { profileItems } from "@vn/lib/profile-progress";
 import { simNow, useApp } from "@vn/lib/store";
 
 export default function Profile() {
-  const router = useRouter();
-  const { profile: p, auth, safetyDone, config, setConfig, logout, scanned, plus, clock } = useApp();
+  const { profile: p, auth, safetyDone, config, setConfig, scanned, plus, clock } = useApp();
+  const [leaving, setLeaving] = useState(false);
   const [sheet, setSheet] = useState<PlusReason | null>(null);
   const lang = useLang();
   const t = useT();
@@ -35,6 +36,8 @@ export default function Profile() {
   // N05.9: trạng thái gói Plus — trial / gifted quá hạn thì coi là hết hạn
   const plusSt = (plus.status === "trial" || plus.status === "gifted") && plus.until && plus.until < now ? "expired" : plus.status;
   const hasPlus = plusSt === "trial" || plusSt === "gifted";
+  const items = profileItems(p, { scanned, phone: auth?.method === "phone" });
+  const done = items.filter((x) => x.ok).length;
   const until = plus.until ? new Date(plus.until).toLocaleDateString(lang === "vi" ? "vi-VN" : lang === "ja" ? "ja-JP" : "en-GB") : "";
   const plusText = {
     none: t("Chưa dùng · ôn thi, CV tiếng Nhật, giấy tờ", "未利用 · 資格対策・履歴書・書類", "Not active · exam prep, Japanese CV, paperwork"),
@@ -45,14 +48,16 @@ export default function Profile() {
 
   return (
     <Screen>
-      <TopBar title={t("Hồ sơ của tôi", "マイページ", "My profile")} />
-      {/* Desktop: 2 cột — trái là thông tin cá nhân (sticky), phải là dashboard ứng tuyển. Mobile xếp chồng. */}
-      <div className="px-5 lg:px-0 grid gap-6 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:items-start">
-      <div className="grid gap-4 max-w-[640px] lg:sticky lg:top-[136px]">
-        <Surface as="section" pad="lg" className="flex items-center gap-4" data-reveal>
+      <TopBar titleAs="p" title={t("Hồ sơ của tôi", "マイページ", "My profile")} />
+      {/* Desktop: 2 cột — trái là thông tin cá nhân (sticky), phải là tiến độ ứng tuyển và bản đồ cơ hội.
+          Mobile 1 cột: 2 khung bỏ hộp (contents), bản đồ nằm ngay dưới hồ sơ nhờ order. */}
+      <div className="px-3 lg:px-0 grid grid-cols-1 gap-2.5 lg:gap-4 max-w-[680px] lg:max-w-none lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:items-start">
+      <div className="contents lg:grid lg:gap-3 lg:sticky lg:top-[116px]">
+        <Surface as="section" pad="lg" className="grid gap-3" data-reveal>
+          <div className="flex items-center gap-3">
           <Avatar name={p.name} size="lg" />
           <div className="min-w-0">
-            <h1 className="t-h4 truncate">{p.name}</h1>
+            <h1 className="t-h4">{p.name}</h1>
             <p className="t-sm text-muted">
               {lang === "ja" ? `${authLabel}でログイン中` : lang === "en" ? `Signed in with ${authLabel}` : `Đăng nhập bằng ${authLabel}`}
             </p>
@@ -63,17 +68,37 @@ export default function Profile() {
               {safetyDone && <Badge icon="award-01">{t("An toàn: hoàn thành", "安全教育：完了", "Safety: done")}</Badge>}
             </div>
           </div>
+          </div>
+          <div data-id="profile-progress">
+            <p className="flex justify-between gap-3 t-label"><span>{t("Hồ sơ hoàn thiện", "プロフィール完成度", "Profile complete")}</span><span className="tnum">{t(`${done}/${items.length} mục`, `${done}/${items.length}`, `${done}/${items.length}`)}</span></p>
+            <div className="mt-1.5"><Meter value={(done / items.length) * 100} label={t("Hồ sơ hoàn thiện", "プロフィール完成度", "Profile complete")} valueText={`${done}/${items.length}`} /></div>
+            {done < items.length && <p className="t-sm text-muted mt-1.5">{t("Còn thiếu: ", "未登録：", "Missing: ")}{items.filter((x) => !x.ok).map((x) => x[lang]).join(lang === "ja" ? "、" : ", ")}</p>}
+          </div>
+        </Surface>
+
+        <Surface as="section" pad="lg" data-reveal aria-labelledby="ct-h" data-id="profile-contact">
+          <h2 id="ct-h" className="t-sub mb-2">{t("Thông tin cá nhân", "基本情報", "Personal details")}</h2>
+          <dl className="grid gap-1.5">
+            <Row k={t("Họ tên", "氏名", "Name")} v={p.name} />
+            <Row k={t("Quốc tịch", "国籍", "Nationality")} v={{ VN: t("Việt Nam", "ベトナム", "Vietnam"), ID: t("Indonesia", "インドネシア", "Indonesia"), PH: t("Philippines", "フィリピン", "Philippines") }[p.nationality]} />
+            <Row k={t("Ngày sinh", "生年月日", "Date of birth")} />
+            <Row k={t("Điện thoại", "電話番号", "Phone")} v={auth?.method === "phone" ? t("Đã xác nhận khi đăng nhập", "ログイン時に確認済み", "Confirmed at sign-in") : undefined} />
+            <Row k={t("Quê quán", "出身地", "Hometown")} v={p.province || undefined} />
+            <Row k={t("Nơi đã làm", "職務経歴", "Work history")} />
+          </dl>
+          <p className="t-sm text-muted mt-2">{t("Nhà máy thấy họ tên và quốc tịch khi bạn nộp hồ sơ, không thấy số thẻ cư trú.", "応募すると工場に氏名と国籍が表示されます。在留カード番号は表示されません。", "Plants see your name and nationality when you apply, never your card number.")}</p>
         </Surface>
 
         <Surface as="section" pad="lg" data-reveal aria-labelledby="pf-h">
-          <div className="flex items-center justify-between mb-4">
-            <h2 id="pf-h" className="t-sub">{t("Hồ sơ AI dùng để chấm điểm", "AIが照合に使うプロフィール", "Profile used for AI matching")}</h2>
+          <div className="flex items-center justify-between mb-3">
+            <h2 id="pf-h" className="t-sub">{t("Thông tin so với yêu cầu việc", "求人との照合に使う情報", "Used to check job requirements")}</h2>
           </div>
-          <dl className="grid gap-4">
+          <dl className="grid gap-3">
             <Group title={t("Visa, thời gian & địa điểm", "在留資格・開始日・勤務地", "Visa, availability & location")} step={0}>
               <Row k={t("Tư cách lưu trú", "在留資格", "Residence status")} v={`${VISAS[p.visa][lang]} · ${t("hạn", "期限", "exp.")} ${expiry}`} />
               <Row k={t("Bắt đầu", "開始時期", "Availability")} v={startText} />
-              <Row k={t("Nơi ở", "居住地", "Location")} v={`${cityName(p.city, lang)}${p.relocate ? t(" · sẵn sàng ở ký túc xá", " · 寮への転居可", " · open to dorms") : ""}`} />
+              <Row k={t("Nơi ở", "居住地", "Location")} v={`${p.city ? cityName(p.city, lang) : prefName(p.prefecture, lang === "ja")}${p.relocate ? t(" · sẵn sàng ở ký túc xá", " · 寮への転居可", " · open to dorms") : ""}`} />
+              <Row k={t("Muốn làm ở", "希望勤務地", "Wants to work in")} v={p.workPrefs?.length ? p.workPrefs.map((x) => prefName(x, lang === "ja")).join(", ") : t("Ở đâu cũng được", "どこでも可", "Anywhere")} />
             </Group>
             <Group title={t("Kỹ năng & chứng chỉ", "スキル・資格", "Skills & certificates")} step={1}>
               <Row
@@ -92,7 +117,7 @@ export default function Profile() {
         </Surface>
 
         {/* N05.8 · N05.9 · lối vào Ví và Plus; nhắc hạn thẻ cư trú; CV tiếng Nhật thuộc Plus */}
-        <Surface as="section" pad="lg" className="grid gap-1" data-reveal data-id="profile-extras">
+        <Surface as="section" pad="lg" className="grid gap-1 order-2 lg:order-none" data-reveal data-id="profile-extras">
           {cardDays !== null && cardDays <= 120 && (
             <div className="mb-2"><InlineNote icon="calendar" tone="warning">{t(`Thẻ cư trú hết hạn ngày ${expiry} (còn ${Math.max(0, cardDays)} ngày). Nộp gia hạn sớm ở cục xuất nhập cảnh.`, `在留カードの期限は${expiry}（残り${Math.max(0, cardDays)}日）。早めに更新申請を。`, `Residence card expires ${expiry} (${Math.max(0, cardDays)} days left). Apply to renew early.`)}</InlineNote></div>
           )}
@@ -113,16 +138,16 @@ export default function Profile() {
           </Link>
         </Surface>
 
-        <Surface as="section" pad="lg" className="grid gap-4" data-reveal>
+        <Surface as="section" pad="lg" className="grid gap-3 order-2 lg:order-none" data-reveal>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="font-medium">{t("Ngôn ngữ", "言語", "Language")}</span>
             <div className="w-full sm:w-[240px]">
               <Segmented
-                size="sm"
+               
                 label={t("Ngôn ngữ", "言語", "Language")}
                 value={config.workerLang}
                 onChange={(v) => setConfig({ workerLang: v as WLang })}
-                options={[{ value: "vi", label: "VI" }, { value: "en", label: "EN" }, { value: "ja", label: "日本語" }]}
+                options={[{ value: "vi", label: "Tiếng Việt" }, { value: "ja", label: "日本語" }]}
               />
             </div>
           </div>
@@ -135,79 +160,35 @@ export default function Profile() {
             <Icon name="chevron-right-01" className="text-faint" />
           </button>
         </Surface>
-
-        <div data-reveal>
-          <Button block variant="ghost" icon="log-out-01" onClick={() => { logout(); router.push("/worker"); }}>{t("Đăng xuất", "ログアウト", "Sign out")}</Button>
-        </div>
       </div>
-      <ApplicationsDashboard />
+      <div className="contents lg:grid lg:gap-4">
+        <ApplicationsDashboard />
+        <div data-reveal className="order-1 lg:order-none"><OpportunityMap /></div>
       </div>
+      </div>
+      {/* Luôn là mục cuối cùng của trang, sau mọi khối ở cả 2 cột (QC 2026-12-24) */}
+      <div className="px-3 lg:px-0 mt-4 pt-3 hair-t" data-id="profile-signout">
+        <Button block variant="ghost" tone="danger" icon="log-out-01" onClick={() => setLeaving(true)}>{t("Đăng xuất", "ログアウト", "Sign out")}</Button>
+      </div>
+      <SignOutSheet open={leaving} onClose={() => setLeaving(false)} />
       <PlusSheet open={!!sheet} onClose={() => setSheet(null)} reason={sheet ?? "cv"} />
     </Screen>
   );
 }
 
-/** Cột phải: tổng quan tiến độ ứng tuyển + danh sách hồ sơ đã gửi (trước đây là tab riêng trên header). */
+/** Màn rộng: tóm tắt hồ sơ đã gửi, danh sách đầy đủ ở trang riêng. */
 function ApplicationsDashboard() {
   const t = useT();
-  const { now, mine, invites, open, closed } = useMyApps();
-  const total = mine.length;
-  const stats = [
-    { k: t("Đã gửi", "応募済み", "Submitted"), v: total, icon: "send-01" },
-    { k: t("Đang chờ HR", "返答待ち", "Waiting HR"), v: open.length, icon: "hourglass" },
-    { k: t("Mời phỏng vấn", "面接招待", "Interviews"), v: invites.length, icon: "calendar-check" },
-    { k: t("Đã đóng", "終了", "Closed"), v: closed.length, icon: "x-circle" },
-  ] as const;
-  const seg = [
-    { n: invites.length, cls: "bg-solid", label: t("Mời phỏng vấn", "面接招待", "Invited") },
-    { n: open.length, cls: "bg-fg/55", label: t("Đang chờ", "返答待ち", "Pending") },
-    { n: closed.length, cls: "bg-fg/20", label: t("Đã đóng", "終了", "Closed") },
-  ];
-  const groups = [
-    { key: "inv", title: t("Lời mời phỏng vấn", "面接招待", "Interview invitations"), list: invites },
-    { key: "open", title: t("Đang chờ HR trả lời", "HRの返答待ち", "Waiting for HR"), list: open },
-    { key: "closed", title: t("Kết quả khác", "その他の結果", "Other results"), list: closed },
-  ].filter((g) => g.list.length);
-
+  const { mine } = useMyApps();
   return (
-    <div id="ung-tuyen" className="grid gap-4 min-w-0 scroll-mt-[140px]">
-      <Surface as="section" pad="lg" data-reveal aria-labelledby="dash-h">
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-          <h2 id="dash-h" className="t-h4">{t("Tiến độ ứng tuyển", "応募の進捗", "Application progress")}</h2>
-          <ButtonLink size="sm" variant="secondary" icon="search-md" href="/worker/jobs">{t("Tìm thêm việc", "求人を探す", "Find more jobs")}</ButtonLink>
-        </div>
-        <dl className="grid grid-cols-2 xl:grid-cols-4 gap-3">
-          {stats.map((x) => (
-            <Surface variant="inset" pad="sm" key={x.k}>
-              <dt className="flex items-center gap-2 t-sm text-muted"><Icon name={x.icon} size={16} />{x.k}</dt>
-              <dd className="mt-2 t-h2 tnum">{x.v}</dd>
-            </Surface>
-          ))}
-        </dl>
-        {total > 0 && (
-          <div className="mt-5">
-            <div className="flex h-2.5 overflow-hidden rounded-full bg-subtle" role="img" aria-label={seg.map((x) => `${x.label}: ${x.n}`).join(", ")}>
-              {seg.filter((x) => x.n).map((x) => <span key={x.label} className={x.cls} style={{ width: `${(x.n / total) * 100}%` }} />)}
-            </div>
-            <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 t-sm text-muted">
-              {seg.map((x) => <li key={x.label} className="flex items-center gap-1.5"><span className={`size-2 rounded-full ${x.cls}`} />{x.label} · <span className="tnum">{x.n}</span></li>)}
-            </ul>
-          </div>
-        )}
-      </Surface>
-
-      {groups.map((g) => (
-        <section key={g.key} aria-labelledby={`pg-${g.key}`}>
-          <h3 id={`pg-${g.key}`} className="t-sub mb-3 flex items-center gap-2" data-reveal>{g.title}<Badge className="tnum">{g.list.length}</Badge></h3>
-          <div className="grid gap-3">{g.list.map((a) => <div key={a.id} data-reveal><AppCard a={a} now={now} /></div>)}</div>
-        </section>
-      ))}
-      {total === 0 && (
-        <EmptyState icon="file-check" title={t("Chưa có hồ sơ nào", "応募はまだありません", "No applications yet")} action={<ButtonLink href="/worker/jobs">{t("Xem việc phù hợp", "合う求人を見る", "Browse matching jobs")}</ButtonLink>}>
-          {t("Ứng tuyển một việc để HR trả lời trong 24 giờ.", "応募するとHRから24時間以内に返答があります。", "Apply to a job and HR replies within 24 hours.")}
-        </EmptyState>
-      )}
-    </div>
+    <Surface as="section" pad="lg" className="grid gap-3 order-3 lg:order-none" data-reveal aria-labelledby="dash-h" id="ung-tuyen">
+      <h2 id="dash-h" className="t-sub">{t("Tiến độ ứng tuyển", "応募の進捗", "Application progress")}</h2>
+      {mine.length ? <ProgressSummary /> : <p className="text-muted">{t("Chưa có hồ sơ nào.", "応募はまだありません。", "No applications yet.")}</p>}
+      <div className="flex flex-wrap gap-2">
+        <ButtonLink variant="secondary" icon="file-check" href="/worker/applications">{t("Hồ sơ đã gửi", "応募履歴", "Applications")}</ButtonLink>
+        <ButtonLink variant="secondary" icon="calendar" href="/worker/interviews">{t("Lịch phỏng vấn", "面接の予定", "Interviews")}</ButtonLink>
+      </div>
+    </Surface>
   );
 }
 
@@ -215,7 +196,7 @@ function Group({ title, step, children }: { title: string; step: number; childre
   const t = useT();
   const editWord = t("Sửa", "編集", "Edit");
   return (
-    <div className="grid gap-3 pb-4 hair-b last:border-0 last:pb-0">
+    <div className="grid gap-1.5 pb-3 hair-b last:border-0 last:pb-0">
       <div className="flex items-center justify-between gap-3">
         <p className="font-semibold">{title}</p>
         <ButtonLink size="xs" variant="secondary" icon="edit-02" href={`/worker/onboarding?edit=1&step=${step}`} aria-label={`${editWord} ${title}`}>{editWord}</ButtonLink>
@@ -225,6 +206,8 @@ function Group({ title, step, children }: { title: string; step: number; childre
   );
 }
 
-function Row({ k, v }: { k: string; v: string }) {
-  return <div className="grid grid-cols-[120px_1fr] gap-4"><dt className="text-muted">{k}</dt><dd className="font-medium whitespace-pre-line">{v}</dd></div>;
+/** Không có `v` = chưa có dữ liệu: vẫn hiện dòng đó để người dùng biết còn thiếu. */
+function Row({ k, v }: { k: string; v?: string }) {
+  const t = useT();
+  return <div className="grid grid-cols-[112px_1fr] gap-3"><dt className="text-muted">{k}</dt><dd className={v ? "font-medium whitespace-pre-line" : "text-faint"}>{v || t("Chưa thêm", "未登録", "Not added")}</dd></div>;
 }

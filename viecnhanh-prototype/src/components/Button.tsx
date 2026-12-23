@@ -2,18 +2,18 @@ import Link from "next/link";
 import type { ButtonHTMLAttributes, ComponentProps, MouseEvent, ReactNode } from "react";
 import { Icon, type IconBase } from "./Icon";
 
-/* Bộ nút KINTRA. Tài liệu: context/other/ds-kintra-nut.md · CSS: globals.css › Button · màu: styles/kintra-tokens.css */
+/* Bộ nút HitoGo. Tài liệu: context/other/ds-kintra-nut.md · CSS: globals.css › Button · màu: styles/kintra-tokens.css */
 
 type Look = {
-  /** Hình thức, xếp theo độ nổi. */
-  variant?: "primary" | "secondary" | "outline" | "ghost";
+  /** primary: việc chính, mỗi màn 1. outline: lựa chọn thứ 2 cạnh nút chính. secondary / ghost: việc phụ. destructive: chỉ cho Đăng xuất. */
+  variant?: "primary" | "secondary" | "outline" | "ghost" | "destructive";
   /** Ý nghĩa. danger: việc khó hoàn tác, đi với outline / ghost. inverse: nút đặt trên nền xanh .ink. */
   tone?: "default" | "danger" | "inverse";
   size?: "lg" | "md" | "sm" | "xs";
   block?: boolean;
 };
 type Content = { icon?: IconBase; iconRight?: IconBase; children?: ReactNode };
-const ICON_SIZE = { lg: 20, md: 20, sm: 16, xs: 14 } as const;
+const ICON_SIZE = { lg: 18, md: 16, sm: 16, xs: 14 } as const;
 
 /** Class của nút, dùng chung cho Button và ButtonLink. */
 function buttonClass({ variant = "primary", tone = "default", size = "md", block }: Look, className = "") {
@@ -48,7 +48,7 @@ export function Button({ variant, tone, size, block, loading, icon, iconRight, c
 /** Link trông như nút: bấm là đi trang khác. Bấm để làm việc gì đó thì dùng Button. */
 export type ButtonLinkProps = Omit<ComponentProps<typeof Link>, "children"> & Look & Content;
 export function ButtonLink({ variant, tone, size, block, icon, iconRight, className, children, ...rest }: ButtonLinkProps) {
-  return <Link {...rest} className={buttonClass({ variant, tone, size, block }, className)}><Label size={size} icon={icon} iconRight={iconRight}>{children}</Label></Link>;
+  return <Link {...rest} className={buttonClass({ variant, tone, size, block }, className)}><span className="btn-content"><Label size={size} icon={icon} iconRight={iconRight}>{children}</Label></span></Link>;
 }
 
 type IconLook = {
@@ -70,12 +70,12 @@ export type IconButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "ari
 export function IconButton({ label, icon, iconSize, variant, tone, size, className, children, loading, pressed, onClick, type = "button", ...rest }: IconButtonProps) {
   return (
     <button {...rest} type={type} onClick={guard(loading, onClick)} aria-label={label} aria-pressed={pressed} aria-disabled={loading || undefined} aria-busy={loading || undefined} className={iconClass({ variant, tone, size, className })}>
-      {loading ? <Icon name="refresh-ccw-01" className="spin" /> : <>{icon && <Icon name={icon} size={iconSize ?? (size === "xs" ? 16 : 20)} />}{children}</>}
+      {loading ? <Icon name="refresh-ccw-01" className="spin" /> : <>{icon && <Icon name={icon} size={iconSize ?? 18} />}{children}</>}
     </button>
   );
 }
 
 export type IconButtonLinkProps = Omit<ComponentProps<typeof Link>, "aria-label" | "className" | "children"> & IconLook;
 export function IconButtonLink({ label, icon, iconSize, variant, tone, size, className, children, ...rest }: IconButtonLinkProps) {
-  return <Link {...rest} aria-label={label} className={iconClass({ variant, tone, size, className })}>{icon && <Icon name={icon} size={iconSize ?? (size === "xs" ? 16 : 20)} />}{children}</Link>;
+  return <Link {...rest} aria-label={label} className={iconClass({ variant, tone, size, className })}>{icon && <Icon name={icon} size={iconSize ?? 18} />}{children}</Link>;
 }

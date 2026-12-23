@@ -34,21 +34,21 @@ export function FlightPath({ p, job, from, open, onClose }: { p: Profile; job: J
       title={t("Lộ trình đến ngày đi làm", "初出勤までの手続き", "Timeline to day one")}
       footer={
         <div>
-          <div className="flex items-end justify-between gap-4">
+          <div className="flex items-end justify-between gap-3">
             <div>
               <p className="t-sm text-muted">{t("Ngày đầu đi làm", "初出勤日")}</p>
               <p className="t-sub">{fmtDate(last.at)} · {t("dự kiến", "予定", "est.")}</p>
             </div>
             <div className="text-right">
-              <p className="led text-[32px] leading-none" aria-hidden>{yen(net)}</p>
-              <p className="t-sm text-muted mt-1">{t("thực nhận/tháng", "月の手取り", "take-home/mo")}<span className="sr-only"> {yen(net)}</span></p>
+              <p className="t-num" aria-hidden>{yen(net)}</p>
+              <p className="t-sm text-muted mt-1">{t("về tay/tháng", "月の手取り", "take-home/mo")}<span className="sr-only"> {yen(net)}</span></p>
             </div>
           </div>
           <p className="t-sm text-muted mt-3 flex items-center gap-1.5"><Icon name="lock-01" size={14} />{t("Các bước là bắt buộc · ngày là dự kiến", "法的ステップは必須 · 日付は目安", "Legal steps are required · dates are estimates")}</p>
         </div>
       }
     >
-      <p className="text-muted mb-4">{jobTitle(job, lang)} · {job.company}</p>
+      <p className="text-muted mb-3">{jobTitle(job, lang)} · {job.company}</p>
       <ol ref={list} className="relative grid gap-0">
         {steps.map((st, i) => {
           const isOpen = openKey === st.key;

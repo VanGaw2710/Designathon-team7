@@ -1,12 +1,12 @@
 ---
-# Việc Nhanh (KINTRA) — app ở viecnhanh-prototype/src/app, chạy cùng origin qua route group src/app/(viecnhanh). ?demo=<kịch bản> dựng sẵn dữ liệu (viecnhanh-prototype/src/lib/store.ts › SCENARIOS)
+# Việc Nhanh (HitoGo) — app ở viecnhanh-prototype/src/app, chạy cùng origin qua route group src/app/(viecnhanh). ?demo=<kịch bản> dựng sẵn dữ liệu (viecnhanh-prototype/src/lib/store.ts › SCENARIOS)
 title: Đăng nhập & dựng hồ sơ
 group: Người lao động
 source: viecnhanh-prototype/src/app
 docs: []
 states:
   - id: gioi-thieu
-    title: "Lối vào · Trang giới thiệu KINTRA"
+    title: "Lối vào · Trang giới thiệu HitoGo"
     path: "/hub?demo=guest"
     breakpoints: [1440, 375]
     desc: "Trang giới thiệu cho người lao động và nhà máy. Không bắt đăng nhập."
@@ -14,7 +14,7 @@ states:
     title: "Lối vào · Khách xem danh sách việc"
     path: "/worker/jobs?demo=guest"
     breakpoints: [375, 1440]
-    desc: "Khách xem việc, lương thực nhận ước tính ngay. Chưa chấm mức phù hợp; lọc theo kỹ năng, tiếng Nhật, lương, làm thêm giờ."
+    desc: "Khách xem việc, lương về tay ước tính ngay. Chưa chấm mức phù hợp; lọc theo kỹ năng, tiếng Nhật, lương, làm thêm giờ."
   - id: khach-xem-jd
     title: "Lối vào · Khách mở chi tiết việc"
     path: "/worker/jobs/mikawa-cnc?demo=guest"
@@ -22,25 +22,25 @@ states:
     desc: "Thấy đủ JD và lương, nút ứng tuyển đổi thành Đăng nhập. Đăng nhập xong quay về đúng việc này."
   - id: dang-nhap
     title: "Đăng nhập · Chọn cách đăng nhập"
-    path: "/worker?demo=guest"
+    path: "/worker/login?demo=guest"
     breakpoints: [375, 1440]
     desc: "3 cách: Zalo, LINE, số điện thoại. Không có mật khẩu."
     branch: "Khách chọn cách nào"
   - id: dang-nhap-zalo
     title: "Đăng nhập · Cho phép Zalo"
-    path: "/worker?demo=guest&sheet=zalo"
+    path: "/worker/login?demo=guest&sheet=zalo"
     focus: [sheet]
     breakpoints: [375, 1440]
     desc: "Sheet xin quyền Zalo (tên, ảnh). Có lối sang số điện thoại."
   - id: dang-nhap-line
     title: "Đăng nhập · Cho phép LINE"
-    path: "/worker?demo=guest&sheet=line"
+    path: "/worker/login?demo=guest&sheet=line"
     focus: [sheet]
     breakpoints: [375, 1440]
     desc: "Như Zalo, cho người đã quen LINE ở Nhật."
   - id: dang-nhap-sdt
     title: "Đăng nhập · Số điện thoại + OTP"
-    path: "/worker?demo=guest&sheet=phone"
+    path: "/worker/login?demo=guest&sheet=phone"
     focus: [sheet]
     breakpoints: [375, 1440]
     desc: "Nhập số Nhật hoặc Việt, nhận mã OTP."
@@ -94,4 +94,4 @@ Bước 1–3 của userflow M2 (Team 7 Milestone 2 › Userflow). Nhân vật m
 - onboarding-visa → onboarding-ky-nang · Tiếp
 - onboarding-ky-nang → onboarding-ngay-noi · Tiếp
 - onboarding-ngay-noi → ai-cham-diem · Xong 3 câu
-- ai-cham-diem → 02-tim-ung-tuyen/danh-sach · Xem việc phù hợp
+- ai-cham-diem → 02-tim-ung-tuyen/trang-chu · Xem việc phù hợp

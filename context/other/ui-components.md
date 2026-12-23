@@ -542,7 +542,7 @@ Ghi chú: 12 hardcode `[Npx]`, 2 hex ngay trong file này. `StatusBadge` và `Jo
 #### L7. `WorkerLayout`
 - Vị trí: `app/worker/layout.tsx:14`
 - Cấu trúc: nền `bg-canvas`, `data-type="base-16"` + `data-density="comfortable"`; `TopNav` (>= 1024) + `<main max-w-[1440px]>` + `BottomNav` (< 1024)
-- Trạng thái: chưa hydrate → khung trống CÓ; chặn truy cập khi chưa đăng nhập / chưa hồ sơ (chuyển hướng) CÓ; route "bare" (`/worker`, `onboarding`, `analyzing`) không có nav CÓ
+- Trạng thái: chưa hydrate → khung trống CÓ; chặn truy cập khi chưa đăng nhập / chưa hồ sơ (chuyển hướng) CÓ; route "bare" (`/worker/login`, `onboarding`, `analyzing`) không có nav CÓ
 
 #### L8. `JobsLayout` (master-detail)
 - Vị trí: `app/worker/jobs/layout.tsx:18`

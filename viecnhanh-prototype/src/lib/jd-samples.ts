@@ -34,7 +34,7 @@ export type DraftKey = keyof Draft;
 export type Parsed = {
   draft: Draft;
   quotes: Partial<Record<DraftKey, string>>;
-  flags: Partial<Record<DraftKey, { ja: string; en: string }>>;
+  flags: Partial<Record<DraftKey, { ja: string; vi: string }>>;
 };
 
 export const EMPTY_DRAFT: Draft = {
@@ -102,9 +102,9 @@ const FLAWED: Parsed = {
     notes: "★今なら入社祝い金10万円プレゼント！ ★応募するだけでAmazonギフト券3,000円分",
   },
   flags: {
-    field: { ja: "「製造」だけでは食品製造か工業製品製造か判別できません。在留資格の可否が変わります。", en: "\"Manufacturing\" alone doesn't say food or industrial. It changes which visas are allowed." },
-    required: { ja: "「経験者歓迎」は必須か歓迎か曖昧です。", en: "\"Experience welcome\" is unclear: required or nice-to-have?" },
-    shift: { ja: "2交替の時間帯が書かれていません。深夜手当の計算に必要です。", en: "Shift hours not stated. Needed for the night allowance." },
+    field: { ja: "「製造」だけでは食品製造か工業製品製造か判別できません。在留資格の可否が変わります。", vi: "Chỉ ghi “sản xuất” thì chưa rõ thực phẩm hay công nghiệp. Hai ngành nhận visa khác nhau." },
+    required: { ja: "「経験者歓迎」は必須か歓迎か曖昧です。", vi: "“Ưu tiên có kinh nghiệm” chưa rõ là bắt buộc hay cộng điểm." },
+    shift: { ja: "2交替の時間帯が書かれていません。深夜手当の計算に必要です。", vi: "Chưa ghi giờ của 2 ca. Cần giờ để tính phụ cấp đêm." },
   },
 };
 

@@ -14,7 +14,7 @@ const SCREENS: { group: string; items: { href: string; label: string; needsProfi
   {
     group: "Người lao động · mobile",
     items: [
-      { href: "/worker", label: "1 · Đăng nhập Zalo / LINE / SĐT" },
+      { href: "/worker/login", label: "1 · Đăng nhập Zalo / LINE / SĐT" },
       { href: "/worker/onboarding", label: "2 · Onboarding 3 câu" },
       { href: "/worker/analyzing", label: "3 · AI dựng profile & chấm điểm", needsProfile: true },
       { href: "/worker/jobs", label: "4 · Danh sách việc phù hợp", needsProfile: true },
@@ -26,7 +26,7 @@ const SCREENS: { group: string; items: { href: string; label: string; needsProfi
       { href: "/worker/start", label: "9 · Chuẩn bị ngày 1", needsProfile: true },
       { href: "/worker/wallet", label: "10 · Ví ứng lương", needsProfile: true },
       { href: "/worker/learn?cert=forklift", label: "11 · Học & ôn thi (Plus)", needsProfile: true },
-      { href: "/worker/plus", label: "12 · Gói KINTRA Plus", needsProfile: true },
+      { href: "/worker/plus", label: "12 · Gói HitoGo Plus", needsProfile: true },
     ],
   },
   {
@@ -175,25 +175,24 @@ function Controls({ close }: { close: () => void }) {
             <h3 className="t-eyebrow mb-3">Quy tắc</h3>
             <Range label="HR phải quyết định trong" unit="giờ" min={1} max={72} value={s.config.deadlineH} onChange={(v) => s.setConfig({ deadlineH: v })} />
             <Range label="Nhắc HR khi còn" unit="giờ" min={1} max={12} value={s.config.reminderH} onChange={(v) => s.setConfig({ reminderH: v })} />
-            <Range label="Ngưỡng “Rất phù hợp”" unit="%" min={40} max={95} value={s.config.threshold} onChange={(v) => s.setConfig({ threshold: v })} />
+            <Range label="Ngưỡng “Đạt phần lớn yêu cầu”" unit="điểm" min={40} max={95} value={s.config.threshold} onChange={(v) => s.setConfig({ threshold: v })} />
             <div className="mt-4 flex items-center justify-between">
               <p className="font-medium">Trọng số chấm điểm</p>
-              <span className={`t-sm tnum ${wSum === 100 ? "text-muted" : "text-warn font-medium"}`}>Tổng {wSum}{wSum !== 100 && " · tự chuẩn hoá"}</span>
+              <span className={`t-sm tnum ${wSum === 100 ? "text-muted" : "text-warn font-medium"}`}>Tổng {wSum}{wSum !== 100 && ", nên để đúng 100"}</span>
             </div>
             <Range label="Kỹ năng & chứng chỉ" unit="" min={0} max={100} value={s.config.weights.skills} onChange={(v) => setW("skills", v)} />
-            <Range label="Ngày bắt đầu" unit="" min={0} max={100} value={s.config.weights.start} onChange={(v) => setW("start", v)} />
-            <Range label="Khu vực" unit="" min={0} max={100} value={s.config.weights.area} onChange={(v) => setW("area", v)} />
+            <Range label="Tư cách lưu trú" unit="" min={0} max={100} value={s.config.weights.visa} onChange={(v) => setW("visa", v)} />
             <Range label="Tiếng Nhật" unit="" min={0} max={100} value={s.config.weights.jp} onChange={(v) => setW("jp", v)} />
-            <p className="t-sm text-muted mt-1">Visa không có trọng số: sai ngành là bị loại (gate).</p>
+            <p className="t-sm text-muted mt-1">Sai tư cách lưu trú thì mục này 0 điểm và mức luôn là thấp.</p>
             <button className="mt-2 underline underline-offset-4 text-muted hover:text-fg" onClick={() => s.setConfig({ weights: DEFAULT_WEIGHTS, deadlineH: DEFAULT_CONFIG.deadlineH, reminderH: DEFAULT_CONFIG.reminderH, threshold: DEFAULT_CONFIG.threshold })}>Về mặc định</button>
           </section>
 
           <section data-d className="space-y-3">
             <h3 className="t-eyebrow">Hiển thị</h3>
-            <Row label="Animation"><Segmented size="sm" label="Animation" value={s.config.motion} onChange={(v) => s.setConfig({ motion: v })} options={[{ value: "normal", label: "Chuẩn" }, { value: "slow", label: "Chậm ×3" }, { value: "off", label: "Tắt" }]} /></Row>
-            <Row label="Đối tác ứng lương"><Segmented size="sm" label="Đối tác ứng lương" value={s.config.ewaDown ? "down" : "ok"} onChange={(v) => s.setConfig({ ewaDown: v === "down" })} options={[{ value: "ok", label: "Bình thường" }, { value: "down", label: "Tạm lỗi" }]} /></Row>
-            <Row label="Ngôn ngữ Worker"><Segmented size="sm" label="Ngôn ngữ Worker" value={s.config.workerLang} onChange={(v) => s.setConfig({ workerLang: v })} options={[{ value: "vi", label: "VI" }, { value: "en", label: "EN" }, { value: "ja", label: "日本語" }]} /></Row>
-            <Row label="Ngôn ngữ HR"><Segmented size="sm" label="Ngôn ngữ HR" value={s.config.hrLang} onChange={(v) => s.setConfig({ hrLang: v })} options={[{ value: "en", label: "EN" }, { value: "ja", label: "日本語" }]} /></Row>
+            <Row label="Animation"><Segmented label="Animation" value={s.config.motion} onChange={(v) => s.setConfig({ motion: v })} options={[{ value: "normal", label: "Chuẩn" }, { value: "slow", label: "Chậm ×3" }, { value: "off", label: "Tắt" }]} /></Row>
+            <Row label="Đối tác ứng lương"><Segmented label="Đối tác ứng lương" value={s.config.ewaDown ? "down" : "ok"} onChange={(v) => s.setConfig({ ewaDown: v === "down" })} options={[{ value: "ok", label: "Bình thường" }, { value: "down", label: "Tạm lỗi" }]} /></Row>
+            <Row label="Ngôn ngữ Worker"><Segmented label="Ngôn ngữ Worker" value={s.config.workerLang} onChange={(v) => s.setConfig({ workerLang: v })} options={[{ value: "vi", label: "Tiếng Việt" }, { value: "ja", label: "日本語" }]} /></Row>
+            <Row label="Ngôn ngữ HR"><Segmented label="Ngôn ngữ HR" value={s.config.hrLang} onChange={(v) => s.setConfig({ hrLang: v })} options={[{ value: "ja", label: "日本語" }, { value: "vi", label: "Tiếng Việt" }]} /></Row>
             <Row label="Nút Demo"><Button size="xs" variant="secondary" onClick={() => { s.setConfig({ showDemo: false }); close(); toast("Đã ẩn · nhấn Shift + D để mở lại", "eye"); }}>Ẩn khi thuyết trình</Button></Row>
           </section>
 
@@ -207,7 +206,7 @@ function Controls({ close }: { close: () => void }) {
                 </div>
               </Surface>
             ) : (
-              <Button block variant="outline" tone="danger" icon="refresh-ccw-01" onClick={() => setConfirmReset(true)}>Reset dữ liệu demo</Button>
+              <Button block variant="secondary" icon="refresh-ccw-01" onClick={() => setConfirmReset(true)}>Reset dữ liệu demo</Button>
             )}
             <p className="mt-4 text-muted"><Link href="/hub" className="underline underline-offset-4" onClick={close}>Về trang giới thiệu</Link> · Phím tắt <kbd className="mono">Shift + D</kbd></p>
           </section>

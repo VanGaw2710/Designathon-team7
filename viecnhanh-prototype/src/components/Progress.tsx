@@ -5,7 +5,7 @@ import { useT } from "@vn/lib/i18n";
 import { gsap, useGSAP } from "@vn/lib/motion";
 import { Icon, type IconBase } from "./Icon";
 
-/* Tiến độ KINTRA. Tài liệu: context/other/ds-kintra-phan-hoi-tien-do.md · CSS: globals.css › Progress
+/* Tiến độ HitoGo. Tài liệu: context/other/ds-kintra-phan-hoi-tien-do.md · CSS: globals.css › Progress
    Meter: đo 1 giá trị (độ khớp, thời gian còn lại). Progress: việc đang tiến tới đích. Stepper: chuỗi bước có tên. */
 
 const clamp = (v: number, max: number) => Math.max(0, Math.min(max, v));

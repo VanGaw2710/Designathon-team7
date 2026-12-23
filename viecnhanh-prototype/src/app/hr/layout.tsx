@@ -1,78 +1,44 @@
 "use client";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import type { ReactNode } from "react";
-import { IconButtonLink, Avatar, Icon, Logo, Segmented, Surface, Badge } from "@vn/components/ui";
+import { Avatar, Icon, Logo, Menu, MenuItem, Segmented } from "@vn/components/ui";
 import { UiScope } from "@vn/components/UiScope";
 import { hrT } from "@vn/lib/hr-i18n";
-import { displayStatus, useApp, useAutoReview, useHydrated, useNow, deadlineOf } from "@vn/lib/store";
-import { KEY_JOB_ID } from "@vn/lib/data";
-import { findJob } from "@vn/lib/hr-state";
+import { useApp, useAutoReview, useHydrated } from "@vn/lib/store";
 
 export default function HRLayout({ children }: { children: ReactNode }) {
   const ready = useHydrated();
   useAutoReview();
   const path = usePathname();
+  const router = useRouter();
   const s = useApp();
-  const now = useNow(1000);
-  const t = hrT(s.config.hrLang);
+  const lang = s.config.hrLang;
+  const t = hrT(lang);
   if (!ready) return <div className="min-h-dvh bg-canvas" />;
-  // Đăng ký HR (H01) chạy toàn màn, chưa có menu
-  if (path.startsWith("/hr/signup")) return <UiScope role="hr" lang={s.config.hrLang} className="min-h-dvh bg-canvas">{children}</UiScope>;
-  const due = s.apps.filter((a) => a.jobId === KEY_JOB_ID && ["sent", "viewed"].includes(displayStatus(a, s, now)) && deadlineOf(a, s) - now < s.config.reminderH * 36e5).length;
-  const key = findJob(KEY_JOB_ID, s.customJobs)!;
-
-  const on = (p: string) => (p === "/hr" ? path === "/hr" || path.startsWith("/hr/candidates") : path.startsWith(p));
-  const nav = [
-    { href: "/hr", label: t.nav.candidates, icon: "users", on: on("/hr"), badge: due },
-    { href: "/hr/jobs", label: t.nav.jobs, icon: "briefcase", on: on("/hr/jobs") },
-    { href: "/hr/attendance", label: t.nav.attendance, icon: "calendar", on: on("/hr/attendance") },
-    { href: "/hr/plan", label: t.nav.plan, icon: "wallet-02", on: on("/hr/plan") },
-    { href: "/hr/signup?view=status", label: t.nav.company, icon: "building-02", on: false },
-  ] as const;
+  // Đăng ký công ty chạy toàn màn, chưa có menu
+  if (path.startsWith("/hr/signup")) return <UiScope role="hr" lang={lang} className="min-h-dvh bg-canvas">{children}</UiScope>;
+  const at = path === "/hr" || path.startsWith("/hr/candidates") ? "/hr" : path.startsWith("/hr/jobs") ? "/hr/jobs" : "";
   const co = s.company;
+  const status = co && co.status !== "verified" && (co.status === "pending" ? (lang === "ja" ? "確認中" : "Đang xác minh") : lang === "ja" ? "要追加情報" : "Cần bổ sung");
 
   return (
-    <UiScope role="hr" lang={s.config.hrLang} className="min-h-dvh bg-canvas lg:flex">
-      <aside className="hidden lg:flex flex-col w-[248px] shrink-0 sticky top-0 h-dvh p-5 hair-b lg:border-b-0 lg:border-r lg:border-hair bg-surface">
-        <Link href="/hub" className="px-2 mb-1"><Logo /></Link>
-        <p className="px-2 t-sm text-muted mb-8 ml-9 -mt-1">{t.brand}</p>
-        <Surface variant="inset" className="px-3 py-3 rounded-2xl mb-6">
-          <p className="t-sm text-muted">{co?.nameJa ?? key.companyJa}</p>
-          <p className="font-semibold">{co?.name ?? key.company}</p>
-          {co && co.status !== "verified" && <p className="t-sm mt-1 font-medium">{s.config.hrLang === "ja" ? (co.status === "pending" ? "確認中" : "要追加情報") : co.status === "pending" ? "Verification pending" : "More info needed"}</p>}
-        </Surface>
-        <nav aria-label="HR">
-          <ul className="space-y-1">
-            {nav.map((n) => (
-              <li key={n.label}>
-                <Link href={n.href} aria-current={n.on ? "page" : undefined}
-                  className={`flex items-center gap-3 h-10 px-3 rounded-xl ${n.on ? "bg-subtle font-semibold" : "text-muted hover:bg-pale"}`}>
-                  <Icon name={n.icon} size={18} solid={n.on} />
-                  <span className="flex-1">{n.label}</span>
-                  {"badge" in n && n.badge > 0 && <Badge tone="solid" className="tnum">{n.badge}</Badge>}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div className="mt-auto flex items-center gap-3 px-2"><Avatar name="Sato Kenji" size="xs" /><span className="t-sm font-medium">{t.you}</span></div>
-      </aside>
-
-      <div className="flex-1 min-w-0">
-        <header className="sticky top-0 z-20 bg-[color-mix(in_oklab,var(--color-bg-canvas)_86%,transparent)] backdrop-blur-xl border-b border-hair">
-          <div className="h-16 px-4 md:px-8 flex items-center gap-4">
-            <Link href="/hub" className="lg:hidden" aria-label="KINTRA"><Logo compact /></Link>
-            <p className="t-sm text-muted hidden md:block flex-1">{t.hiringFor} · <b className="text-fg">{s.config.hrLang === "ja" ? key.titleJa : key.titleEn}</b> · {key.company}</p>
-            <div className="flex-1 md:hidden" />
-            <div className="w-[148px]"><Segmented size="sm" label="Language" value={s.config.hrLang} onChange={(v) => s.setConfig({ hrLang: v })} options={[{ value: "en", label: "EN" }, { value: "ja", label: "日本語" }]} /></div>
-            <IconButtonLink size="sm" icon="bell-01" label={`${due} due soon`} className="relative" href="/hr">
-              {due > 0 && <span className="absolute top-1.5 right-1.5 size-2 rounded-full bg-solid ring-2 ring-[var(--color-bg-canvas)]" />}
-            </IconButtonLink>
-          </div>
-        </header>
-        <main className="px-4 md:px-8 py-6 md:py-8 max-w-[1280px]">{children}</main>
-      </div>
+    <UiScope role="hr" lang={lang} className="min-h-dvh bg-canvas">
+      <header className="lg:sticky top-0 z-20 bg-canvas border-b border-hair">
+        <div className="hr-head">
+          <Link href="/hub" aria-label="HitoGo" className="inline-flex min-h-10 items-center"><Logo /></Link>
+          <p className="t-sm text-muted hr-head-co"><span lang="ja">{co?.nameJa ?? (lang === "ja" ? "会社未登録" : "Chưa đăng ký công ty")}</span>{status && `, ${status}`}</p>
+          <div className="hr-head-nav"><Segmented label={t.nav.main} value={at} onChange={(v) => router.push(v)} options={[{ value: "/hr", label: t.nav.candidates }, { value: "/hr/jobs", label: t.nav.jobs }]} /></div>
+          <div className="hr-head-lang"><Segmented label="言語 / Ngôn ngữ" value={lang} onChange={(v) => s.setConfig({ hrLang: v })} options={[{ value: "ja", label: <span lang="ja">日本語</span> }, { value: "vi", label: <span lang="vi">Tiếng Việt</span> }]} /></div>
+          <Menu label={t.nav.menu} triggerLabel={t.nav.menu} triggerClassName="icon-btn icon-btn-secondary pressable" trigger={() => <Icon name="menu-01" />}
+            header={<div className="flex items-center gap-3"><Avatar name="Sato Kenji" size="xs" /><span className="t-label">{t.you}</span></div>}>
+            <MenuItem href="/hr/attendance" icon="calendar">{t.nav.attendance}</MenuItem>
+            <MenuItem href="/hr/plan" icon="wallet-02">{t.nav.plan}</MenuItem>
+            <MenuItem href="/hr/signup?view=status" icon="building-02">{t.nav.company}</MenuItem>
+          </Menu>
+        </div>
+      </header>
+      <main className="mx-auto px-3 md:px-6 py-3 md:py-4 max-w-[1440px]">{children}</main>
     </UiScope>
   );
 }

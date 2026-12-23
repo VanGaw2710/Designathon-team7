@@ -2,10 +2,12 @@
 title: Phản hồi và tiến độ KINTRA — bước 7 Design System
 type: Note
 ban_goc: viết tay
-dong_bo: 2026-12-22
+dong_bo: 2026-12-24
 ---
 
 # Phản hồi và tiến độ KINTRA — bước 7
+
+> **2026-12-24: giao diện theo HitoGo Design System v1.0.** Chỗ nào khác với `ds-hitogo-v1.md` thì theo file đó.
 
 > Code: `viecnhanh-prototype/src/components/Feedback.tsx` · `components/Progress.tsx` · CSS: `app/globals.css` › Feedback, Progress.
 > Lộ trình: `ds-kintra-tong-hop.md`.

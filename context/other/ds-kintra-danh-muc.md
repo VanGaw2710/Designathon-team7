@@ -2,10 +2,12 @@
 title: Danh mục component và kết quả QA KINTRA — bước 10 Design System
 type: Note
 ban_goc: viết tay
-dong_bo: 2026-12-22
+dong_bo: 2026-12-24
 ---
 
 # Danh mục component và kết quả QA KINTRA — bước 10
+
+> **2026-12-24: giao diện theo HitoGo Design System v1.0.** Chỗ nào khác với `ds-hitogo-v1.md` thì theo file đó.
 
 > Danh sách component đang có trong `viecnhanh-prototype/src/components` sau 9 bước dựng Design System, đọc thẳng từ code ngày 2026-12-22.
 > Thay cho `ui-components.md` (ảnh chụp trước khi dựng DS). Cần dựng màn mới thì tìm ở đây trước.
@@ -61,11 +63,11 @@ Import từ `@vn/components/ui`, trừ chỗ ghi khác.
 
 | Component | Là gì | Số file dùng |
 |---|---|---|
-| `JobSummaryCard` | Thẻ việc: `row`, `compact`, `featured` | 5 |
+| `JobSummaryCard` | Thẻ việc, 1 dáng duy nhất | 5 |
 | `JobSection` | Tiêu đề và nhóm thẻ việc | 1 |
 | `AppCard` | Thẻ hồ sơ đã gửi | 2 |
 | `StatusSteps` | Các bước của 1 hồ sơ | 1 |
-| `ScoreBreakdown` · `PayCard` | Vì sao hợp, lương thực nhận | 1 · 1 |
+| `Criteria` · `PayCard` · `JobOverview` · `JobsHome` | Tiêu chí đạt và thiếu, lương thực nhận, bảng thông tin tuyển dụng, trang chủ | 7 · 1 · 1 · 1 |
 | `Scanner` · `AIThinking` | Quét thẻ cư trú, màn AI đang xử lý | 2 · 2 |
 | `FlightPath` · `OpportunityMap` | Lộ trình, bản đồ cơ hội | 2 · 2 |
 | `PlusSheet` | Mua gói Plus | 2 |

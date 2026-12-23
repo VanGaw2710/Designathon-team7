@@ -1,5 +1,5 @@
 ---
-# Việc Nhanh (KINTRA) — app ở viecnhanh-prototype/src/app, chạy cùng origin qua route group src/app/(viecnhanh). ?demo=<kịch bản> dựng sẵn dữ liệu (viecnhanh-prototype/src/lib/store.ts › SCENARIOS). Màn dựng 2026-12-21 theo docs/brainstorm/2026-12-20 + docs/prd L1–L8
+# Việc Nhanh (HitoGo) — app ở viecnhanh-prototype/src/app, chạy cùng origin qua route group src/app/(viecnhanh). ?demo=<kịch bản> dựng sẵn dữ liệu (viecnhanh-prototype/src/lib/store.ts › SCENARIOS). Màn dựng 2026-12-21 theo docs/brainstorm/2026-12-20 + docs/prd L1–L8
 title: Nâng hồ sơ · Học & Plus
 group: Người lao động
 source: viecnhanh-prototype/src/app
@@ -7,9 +7,9 @@ docs: []
 states:
   - id: ban-do-co-hoi
     title: "Bản đồ cơ hội"
-    path: "/worker/analyzing?demo=profile"
+    path: "/worker/profile?demo=profile"
     breakpoints: [375, 1440]
-    desc: "Cuối màn AI chấm: số việc theo 3 mức, việc ẩn vì visa, tối đa 3 gợi ý bổ sung để mở thêm việc."
+    desc: "Trong tab Tôi: số việc theo 3 mức, việc chưa hợp visa xếp cuối, tối đa 3 gợi ý bổ sung để mở thêm việc."
     branch: "Bổ sung hay xem việc"
   - id: bo-sung
     title: "Bổ sung thông tin · lối sang Học"

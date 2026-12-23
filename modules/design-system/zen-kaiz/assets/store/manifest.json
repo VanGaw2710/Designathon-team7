@@ -14,6 +14,22 @@
     ],
     "added": "2026-12-23"
   },
+  "06b4d6d2aa560bfa": {
+    "kind": "local",
+    "src": "/assets/06b4d6d2aa560bfa-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/hero-hr.png"
+    ],
+    "added": "2026-12-24"
+  },
   "0717300903494692": {
     "kind": "local",
     "src": "/assets/0717300903494692-256.webp",
@@ -27,6 +43,38 @@
     ],
     "added": "2026-12-21"
   },
+  "089d290da5977516": {
+    "kind": "local",
+    "src": "/assets/089d290da5977516-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/nagoya-food.png"
+    ],
+    "added": "2026-12-24"
+  },
+  "08a0725a9453c201": {
+    "kind": "local",
+    "src": "/assets/08a0725a9453c201-2400.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      2400
+    ],
+    "w": 2400,
+    "h": 800,
+    "from": [
+      "nen-chan-troi-desktop.png"
+    ],
+    "added": "2026-12-24"
+  },
   "0b8c4048a98bdd26": {
     "kind": "local",
     "src": "/assets/0b8c4048a98bdd26.svg",
@@ -37,6 +85,102 @@
     ],
     "added": "2026-12-21"
   },
+  "0c4050c0261448e0": {
+    "kind": "local",
+    "src": "/assets/0c4050c0261448e0-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/komaki-assy.png"
+    ],
+    "added": "2026-12-24"
+  },
+  "0e5c5a58a49ef00f": {
+    "kind": "local",
+    "src": "/assets/0e5c5a58a49ef00f-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "toyohashi-fish.png"
+    ],
+    "added": "2026-12-24"
+  },
+  "14da434ab93b50d5": {
+    "kind": "local",
+    "src": "/assets/14da434ab93b50d5-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/toyota-paint.png"
+    ],
+    "added": "2026-12-24"
+  },
+  "1550d8a8efdc0e83": {
+    "kind": "local",
+    "src": "/assets/1550d8a8efdc0e83-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/okazaki-turn2.png"
+    ],
+    "added": "2026-12-24"
+  },
+  "17608b526c089a7a": {
+    "kind": "local",
+    "src": "/assets/17608b526c089a7a-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/handa-mold.png"
+    ],
+    "added": "2026-12-24"
+  },
+  "17943fc048acb6b2": {
+    "kind": "local",
+    "src": "/assets/17943fc048acb6b2-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "news-interview.png"
+    ],
+    "added": "2026-12-24"
+  },
   "18948a7d26e092ed": {
     "kind": "local",
     "src": "/assets/18948a7d26e092ed.svg",
@@ -45,6 +189,54 @@
     ],
     "added": "2026-12-21"
   },
+  "19b4eead979b4ff0": {
+    "kind": "local",
+    "src": "/assets/19b4eead979b4ff0-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/suzuka-turn.png"
+    ],
+    "added": "2026-12-24"
+  },
+  "1b137329fe2ed00e": {
+    "kind": "local",
+    "src": "/assets/1b137329fe2ed00e-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/mikawa-cnc.png"
+    ],
+    "added": "2026-12-24"
+  },
+  "1d210ce810aa3780": {
+    "kind": "local",
+    "src": "/assets/1d210ce810aa3780-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/chiryu-turn.png"
+    ],
+    "added": "2026-12-24"
+  },
   "1e35339f1307fdfa": {
     "kind": "local",
     "src": "/assets/1e35339f1307fdfa.svg",
@@ -52,6 +244,54 @@
       "viecnhanh-prototype/public/showcase/avatars/pe3.svg"
     ],
     "added": "2026-12-21"
+  },
+  "21bcc04b203bfbca": {
+    "kind": "local",
+    "src": "/assets/21bcc04b203bfbca-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/hamamatsu-turn.png"
+    ],
+    "added": "2026-12-24"
+  },
+  "232a108d5e7c46a4": {
+    "kind": "local",
+    "src": "/assets/232a108d5e7c46a4-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/kasugai-mill.png"
+    ],
+    "added": "2026-12-24"
+  },
+  "24014136181c76e5": {
+    "kind": "local",
+    "src": "/assets/24014136181c76e5-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/tokai-weld.png"
+    ],
+    "added": "2026-12-24"
   },
   "240dbfd9b3da1461": {
     "kind": "local",
@@ -85,6 +325,22 @@
     ],
     "added": "2026-12-21"
   },
+  "28453a7c411d5c0d": {
+    "kind": "local",
+    "src": "/assets/28453a7c411d5c0d-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/toyota-turn.png"
+    ],
+    "added": "2026-12-24"
+  },
   "294f2f1727a87b0d": {
     "kind": "local",
     "src": "/assets/294f2f1727a87b0d-256.webp",
@@ -98,6 +354,86 @@
     ],
     "added": "2026-12-21"
   },
+  "2d11f6b556261180": {
+    "kind": "local",
+    "src": "/assets/2d11f6b556261180-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "okazaki-grind.png"
+    ],
+    "added": "2026-12-24"
+  },
+  "30e693b66b5465f0": {
+    "kind": "local",
+    "src": "/assets/30e693b66b5465f0-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "news-payslip.png"
+    ],
+    "added": "2026-12-24"
+  },
+  "366aa523c922abc0": {
+    "kind": "local",
+    "src": "/assets/366aa523c922abc0-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "komaki-maint.png"
+    ],
+    "added": "2026-12-24"
+  },
+  "399c2f3bd3973d32": {
+    "kind": "local",
+    "src": "/assets/399c2f3bd3973d32-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/toyohashi-mold.png"
+    ],
+    "added": "2026-12-24"
+  },
+  "39f02acfdd797c4d": {
+    "kind": "local",
+    "src": "/assets/39f02acfdd797c4d-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/handa-mill.png"
+    ],
+    "added": "2026-12-24"
+  },
   "3bcb6b3204b0b0f6": {
     "kind": "local",
     "src": "/assets/3bcb6b3204b0b0f6.svg",
@@ -105,6 +441,22 @@
       "viecnhanh-prototype/public/showcase/gallery/mikawa-1.svg"
     ],
     "added": "2026-12-21"
+  },
+  "424933725a36b4b6": {
+    "kind": "local",
+    "src": "/assets/424933725a36b4b6-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "toyokawa-sew.png"
+    ],
+    "added": "2026-12-24"
   },
   "426a7d0da7f315e8": {
     "kind": "local",
@@ -118,6 +470,22 @@
       "mockups/m4-layout/before/now-job.jpg"
     ],
     "added": "2026-12-21"
+  },
+  "458966c98b2708f4": {
+    "kind": "local",
+    "src": "/assets/458966c98b2708f4-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/okazaki-nc.png"
+    ],
+    "added": "2026-12-24"
   },
   "46d67fb1397f91cc": {
     "kind": "local",
@@ -134,6 +502,22 @@
     ],
     "added": "2026-12-21"
   },
+  "475dc0452e03ced8": {
+    "kind": "local",
+    "src": "/assets/475dc0452e03ced8-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "nagoya-bento.png"
+    ],
+    "added": "2026-12-24"
+  },
   "490055ebc41da04c": {
     "kind": "local",
     "src": "/assets/490055ebc41da04c.svg",
@@ -141,6 +525,54 @@
       "brand/kintra/concepts/c-symbol.svg"
     ],
     "added": "2026-12-21"
+  },
+  "4926f441f3d933d7": {
+    "kind": "local",
+    "src": "/assets/4926f441f3d933d7-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/kakamigahara-assy.png"
+    ],
+    "added": "2026-12-24"
+  },
+  "4a1329daa6733a0d": {
+    "kind": "local",
+    "src": "/assets/4a1329daa6733a0d-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "toyota-press.png"
+    ],
+    "added": "2026-12-24"
+  },
+  "4a65490076a0c75b": {
+    "kind": "local",
+    "src": "/assets/4a65490076a0c75b-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/okazaki-assy.png"
+    ],
+    "added": "2026-12-24"
   },
   "4c19ab25d0869090": {
     "kind": "local",
@@ -154,6 +586,22 @@
       "viecnhanh-prototype/.impeccable/verification/2026-11-14-fix/wallet-sample-confirmed.jpg"
     ],
     "added": "2026-12-21"
+  },
+  "4cd0cd776215f624": {
+    "kind": "local",
+    "src": "/assets/4cd0cd776215f624-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/gallery-bus.png"
+    ],
+    "added": "2026-12-24"
   },
   "4ce38eafd6aed3d5": {
     "kind": "local",
@@ -176,6 +624,54 @@
     ],
     "added": "2026-12-21"
   },
+  "52546e9435ddd060": {
+    "kind": "local",
+    "src": "/assets/52546e9435ddd060-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/kariya-pack.png"
+    ],
+    "added": "2026-12-24"
+  },
+  "5339f2082f61d5fb": {
+    "kind": "local",
+    "src": "/assets/5339f2082f61d5fb-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/toyota-assy.png"
+    ],
+    "added": "2026-12-24"
+  },
+  "559552ba763e1898": {
+    "kind": "local",
+    "src": "/assets/559552ba763e1898-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/anjo-turn.png"
+    ],
+    "added": "2026-12-24"
+  },
   "571db2ccd8994b37": {
     "kind": "local",
     "src": "/assets/571db2ccd8994b37-390.webp",
@@ -189,6 +685,22 @@
     ],
     "added": "2026-12-21"
   },
+  "586f94ec9788bb92": {
+    "kind": "local",
+    "src": "/assets/586f94ec9788bb92-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hamamatsu-grind.png"
+    ],
+    "added": "2026-12-24"
+  },
   "591b11d17c93e61d": {
     "kind": "local",
     "src": "/assets/591b11d17c93e61d-32.webp",
@@ -201,6 +713,22 @@
       "brand/kintra/favicon-32.png"
     ],
     "added": "2026-12-21"
+  },
+  "5c919597963b4a06": {
+    "kind": "local",
+    "src": "/assets/5c919597963b4a06-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/kasugai-qc.png"
+    ],
+    "added": "2026-12-24"
   },
   "5caa8e44cf625f21": {
     "kind": "local",
@@ -224,6 +752,22 @@
       "viecnhanh-prototype/.impeccable/verification/2026-11-14-fix/home-dark-fixed.jpg"
     ],
     "added": "2026-12-21"
+  },
+  "5dfdde597a60b9b8": {
+    "kind": "local",
+    "src": "/assets/5dfdde597a60b9b8-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/ichinomiya-assy.png"
+    ],
+    "added": "2026-12-24"
   },
   "5e976601c6bd8919": {
     "kind": "local",
@@ -259,6 +803,54 @@
     ],
     "added": "2026-12-21"
   },
+  "66b4d8f54f203245": {
+    "kind": "local",
+    "src": "/assets/66b4d8f54f203245-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/toyohashi-mold2.png"
+    ],
+    "added": "2026-12-24"
+  },
+  "683fa94cdc2385c0": {
+    "kind": "local",
+    "src": "/assets/683fa94cdc2385c0-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "ichinomiya-sew.png"
+    ],
+    "added": "2026-12-24"
+  },
+  "6a2549857169609a": {
+    "kind": "local",
+    "src": "/assets/6a2549857169609a-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 384,
+    "from": [
+      "banner-ai.png"
+    ],
+    "added": "2026-12-24"
+  },
   "6b8d5eda5ac5fa43": {
     "kind": "local",
     "src": "/assets/6b8d5eda5ac5fa43-1280.webp",
@@ -282,6 +874,22 @@
     ],
     "added": "2026-12-21"
   },
+  "6bb9848702f32501": {
+    "kind": "local",
+    "src": "/assets/6bb9848702f32501-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/inazawa-weld.png"
+    ],
+    "added": "2026-12-24"
+  },
   "6feb4697ecc61dac": {
     "kind": "local",
     "src": "/assets/6feb4697ecc61dac.svg",
@@ -302,6 +910,22 @@
       "mockups/m4-layout/before/now-home.jpg"
     ],
     "added": "2026-12-21"
+  },
+  "731481bc99276c0a": {
+    "kind": "local",
+    "src": "/assets/731481bc99276c0a-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/nagoya-qc.png"
+    ],
+    "added": "2026-12-24"
   },
   "757b5a86223a4e5b": {
     "kind": "local",
@@ -338,6 +962,22 @@
     ],
     "added": "2026-12-21"
   },
+  "797bd887b1f982e3": {
+    "kind": "local",
+    "src": "/assets/797bd887b1f982e3-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "anjo-maint.png"
+    ],
+    "added": "2026-12-24"
+  },
   "7b91e028572a6d46": {
     "kind": "local",
     "src": "/assets/7b91e028572a6d46-192.webp",
@@ -350,6 +990,22 @@
       "brand/kintra/icon-192.png"
     ],
     "added": "2026-12-21"
+  },
+  "7cdc40f34b7f488e": {
+    "kind": "local",
+    "src": "/assets/7cdc40f34b7f488e-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/obu-pack.png"
+    ],
+    "added": "2026-12-24"
   },
   "7d1a02e9c8ab5c45": {
     "kind": "local",
@@ -372,6 +1028,22 @@
     ],
     "added": "2026-12-21"
   },
+  "7df905093919cc4f": {
+    "kind": "local",
+    "src": "/assets/7df905093919cc4f-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/handa-food.png"
+    ],
+    "added": "2026-12-24"
+  },
   "805e4bff2af0d36a": {
     "kind": "local",
     "src": "/assets/805e4bff2af0d36a.svg",
@@ -380,6 +1052,22 @@
     ],
     "added": "2026-12-21"
   },
+  "87cb6a663f924f7f": {
+    "kind": "local",
+    "src": "/assets/87cb6a663f924f7f-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/hero-worker.png"
+    ],
+    "added": "2026-12-24"
+  },
   "8807b7dd02b3a90d": {
     "kind": "local",
     "src": "/assets/8807b7dd02b3a90d.svg",
@@ -387,6 +1075,38 @@
       "viecnhanh-prototype/public/showcase/logos/toyohashi-mold.svg"
     ],
     "added": "2026-12-21"
+  },
+  "8829239db846f42b": {
+    "kind": "local",
+    "src": "/assets/8829239db846f42b-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/toyota-mill.png"
+    ],
+    "added": "2026-12-24"
+  },
+  "899f7ad03acd50e9": {
+    "kind": "local",
+    "src": "/assets/899f7ad03acd50e9-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/chiryu-qc.png"
+    ],
+    "added": "2026-12-24"
   },
   "8a5e6a774927f111": {
     "kind": "local",
@@ -492,6 +1212,54 @@
     ],
     "added": "2026-12-21"
   },
+  "9bf2818da5ff32de": {
+    "kind": "local",
+    "src": "/assets/9bf2818da5ff32de-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/kariya-turn.png"
+    ],
+    "added": "2026-12-24"
+  },
+  "9cd7bbb3a07288fd": {
+    "kind": "local",
+    "src": "/assets/9cd7bbb3a07288fd-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/toyota-qc.png"
+    ],
+    "added": "2026-12-24"
+  },
+  "9cedaad2c7050460": {
+    "kind": "local",
+    "src": "/assets/9cedaad2c7050460-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/komaki-mill.png"
+    ],
+    "added": "2026-12-24"
+  },
   "9e60bf3c189cd04c": {
     "kind": "local",
     "src": "/assets/9e60bf3c189cd04c-128.webp",
@@ -544,6 +1312,22 @@
     ],
     "added": "2026-12-21"
   },
+  "a5c499ff908f4011": {
+    "kind": "local",
+    "src": "/assets/a5c499ff908f4011-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/gallery-canteen.png"
+    ],
+    "added": "2026-12-24"
+  },
   "a6bf823be294f0a6": {
     "kind": "local",
     "src": "/assets/a6bf823be294f0a6.svg",
@@ -551,6 +1335,22 @@
       "viecnhanh-prototype/public/showcase/logos/okazaki-nc.svg"
     ],
     "added": "2026-12-21"
+  },
+  "a79680007934134a": {
+    "kind": "local",
+    "src": "/assets/a79680007934134a-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/nishio-mold.png"
+    ],
+    "added": "2026-12-24"
   },
   "a9b572e150b490a8": {
     "kind": "local",
@@ -584,6 +1384,86 @@
     ],
     "added": "2026-12-21"
   },
+  "ac0a51b089750317": {
+    "kind": "local",
+    "src": "/assets/ac0a51b089750317-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/okazaki-weld.png"
+    ],
+    "added": "2026-12-24"
+  },
+  "ae630021f61e4c6a": {
+    "kind": "local",
+    "src": "/assets/ae630021f61e4c6a-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/ota-weld.png"
+    ],
+    "added": "2026-12-24"
+  },
+  "ae7d6801b443a89d": {
+    "kind": "local",
+    "src": "/assets/ae7d6801b443a89d-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/gallery-dorm.png"
+    ],
+    "added": "2026-12-24"
+  },
+  "b1edf1e5adb376c8": {
+    "kind": "local",
+    "src": "/assets/b1edf1e5adb376c8-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/toyokawa-turn.png"
+    ],
+    "added": "2026-12-24"
+  },
+  "b34bc74af6763b26": {
+    "kind": "local",
+    "src": "/assets/b34bc74af6763b26-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/inazawa-paint.png"
+    ],
+    "added": "2026-12-24"
+  },
   "b68a362b442e8e52": {
     "kind": "local",
     "src": "/assets/b68a362b442e8e52.svg",
@@ -591,6 +1471,22 @@
       "brand/kintra/concepts/concepts.svg"
     ],
     "added": "2026-12-21"
+  },
+  "b79660810fbcb05c": {
+    "kind": "local",
+    "src": "/assets/b79660810fbcb05c-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "suzuka-harness.png"
+    ],
+    "added": "2026-12-24"
   },
   "bb6a31c10fc917c8": {
     "kind": "local",
@@ -631,6 +1527,22 @@
     ],
     "added": "2026-12-21"
   },
+  "c0023a65967104f2": {
+    "kind": "local",
+    "src": "/assets/c0023a65967104f2-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/obu-turn.png"
+    ],
+    "added": "2026-12-24"
+  },
   "c118c7a334042d9c": {
     "kind": "local",
     "src": "/assets/c118c7a334042d9c.svg",
@@ -647,6 +1559,22 @@
     ],
     "added": "2026-12-21"
   },
+  "cb206bec752182d0": {
+    "kind": "local",
+    "src": "/assets/cb206bec752182d0-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/anjo-food.png"
+    ],
+    "added": "2026-12-24"
+  },
   "ce15e5a11f650d80": {
     "kind": "local",
     "src": "/assets/ce15e5a11f650d80.svg",
@@ -662,6 +1590,37 @@
       "viecnhanh-prototype/public/showcase/covers/okazaki-weld.svg"
     ],
     "added": "2026-12-21"
+  },
+  "ce7cb317c80e5bfa": {
+    "kind": "local",
+    "src": "/assets/ce7cb317c80e5bfa-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/toyota-weld.png"
+    ],
+    "added": "2026-12-24"
+  },
+  "cf032b39fc52060d": {
+    "kind": "local",
+    "src": "/assets/cf032b39fc52060d-1200.webp",
+    "widths": [
+      480,
+      960,
+      1200
+    ],
+    "w": 1200,
+    "h": 800,
+    "from": [
+      "nen-chan-troi-mobile.png"
+    ],
+    "added": "2026-12-24"
   },
   "d04f0df003f70fc2": {
     "kind": "local",
@@ -710,6 +1669,22 @@
     ],
     "added": "2026-12-21"
   },
+  "d72c0871d8246f8d": {
+    "kind": "local",
+    "src": "/assets/d72c0871d8246f8d-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/toyokawa-food.png"
+    ],
+    "added": "2026-12-24"
+  },
   "d7362e568ed3eabe": {
     "kind": "local",
     "src": "/assets/d7362e568ed3eabe.svg",
@@ -726,6 +1701,86 @@
       "brand/kintra/kintra-symbol.svg"
     ],
     "added": "2026-12-21"
+  },
+  "d7a4895a009a308f": {
+    "kind": "local",
+    "src": "/assets/d7a4895a009a308f-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/tokai-forklift.png"
+    ],
+    "added": "2026-12-24"
+  },
+  "d7bec586e8e13815": {
+    "kind": "local",
+    "src": "/assets/d7bec586e8e13815-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/kariya-mill.png"
+    ],
+    "added": "2026-12-24"
+  },
+  "d82cef8032ad245c": {
+    "kind": "local",
+    "src": "/assets/d82cef8032ad245c-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "about-hitogo.png"
+    ],
+    "added": "2026-12-24"
+  },
+  "d8cda433d2e1cf7f": {
+    "kind": "local",
+    "src": "/assets/d8cda433d2e1cf7f-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/komaki-forklift.png"
+    ],
+    "added": "2026-12-24"
+  },
+  "d970115a28603a96": {
+    "kind": "local",
+    "src": "/assets/d970115a28603a96-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "kariya-press.png"
+    ],
+    "added": "2026-12-24"
   },
   "db65f6f46fa44812": {
     "kind": "local",
@@ -779,6 +1834,38 @@
     ],
     "added": "2026-12-21"
   },
+  "df61203c5df0685c": {
+    "kind": "local",
+    "src": "/assets/df61203c5df0685c-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/nishio-turn.png"
+    ],
+    "added": "2026-12-24"
+  },
+  "e0896fecaa06641d": {
+    "kind": "local",
+    "src": "/assets/e0896fecaa06641d-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/anjo-assy.png"
+    ],
+    "added": "2026-12-24"
+  },
   "e2f559166cf3df7e": {
     "kind": "local",
     "src": "/assets/e2f559166cf3df7e.svg",
@@ -786,6 +1873,38 @@
       "viecnhanh-prototype/public/showcase/avatars/c1.svg"
     ],
     "added": "2026-12-21"
+  },
+  "e63e87a69e35ec59": {
+    "kind": "local",
+    "src": "/assets/e63e87a69e35ec59-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/nagoya-food2.png"
+    ],
+    "added": "2026-12-24"
+  },
+  "e87e1a30b3b5c599": {
+    "kind": "local",
+    "src": "/assets/e87e1a30b3b5c599-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "nagoya-wire.png"
+    ],
+    "added": "2026-12-24"
   },
   "ea44d3228033da83": {
     "kind": "local",
@@ -802,6 +1921,54 @@
       "the-viec-truoc-sau.png"
     ],
     "added": "2026-12-23"
+  },
+  "edef137e75224137": {
+    "kind": "local",
+    "src": "/assets/edef137e75224137-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/kariya-weld.png"
+    ],
+    "added": "2026-12-24"
+  },
+  "efe95b152ae4de3f": {
+    "kind": "local",
+    "src": "/assets/efe95b152ae4de3f-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/kariya-assy.png"
+    ],
+    "added": "2026-12-24"
+  },
+  "f2c22f207993bda3": {
+    "kind": "local",
+    "src": "/assets/f2c22f207993bda3-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/ichinomiya-food.png"
+    ],
+    "added": "2026-12-24"
   },
   "f34d8c24dc6ba610": {
     "kind": "local",
@@ -831,6 +1998,38 @@
       "mockups/m4-layout/before/now-apps.jpg"
     ],
     "added": "2026-12-21"
+  },
+  "f6ccd775d0a6bbee": {
+    "kind": "local",
+    "src": "/assets/f6ccd775d0a6bbee-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "hitogo-viec/anjo-forklift.png"
+    ],
+    "added": "2026-12-24"
+  },
+  "f82510911515df9f": {
+    "kind": "local",
+    "src": "/assets/f82510911515df9f-1536.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024,
+    "from": [
+      "news-dorm.png"
+    ],
+    "added": "2026-12-24"
   },
   "f87cbea2ee34b500": {
     "kind": "local",
