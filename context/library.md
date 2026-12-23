@@ -122,6 +122,26 @@ items:
     href: context/other/ds-kintra-danh-muc.md
     type: Note
     date: 2026-12-22
+  - id: ui-hien-trang
+    title: Hiện trạng UI KINTRA và kế hoạch chỉnh
+    href: context/other/ui-hien-trang.md
+    type: Research
+    date: 2026-12-23
+  - id: ds-chuan-bi
+    title: Chuẩn bị dựng Design System KINTRA 7 tầng
+    href: context/other/ds-chuan-bi.md
+    type: Research
+    date: 2026-12-23
+  - id: research-hiring-codex
+    title: Chuẩn UI/UX tuyển dụng nhà máy (Codex)
+    href: context/other/research-hiring-codex.md
+    type: Research
+    date: 2026-12-23
+  - id: research-bien-the-codex
+    title: Biến thể và state của từng component (Codex)
+    href: context/other/research-bien-the-codex.md
+    type: Research
+    date: 2026-12-23
 ---
 
 Danh sách tài liệu nằm ở frontmatter `items` — phần thân file này không hiển thị trên UI.

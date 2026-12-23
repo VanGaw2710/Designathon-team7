@@ -1,4 +1,19 @@
 {
+  "044375b1b412feaa": {
+    "kind": "local",
+    "src": "/assets/044375b1b412feaa-1440.webp",
+    "widths": [
+      480,
+      960,
+      1440
+    ],
+    "w": 1440,
+    "h": 972,
+    "from": [
+      "ui-hien-trang-hr.png"
+    ],
+    "added": "2026-12-23"
+  },
   "0717300903494692": {
     "kind": "local",
     "src": "/assets/0717300903494692-256.webp",
@@ -537,6 +552,22 @@
     ],
     "added": "2026-12-21"
   },
+  "a9b572e150b490a8": {
+    "kind": "local",
+    "src": "/assets/a9b572e150b490a8-1872.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1872
+    ],
+    "w": 1872,
+    "h": 1393,
+    "from": [
+      "ui-hien-trang-worker.png"
+    ],
+    "added": "2026-12-23"
+  },
   "a9db68643d5c4359": {
     "kind": "local",
     "src": "/assets/a9db68643d5c4359.svg",
@@ -632,6 +663,22 @@
     ],
     "added": "2026-12-21"
   },
+  "d04f0df003f70fc2": {
+    "kind": "local",
+    "src": "/assets/d04f0df003f70fc2-2880.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      2880
+    ],
+    "w": 2880,
+    "h": 1459,
+    "from": [
+      "kintra-brand-12-bac.png"
+    ],
+    "added": "2026-12-23"
+  },
   "d5a46b6560498b73": {
     "kind": "local",
     "src": "/assets/d5a46b6560498b73.svg",
@@ -680,6 +727,21 @@
     ],
     "added": "2026-12-21"
   },
+  "db65f6f46fa44812": {
+    "kind": "local",
+    "src": "/assets/db65f6f46fa44812-1264.webp",
+    "widths": [
+      480,
+      960,
+      1264
+    ],
+    "w": 1264,
+    "h": 852,
+    "from": [
+      "ui-hien-trang-loi-noi-dung.png"
+    ],
+    "added": "2026-12-23"
+  },
   "dba6dfb3a77a1401": {
     "kind": "local",
     "src": "/assets/dba6dfb3a77a1401.svg",
@@ -724,6 +786,22 @@
       "viecnhanh-prototype/public/showcase/avatars/c1.svg"
     ],
     "added": "2026-12-21"
+  },
+  "ea44d3228033da83": {
+    "kind": "local",
+    "src": "/assets/ea44d3228033da83-1680.webp",
+    "widths": [
+      480,
+      960,
+      1440,
+      1680
+    ],
+    "w": 1680,
+    "h": 660,
+    "from": [
+      "the-viec-truoc-sau.png"
+    ],
+    "added": "2026-12-23"
   },
   "f34d8c24dc6ba610": {
     "kind": "local",
